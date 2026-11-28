@@ -611,5 +611,14 @@
     "hook_style": "secret",
     "hook": "Corpse flowers smell like rotting meat to trick flies.",
     "date": "2026-11-28"
+  },
+  {
+    "id": "hd189733b",
+    "title": "The Planet Where It Rains Glass Sideways",
+    "theme": "space",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "There's a planet where it rains glass... sideways.",
+    "date": "2026-11-28"
   }
 ]
