@@ -638,5 +638,14 @@
     "hook_style": "",
     "hook": "When lightning strikes sand, it leaves behind tubes of glass.",
     "date": "2026-11-29"
+  },
+  {
+    "id": "classic-mantis-shrimp",
+    "title": "The Mantis Shrimp Punches Like a Bullet",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "This tiny shrimp can punch hard enough to break glass.",
+    "date": "2026-11-29"
   }
 ]
