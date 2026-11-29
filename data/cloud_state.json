@@ -1,6 +1,48 @@
 {
   "offset": 41248576,
-  "pending": {},
+  "pending": {
+    "e4e2596628": {
+      "vid": "20261129-175240-lightning-glass-hi",
+      "post": {
+        "title": "Lightning Can Turn Sand Into Glass",
+        "created": "2026-11-29T17:57:57",
+        "source": "bank",
+        "theme": "nature",
+        "hook": "Bijli jab ret par girti hai toh kaanch ki naliyan ban jaati hain",
+        "series": "Kudrat Ke Raaz #8",
+        "question": "Would you want to see this in person?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "youtube": {
+          "title": "Lightning Can Turn Sand Into Glass | Kudrat Ke Raaz #8 #shorts",
+          "description": "Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth #shorts",
+          "tags": [
+            "lightning",
+            "nature",
+            "science",
+            "geology",
+            "didyouknow",
+            "earth",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Lightning, frozen in glass ⚡ #lightning #nature #science #geology #didyouknow #earth #fyp #facts",
+        "instagram": "Lightning Can Turn Sand Into Glass\n\nLightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #facts",
+        "facebook": "Kudrat Ke Raaz #8 🔎 Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth",
+        "script": "Bijli jab ret par girti hai toh kaanch ki naliyan ban jaati hain Bijli ka ek bolt suraj ki satah se bhi kai guna zyada garam hota hai Jaise hi yeh sookhi ret par girti hai saare grains ekdam pighal jaate hain Pighli hui ret thandi hokar kaanch ki lambi khokhli tubes ban jaati hai Inhe fulgurites bolte hain jiska matlab hota hai lightning rocks Yeh zameen ke andar bijli ke raaste ko bilkul freeze kar deti hain Matlab aasman ki bijli kaanch bankar zameen ke andar jam jaati hai Sach-sach batana real mein dekhna chahte ho? Comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICpGsMZ_hcyxj62c-O3MxpvIDjN6q4AAKECwAChmlgRMN2SDUTe3vmPQQ",
+      "channel": "hi",
+      "message_id": 676,
+      "created": "2026-11-29T17:59:21.494206",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -3272,9 +3314,40 @@
       "theme": "documentary",
       "seed": "The Animal That Turns Completely Invisible",
       "created": "2026-11-29T07:21:52"
+    },
+    {
+      "title": "Lightning Can Turn Sand Into Glass",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/v6TucsvEFgE",
+        "Facebook": "https://www.facebook.com/reel/1187607910456092",
+        "Instagram": "https://www.instagram.com/reel/DgVa8G2TIOd/"
+      },
+      "created": "2026-11-29T17:54:06",
+      "theme": "nature",
+      "hook": "When lightning strikes sand, it leaves behind tubes of glass.",
+      "series": "Nature's Weirdest #8",
+      "hook_style": "",
+      "file_id": "BAACAgEAAxkDAAICoWsMZ7JWe7FBm1_SnK7q76S25VgRAAKDCwAChmlgRAO1LAmY804wPQQ",
+      "youtube": {
+        "title": "Lightning Can Turn Sand Into Glass | Nature's Weirdest #8 #shorts",
+        "description": "Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth #shorts",
+        "tags": [
+          "lightning",
+          "nature",
+          "science",
+          "geology",
+          "didyouknow",
+          "earth",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Lightning Can Turn Sand Into Glass\n\nLightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-11-28 19:15",
+  "last_slot": "2026-11-29 11:15",
   "stats_day": "2026-11-29",
   "stats_problems": {},
   "followers": {

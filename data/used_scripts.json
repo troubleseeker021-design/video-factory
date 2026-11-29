@@ -629,5 +629,14 @@
     "hook_style": "",
     "hook": "This bird's heart can beat over 1,200 times a minute.",
     "date": "2026-11-29"
+  },
+  {
+    "id": "lightning-glass",
+    "title": "Lightning Can Turn Sand Into Glass",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "When lightning strikes sand, it leaves behind tubes of glass.",
+    "date": "2026-11-29"
   }
 ]
