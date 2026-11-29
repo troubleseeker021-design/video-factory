@@ -82,6 +82,47 @@
       "message_id": 659,
       "created": "2026-11-28T22:41:00.488108",
       "scheduled": true
+    },
+    "10a6669d63": {
+      "vid": "20261129-013336-classic-hummingbird-heart-hi",
+      "post": {
+        "title": "Hummingbird ka Heartbeat Secret",
+        "created": "2026-11-29T01:35:58",
+        "source": "bank",
+        "theme": "animals",
+        "hook": "Ab socho ek choti si chidiya ka heart 1 minute mein 1,200 se bhi zyada baar beat karta hai",
+        "series": "Anokhe Jaanwar #13",
+        "question": "Konsa fact sabse amazing laga?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "youtube": {
+          "title": "Hummingbird ka Heartbeat Secret | Anokhe Jaanwar #13 #shorts",
+          "description": "Choti chidiya, superfast engine 🐦\n\n👇 Konsa fact sabse amazing laga?\n\n#hummingbird #birds #animalfacts #sciencefacts #nature #didyouknow #shorts\n\nImage credits:\nPhoto: Chris Charles · Unsplash\nPhoto: Jeremy Hynes · Unsplash\nPhoto: Mark Olsen · Unsplash\nPhoto: Zdeněk Macháček · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "hummingbird",
+            "birds",
+            "animalfacts",
+            "sciencefacts",
+            "nature",
+            "didyouknow",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Choti chidiya, superfast engine 🐦 #hummingbird #birds #animalfacts #sciencefacts #nature #didyouknow #fyp #facts",
+        "instagram": "Hummingbird ka Heartbeat Secret\n\nChoti chidiya, superfast engine 🐦\n\n👇 Konsa fact sabse amazing laga?\n\n#hummingbird #birds #facts",
+        "facebook": "Anokhe Jaanwar #13 🔎 Choti chidiya, superfast engine 🐦\n\n👇 Konsa fact sabse amazing laga?\n\n#hummingbird #birds #animalfacts #sciencefacts #nature #didyouknow",
+        "script": "Ab socho ek choti si chidiya ka heart 1 minute mein 1,200 se bhi zyada baar beat karta hai Dekho hamare planet par hummingbird ka metabolism lagbhag har jaanwar se fast hota hai Inke pankh 1 second mein kareeb 50 baar beat karte hain Isliye itni energy ke liye yeh roz saikdon phoolon ka ras peete hain Aur raat ko energy bachaane ke liye inka body system torpor naam ki gehri neend mein chala jata hai Aise hi amazing science facts ke liye abhi follow karo Konsa fact sabse amazing laga? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICl2sLgcP-SG3ThJ8AAebPKSgJlwRbwAACNhMAAgoNWURfp41xoLCnpz0E",
+      "channel": "hi",
+      "message_id": 663,
+      "created": "2026-11-29T01:37:08.337086",
+      "scheduled": true
     }
   },
   "history": [
@@ -3266,9 +3307,40 @@
       },
       "instagram": "The Planet Where It Rains Glass Sideways\n\nBlue, beautiful and deadly 🪐\n\n👇 What should we cover next?\n\n#space #exoplanet #facts",
       "channel": "en"
+    },
+    {
+      "title": "A Hummingbird's Heart Beats 1,200 Times a Minute",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/2pAet5AXxD0",
+        "Facebook": "https://www.facebook.com/reel/1540009207957273",
+        "Instagram": "https://www.instagram.com/reel/DgTqinbtMvv/"
+      },
+      "created": "2026-11-29T01:34:34",
+      "theme": "animals",
+      "hook": "This bird's heart can beat over 1,200 times a minute.",
+      "series": "Animal Oddities #13",
+      "hook_style": "",
+      "file_id": "BAACAgEAAxkDAAIClGsLgYGk1Z0KIo-MZlZWj7qA8nLsAAI1EwACCg1ZRKCNlEqe8kCTPQQ",
+      "youtube": {
+        "title": "A Hummingbird's Heart Beats 1,200 Times a Minute | Animal Oddities #13 #shorts",
+        "description": "Tiny bird, huge engine 🐦\n\n👇 Which part surprised you most?\n\n#hummingbird #birds #animalfacts #nature #didyouknow #wildlife #shorts\n\nImage credits:\nPhoto: Chris Charles · Unsplash\nPhoto: Jeremy Hynes · Unsplash\nPhoto: Mark Olsen · Unsplash\nPhoto: Zdeněk Macháček · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "hummingbird",
+          "birds",
+          "animalfacts",
+          "nature",
+          "didyouknow",
+          "wildlife",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "A Hummingbird's Heart Beats 1,200 Times a Minute\n\nTiny bird, huge engine 🐦\n\n👇 Which part surprised you most?\n\n#hummingbird #birds #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-11-28 16:15",
+  "last_slot": "2026-11-28 19:15",
   "stats_day": "2026-11-28",
   "stats_problems": {},
   "followers": {

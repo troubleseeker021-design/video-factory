@@ -620,5 +620,14 @@
     "hook_style": "",
     "hook": "There's a planet where it rains glass... sideways.",
     "date": "2026-11-28"
+  },
+  {
+    "id": "classic-hummingbird-heart",
+    "title": "A Hummingbird's Heart Beats 1,200 Times a Minute",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "This bird's heart can beat over 1,200 times a minute.",
+    "date": "2026-11-29"
   }
 ]
