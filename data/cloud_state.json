@@ -1,47 +1,6 @@
 {
   "offset": 41248576,
   "pending": {
-    "4895e0d5f6": {
-      "vid": "20261128-223452-hd189733b-hi",
-      "post": {
-        "title": "Jahan Hoti Hai Kanch Ki Baarish",
-        "created": "2026-11-28T22:39:49",
-        "source": "bank",
-        "theme": "space",
-        "hook": "Space mein ek aisa planet hai jahan glass ki baarish hoti hai woh bhi sideways",
-        "series": "Antariksh Ke Raaz #3",
-        "question": "Agla video kis planet par dekhna hai?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "",
-        "youtube": {
-          "title": "Jahan Hoti Hai Kanch Ki Baarish | Antariksh Ke Raaz #3 #shorts",
-          "description": "Dikhne mein sundar par sabse deadly planet 🪐\n\n👇 Agla video kis planet par dekhna hai?\n\n#space #sciencehindi #facts #exoplanet #antariksh #shorts #shorts",
-          "tags": [
-            "space",
-            "sciencehindi",
-            "facts",
-            "exoplanet",
-            "antariksh",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Dikhne mein sundar par sabse deadly planet 🪐 #space #sciencehindi #facts #exoplanet #antariksh #shorts #fyp #facts",
-        "instagram": "Jahan Hoti Hai Kanch Ki Baarish\n\nDikhne mein sundar par sabse deadly planet 🪐\n\n👇 Agla video kis planet par dekhna hai?\n\n#space #sciencehindi #facts",
-        "facebook": "Antariksh Ke Raaz #3 🔎 Dikhne mein sundar par sabse deadly planet 🪐\n\n👇 Agla video kis planet par dekhna hai?\n\n#space #sciencehindi #facts #exoplanet #antariksh #shorts",
-        "script": "Space mein ek aisa planet hai jahan glass ki baarish hoti hai woh bhi sideways Iska naam hai HD 189733 b aur door se yeh khoobsurat neele marble jaisa dikhta hai Lekin yeh neela rang paani ki wajah se bilkul nahi hai Scientists ke mutabiq iske atmosphere mein silicate yaani glass ke chhote particles bhare hain Toh yahan glass neeche girne ke bajay toofani hawaon se sideways blast hota hai Saath hi din mein yahan ka temperature 900 degree Celsius se bhi upar chala jaata hai Matlab dikhne mein sabse sundar planet asal mein sabse khatarnak nark hai Agla video kis planet par dekhna hai comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAICk2sLWHsKaiVsAAGWM0vnjlgcnDKeqgACDRMAAgoNWUThyC-Dh5uzTD0E",
-      "channel": "hi",
-      "message_id": 659,
-      "created": "2026-11-28T22:41:00.488108",
-      "scheduled": true
-    },
     "10a6669d63": {
       "vid": "20261129-013336-classic-hummingbird-heart-hi",
       "post": {
@@ -3321,7 +3280,7 @@
   "comments_day": "2026-11-28",
   "compile_week": "2026-W48",
   "report_week": "2026-W47",
-  "last_hi_slot": "2026-11-29 08:00",
+  "last_hi_slot": "2026-11-29 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -5990,6 +5949,37 @@
         ]
       },
       "instagram": "The Flowers That Mimic Dead Meat\n\nThis giant flower smells like rotting meat for a very specific reason. 🌸\n\n👇 Would you smell this flower, yes or no?\n\n#nature #flowers #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Jahan Hoti Hai Kanch Ki Baarish",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/9tCLFh86VIc",
+        "Facebook": "https://www.facebook.com/reel/1766600675466929",
+        "Instagram": "https://www.instagram.com/reel/DgUTPa6Mngz/"
+      },
+      "created": "2026-11-28T22:39:49",
+      "theme": "space",
+      "hook": "Space mein ek aisa planet hai jahan glass ki baarish hoti hai woh bhi sideways",
+      "series": "Antariksh Ke Raaz #3",
+      "hook_style": "",
+      "file_id": "BAACAgEAAxkDAAICk2sLWHsKaiVsAAGWM0vnjlgcnDKeqgACDRMAAgoNWUThyC-Dh5uzTD0E",
+      "youtube": {
+        "title": "Jahan Hoti Hai Kanch Ki Baarish | Antariksh Ke Raaz #3 #shorts",
+        "description": "Dikhne mein sundar par sabse deadly planet 🪐\n\n👇 Agla video kis planet par dekhna hai?\n\n#space #sciencehindi #facts #exoplanet #antariksh #shorts #shorts",
+        "tags": [
+          "space",
+          "sciencehindi",
+          "facts",
+          "exoplanet",
+          "antariksh",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Jahan Hoti Hai Kanch Ki Baarish\n\nDikhne mein sundar par sabse deadly planet 🪐\n\n👇 Agla video kis planet par dekhna hai?\n\n#space #sciencehindi #facts",
       "channel": "hi"
     }
   ],
