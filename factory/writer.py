@@ -22,6 +22,7 @@ from .common import DATA, log, read_json, write_json
 BANK = os.path.join(DATA, "script_bank.json")
 USED = os.path.join(DATA, "used_scripts.json")
 QUESTIONS_FILE = os.path.join(DATA, "viewer_questions.json")
+TOPIC_QUEUE = os.path.join(DATA, "topic_queue.json")  # owner/Claude-requested topics (e.g. fresh science news), used first
 # Every video belongs to a numbered series - gives viewers a reason to follow and binge.
 SERIES = {"space": "Space Secrets", "ocean": "Ocean Mysteries", "nature": "Nature's Weirdest",
           "history": "Lost History", "body": "Body Facts", "science": "Science Shocks",
@@ -274,6 +275,14 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     if vq and random.random() < 0.35 and not want_places:
         q = random.choice(vq[-15:])
         viewer = f'\nA viewer asked: "{q["text"][:160]}". If it makes a great, verifiable video, answer it.\n'
+    done = {u.get("requested") for u in used if u.get("requested")}
+    tq = [t for t in read_json(TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
+    _gemini.requested = None
+    if tq and not want_places:
+        _gemini.requested = tq[0]["topic"]
+        viewer = (f'\nTHIS VIDEO MUST BE ABOUT: {tq[0]["topic"]}. {tq[0].get("why", "")}\n')
+        theme_rule = 'The "theme" MUST be whichever of "nature", "animals", "ocean" or "space" fits this topic best.'
+        log(f"  requested topic: {tq[0]['topic'][:80]}")
     last_style = next((u.get("hook_style") for u in reversed(used) if u.get("hook_style")), None)
     style = random.choice([k for k in HOOK_STYLES if k != last_style])
     if not want_places:
@@ -296,12 +305,14 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
             log("  hook was too similar to a recent one - asking again")
             continue
         if (not want_places and not getattr(_plan, "want_tech", False) and not getattr(_plan, "want_grownup", False)
-                and s.get("theme") in (last_theme, "places") and attempt == 0):
+                and not _gemini.requested and s.get("theme") in (last_theme, "places") and attempt == 0):
             log("  same series as last video - asking again")
             continue
         if not _fact_check(cfg, s):
             continue
         s["source"] = f"gemini:{s.pop('_model', '')}"
+        if _gemini.requested:  # remembered in used_scripts.json, so each requested topic is made once
+            s["requested"] = _gemini.requested
         s["hook_style"] = "places" if want_places else style
         return s
     return None
@@ -473,6 +484,7 @@ def next_script(cfg):
     conf = str(script.get("confidence", "high")).lower()
     script["needs_check"] = conf != "high" or bool(script.get("doubts"))
     used.append({"id": script["id"], "title": script["title"], "theme": theme, "format": script["format"],
+                 **({"requested": script["requested"]} if script.get("requested") else {}),
                  "hook_style": script.get("hook_style", ""),
                  "hook": script.get("hook", ""), "date": dt.date.today().isoformat()})
     write_json(USED, used)
