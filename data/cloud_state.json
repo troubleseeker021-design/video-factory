@@ -82,6 +82,47 @@
       "message_id": 680,
       "created": "2026-11-29T22:29:12.228006",
       "scheduled": true
+    },
+    "6079215335": {
+      "vid": "20261130-012307-green-sahara-hi",
+      "post": {
+        "title": "Sahara Pehle Hara Bhara Tha",
+        "created": "2026-11-30T01:26:47",
+        "source": "bank",
+        "theme": "nature",
+        "hook": "Aaj ka sukha Sahara desert kabhi badi jheelon aur magarmachhon se bhara hua tha",
+        "series": "Kudrat Ke Raaz #9",
+        "question": "Kya Sahara phir se hara bhara hoga?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "youtube": {
+          "title": "Sahara Pehle Hara Bhara Tha | Kudrat Ke Raaz #9 #shorts",
+          "description": "Sahara desert hamesha se retila nahi tha! 🌿🏜️\n\n👇 Kya Sahara phir se hara bhara hoga?\n\n#sahara #sciencefacts #history #earth #didyouknow #hindi #shorts",
+          "tags": [
+            "sahara",
+            "sciencefacts",
+            "history",
+            "earth",
+            "didyouknow",
+            "hindi",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Sahara desert hamesha se retila nahi tha! 🌿🏜️ #sahara #sciencefacts #history #earth #didyouknow #hindi #fyp #facts",
+        "instagram": "Sahara Pehle Hara Bhara Tha\n\nSahara desert hamesha se retila nahi tha! 🌿🏜️\n\n👇 Kya Sahara phir se hara bhara hoga?\n\n#sahara #sciencefacts #facts",
+        "facebook": "Kudrat Ke Raaz #9 🔎 Sahara desert hamesha se retila nahi tha! 🌿🏜️\n\n👇 Kya Sahara phir se hara bhara hoga?\n\n#sahara #sciencefacts #history #earth #didyouknow #hindi",
+        "script": "Aaj ka sukha Sahara desert kabhi badi jheelon aur magarmachhon se bhara hua tha Aaj se kareeb 11,000 se 5,000 saal pehle yeh poora ilaka ekdam hara bhara tha Scientists is time ko African Humid Period bolte hain Charon taraf hare ghaas ke maidaan the aur badi badi jheelein phaili hui theen Phir Earth ke orbit mein halka sa badlaav aaya aur monsoon ki baarish door ho gayi Aur kuch hi hazar saalon mein yeh khoobsurat hari zameen ek sukhe registan mein badal gayi Aur sabse badi baat kya hai scientists maante hain ki future mein yeh phir se hara bhara ho sakta hai Kya Sahara phir se hara hoga? Comment mein batao aur follow kar lo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICrmsM0R3fCbARl42qLLZYX0dWUv47AAJ3CAAChmloRHcX5QYDQW6DPQQ",
+      "channel": "hi",
+      "message_id": 686,
+      "created": "2026-11-30T01:27:58.256956",
+      "scheduled": true
     }
   },
   "history": [
@@ -3417,9 +3458,40 @@
       },
       "instagram": "The Mantis Shrimp Punches Like a Bullet\n\nThe ocean's heavyweight champion 🦐🥊\n\n👇 What should we cover next?\n\n#mantisshrimp #oceanfacts #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Sahara Used to Be Green",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/46QjxGOMRe4",
+        "Facebook": "https://www.facebook.com/reel/4270876186543589",
+        "Instagram": "https://www.instagram.com/reel/DgWOSfvQa1H/"
+      },
+      "created": "2026-11-30T01:24:43",
+      "theme": "nature",
+      "hook": "The Sahara Desert was once full of lakes, hippos, and crocodiles.",
+      "series": "Nature's Weirdest #9",
+      "hook_style": "",
+      "file_id": "BAACAgEAAxkDAAICq2sM0Nl4-0zLcMi15-QdFb5EJn_QAAJ2CAAChmloRLqBVOkH1KTuPQQ",
+      "youtube": {
+        "title": "The Sahara Used to Be Green | Nature's Weirdest #9 #shorts",
+        "description": "When the Sahara was green 🌿🏜️\n\n👇 What should we cover next?\n\n#sahara #history #earth #climate #didyouknow #africa #shorts",
+        "tags": [
+          "sahara",
+          "history",
+          "earth",
+          "climate",
+          "didyouknow",
+          "africa",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Sahara Used to Be Green\n\nWhen the Sahara was green 🌿🏜️\n\n👇 What should we cover next?\n\n#sahara #history #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-11-29 16:15",
+  "last_slot": "2026-11-29 19:15",
   "stats_day": "2026-11-29",
   "stats_problems": {},
   "followers": {
