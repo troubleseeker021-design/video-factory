@@ -10,10 +10,13 @@ from .common import DATA, log
 
 # upload = post videos; force-ssl = read stats + post comments
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
-          "https://www.googleapis.com/auth/youtube.force-ssl"]
+          "https://www.googleapis.com/auth/youtube.force-ssl",
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]  # read % watched per video (Nov 30)
 CLIENT_SECRET = os.path.join(DATA, "client_secret.json")
 TOKEN = os.path.join(DATA, "youtube_token.json")
 _svc = None
+_creds = None
+_ana = None
 
 
 def prepare_token():
@@ -31,7 +34,7 @@ def prepare_token():
 
 
 def _service():
-    global _svc
+    global _svc, _creds
     if _svc:
         return _svc
     from google.auth.transport.requests import Request
@@ -44,6 +47,7 @@ def _service():
     creds = Credentials.from_authorized_user_file(TOKEN)
     if creds.refresh_token or not creds.valid:  # always start with a fresh access token
         creds.refresh(Request())
+    _creds = creds
     _svc = build("youtube", "v3", credentials=creds, cache_discovery=False)
     return _svc
 
@@ -101,6 +105,25 @@ def stats(ids):
             s = it.get("statistics", {})
             out[it["id"]] = {"views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
                              "comments": int(s.get("commentCount", 0))}
+    return out
+
+
+def retention(ids):
+    """{video_id: {"avp": average % of the video watched, "avd": average seconds watched}} from YouTube
+    Analytics. Needs the yt-analytics.readonly permission (granted at the next YouTube sign-in)."""
+    global _ana
+    import datetime as dt
+    from googleapiclient.discovery import build
+    _service()
+    if _ana is None:
+        _ana = build("youtubeAnalytics", "v2", credentials=_creds, cache_discovery=False)
+    out, ids = {}, [i for i in ids if i]
+    for k in range(0, len(ids), 40):
+        r = _ana.reports().query(ids="channel==MINE", startDate="2026-01-01", endDate=dt.date.today().isoformat(),
+                                 metrics="views,averageViewPercentage,averageViewDuration", dimensions="video",
+                                 filters="video==" + ",".join(ids[k:k + 40])).execute()
+        for row in r.get("rows", []):
+            out[row[0]] = {"avp": round(float(row[2]), 1), "avd": round(float(row[3]), 1)}
     return out
 
 

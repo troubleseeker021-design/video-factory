@@ -87,6 +87,10 @@ def make_one(cfg, no_voice=False):
             if wav is None:
                 wav, vdur, words = voice.narrate(text, cfg, work)
             duration = vdur + 0.8
+            limit = cfg.get("max_short_seconds", 40)
+            if duration > limit and script.get("theme") != "places":  # quality gate: long Shorts lose viewers
+                script["needs_check"] = True
+                script["doubts"] = [*(script.get("doubts") or []), f"this Short is {duration:.0f} s long (target 20-30 s)"]
             note("narrator", f"Recorded the voice-over: {len(words)} words, {vdur:.0f} seconds")
         mus = music.pick_music(duration, seed, work)
         note("composer", "Composed an original music track for it")

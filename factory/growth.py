@@ -109,6 +109,12 @@ def collect_stats(st, key="history"):
         ids.pop(None, None)
         for vid, s in yt.stats(list(ids)).items():
             ids[vid].setdefault("stats", {})["YouTube"] = s
+        try:  # how much of each video people watched - the number YouTube's algorithm cares about most
+            for vid, r in yt.retention(list(ids)).items():
+                ids[vid].setdefault("stats", {}).setdefault("YouTube", {}).update(r)
+        except Exception as e:
+            problems["YouTube % watched"] = ("needs the new YouTube sign-in" if "insufficient" in str(e).lower()
+                                             or "403" in str(e) else str(e)[:120])
     except Exception as e:
         problems["YouTube"] = str(e)[:160]
 
@@ -209,6 +215,23 @@ def insights(st):
     if len(best_styles) >= 2:
         lines.append(f"- Hook styles that work best here: {', '.join(best_styles[:2])}. "
                      f"Weakest hook style: {best_styles[-1]}.")
+    held = [h for h in rated if (h.get("stats", {}).get("YouTube") or {}).get("avp") is not None]
+    if len(held) >= 6:  # the strongest signal: how much of the video people actually watched
+        held.sort(key=lambda h: h["stats"]["YouTube"]["avp"], reverse=True)
+        avp = lambda h: h["stats"]["YouTube"]["avp"]
+        lines.append("- Videos people watched MOST of (YouTube Analytics, % of the video): " + "; ".join(
+            f"\"{h['title']}\" {avp(h):.0f}%" + (f" (hook: {h['hook']})" if h.get("hook") else "") for h in held[:4]))
+        lines.append("- Videos people left early (avoid these angles): " + "; ".join(
+            f"\"{h['title']}\" {avp(h):.0f}%" for h in held[-3:]))
+        by = {}
+        for h in held:
+            if h.get("hook_style"):
+                by.setdefault(h["hook_style"], []).append(avp(h))
+        by = {k: sum(v) / len(v) for k, v in by.items() if len(v) >= 2}
+        if len(by) >= 2:
+            order = sorted(by, key=by.get, reverse=True)
+            lines.append(f"- Hook style that keeps people watching longest: {order[0]} ({by[order[0]]:.0f}%); "
+                         f"weakest: {order[-1]} ({by[order[-1]]:.0f}%).")
     return "\n".join(lines) + "\n"
 
 

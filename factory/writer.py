@@ -275,6 +275,9 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     if vq and random.random() < 0.35 and not want_places:
         q = random.choice(vq[-15:])
         viewer = f'\nA viewer asked: "{q["text"][:160]}". If it makes a great, verifiable video, answer it.\n'
+    if not want_places and random.random() < cfg.get("india_topic_chance", 0.33):  # Nov 30: feeds Kya Sach Hai?
+        theme_rule += (' This time pick a subject Indian viewers know or can relate to: an animal, plant, place or '
+                       'natural wonder found in India (or one famous there), still explained for a global audience.')
     done = {u.get("requested") for u in used if u.get("requested")}
     tq = [t for t in read_json(TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
     _gemini.requested = None
