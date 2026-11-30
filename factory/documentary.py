@@ -841,7 +841,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     import numpy as np
     voices = [cfg.get("doc_voice", "en-GB-RyanNeural"), "en-US-AndrewMultilingualNeural"]
     rate = cfg.get("doc_voice_speed", "-12%")
-    pieces, offsets, t, sr, part_words = [], [], 0.0, 44100, []
+    pieces, offsets, t, sr, part_words, durs = [], [], 0.0, 44100, [], []
     for i, p in enumerate(parts):
         pdir = os.path.join(WORK, f"v{i:02d}")
         os.makedirs(pdir, exist_ok=True)
@@ -855,6 +855,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
         gap = 2.0 if new_chapter else 1.0
         offsets.append(t)
         part_words.append(pwords or [])
+        durs.append(len(audio) / sr)
         pieces += [audio, np.zeros((int(sr * gap), 2), dtype=np.int16)]
         t += len(audio) / sr + gap
     wav = os.path.join(WORK, "narration.wav")
@@ -1098,6 +1099,10 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     post = {"youtube": {"title": script["title"][:95], "description": desc[:4900],
                         "tags": (script.get("tags") or [])[:12] + ["documentary", "hidden facts hq"]},
             "question": None}
+    # where each paragraph is in the film - used to cut the best moments into Shorts (doc_clips)
+    post["_clip_parts"] = [{"text": p["text"].strip(), "start": (offsets[i] + intro) if i else intro,
+                            "end": (offsets[i] + intro if i else intro) + durs[i]} for i, p in enumerate(parts)]
+    post["_total"] = total
     log(f"  documentary ready: {total / 60:.1f} min, {len(chapters) - 1} chapters")
     return out, post, chapters, thumb, total
 
@@ -1129,6 +1134,12 @@ def make_and_upload(st, chat, items, cfg, yt, privacy="public"):
                                          "links": {"YouTube": url}, "theme": "documentary",
                                          "seed": (seed_item or {}).get("title"),
                                          "created": dt.datetime.now().isoformat(timespec="seconds")})
+    if privacy == "public" and cfg.get("doc_clips", True):
+        try:  # its 2 best moments become Shorts (Monday + Wednesday 1:15 PM)
+            from . import doc_clips
+            doc_clips.queue(path, post, url, cfg, st, chat)
+        except Exception as e:
+            log(f"  (documentary clips skipped: {str(e)[:200]})")
     os.remove(path)
     shutil.rmtree(WORK, ignore_errors=True)
     return url

@@ -473,6 +473,15 @@ def tick():
         _post_queued_hindi(cfg, st)
     except Exception:
         log(f"Hindi queue failed:\n{traceback.format_exc()}")
+    try:  # documentary clips wait for their Monday / Wednesday 1:15 PM slot
+        from . import doc_clips
+        st = _state()
+        key = doc_clips.due(st)
+        if key:
+            log(f"Posting the queued documentary clip: {st['pending'][key]['post'].get('title')}")
+            _auto_post(st, key)
+    except Exception:
+        log(f"Documentary clip failed:\n{traceback.format_exc()}")
     st = _state()
     slot = _due_slot(cfg, st)
     asked = st.pop("make_now", False)
