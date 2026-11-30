@@ -1,47 +1,6 @@
 {
   "offset": 41248576,
   "pending": {
-    "e4e2596628": {
-      "vid": "20261129-175240-lightning-glass-hi",
-      "post": {
-        "title": "Lightning Can Turn Sand Into Glass",
-        "created": "2026-11-29T17:57:57",
-        "source": "bank",
-        "theme": "nature",
-        "hook": "Bijli jab ret par girti hai toh kaanch ki naliyan ban jaati hain",
-        "series": "Kudrat Ke Raaz #8",
-        "question": "Would you want to see this in person?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "",
-        "youtube": {
-          "title": "Lightning Can Turn Sand Into Glass | Kudrat Ke Raaz #8 #shorts",
-          "description": "Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth #shorts",
-          "tags": [
-            "lightning",
-            "nature",
-            "science",
-            "geology",
-            "didyouknow",
-            "earth",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Lightning, frozen in glass ⚡ #lightning #nature #science #geology #didyouknow #earth #fyp #facts",
-        "instagram": "Lightning Can Turn Sand Into Glass\n\nLightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #facts",
-        "facebook": "Kudrat Ke Raaz #8 🔎 Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth",
-        "script": "Bijli jab ret par girti hai toh kaanch ki naliyan ban jaati hain Bijli ka ek bolt suraj ki satah se bhi kai guna zyada garam hota hai Jaise hi yeh sookhi ret par girti hai saare grains ekdam pighal jaate hain Pighli hui ret thandi hokar kaanch ki lambi khokhli tubes ban jaati hai Inhe fulgurites bolte hain jiska matlab hota hai lightning rocks Yeh zameen ke andar bijli ke raaste ko bilkul freeze kar deti hain Matlab aasman ki bijli kaanch bankar zameen ke andar jam jaati hai Sach-sach batana real mein dekhna chahte ho? Comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAICpGsMZ_hcyxj62c-O3MxpvIDjN6q4AAKECwAChmlgRMN2SDUTe3vmPQQ",
-      "channel": "hi",
-      "message_id": 676,
-      "created": "2026-11-29T17:59:21.494206",
-      "scheduled": true
-    },
     "a90e3771db": {
       "vid": "20261129-222454-classic-mantis-shrimp-hi",
       "post": {
@@ -3503,7 +3462,7 @@
   "comments_day": "2026-11-29",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-11-29 20:00",
+  "last_hi_slot": "2026-11-30 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -6280,6 +6239,37 @@
       "instagram": "Hummingbird ka Heartbeat Secret\n\nChoti chidiya, superfast engine 🐦\n\n👇 Konsa fact sabse amazing laga?\n\n#hummingbird #birds #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "Lightning Can Turn Sand Into Glass",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/jAn8R3b9yNI",
+        "Facebook": "https://www.facebook.com/reel/1661929202136013",
+        "Instagram": "https://www.instagram.com/reel/DgWVnpWtNxE/"
+      },
+      "created": "2026-11-29T17:57:57",
+      "theme": "nature",
+      "hook": "Bijli jab ret par girti hai toh kaanch ki naliyan ban jaati hain",
+      "series": "Kudrat Ke Raaz #8",
+      "hook_style": "",
+      "file_id": "BAACAgEAAxkDAAICpGsMZ_hcyxj62c-O3MxpvIDjN6q4AAKECwAChmlgRMN2SDUTe3vmPQQ",
+      "youtube": {
+        "title": "Lightning Can Turn Sand Into Glass | Kudrat Ke Raaz #8 #shorts",
+        "description": "Lightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #science #geology #didyouknow #earth #shorts",
+        "tags": [
+          "lightning",
+          "nature",
+          "science",
+          "geology",
+          "didyouknow",
+          "earth",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Lightning Can Turn Sand Into Glass\n\nLightning, frozen in glass ⚡\n\n👇 Would you want to see this in person?\n\n#lightning #nature #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-11-29",
