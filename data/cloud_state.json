@@ -41,6 +41,47 @@
       "message_id": 698,
       "created": "2026-11-30T17:22:32.854423",
       "scheduled": true
+    },
+    "46759884ec": {
+      "vid": "20261130-221840-the-indian-forest-that-is-actually-just-one-tree-hi",
+      "post": {
+        "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai",
+        "created": "2026-11-30T22:22:21",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "nature",
+        "hook": "Aapne itna bada jangal kabhi nahi dekha hoga jo sirf ek ped hai",
+        "series": "Kudrat Ke Raaz #10",
+        "question": "Yeh ped hai ya pura jangal aapko kya lagta hai?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai | Kudrat Ke Raaz #10 #shorts",
+          "description": "Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #nature #science facts #banyan tree #creators #shorts",
+          "tags": [
+            "shorts",
+            "india",
+            "nature",
+            "science facts",
+            "banyan tree",
+            "creators",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳 #shorts #india #nature #science facts #banyan tree #creators #fyp #facts",
+        "instagram": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai\n\nBharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #facts",
+        "facebook": "Kudrat Ke Raaz #10 🔎 Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #nature #science facts #banyan tree #creators",
+        "script": "Aapne itna bada jangal kabhi nahi dekha hoga jo sirf ek ped hai Zyada tar logon ko lagta hai Bharat ka yeh hara jangal hazaron pedon se bana hai Lekin har tana asal mein ek hi bargad ke ped ki jar hai Aur sabse badi baat kya hai iska main tana saalon pehle mar chuka tha To ped ne hazaron jaren uga li jo ab lagbhag 5 acres mein faili hain Yeh ek bahut bada system ban chuka hai jo lagatar bahar ki taraf fail raha hai Sach-sach batana yeh ped hai ya jangal? Comment mein likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICvmsN92Lj2kUwICPjIfvk1QO2eqCTAAKjCAACqpxwRDnX_yXEEzyAPQQ",
+      "channel": "hi",
+      "message_id": 702,
+      "created": "2026-11-30T22:23:32.351559",
+      "scheduled": true
     }
   },
   "history": [
@@ -3486,9 +3527,40 @@
       },
       "instagram": "Voyager 1 Is Now 24 Light-Hours Away From Earth\n\nVoyager 1 is now so far away that its signals take a full day to reach Earth. 🌌\n\n👇 Would you travel on Voyager 1, yes or no?\n\n#space #science #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Indian Forest That Is Actually Just One Tree",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ugdTXyfseZM",
+        "Facebook": "https://www.facebook.com/reel/1169000422171913",
+        "Instagram": "https://www.instagram.com/reel/DgYd-CCBN6v/"
+      },
+      "created": "2026-11-30T22:20:13",
+      "theme": "nature",
+      "hook": "You've never seen a giant forest made of one tree.",
+      "series": "Nature's Weirdest #10",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAICu2sN9yBtRRs6VsrnpTRXCNpDYbfhAAKiCAACqpxwRGdI_HwqnEOgPQQ",
+      "youtube": {
+        "title": "The Indian Forest That Is Actually Just One Tree | Nature's Weirdest #10 #shorts",
+        "description": "This massive forest in India looks like thousands of trees, but it's actually one single living organism. 🌳\n\n👇 Is this a tree or a forest, what do you think?\n\n#nature #trees #india #botany #banyan #mindblowingfacts #shorts",
+        "tags": [
+          "nature",
+          "trees",
+          "india",
+          "botany",
+          "banyan",
+          "mindblowingfacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Indian Forest That Is Actually Just One Tree\n\nThis massive forest in India looks like thousands of trees, but it's actually one single living organism. 🌳\n\n👇 Is this a tree or a forest, what do you think?\n\n#nature #trees #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-11-30 11:15",
+  "last_slot": "2026-11-30 16:15",
   "stats_day": "2026-11-30",
   "stats_problems": {
     "YouTube % watched": "needs the new YouTube sign-in"

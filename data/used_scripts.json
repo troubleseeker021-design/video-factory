@@ -666,5 +666,14 @@
     "hook_style": "bold_fact",
     "hook": "Right now, Voyager 1 is over 24 light-hours away from Earth.",
     "date": "2026-11-30"
+  },
+  {
+    "id": "the-indian-forest-that-is-actually-just-one-tree",
+    "title": "The Indian Forest That Is Actually Just One Tree",
+    "theme": "nature",
+    "format": "myth",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a giant forest made of one tree.",
+    "date": "2026-11-30"
   }
 ]
