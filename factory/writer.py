@@ -313,8 +313,13 @@ Wikipedia and the numbered LINES of a short video script. For EACH line decide w
 by the SOURCE, or is basic, uncontroversial knowledge any encyclopedia would confirm. Connecting phrases
 ("Here's the crazy part"), questions and harmless comparisons count as supported. Be strict with numbers and
 superlatives: a number that differs from the source, or an exaggeration, is NOT supported.
+The LAST line is the video TITLE: check it the same way.
+For every line that is NOT supported, also write "fix": the same line rewritten so it IS fully supported by the
+SOURCE - keep the same subject, the same short punchy spoken style and about the same length, correct the number
+or tone down the exaggeration (e.g. "every fig has a dead wasp inside" -> "many wild figs hide a dead wasp inside").
+Use "fix": "" only when the line cannot be saved.
 Reply JSON only, one entry per line with the same numbering:
-{{"lines":[{{"i":0,"ok":true,"why":""}}]}}
+{{"lines":[{{"i":0,"ok":true,"why":"","fix":""}}]}}
 
 SOURCE:
 {src}
@@ -344,15 +349,15 @@ def _wiki_text(titles, limit=12000):
 
 
 def _fact_check(cfg, s):
-    """Independent check (Nov 27): every spoken claim must be backed by the Wikipedia articles the script names.
-    Unsupported middle lines are cut; an unsupported hook or ending, too many bad lines, or no source at all
-    rejects the topic (the writer then tries another one)."""
+    """Independent check (Nov 27): every spoken claim AND the title must be backed by the Wikipedia articles the
+    script names. Unsupported lines are corrected by the checker (Nov 30: rejecting whole topics drained the backup
+    bank); a line that cannot be corrected is cut, and an uncorrectable hook, ending or title rejects the topic."""
     src = _wiki_text([str(t) for t in (s.get("wiki") or []) if t])
     if len(src) < 500:
         log("  fact-check: no Wikipedia source found for this topic - trying another topic")
         return False
-    lines = [s["hook"], *s["body"], s["cta"]]
-    n = len(lines)
+    lines = [s["hook"], *s["body"], s["cta"], s.get("title", "")]
+    n = len(lines)  # spoken lines are 0..n-2, the title is n-1
     res = gemini_json(cfg, FACT_PROMPT.format(src=src[:30000], lines="\n".join(f"{i}. {x}" for i, x in enumerate(lines))),
                       temperature=0.1)
     rows = res.get("lines") if isinstance(res, dict) else None
@@ -365,24 +370,40 @@ def _fact_check(cfg, s):
     for x in rows:
         try:
             if isinstance(x, dict) and x.get("ok") is False:
-                bad[int(x.get("i"))] = str(x.get("why", ""))[:120]
+                bad[int(x.get("i"))] = (str(x.get("why", ""))[:120], str(x.get("fix") or "").strip())
         except (TypeError, ValueError):
             pass
-    if 0 in bad or (n - 1) in bad:
-        log(f"  fact-check: hook or ending not supported ({bad.get(0) or bad.get(n - 1)}) - trying another topic")
-        return False
-    drop = sorted(i for i in bad if 0 < i < n - 1)
+    fixed, drop = 0, []
+    for i, (why, fix) in sorted(bad.items()):
+        if not 0 <= i < n:
+            continue
+        if fix:
+            log(f"  fact-check: corrected '{lines[i][:70]}' -> '{fix[:70]}' ({why})")
+            if i == 0:
+                s["hook"] = fix
+            elif i == n - 2:
+                s["cta"] = fix
+            elif i == n - 1:
+                s["title"] = fix
+            else:
+                s["body"][i - 1] = fix
+            fixed += 1
+        elif i in (0, n - 2, n - 1):
+            log(f"  fact-check: {'hook' if i == 0 else 'ending' if i == n - 2 else 'title'} not supported ({why}) - trying another topic")
+            return False
+        else:
+            drop.append(i)
     if len(s["body"]) - len(drop) < 3:
         log(f"  fact-check: {len(drop)} unsupported lines - trying another topic")
         return False
-    per_line = [k for k in ("emojis", "visuals", "labels", "art", "facts") if isinstance(s.get(k), list) and len(s[k]) == n]
+    per_line = [k for k in ("emojis", "visuals", "labels", "art", "facts") if isinstance(s.get(k), list) and len(s[k]) == n - 1]
     for i in reversed(drop):
-        log(f"  fact-check: cut an unsupported line: {lines[i][:80]} ({bad[i]})")
+        log(f"  fact-check: cut an unsupported line: {lines[i][:80]} ({bad[i][0]})")
         del s["body"][i - 1]
         for k in per_line:
             del s[k][i]
     s["fact_checked"] = True
-    log(f"  fact-check passed ({n - len(drop)} of {n} lines confirmed by Wikipedia)")
+    log(f"  fact-check passed ({n - len(bad)} of {n} lines confirmed, {fixed} corrected, {len(drop)} cut)")
     return True
 
 
@@ -404,6 +425,8 @@ def next_script(cfg):
         fresh = [s for s in bank if s["id"] not in used_ids and s.get("theme") != last_theme
                  and (s.get("theme") == "places") == want_places]
         fresh = [s for s in fresh if s.get("theme") in ("nature", "animals", "ocean", "space")] or fresh  # niche lock
+        used_titles = [u.get("title", "") for u in used]
+        fresh = [s for s in fresh if not _too_close(s.get("title", ""), used_titles)] or fresh  # no repeat of a Gemini topic
         fresh = fresh or [s for s in bank if s["id"] not in used_ids] or bank
         if not [s for s in bank if s["id"] not in used_ids]:
             log("Script bank is used up - starting over. Add a free Gemini key for unlimited new scripts.")
