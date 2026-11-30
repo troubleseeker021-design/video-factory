@@ -656,5 +656,15 @@
     "hook_style": "",
     "hook": "The Sahara Desert was once full of lakes, hippos, and crocodiles.",
     "date": "2026-11-30"
+  },
+  {
+    "id": "voyager-1-is-now-24-light-hours-away-from-earth",
+    "title": "Voyager 1 Is Now 24 Light-Hours Away From Earth",
+    "theme": "space",
+    "format": "standard",
+    "requested": "Voyager 1 is about to become (or has just become) the first human-made object ever to be one full light-day from Earth - light from it takes about 24 hours to reach us",
+    "hook_style": "bold_fact",
+    "hook": "Right now, Voyager 1 is over 24 light-hours away from Earth.",
+    "date": "2026-11-30"
   }
 ]
