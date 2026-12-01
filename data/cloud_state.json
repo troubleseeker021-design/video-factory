@@ -1,48 +1,6 @@
 {
   "offset": 41248576,
-  "pending": {
-    "833ab3013b": {
-      "vid": "20261201-011658-the-tiny-shark-that-bites-submarines-hi",
-      "post": {
-        "title": "Submarine Ko Kaatne Waali Chhoti Shark",
-        "created": "2026-12-01T01:19:46",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "ocean",
-        "hook": "Cookiecutter shark paani ke andar submarine par bhi gol cut laga deti hai",
-        "series": "Samundar Ke Rahasya #10",
-        "question": "Kya aap aisi shark ke paas tairne ki himmat karoge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "spec_paradox",
-        "youtube": {
-          "title": "Submarine Ko Kaatne Waali Chhoti Shark | Samundar Ke Rahasya #10 #shorts",
-          "description": "Yeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈\n\n👇 Kya aap aisi shark ke paas tairne ki himmat karoge?\n\n#ocean #animals #sharks #sciencefacts #deepsea #shorts #shorts\n\nImage credits:\nPhoto: Kinø · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "ocean",
-            "animals",
-            "sharks",
-            "sciencefacts",
-            "deepsea",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈 #ocean #animals #sharks #sciencefacts #deepsea #shorts #fyp #facts",
-        "instagram": "Submarine Ko Kaatne Waali Chhoti Shark\n\nYeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈\n\n👇 Kya aap aisi shark ke paas tairne ki himmat karoge?\n\n#ocean #animals #facts",
-        "facebook": "Samundar Ke Rahasya #10 🔎 Yeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈\n\n👇 Kya aap aisi shark ke paas tairne ki himmat karoge?\n\n#ocean #animals #sharks #sciencefacts #deepsea #shorts",
-        "script": "Cookiecutter shark paani ke andar submarine par bhi gol cut laga deti hai Yeh chhoti shark neeche se green glow karke bade shikariyon ko bewakoof banati hai Jaise hi shikar paas aata hai yeh plunger ki tarah hoothon se chipak jaati hai Phir apne aari jaise neeche ke daanton se meat ka gol tukda kaat leti hai Aur sabse badi baat kya hai iske cut ke nishaan submarine par bhi mile hain Iske bite marks samandar ki cables aur insanon ke shareer par bhi paaye gaye hain Sach sach batana kya aap aisi shark ke paas tairoge comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAICwmsOIPLJpJMr_JVn86zM2OA1jWZMAALRCAACqpxwRFtUf3WYkDTXPQQ",
-      "channel": "hi",
-      "message_id": 706,
-      "created": "2026-12-01T01:20:51.539985",
-      "scheduled": true
-    }
-  },
+  "pending": {},
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -3612,7 +3570,7 @@
   "comments_day": "2026-11-30",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-01 13:00",
+  "last_hi_slot": "2026-12-01 20:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -6633,6 +6591,37 @@
         }
       },
       "stats_at": "2026-12-01T11:01:10"
+    },
+    {
+      "title": "Submarine Ko Kaatne Waali Chhoti Shark",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/60moN7TxORQ",
+        "Facebook": "https://www.facebook.com/reel/1078870668547512",
+        "Instagram": "https://www.instagram.com/reel/DgaM1KfKYY0/"
+      },
+      "created": "2026-12-01T01:19:46",
+      "theme": "ocean",
+      "hook": "Cookiecutter shark paani ke andar submarine par bhi gol cut laga deti hai",
+      "series": "Samundar Ke Rahasya #10",
+      "hook_style": "spec_paradox",
+      "file_id": "BAACAgEAAxkDAAICwmsOIPLJpJMr_JVn86zM2OA1jWZMAALRCAACqpxwRFtUf3WYkDTXPQQ",
+      "youtube": {
+        "title": "Submarine Ko Kaatne Waali Chhoti Shark | Samundar Ke Rahasya #10 #shorts",
+        "description": "Yeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈\n\n👇 Kya aap aisi shark ke paas tairne ki himmat karoge?\n\n#ocean #animals #sharks #sciencefacts #deepsea #shorts #shorts\n\nImage credits:\nPhoto: Kinø · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "ocean",
+          "animals",
+          "sharks",
+          "sciencefacts",
+          "deepsea",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Submarine Ko Kaatne Waali Chhoti Shark\n\nYeh 1 foot ki deep sea shark submarine ke andar bhi gol cut maar deti hai! 🦈\n\n👇 Kya aap aisi shark ke paas tairne ki himmat karoge?\n\n#ocean #animals #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-01",
