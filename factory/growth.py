@@ -113,8 +113,11 @@ def collect_stats(st, key="history"):
             for vid, r in yt.retention(list(ids)).items():
                 ids[vid].setdefault("stats", {}).setdefault("YouTube", {}).update(r)
         except Exception as e:
-            problems["YouTube % watched"] = ("needs the new YouTube sign-in" if "insufficient" in str(e).lower()
-                                             or "403" in str(e) else str(e)[:120])
+            msg = str(e)
+            hint = ("turn on 'YouTube Analytics API' in Google Cloud" if "has not been used" in msg or "disabled" in msg
+                    else "needs the new YouTube sign-in (tick the Analytics box)" if "insufficient" in msg.lower()
+                    else "")
+            problems["YouTube % watched"] = (hint + " | " if hint else "") + msg[-220:].replace("\n", " ")
     except Exception as e:
         problems["YouTube"] = str(e)[:160]
 
