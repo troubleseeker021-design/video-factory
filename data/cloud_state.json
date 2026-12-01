@@ -1,47 +1,6 @@
 {
   "offset": 41248576,
   "pending": {
-    "46759884ec": {
-      "vid": "20261130-221840-the-indian-forest-that-is-actually-just-one-tree-hi",
-      "post": {
-        "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai",
-        "created": "2026-11-30T22:22:21",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "nature",
-        "hook": "Aapne itna bada jangal kabhi nahi dekha hoga jo sirf ek ped hai",
-        "series": "Kudrat Ke Raaz #10",
-        "question": "Yeh ped hai ya pura jangal aapko kya lagta hai?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai | Kudrat Ke Raaz #10 #shorts",
-          "description": "Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #nature #science facts #banyan tree #creators #shorts",
-          "tags": [
-            "shorts",
-            "india",
-            "nature",
-            "science facts",
-            "banyan tree",
-            "creators",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳 #shorts #india #nature #science facts #banyan tree #creators #fyp #facts",
-        "instagram": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai\n\nBharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #facts",
-        "facebook": "Kudrat Ke Raaz #10 🔎 Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #nature #science facts #banyan tree #creators",
-        "script": "Aapne itna bada jangal kabhi nahi dekha hoga jo sirf ek ped hai Zyada tar logon ko lagta hai Bharat ka yeh hara jangal hazaron pedon se bana hai Lekin har tana asal mein ek hi bargad ke ped ki jar hai Aur sabse badi baat kya hai iska main tana saalon pehle mar chuka tha To ped ne hazaron jaren uga li jo ab lagbhag 5 acres mein faili hain Yeh ek bahut bada system ban chuka hai jo lagatar bahar ki taraf fail raha hai Sach-sach batana yeh ped hai ya jangal? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAICvmsN92Lj2kUwICPjIfvk1QO2eqCTAAKjCAACqpxwRDnX_yXEEzyAPQQ",
-      "channel": "hi",
-      "message_id": 702,
-      "created": "2026-11-30T22:23:32.351559",
-      "scheduled": true
-    },
     "833ab3013b": {
       "vid": "20261201-011658-the-tiny-shark-that-bites-submarines-hi",
       "post": {
@@ -3605,7 +3564,7 @@
   "comments_day": "2026-11-30",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-01 08:00",
+  "last_hi_slot": "2026-12-01 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -6550,6 +6509,37 @@
         ]
       },
       "instagram": "Voyager 1 Is Now 24 Light-Hours Away From Earth\n\nVoyager 1 is now so far away that its signals take a full day to reach Earth. 🌌\n\n👇 Would you travel on Voyager 1, yes or no?\n\n#space #science #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/daJEdVne60g",
+        "Facebook": "https://www.facebook.com/reel/1403930391601190",
+        "Instagram": "https://www.instagram.com/reel/DgZcuqBybky/"
+      },
+      "created": "2026-11-30T22:22:21",
+      "theme": "nature",
+      "hook": "Aapne itna bada jangal kabhi nahi dekha hoga jo sirf ek ped hai",
+      "series": "Kudrat Ke Raaz #10",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAICvmsN92Lj2kUwICPjIfvk1QO2eqCTAAKjCAACqpxwRDnX_yXEEzyAPQQ",
+      "youtube": {
+        "title": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai | Kudrat Ke Raaz #10 #shorts",
+        "description": "Bharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #nature #science facts #banyan tree #creators #shorts",
+        "tags": [
+          "shorts",
+          "india",
+          "nature",
+          "science facts",
+          "banyan tree",
+          "creators",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Bharat Ka Yeh Jangal Sirf Ek Ped Hai\n\nBharat ka yeh vishal jangal hazaron ped nahi balki sirf ek bargad ka ped hai. 🌳\n\n👇 Yeh ped hai ya pura jangal aapko kya lagta hai?\n\n#shorts #india #facts",
       "channel": "hi"
     }
   ],
