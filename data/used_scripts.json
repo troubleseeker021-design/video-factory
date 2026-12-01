@@ -675,5 +675,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a giant forest made of one tree.",
     "date": "2026-11-30"
+  },
+  {
+    "id": "the-tiny-shark-that-bites-submarines",
+    "title": "The Tiny Shark That Bites Submarines",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "spec_paradox",
+    "hook": "The cookiecutter shark leaves circular bite marks even on submarines.",
+    "date": "2026-12-01"
   }
 ]
