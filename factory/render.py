@@ -564,6 +564,8 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
     # ---- sound design timeline ----
     if script.get("lang", "en") == "en" and cfg.get("brand_sting", True):
         ev = [(0.0, "brand", 0.8)]  # the channel's signature opening sound (owner's pick Dec 1)
+    elif script.get("lang") == "hi" and cfg.get("brand_sting", True):
+        ev = [(0.0, "brand_hi", 0.7)]  # Kya Sach Hai? has its own signature: "Mystery Pulse" (Dec 1)
     else:
         ev = [(0.0, "impact", 0.9), (0.05, "whoosh", 0.5)]
     for sc in scenes:

@@ -122,7 +122,30 @@ def brand():
     return y / (np.abs(y).max() + 1e-9) * 0.9
 
 
-BANK = {"brand": brand, "whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
+def brand_hi():
+    """Kya Sach Hai? signature (owner's pick Dec 1, "Mystery Pulse"): two low 'dun-dun' notes and a sparkle -
+    a curious, mysterious opening that fits the channel's question."""
+    out = np.zeros(int(1.5 * SR))
+    for i, f in enumerate([110.0, 116.54]):
+        n = int(0.7 * SR)
+        t = np.arange(n) / SR
+        s = np.sign(np.sin(2 * np.pi * f * t)) * 0.5 + np.sin(2 * np.pi * f * 2 * t) * 0.3
+        s = np.convolve(s, np.ones(18) / 18, mode="same") * _env(n, 0.01, 4.0)
+        i0 = int((0.02 + i * 0.38) * SR)
+        out[i0:i0 + n] += s * 0.7
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    bell = sum(a * np.sin(2 * np.pi * 1318.5 * m * t) for m, a in [(1, 1), (2.76, .35), (5.4, .15)]) * _env(n, 0.004, 2.0)
+    i0 = int(0.42 * SR)
+    out[i0:i0 + n] += bell[:len(out) - i0] * 0.12
+    y = out.copy()
+    for dly, g in [(0.031, .5), (0.047, .4), (0.071, .32), (0.113, .25), (0.167, .18), (0.241, .12)]:
+        d = int(dly * SR)
+        y[d:] += out[:-d] * g * 0.9
+    return y / (np.abs(y).max() + 1e-9) * 0.9
+
+
+BANK = {"brand": brand, "brand_hi": brand_hi, "whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
         "impact": impact, "click": click, "bell": bell, "tick": tick, "riser": riser}
 
 
