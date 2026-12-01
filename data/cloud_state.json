@@ -1,6 +1,90 @@
 {
   "offset": 41248576,
-  "pending": {},
+  "pending": {
+    "cb8d0155da": {
+      "vid": "20261201-171747-the-tree-that-grows-its-own-nails",
+      "post": {
+        "title": "The Tree That Grows Its Own Nails",
+        "created": "2026-12-01T17:19:13",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "nature",
+        "hook": "The ironwood tree grows wood harder than actual steel.",
+        "series": "Earth Secrets #11",
+        "question": "Could you chop this tree down, yes or no?",
+        "needs_check": true,
+        "doubts": [
+          "automatic fact-check could not run"
+        ],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "The Tree That Grows Its Own Nails | Earth Secrets #11 #shorts",
+          "description": "This tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #science #forest #plants #wildlife #shorts",
+          "tags": [
+            "nature",
+            "trees",
+            "science",
+            "forest",
+            "plants",
+            "wildlife",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "This tree ignores metal axes completely! 🌳 #nature #trees #science #forest #plants #wildlife #fyp #facts",
+        "instagram": "The Tree That Grows Its Own Nails\n\nThis tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #facts",
+        "facebook": "Earth Secrets #11 🔎 This tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #science #forest #plants #wildlife",
+        "script": "The ironwood tree grows wood harder than actual steel. Forests in the dry tropics drop water to survive. Then heavy minerals harden inside the trunk cells. So a falling steel axe bounces straight off the bark. And this makes it nearly impossible to cut down with normal tools. Nature engineered its own unbreakable lumber. Could you chop this tree down, yes or no?",
+        "status": "review"
+      },
+      "file_id": "BAACAgEAAxkDAAICyWsPAgFyHJbtKKIwPd8j79dVdYbwAAJ7CAACqpx4ROysAAHjOUq-xj0E",
+      "channel": "en",
+      "message_id": 713,
+      "created": "2026-12-01T17:21:06.696871"
+    },
+    "0ed0b4ebf7": {
+      "vid": "20261201-171747-the-tree-that-grows-its-own-nails-hi",
+      "post": {
+        "title": "The Tree That Grows Its Own Nails",
+        "created": "2026-12-01T17:21:02",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "nature",
+        "hook": "Dekho, yeh ironwood ka ped asal mein steel se bhi zyada hard lakdi banata hai.",
+        "series": "Kudrat Ke Raaz #11",
+        "question": "Could you chop this tree down, yes or no?",
+        "needs_check": true,
+        "doubts": [
+          "automatic fact-check could not run"
+        ],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "The Tree That Grows Its Own Nails | Kudrat Ke Raaz #11 #shorts",
+          "description": "This tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #science #forest #plants #wildlife #shorts",
+          "tags": [
+            "nature",
+            "trees",
+            "science",
+            "forest",
+            "plants",
+            "wildlife",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "This tree ignores metal axes completely! 🌳 #nature #trees #science #forest #plants #wildlife #fyp #facts",
+        "instagram": "The Tree That Grows Its Own Nails\n\nThis tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #facts",
+        "facebook": "Kudrat Ke Raaz #11 🔎 This tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #science #forest #plants #wildlife",
+        "script": "Dekho, yeh ironwood ka ped asal mein steel se bhi zyada hard lakdi banata hai. Pehle dry tropics ke forest mein ped paani bachane ke liye struggle karte hain. Phir heavy minerals iske trunk ki cells ke andar jaakar settle ho jaate hain. Isliye jab koi steel ka axe ispar padta hai toh woh seedha baahar bounce ho jaata hai. Aur yahin twist hai ki normal tools se isko kaatna literally impossible ho jaata hai. Nature ne khud ki apni unbreakable lumber design kar li hai. Sach-sach batana, yeh ped kat sakta hai ya nahi? Comment mein likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICymsPAgQP0QWrz4jyc5UemSJBcevfAAJ8CAACqpx4RGd9H444CK-tPQQ",
+      "channel": "hi",
+      "message_id": 714,
+      "created": "2026-12-01T17:21:10.234597"
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -3556,7 +3640,7 @@
       "stats_at": "2026-12-01T11:00:42"
     }
   ],
-  "last_slot": "2026-11-30 19:15",
+  "last_slot": "2026-12-01 11:15",
   "stats_day": "2026-12-01",
   "stats_problems": {
     "YouTube % watched": "needs the new YouTube sign-in"

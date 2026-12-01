@@ -684,5 +684,14 @@
     "hook_style": "spec_paradox",
     "hook": "The cookiecutter shark leaves circular bite marks even on submarines.",
     "date": "2026-12-01"
+  },
+  {
+    "id": "the-tree-that-grows-its-own-nails",
+    "title": "The Tree That Grows Its Own Nails",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "The ironwood tree grows wood harder than actual steel.",
+    "date": "2026-12-01"
   }
 ]
