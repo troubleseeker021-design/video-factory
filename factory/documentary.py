@@ -1032,7 +1032,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     cues = _sub_cues(parts, part_words, offsets, intro, total - 6.5) if cfg.get("doc_subtitles", True) else []
     log(f"  subtitles: {len(cues)} lines")
     mus = music.pick_music(total, seed, WORK)
-    events = [(0.3, "impact", 0.22), (total - 6.2, "ding", 0.18)]
+    events = [(0.3, "brand", 0.45), (total - 6.2, "ding", 0.18)]  # channel signature sound over the title (Dec 1)
     for o in over:
         name = str(o[0])
         if name.startswith("ch"):
