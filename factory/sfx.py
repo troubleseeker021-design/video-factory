@@ -102,7 +102,27 @@ def riser(length=1.0):
     return s * 0.5
 
 
-BANK = {"whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
+def brand():
+    """Channel signature (owner's pick Dec 1, option B "Deep Boom"): a short rising whoosh into a deep
+    cinematic hit with a soft tail. Plays at the very start of every Hidden Facts HQ Short."""
+    pre = 0.18
+    n_pre, n_hit = int(pre * SR), int(1.3 * SR)
+    t = np.arange(n_hit) / SR
+    w = _band(_rng.standard_normal(n_pre), 300, 6000)
+    w = w / (np.abs(w).max() + 1e-9) * np.linspace(0, 1, n_pre) ** 2 * 0.5
+    f = 40 + 70 * np.exp(-t * 18)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n_hit, 0.003, 2.6)
+    hit = _band(_rng.standard_normal(n_hit), 80, 3000)
+    hit = hit / (np.abs(hit).max() + 1e-9) * _env(n_hit, 0.001, 20) * 0.5
+    s = np.concatenate([w, boom * 1.1 + hit])
+    y = s.copy()
+    for dly, g in [(0.031, .5), (0.047, .4), (0.071, .32), (0.113, .25), (0.167, .18), (0.241, .12)]:
+        d = int(dly * SR)
+        y[d:] += s[:-d] * g * 0.6
+    return y / (np.abs(y).max() + 1e-9) * 0.9
+
+
+BANK = {"brand": brand, "whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
         "impact": impact, "click": click, "bell": bell, "tick": tick, "riser": riser}
 
 

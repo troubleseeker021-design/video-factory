@@ -562,7 +562,10 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
             first_label_scene.setdefault(sc_["label"], sc_)
 
     # ---- sound design timeline ----
-    ev = [(0.0, "impact", 0.9), (0.05, "whoosh", 0.5)]
+    if script.get("lang", "en") == "en" and cfg.get("brand_sting", True):
+        ev = [(0.0, "brand", 0.8)]  # the channel's signature opening sound (owner's pick Dec 1)
+    else:
+        ev = [(0.0, "impact", 0.9), (0.05, "whoosh", 0.5)]
     for sc in scenes:
         if sc["kind"] != "hook":
             ev.append((sc["start"] - 0.12, "whoosh" if sc["trans"] != 1 else "whoosh_down", 0.55))

@@ -24,9 +24,9 @@ USED = os.path.join(DATA, "used_scripts.json")
 QUESTIONS_FILE = os.path.join(DATA, "viewer_questions.json")
 TOPIC_QUEUE = os.path.join(DATA, "topic_queue.json")  # owner/Claude-requested topics (e.g. fresh science news), used first
 # Every video belongs to a numbered series - gives viewers a reason to follow and binge.
-SERIES = {"space": "Space Secrets", "ocean": "Ocean Mysteries", "nature": "Nature's Weirdest",
+SERIES = {"space": "Space Secrets", "ocean": "Ocean Secrets", "nature": "Earth Secrets",  # "Secrets" family (Dec 1)
           "history": "Lost History", "body": "Body Facts", "science": "Science Shocks",
-          "animals": "Animal Oddities", "places": "Unreal Places", "tech": "How It Works",
+          "animals": "Animal Secrets", "places": "Unreal Places", "tech": "How It Works",
           "mind": "Mind Games", "dark": "Dark History", "money": "Money Secrets", "love": "Attraction Science",
           "whatif": "What If?", "survival": "Survival Science", "food": "Food Secrets"}
 GROWNUP = ("mind", "dark", "money", "love")  # gripping grown-up topics, mixed in about every other video
