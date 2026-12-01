@@ -693,5 +693,14 @@
     "hook_style": "daily_habit",
     "hook": "The ironwood tree grows wood harder than actual steel.",
     "date": "2026-12-01"
+  },
+  {
+    "id": "how-electric-eels-stun-their-prey",
+    "title": "How Electric Eels Stun Their Prey",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Electric eels don't shock blindly. They use electricity to locate and stun their prey.",
+    "date": "2026-12-01"
   }
 ]

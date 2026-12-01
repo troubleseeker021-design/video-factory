@@ -83,6 +83,47 @@
       "channel": "hi",
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
+    },
+    "b97d0f7a1d": {
+      "vid": "20261201-221640-how-electric-eels-stun-their-prey-hi",
+      "post": {
+        "title": "Electric Eel Ka Khatarnak Current",
+        "created": "2026-12-01T22:20:27",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "animals",
+        "hook": "Electric eel paani mein bina soche current nahi maarti ye electricity se shikaar ko dhoondhkar paralyze karti hai",
+        "series": "Anokhe Jaanwar #14",
+        "question": "Electric eel ya piranha kiska saamna karoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "contradiction",
+        "youtube": {
+          "title": "Electric Eel Ka Khatarnak Current | Anokhe Jaanwar #14 #shorts",
+          "description": "Electric eel bina soche shock nahi deti balki shikaar ke pure nervous system ko remote control ki tarah hijack kar leti hai ⚡\n\n👇 Electric eel ya piranha kiska saamna karoge?\n\n#sciencefacts #electriceel #wildlifehindi #shorts #amazingfacts #factsinhindi #shorts",
+          "tags": [
+            "sciencefacts",
+            "electriceel",
+            "wildlifehindi",
+            "shorts",
+            "amazingfacts",
+            "factsinhindi",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Electric eel bina soche shock nahi deti balki shikaar ke pure nervous system ko remote control ki tarah hijack kar leti hai ⚡ #sciencefacts #electriceel #wildlifehindi #shorts #amazingfacts #factsinhindi #fyp #facts",
+        "instagram": "Electric Eel Ka Khatarnak Current\n\nElectric eel bina soche shock nahi deti balki shikaar ke pure nervous system ko remote control ki tarah hijack kar leti hai ⚡\n\n👇 Electric eel ya piranha kiska saamna karoge?\n\n#sciencefacts #electriceel #facts",
+        "facebook": "Anokhe Jaanwar #14 🔎 Electric eel bina soche shock nahi deti balki shikaar ke pure nervous system ko remote control ki tarah hijack kar leti hai ⚡\n\n👇 Electric eel ya piranha kiska saamna karoge?\n\n#sciencefacts #electriceel #wildlifehindi #shorts #amazingfacts #factsinhindi",
+        "script": "Electric eel paani mein bina soche current nahi maarti ye electricity se shikaar ko dhoondhkar paralyze karti hai Pehle ye gande paani mein low voltage current chhodkar radar ki tarah poore area ko scan karti hai Is kamzor electric field ki madad se eel chhupe huye shikaar ki sahi location pakad leti hai Aur target milte hi eel seedha 860 volts ka zordaar jhatka maarti hai Yeh attack kisi biological weapon jaisa hai jo shikaar ke nervous system ko turant jaam kar deta hai Yeh tagda shock sirf 2 milliseconds rehta hai lekin shikaar ko usi second behosh kar deta hai Sach batana electric eel ya piranha kiska saamna karoge comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAICzmsPSHb1xtD-YnvJ9G4UokJa9BamAAK3CAACqpx4RNk3cePE5RvlPQQ",
+      "channel": "hi",
+      "message_id": 718,
+      "created": "2026-12-01T22:21:43.116000",
+      "scheduled": true
     }
   },
   "history": [
@@ -3752,9 +3793,40 @@
         }
       },
       "stats_at": "2026-12-01T20:28:22"
+    },
+    {
+      "title": "How Electric Eels Stun Their Prey",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/GS1Byk9557Y",
+        "Facebook": "FAILED: Meta API error: {'message': 'An unexpected error has occurred. Please retry your request later.', 'type': 'OAuthException', 'is_transient': True, 'code': 2, 'fbtrace_id': 'ACOi-n6J-U6-u-zTbbnqDoO'}",
+        "Instagram": "https://www.instagram.com/reel/DgbCjbOIXeI/"
+      },
+      "created": "2026-12-01T22:18:37",
+      "theme": "animals",
+      "hook": "Electric eels don't shock blindly. They use electricity to locate and stun their prey.",
+      "series": "Animal Secrets #14",
+      "hook_style": "contradiction",
+      "file_id": "BAACAgEAAxkDAAICy2sPSC4sl2dknQNJufdqczQPTI3kAAK2CAACqpx4RF6GQiMfdwOgPQQ",
+      "youtube": {
+        "title": "How Electric Eels Stun Their Prey | Animal Secrets #14 #shorts",
+        "description": "Electric eels don't just shock blindly—they use electricity like a remote control to hijack prey nerves. ⚡\n\n👇 Electric eel or piranha - which would you rather face?\n\n#animals #wildlife #science #biology #electriceel #naturefacts #shorts",
+        "tags": [
+          "animals",
+          "wildlife",
+          "science",
+          "biology",
+          "electriceel",
+          "naturefacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "How Electric Eels Stun Their Prey\n\nElectric eels don't just shock blindly—they use electricity like a remote control to hijack prey nerves. ⚡\n\n👇 Electric eel or piranha - which would you rather face?\n\n#animals #wildlife #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-01 11:15",
+  "last_slot": "2026-12-01 16:15",
   "stats_day": "2026-12-01",
   "stats_problems": {},
   "followers": {
