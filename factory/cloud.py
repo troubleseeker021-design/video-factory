@@ -933,9 +933,12 @@ def _growth_jobs(cfg):
 
 
 def _doc_week(week):
-    """Documentary every second week (Nov 27 audit): even ISO weeks only (2026-W48 = Sun Nov 29, then W50, ...)."""
+    """Documentary every Sunday again (owner's call, Dec 1). Set "doc_every_other_week": true in config.json to
+    go back to even ISO weeks only."""
+    if not load_config().get("doc_every_other_week", False):
+        return True
     try:
-        return week != "2026-W47" and int(week.split("-W")[1]) % 2 == 0
+        return int(week.split("-W")[1]) % 2 == 0
     except (IndexError, ValueError):
         return True
 
