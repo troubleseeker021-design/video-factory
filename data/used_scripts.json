@@ -711,5 +711,14 @@
     "hook_style": "daily_habit",
     "hook": "You think trees make your oxygen, but ocean phytoplankton does.",
     "date": "2026-12-02"
+  },
+  {
+    "id": "the-bird-that-flies-7-months-without-landing",
+    "title": "The Bird That Flies 7 Months Without Landing",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Alpine swifts don't land to sleep. They fly seven months straight.",
+    "date": "2026-12-02"
   }
 ]
