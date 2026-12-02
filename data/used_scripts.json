@@ -720,5 +720,14 @@
     "hook_style": "contradiction",
     "hook": "Alpine swifts don't land to sleep. They fly seven months straight.",
     "date": "2026-12-02"
+  },
+  {
+    "id": "the-diamond-star",
+    "title": "The Diamond Star",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "This dead star contains a crystallized carbon core.",
+    "date": "2026-12-02"
   }
 ]

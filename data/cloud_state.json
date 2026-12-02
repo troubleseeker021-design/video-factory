@@ -124,6 +124,47 @@
       "message_id": 730,
       "created": "2026-12-02T17:23:29.284049",
       "scheduled": true
+    },
+    "b4c27098e0": {
+      "vid": "20261202-221821-the-diamond-star-hi",
+      "post": {
+        "title": "The Diamond Star",
+        "created": "2026-12-02T22:26:07",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "space",
+        "hook": "Aasmaan mein chamakta ek mara hua star bhi kya heera ban sakta hai",
+        "series": "Antariksh Ke Raaz #5",
+        "question": "Would you try to mine it, yes or no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "The Diamond Star | Antariksh Ke Raaz #5 #shorts",
+          "description": "Space mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #spacefacts #facts #shorts #viral #shorts\n\nImage credits:\nPhoto: Adrien Olichon · Unsplash\nPhoto: Daniel Olah · Unsplash\nPhoto: Joshua Hoehne · Unsplash\nPhoto: Solen Feyissa · Unsplash\nPhoto: Tomas Laurinavicius · Unsplash\nVideo: NASA\nVideo: Pixabay",
+          "tags": [
+            "space",
+            "science",
+            "spacefacts",
+            "facts",
+            "shorts",
+            "viral",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Space mein tairta ek poora diamond planet! 💎✨ #space #science #spacefacts #facts #shorts #viral #fyp #facts",
+        "instagram": "The Diamond Star\n\nSpace mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #facts",
+        "facebook": "Antariksh Ke Raaz #5 🔎 Space mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #spacefacts #facts #shorts #viral",
+        "script": "Aasmaan mein chamakta ek mara hua star bhi kya heera ban sakta hai White dwarf star BPM 37093 ke andar carbon ka poora core jama hua hai Andar ke khatarnaak pressure ki wajah se yeh carbon ek bade crystal mein badal gaya 4,000 km radius wala yeh diamond ek poore planet jitna bada hai Aur scientists maante hain ki yeh space mein tairta sabse bada khazana hai Yeh andhere space mein chupchaap tairta kharbon carat ka ek keemti heera hai Sach batana kya aap ise mine karna chahoge comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIC3msQm0CQVNbtz2gVCNa1H3jXVp6iAAJdCAACzpmIRKicoDzi65XDPQQ",
+      "channel": "hi",
+      "message_id": 734,
+      "created": "2026-12-02T22:27:13.593965",
+      "scheduled": true
     }
   },
   "history": [
@@ -3914,9 +3955,40 @@
       },
       "instagram": "The Bird That Flies 7 Months Without Landing\n\nThis bird lives almost its entire life in mid-air without touching the ground 🐦\n\n👇 Could you stay awake for seven days, yes or no?\n\n#animals #nature #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Diamond Star",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/mXa5mmKOZJo",
+        "Facebook": "https://www.facebook.com/reel/1135334106052650",
+        "Instagram": "https://www.instagram.com/reel/Dgdn_LRhI-8/"
+      },
+      "created": "2026-12-02T22:19:40",
+      "theme": "space",
+      "hook": "This dead star contains a crystallized carbon core.",
+      "series": "Space Secrets #5",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIC22sQmwEhY3pWoaHiItAmvg-FmhdAAAJcCAACzpmIRKFBsWYsz49sPQQ",
+      "youtube": {
+        "title": "The Diamond Star | Space Secrets #5 #shorts",
+        "description": "Space holds treasures beyond imagination. 💎\n\n👇 Would you try to mine it, yes or no?\n\n#space #astronomy #science #universe #gems #stars #shorts\n\nImage credits:\nPhoto: Adrien Olichon · Unsplash\nPhoto: Daniel Olah · Unsplash\nPhoto: Joshua Hoehne · Unsplash\nPhoto: Solen Feyissa · Unsplash\nPhoto: Tomas Laurinavicius · Unsplash\nVideo: NASA\nVideo: Pixabay",
+        "tags": [
+          "space",
+          "astronomy",
+          "science",
+          "universe",
+          "gems",
+          "stars",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Diamond Star\n\nSpace holds treasures beyond imagination. 💎\n\n👇 Would you try to mine it, yes or no?\n\n#space #astronomy #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-02 11:15",
+  "last_slot": "2026-12-02 16:15",
   "stats_day": "2026-12-02",
   "stats_problems": {},
   "followers": {
