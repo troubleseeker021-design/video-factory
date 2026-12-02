@@ -702,5 +702,14 @@
     "hook_style": "contradiction",
     "hook": "Electric eels don't shock blindly. They use electricity to locate and stun their prey.",
     "date": "2026-12-01"
+  },
+  {
+    "id": "the-ocean-secret-behind-every-breath-you-take",
+    "title": "The Ocean Secret Behind Every Breath You Take",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "You think trees make your oxygen, but ocean phytoplankton does.",
+    "date": "2026-12-02"
   }
 ]
