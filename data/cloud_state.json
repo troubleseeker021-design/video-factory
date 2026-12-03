@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "b4c27098e0": {
-      "vid": "20261202-221821-the-diamond-star-hi",
-      "post": {
-        "title": "The Diamond Star",
-        "created": "2026-12-02T22:26:07",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "space",
-        "hook": "Aasmaan mein chamakta ek mara hua star bhi kya heera ban sakta hai",
-        "series": "Antariksh Ke Raaz #5",
-        "question": "Would you try to mine it, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "secret",
-        "youtube": {
-          "title": "The Diamond Star | Antariksh Ke Raaz #5 #shorts",
-          "description": "Space mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #spacefacts #facts #shorts #viral #shorts\n\nImage credits:\nPhoto: Adrien Olichon · Unsplash\nPhoto: Daniel Olah · Unsplash\nPhoto: Joshua Hoehne · Unsplash\nPhoto: Solen Feyissa · Unsplash\nPhoto: Tomas Laurinavicius · Unsplash\nVideo: NASA\nVideo: Pixabay",
-          "tags": [
-            "space",
-            "science",
-            "spacefacts",
-            "facts",
-            "shorts",
-            "viral",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Space mein tairta ek poora diamond planet! 💎✨ #space #science #spacefacts #facts #shorts #viral #fyp #facts",
-        "instagram": "The Diamond Star\n\nSpace mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #facts",
-        "facebook": "Antariksh Ke Raaz #5 🔎 Space mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #spacefacts #facts #shorts #viral",
-        "script": "Aasmaan mein chamakta ek mara hua star bhi kya heera ban sakta hai White dwarf star BPM 37093 ke andar carbon ka poora core jama hua hai Andar ke khatarnaak pressure ki wajah se yeh carbon ek bade crystal mein badal gaya 4,000 km radius wala yeh diamond ek poore planet jitna bada hai Aur scientists maante hain ki yeh space mein tairta sabse bada khazana hai Yeh andhere space mein chupchaap tairta kharbon carat ka ek keemti heera hai Sach batana kya aap ise mine karna chahoge comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIC3msQm0CQVNbtz2gVCNa1H3jXVp6iAAJdCAACzpmIRKicoDzi65XDPQQ",
-      "channel": "hi",
-      "message_id": 734,
-      "created": "2026-12-02T22:27:13.593965",
-      "scheduled": true
-    },
     "8f51714028": {
       "vid": "20261203-011933-the-glass-sponge-that-weaves-optical-fibers-hi",
       "post": {
@@ -4031,7 +3990,7 @@
   "comments_day": "2026-12-02",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-03 08:00",
+  "last_hi_slot": "2026-12-03 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7223,6 +7182,37 @@
         ]
       },
       "instagram": "7 Months Bin Ruke Udne Wali Chidiya\n\nYeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "The Diamond Star",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/Od1-toUf5TU",
+        "Facebook": "https://www.facebook.com/reel/999652139425659",
+        "Instagram": "https://www.instagram.com/reel/DgemTlYILpd/"
+      },
+      "created": "2026-12-02T22:26:07",
+      "theme": "space",
+      "hook": "Aasmaan mein chamakta ek mara hua star bhi kya heera ban sakta hai",
+      "series": "Antariksh Ke Raaz #5",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIC3msQm0CQVNbtz2gVCNa1H3jXVp6iAAJdCAACzpmIRKicoDzi65XDPQQ",
+      "youtube": {
+        "title": "The Diamond Star | Antariksh Ke Raaz #5 #shorts",
+        "description": "Space mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #spacefacts #facts #shorts #viral #shorts\n\nImage credits:\nPhoto: Adrien Olichon · Unsplash\nPhoto: Daniel Olah · Unsplash\nPhoto: Joshua Hoehne · Unsplash\nPhoto: Solen Feyissa · Unsplash\nPhoto: Tomas Laurinavicius · Unsplash\nVideo: NASA\nVideo: Pixabay",
+        "tags": [
+          "space",
+          "science",
+          "spacefacts",
+          "facts",
+          "shorts",
+          "viral",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Diamond Star\n\nSpace mein tairta ek poora diamond planet! 💎✨\n\n👇 Would you try to mine it, yes or no?\n\n#space #science #facts",
       "channel": "hi"
     }
   ],
