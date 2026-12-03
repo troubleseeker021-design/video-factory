@@ -1122,6 +1122,11 @@ def make_and_upload(st, chat, items, cfg, yt, privacy="public"):
     seed_item = items[0] if items else None
     path, post, chapters, thumb, total = make(st, cfg, privacy, seed_item=seed_item)
     url = yt.upload(path, post, privacy, short=False)
+    if privacy == "public":
+        try:
+            yt.add_to_playlist(yt.video_id(url), "Hidden Facts Documentaries")
+        except Exception as e:
+            log(f"  (documentaries playlist skipped: {str(e)[:120]})")
     try:
         yt.set_thumbnail(yt.video_id(url), thumb)
     except Exception as e:

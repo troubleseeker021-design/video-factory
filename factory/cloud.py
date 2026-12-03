@@ -163,6 +163,7 @@ def _reset_yt():
     try:
         from . import youtube_upload
         youtube_upload._svc = None
+        youtube_upload._creds = youtube_upload._ana = youtube_upload._playlists = None  # per-channel caches too
         if os.path.exists(youtube_upload.TOKEN):  # never let one channel use the other's sign-in
             os.remove(youtube_upload.TOKEN)
     except Exception:
@@ -192,7 +193,52 @@ def _youtube(path, post, cover=None):
             youtube_upload.comment(youtube_upload.video_id(url), f"🤔 {q} Tell us below 👇")
         except Exception as e:
             log(f"  (YouTube comment skipped: {str(e)[:120]})")
+    if post.get("series") and privacy == "public":  # series playlist keeps viewers watching (Dec 3)
+        try:
+            youtube_upload.add_to_playlist(youtube_upload.video_id(url), post["series"])
+        except Exception as e:
+            log(f"  (playlist skipped: {str(e)[:120]})")
     return url
+
+
+def playlists():
+    """Run workflow > task: playlists - puts every posted Short (both channels) into its series playlist and every
+    documentary into the documentaries playlist. Safe to run again: videos already in a playlist are skipped."""
+    from . import hindi, writer, youtube_upload
+    st = _state()
+    niche = ("nature", "animals", "ocean", "space")
+
+    def run(key, names):
+        if not youtube_upload.prepare_token():
+            log(f"{key}: YouTube not signed in - skipped")
+            return
+        done, have = 0, {}
+        for h in st.get(key, []):
+            vid = youtube_upload.video_id((h.get("links") or {}).get("YouTube", ""))
+            if not vid:
+                continue
+            title = names.get(h.get("theme"))
+            if not title:
+                continue
+            try:
+                pid = youtube_upload.playlist_id(title)
+                if pid not in have:
+                    have[pid] = youtube_upload.playlist_videos(pid)
+                if vid not in have[pid]:
+                    youtube_upload.add_to_playlist(vid, title)
+                    have[pid].add(vid)
+                    done += 1
+            except Exception as e:
+                log(f"  {h.get('title', '')[:50]}: {str(e)[:120]}")
+                if "quota" in str(e).lower():
+                    break
+        log(f"{key}: added {done} videos to playlists")
+
+    en = {t: writer.SERIES[t] for t in niche}
+    en["documentary"] = "Hidden Facts Documentaries"
+    run("history", en)
+    if hindi.enabled():
+        _in_hi(lambda: run("history_hi", {t: hindi.HI_SERIES[t] for t in niche}))
 
 
 def _record(item, status, results):
@@ -961,5 +1007,5 @@ def _reserve_ai_for_doc():
 if __name__ == "__main__":
     _reserve_ai_for_doc()
     {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview,
-     "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"),
+     "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
      "weekly": lambda: _growth_now("weekly"), "report": lambda: _growth_now("report")}[sys.argv[1]]()

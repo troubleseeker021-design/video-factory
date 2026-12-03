@@ -17,6 +17,7 @@ TOKEN = os.path.join(DATA, "youtube_token.json")
 _svc = None
 _creds = None
 _ana = None
+_playlists = None  # {lower-case title: playlist id} for the signed-in channel
 
 
 def prepare_token():
@@ -179,3 +180,55 @@ def sign_in():
 
 if __name__ == "__main__":
     sign_in()
+
+
+PLAYLIST_DESC = {  # used only when a series playlist does not exist yet
+    "Earth Secrets": "Trees that drink gold, rivers that boil, plants that hunt. The strangest true secrets of planet Earth, one Short at a time.",
+    "Ocean Secrets": "Hidden waterfalls, glowing creatures, invisible animals and sharks that bite submarines. The deepest true secrets of the ocean, one Short at a time.",
+    "Animal Secrets": "Animals with superpowers you never knew about. Strange, true and fact-checked, one Short at a time.",
+    "Space Secrets": "Planets where it rains glass, dying stars and the edge of the solar system. The true secrets of space, one Short at a time.",
+}
+
+
+def _my_playlists():
+    global _playlists
+    if _playlists is None:
+        yt, _playlists = _service(), {}
+        req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
+        while req is not None:
+            r = req.execute()
+            for p in r.get("items", []):
+                _playlists[p["snippet"]["title"].strip().lower()] = p["id"]
+            req = yt.playlists().list_next(req, r)
+    return _playlists
+
+
+def playlist_id(title, create=True):
+    """The channel's playlist with this title; created (public) the first time it is needed."""
+    pls, key = _my_playlists(), title.strip().lower()
+    if key not in pls and create:
+        desc = PLAYLIST_DESC.get(title, f"{title}: strange true facts, one Short at a time.")
+        r = _service().playlists().insert(part="snippet,status", body={
+            "snippet": {"title": title[:150], "description": desc}, "status": {"privacyStatus": "public"}}).execute()
+        pls[key] = r["id"]
+        log(f"  created YouTube playlist '{title}'")
+    return pls.get(key)
+
+
+def playlist_videos(pid):
+    yt, ids = _service(), set()
+    req = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50)
+    while req is not None:
+        r = req.execute()
+        ids |= {i["contentDetails"]["videoId"] for i in r.get("items", [])}
+        req = yt.playlistItems().list_next(req, r)
+    return ids
+
+
+def add_to_playlist(vid, title):
+    """Puts a video into its series playlist (Dec 3): playlists keep viewers binge-watching one series."""
+    pid = playlist_id(title)
+    _service().playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+    log(f"  added to the '{title}' playlist")
+
