@@ -747,5 +747,14 @@
     "hook_style": "daily_habit",
     "hook": "This Indian pitcher plant eats insects alive using slippery acid pools.",
     "date": "2026-12-03"
+  },
+  {
+    "id": "this-living-root-bridge-grows-stronger-every-year",
+    "title": "This Living Root Bridge Grows Stronger Every Year",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a bridge made of living tree roots.",
+    "date": "2026-12-03"
   }
 ]
