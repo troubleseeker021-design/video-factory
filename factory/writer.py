@@ -441,6 +441,10 @@ def next_script(cfg):
         fresh = [s for s in fresh if s.get("theme") in ("nature", "animals", "ocean", "space")] or fresh  # niche lock
         used_titles = [u.get("title", "") for u in used]
         fresh = [s for s in fresh if not _too_close(s.get("title", ""), used_titles)] or fresh  # no repeat of a Gemini topic
+        seen = {t.strip().lower() for t in used_titles}  # Dec 2: "Rains Glass Sideways" was made twice on Nov 28
+        fresh = ([s for s in fresh if s.get("title", "").strip().lower() not in seen]
+                 or [s for s in bank if s["id"] not in used_ids and s.get("title", "").strip().lower() not in seen]
+                 or fresh)  # never re-make a title we already posted
         fresh = fresh or [s for s in bank if s["id"] not in used_ids] or bank
         if not [s for s in bank if s["id"] not in used_ids]:
             log("Script bank is used up - starting over. Add a free Gemini key for unlimited new scripts.")

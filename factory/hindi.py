@@ -117,13 +117,13 @@ def translate(script, cfg):
     keys = ["title", "hook", "body", "cta", "outro", "caption", "hashtags", "question", "thumb", "labels", "facts"]
     src = json.dumps({k: script.get(k) for k in keys}, ensure_ascii=False)
     out = None
-    for attempt in range(2):
+    for attempt in range(3):  # Dec 2: 4 of 14 Hindi Shorts kept an English title after 2 tries
         out = writer.gemini_json(cfg, PROMPT.format(src=src), temperature=0.7)
         n = len(script["body"])
         if (out and out.get("hook") and out.get("hook_roman") and len(out.get("body") or []) == n
                 and len(out.get("body_roman") or []) == n and out.get("cta_roman")):
             problem = _roman_problem(out, script)
-            if problem and attempt == 0:
+            if problem and attempt < 2:
                 log(f"  Hindi translation: {problem} - asking again")
                 continue
             for k in ROMAN_KEYS:  # never show stray Hindi letters inside Roman text
