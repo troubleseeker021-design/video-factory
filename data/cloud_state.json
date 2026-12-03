@@ -165,6 +165,47 @@
       "message_id": 734,
       "created": "2026-12-02T22:27:13.593965",
       "scheduled": true
+    },
+    "8f51714028": {
+      "vid": "20261203-011933-the-glass-sponge-that-weaves-optical-fibers-hi",
+      "post": {
+        "title": "Glass Sponge Ka Kanch Ka Network",
+        "created": "2026-12-03T01:23:58",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "ocean",
+        "hook": "Samundar ki gahrai mein ek aisa jeev rehta hai jo living fiber optic cables banata hai",
+        "series": "Samundar Ke Rahasya #12",
+        "question": "Kya aap aise natural internet ka use karna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "spec_paradox",
+        "youtube": {
+          "title": "Glass Sponge Ka Kanch Ka Network | Samundar Ke Rahasya #12 #shorts",
+          "description": "Samundar ke niche yeh glass sponge naturally fiber optic cables banata hai 🌊\n\n👇 Kya aap aise natural internet ka use karna chahoge?\n\n#science #nature #ocean #facts #hinglish #shorts #shorts",
+          "tags": [
+            "science",
+            "nature",
+            "ocean",
+            "facts",
+            "hinglish",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Samundar ke niche yeh glass sponge naturally fiber optic cables banata hai 🌊 #science #nature #ocean #facts #hinglish #shorts #fyp #facts",
+        "instagram": "Glass Sponge Ka Kanch Ka Network\n\nSamundar ke niche yeh glass sponge naturally fiber optic cables banata hai 🌊\n\n👇 Kya aap aise natural internet ka use karna chahoge?\n\n#science #nature #facts",
+        "facebook": "Samundar Ke Rahasya #12 🔎 Samundar ke niche yeh glass sponge naturally fiber optic cables banata hai 🌊\n\n👇 Kya aap aise natural internet ka use karna chahoge?\n\n#science #nature #ocean #facts #hinglish #shorts",
+        "script": "Samundar ki gahrai mein ek aisa jeev rehta hai jo living fiber optic cables banata hai Dekho hota kya hai yeh samundar ke paani se silica lekar apna poora skeleton pure glass se banata hai Phir yeh in kaanch ke dhaagon ko aise weave karta hai ki inmein se light perfectly pass hoti hai Aur yahin twist hai ab scientists iska natural design copy karke superfast internet cables bana rahe hain Matlab jo technology humne abhi banayi nature use millions saal pehle hi bana chuka tha Kya aap aise natural internet ka use karna chahoge comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIC4msQxPepPxkkx2Q08N1Xl1jmYrN8AAJICQACzpmIRIx2jd7nJImZPQQ",
+      "channel": "hi",
+      "message_id": 738,
+      "created": "2026-12-03T01:25:12.757292",
+      "scheduled": true
     }
   },
   "history": [
@@ -3986,9 +4027,40 @@
       },
       "instagram": "The Diamond Star\n\nSpace holds treasures beyond imagination. 💎\n\n👇 Would you try to mine it, yes or no?\n\n#space #astronomy #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Glass Sponge That Weaves Optical Fibers",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/YXX8s6_w6OA",
+        "Facebook": "https://www.facebook.com/reel/1558233479686483",
+        "Instagram": "https://www.instagram.com/reel/Dgd8WQyhTrT/"
+      },
+      "created": "2026-12-03T01:21:08",
+      "theme": "ocean",
+      "hook": "This deep-sea glass sponge grows living fiber optic cables.",
+      "series": "Ocean Secrets #12",
+      "hook_style": "spec_paradox",
+      "file_id": "BAACAgEAAxkDAAIC32sQxLKh9fi_lga25X_omjqLPqxMAAJACQACzpmIRDXRdjzuUO9WPQQ",
+      "youtube": {
+        "title": "The Glass Sponge That Weaves Optical Fibers | Ocean Secrets #12 #shorts",
+        "description": "This deep sea glass sponge builds living fiber optic cables naturally 🌊\n\n👇 Would you use internet powered by glass sponges, yes or no?\n\n#ocean #nature #science #animals #biology #deepsea #shorts",
+        "tags": [
+          "ocean",
+          "nature",
+          "science",
+          "animals",
+          "biology",
+          "deepsea",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Glass Sponge That Weaves Optical Fibers\n\nThis deep sea glass sponge builds living fiber optic cables naturally 🌊\n\n👇 Would you use internet powered by glass sponges, yes or no?\n\n#ocean #nature #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-02 16:15",
+  "last_slot": "2026-12-02 19:15",
   "stats_day": "2026-12-02",
   "stats_problems": {},
   "followers": {

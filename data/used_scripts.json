@@ -729,5 +729,14 @@
     "hook_style": "secret",
     "hook": "This dead star contains a crystallized carbon core.",
     "date": "2026-12-02"
+  },
+  {
+    "id": "the-glass-sponge-that-weaves-optical-fibers",
+    "title": "The Glass Sponge That Weaves Optical Fibers",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "spec_paradox",
+    "hook": "This deep-sea glass sponge grows living fiber optic cables.",
+    "date": "2026-12-03"
   }
 ]
