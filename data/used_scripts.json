@@ -738,5 +738,14 @@
     "hook_style": "spec_paradox",
     "hook": "This deep-sea glass sponge grows living fiber optic cables.",
     "date": "2026-12-03"
+  },
+  {
+    "id": "this-indian-pitcher-plant-traps-many-bugs-that-lan",
+    "title": "This Indian Pitcher Plant Traps Many Bugs That Land",
+    "theme": "nature",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "This Indian pitcher plant eats insects alive using slippery acid pools.",
+    "date": "2026-12-03"
   }
 ]
