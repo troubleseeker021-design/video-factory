@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "6620c6f191": {
-      "vid": "20261202-171643-the-bird-that-flies-7-months-without-landing-hi",
-      "post": {
-        "title": "7 Months Bin Ruke Udne Wali Chidiya",
-        "created": "2026-12-02T17:22:12",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "animals",
-        "hook": "Alpine Swift chidiya sone ke liye zameen par nahi utarti yeh poore 7 months lagatar udti rehti hai",
-        "series": "Anokhe Jaanwar #15",
-        "question": "Kya aap 2 din bina soye reh sakte ho?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "contradiction",
-        "youtube": {
-          "title": "7 Months Bin Ruke Udne Wali Chidiya | Anokhe Jaanwar #15 #shorts",
-          "description": "Yeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #nature #wildlife #shorts #amazingfacts #shorts",
-          "tags": [
-            "sciencefacts",
-            "birds",
-            "nature",
-            "wildlife",
-            "shorts",
-            "amazingfacts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦 #sciencefacts #birds #nature #wildlife #shorts #amazingfacts #fyp #facts",
-        "instagram": "7 Months Bin Ruke Udne Wali Chidiya\n\nYeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #facts",
-        "facebook": "Anokhe Jaanwar #15 🔎 Yeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #nature #wildlife #shorts #amazingfacts",
-        "script": "Alpine Swift chidiya sone ke liye zameen par nahi utarti yeh poore 7 months lagatar udti rehti hai Yeh birds hawa mein hi khate hain peete hain aur udte udte so bhi jaate hain Matlab inka poora body system udte hue hi kaam karne ke liye design hua hai Inke pair itne chhote hote hain ki yeh zameen par chal nahi sakti bas chattanon par chipak sakti hain Yeh sirf bacchon ko janm dene ke time hi chattanon par land karti hain Aur sabse badi baat kya hai yeh apni 80 percent se bhi zyada zindagi hawa mein hi bita deti hain Kya aap 2 din bina soye reh sakte ho comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIC2msQVBB-InEr8WQi5UDI7n5rKVlHAAIRCAACzpmARGsJQXnZ4GmsPQQ",
-      "channel": "hi",
-      "message_id": 730,
-      "created": "2026-12-02T17:23:29.284049",
-      "scheduled": true
-    },
     "b4c27098e0": {
       "vid": "20261202-221821-the-diamond-star-hi",
       "post": {
@@ -4072,7 +4031,7 @@
   "comments_day": "2026-12-02",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-02 13:00",
+  "last_hi_slot": "2026-12-03 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7234,6 +7193,37 @@
         }
       },
       "stats_at": "2026-12-02T11:01:55"
+    },
+    {
+      "title": "7 Months Bin Ruke Udne Wali Chidiya",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/M1Z_e699Ods",
+        "Facebook": "https://www.facebook.com/reel/2119484038672348",
+        "Instagram": "https://www.instagram.com/reel/DgeD-f3N-U_/"
+      },
+      "created": "2026-12-02T17:22:12",
+      "theme": "animals",
+      "hook": "Alpine Swift chidiya sone ke liye zameen par nahi utarti yeh poore 7 months lagatar udti rehti hai",
+      "series": "Anokhe Jaanwar #15",
+      "hook_style": "contradiction",
+      "file_id": "BAACAgEAAxkDAAIC2msQVBB-InEr8WQi5UDI7n5rKVlHAAIRCAACzpmARGsJQXnZ4GmsPQQ",
+      "youtube": {
+        "title": "7 Months Bin Ruke Udne Wali Chidiya | Anokhe Jaanwar #15 #shorts",
+        "description": "Yeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #nature #wildlife #shorts #amazingfacts #shorts",
+        "tags": [
+          "sciencefacts",
+          "birds",
+          "nature",
+          "wildlife",
+          "shorts",
+          "amazingfacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "7 Months Bin Ruke Udne Wali Chidiya\n\nYeh bird bina zameen ko chhue 7 months tak lagatar ud sakti hai 🐦\n\n👇 Kya aap 2 din bina soye reh sakte ho?\n\n#sciencefacts #birds #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-02",
