@@ -165,6 +165,47 @@
       "message_id": 754,
       "created": "2026-12-03T22:35:17.963332",
       "scheduled": true
+    },
+    "49a50bad37": {
+      "vid": "20261204-011823-the-deepest-fish-ever-filmed-on-earth-hi",
+      "post": {
+        "title": "Duniya Ki Sabse Gehri Machhli",
+        "created": "2026-12-04T01:24:41",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "ocean",
+        "hook": "Samundar mein 8 km neeche ek snailfish tairti hui record hui.",
+        "series": "Samundar Ke Rahasya #13",
+        "question": "Kya machhliyan isse bhi gehri jagah reh sakti hain?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Duniya Ki Sabse Gehri Machhli | Samundar Ke Rahasya #13 #shorts",
+          "description": "Samundar mein 8,336 meter neeche mili yeh anokhi snailfish! 🌊\n\n👇 Kya machhliyan isse bhi gehri jagah reh sakti hain?\n\n#ocean #deepsea #sciencefacts #hindi #shorts #nature #shorts",
+          "tags": [
+            "ocean",
+            "deepsea",
+            "sciencefacts",
+            "hindi",
+            "shorts",
+            "nature",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Samundar mein 8,336 meter neeche mili yeh anokhi snailfish! 🌊 #ocean #deepsea #sciencefacts #hindi #shorts #nature #fyp #facts",
+        "instagram": "Duniya Ki Sabse Gehri Machhli\n\nSamundar mein 8,336 meter neeche mili yeh anokhi snailfish! 🌊\n\n👇 Kya machhliyan isse bhi gehri jagah reh sakti hain?\n\n#ocean #deepsea #facts",
+        "facebook": "Samundar Ke Rahasya #13 🔎 Samundar mein 8,336 meter neeche mili yeh anokhi snailfish! 🌊\n\n👇 Kya machhliyan isse bhi gehri jagah reh sakti hain?\n\n#ocean #deepsea #sciencefacts #hindi #shorts #nature",
+        "script": "Samundar mein 8 km neeche ek snailfish tairti hui record hui. 8,000 meter neeche samundar ka pressure kisi bhi normal cheez ko choor-choor kar sakta hai. To phir yeh translucent machhli itne gahre paani mein zinda kaise bachi hui hai? Iske paas na ke barabar haddiyan jelly jaisi body aur koi swim bladder nahi hota. Iske cells khas fatty acids use karte hain taki pressure mein bhi body sahi kaam kare. Is snailfish ko 8,336 meter ki gahrai par record kiya gaya. Kya machhliyan isse bhi zyada gahrai mein reh sakti hain? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIC9msSFrkaaKIV_BB7D_XRPN7XDdY-AAKYCQACKZuRRNbTrIZh0CKiPQQ",
+      "channel": "hi",
+      "message_id": 758,
+      "created": "2026-12-04T01:26:18.020262",
+      "scheduled": true
     }
   },
   "history": [
@@ -4133,9 +4174,40 @@
       },
       "instagram": "This Living Root Bridge Grows Stronger Every Year\n\nBridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#nature #india #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Deepest Fish Ever Filmed on Earth",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/QF3QxC3GyMc",
+        "Facebook": "https://www.facebook.com/reel/1496823215978481",
+        "Instagram": "https://www.instagram.com/reel/DgghQWkRkvP/"
+      },
+      "created": "2026-12-04T01:20:24",
+      "theme": "ocean",
+      "hook": "A snailfish was filmed alive five miles underwater.",
+      "series": "Ocean Secrets #13",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIC82sSFlstQ_jBD78-ETSQR05jD6YhAAKXCQACKZuRRGBsle74G91jPQQ",
+      "youtube": {
+        "title": "The Deepest Fish Ever Filmed on Earth | Ocean Secrets #13 #shorts",
+        "description": "Filmed at 8,336 meters deep, this snailfish holds the record for the deepest living fish ever recorded! 🌊\n\n👇 Could fish survive even deeper, yes or no?\n\n#ocean #deepsea #science #marinebiology #nature #snailfish #shorts",
+        "tags": [
+          "ocean",
+          "deepsea",
+          "science",
+          "marinebiology",
+          "nature",
+          "snailfish",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Deepest Fish Ever Filmed on Earth\n\nFilmed at 8,336 meters deep, this snailfish holds the record for the deepest living fish ever recorded! 🌊\n\n👇 Could fish survive even deeper, yes or no?\n\n#ocean #deepsea #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-03 16:15",
+  "last_slot": "2026-12-03 19:15",
   "stats_day": "2026-12-03",
   "stats_problems": {},
   "followers": {

@@ -756,5 +756,15 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a bridge made of living tree roots.",
     "date": "2026-12-03"
+  },
+  {
+    "id": "the-deepest-fish-ever-filmed-on-earth",
+    "title": "The Deepest Fish Ever Filmed on Earth",
+    "theme": "ocean",
+    "format": "standard",
+    "requested": "The deepest fish ever filmed: a snailfish (genus Pseudoliparis) filmed alive at about 8,336 metres deep in the Izu-Ogasawara Trench off Japan in 2022, near the depth limit where fish can survive",
+    "hook_style": "secret",
+    "hook": "A snailfish was filmed alive five miles underwater.",
+    "date": "2026-12-04"
   }
 ]
