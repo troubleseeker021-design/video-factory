@@ -124,6 +124,47 @@
       "message_id": 770,
       "created": "2026-12-04T17:32:08.267497",
       "scheduled": true
+    },
+    "fd20da8cea": {
+      "vid": "20261204-221940-why-sacred-lotus-leaves-barely-get-wet-hi",
+      "post": {
+        "title": "Kamal Ka Patta Geela Kyun Nahi Hota?",
+        "created": "2026-12-04T22:22:23",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Kamal ke patte par kitna bhi paani daalo wo kabhi geela hi nahi hota.",
+        "series": "Kudrat Ke Raaz #14",
+        "question": "Kya lotus leaf ki yeh trick aapko pata thi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "Kamal Ka Patta Geela Kyun Nahi Hota? | Kudrat Ke Raaz #14 #shorts",
+          "description": "Kamal ke patte ki yeh amazing science ise gande paani mein bhi bilkul saaf rakhti hai 🪷\n\n👇 Kya lotus leaf ki yeh trick aapko pata thi?\n\n#science #facts #nature #hinglish #shorts #india #shorts",
+          "tags": [
+            "science",
+            "facts",
+            "nature",
+            "hinglish",
+            "shorts",
+            "india",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Kamal ke patte ki yeh amazing science ise gande paani mein bhi bilkul saaf rakhti hai 🪷 #science #facts #nature #hinglish #shorts #india #fyp #facts",
+        "instagram": "Kamal Ka Patta Geela Kyun Nahi Hota?\n\nKamal ke patte ki yeh amazing science ise gande paani mein bhi bilkul saaf rakhti hai 🪷\n\n👇 Kya lotus leaf ki yeh trick aapko pata thi?\n\n#science #nature #facts",
+        "facebook": "Kudrat Ke Raaz #14 🔎 Kamal ke patte ki yeh amazing science ise gande paani mein bhi bilkul saaf rakhti hai 🪷\n\n👇 Kya lotus leaf ki yeh trick aapko pata thi?\n\n#science #facts #nature #hinglish #shorts #india",
+        "script": "Kamal ke patte par kitna bhi paani daalo wo kabhi geela hi nahi hota. Microscope se dekhne par iska surface bilkul smooth nahi dikhta. Iske upar chhote chhote bumps hote hain jinpar wax ki layer hoti hai. Paani patte ko chhoo bhi nahi paata aur sirf 3 percent surface par tikta hai. Isliye boondein kanche ki tarah gol bankar neeche fisal jaati hain. Aur fisalte samay yeh saari dhool mitti bhi apne saath baha le jaati hain. Isi Indian patte ki science se engineers ne self cleaning glass banaya hai. Kya aapko kamal ka yeh secret pata tha? Comment mein haan ya naa batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDBmsTPWhtIAtTuf9EAAFDV6YfYyJwsAACxgoAAimbmURUYErhCmWGIT0E",
+      "channel": "hi",
+      "message_id": 774,
+      "created": "2026-12-04T22:23:36.922766",
+      "scheduled": true
     }
   },
   "history": [
@@ -4206,9 +4247,40 @@
       },
       "instagram": "How Sloths Survive on Hard-to-Digest Leaves\n\nSloths can literally starve while having a completely full belly during cold snaps. 🦥\n\n👇 Is the sloth your favorite rainforest animal, yes or no?\n\n#animals #wildlife #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why Sacred Lotus Leaves Barely Get Wet",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/PcZBi0LtOe8",
+        "Facebook": "https://www.facebook.com/reel/1494600569298295",
+        "Instagram": "https://www.instagram.com/reel/DgixJ_BhxMR/"
+      },
+      "created": "2026-12-04T22:20:55",
+      "theme": "nature",
+      "hook": "Water has a remarkably hard time wetting a sacred lotus leaf.",
+      "series": "Earth Secrets #14",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDA2sTPSK2e3AKmbg9W1-ZmIC8taR0AALFCgACKZuZRBHE0Tt8zIWXPQQ",
+      "youtube": {
+        "title": "Why Sacred Lotus Leaves Barely Get Wet | Earth Secrets #14 #shorts",
+        "description": "The sacred lotus stays spotless in muddy Indian waters thanks to a mind-blowing physics trick 🪷\n\n👇 Did you know lotus leaves clean themselves, yes or no?\n\n#nature #science #plants #botany #india #lotuseffect #shorts",
+        "tags": [
+          "nature",
+          "science",
+          "plants",
+          "botany",
+          "india",
+          "lotuseffect",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why Sacred Lotus Leaves Barely Get Wet\n\nThe sacred lotus stays spotless in muddy Indian waters thanks to a mind-blowing physics trick 🪷\n\n👇 Did you know lotus leaves clean themselves, yes or no?\n\n#nature #science #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-04 11:15",
+  "last_slot": "2026-12-04 16:15",
   "stats_day": "2026-12-04",
   "stats_problems": {},
   "followers": {

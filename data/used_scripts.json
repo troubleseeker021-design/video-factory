@@ -775,5 +775,14 @@
     "hook_style": "you_body",
     "hook": "You think sloths only starve when food runs out.",
     "date": "2026-12-04"
+  },
+  {
+    "id": "why-sacred-lotus-leaves-barely-get-wet",
+    "title": "Why Sacred Lotus Leaves Barely Get Wet",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "Water has a remarkably hard time wetting a sacred lotus leaf.",
+    "date": "2026-12-04"
   }
 ]
