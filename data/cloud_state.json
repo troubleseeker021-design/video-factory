@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "b165a94157": {
-      "vid": "20261203-171649-this-indian-pitcher-plant-traps-many-bugs-that-lan-hi",
-      "post": {
-        "title": "This Indian Pitcher Plant Traps Many Bugs That Land",
-        "created": "2026-12-03T17:20:21",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "nature",
-        "hook": "Yeh Indian pitcher plant keeron ko seedhe acid pool mein dubo kar kha jaata hai",
-        "series": "Kudrat Ke Raaz #12",
-        "question": "Would you touch this plant, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "daily_habit",
-        "youtube": {
-          "title": "This Indian Pitcher Plant Traps Many Bugs That Land | Kudrat Ke Raaz #12 #shorts",
-          "description": "This carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #india #science #wildlife #shorts #shorts\n\nImage credits:\nPhoto: David Clode · Unsplash\nPhoto: Jean Vella · Unsplash\nPhoto: Lisa Yount · Unsplash\nPhoto: Liz Pullan Pattathy · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "nature",
-            "plants",
-            "india",
-            "science",
-            "wildlife",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "This carnivorous plant hides a deadly trap in the forests of India! 🌿 #nature #plants #india #science #wildlife #shorts #fyp #facts",
-        "instagram": "This Indian Pitcher Plant Traps Many Bugs That Land\n\nThis carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #facts",
-        "facebook": "Kudrat Ke Raaz #12 🔎 This carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #india #science #wildlife #shorts",
-        "script": "Yeh Indian pitcher plant keeron ko seedhe acid pool mein dubo kar kha jaata hai Khasi Hills mein yeh plant latakti hui baalti jaisi shape mein ugta hai Iske phisalne wale rim par pair rakhte hi keere seedhe neeche gir jaate hain Aur ek baar andar girne ke baad digestive fluid inhein باہر nahi aane deta Nature kaise simple plant ko khatarnaak shikari trap bana deta hai Sach sach batana, is पौधे ko chhoona chaoge ya nahi, comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIC7msRpRu-TAIjZzypm3f9RnvAKXilAALRCAACKZuJRDZJCUWYuQbNPQQ",
-      "channel": "hi",
-      "message_id": 750,
-      "created": "2026-12-03T17:21:32.659018",
-      "scheduled": true
-    },
     "b68e258ec9": {
       "vid": "20261203-221934-this-living-root-bridge-grows-stronger-every-year-hi",
       "post": {
@@ -4219,7 +4178,7 @@
   "comments_day": "2026-12-03",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-03 20:00",
+  "last_hi_slot": "2026-12-04 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7507,6 +7466,37 @@
       "instagram": "Glass Sponge Ka Kanch Ka Network\n\nSamundar ke niche yeh glass sponge naturally fiber optic cables banata hai 🌊\n\n👇 Kya aap aise natural internet ka use karna chahoge?\n\n#science #nature #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "This Indian Pitcher Plant Traps Many Bugs That Land",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/wQwyJ0cOl88",
+        "Facebook": "https://www.facebook.com/reel/1469361611317709",
+        "Instagram": "https://www.instagram.com/reel/DggoxPRBaW7/"
+      },
+      "created": "2026-12-03T17:20:21",
+      "theme": "nature",
+      "hook": "Yeh Indian pitcher plant keeron ko seedhe acid pool mein dubo kar kha jaata hai",
+      "series": "Kudrat Ke Raaz #12",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIC7msRpRu-TAIjZzypm3f9RnvAKXilAALRCAACKZuJRDZJCUWYuQbNPQQ",
+      "youtube": {
+        "title": "This Indian Pitcher Plant Traps Many Bugs That Land | Kudrat Ke Raaz #12 #shorts",
+        "description": "This carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #india #science #wildlife #shorts #shorts\n\nImage credits:\nPhoto: David Clode · Unsplash\nPhoto: Jean Vella · Unsplash\nPhoto: Lisa Yount · Unsplash\nPhoto: Liz Pullan Pattathy · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "nature",
+          "plants",
+          "india",
+          "science",
+          "wildlife",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "This Indian Pitcher Plant Traps Many Bugs That Land\n\nThis carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-03",
