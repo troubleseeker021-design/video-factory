@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "b68e258ec9": {
-      "vid": "20261203-221934-this-living-root-bridge-grows-stronger-every-year-hi",
-      "post": {
-        "title": "This Living Root Bridge Grows Stronger Every Year",
-        "created": "2026-12-03T22:34:08",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "nature",
-        "hook": "Dekho, zinda pedon ki jadon se bane pul kaisa hota hai.",
-        "series": "Kudrat Ke Raaz #13",
-        "question": "Would you cross this living bridge, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "This Living Root Bridge Grows Stronger Every Year | Kudrat Ke Raaz #13 #shorts",
-          "description": "Bridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#shorts #india #nature #travel #trees #amazing #shorts",
-          "tags": [
-            "shorts",
-            "india",
-            "nature",
-            "travel",
-            "trees",
-            "amazing",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Bridges grown from living trees in India! 🌳 #shorts #india #nature #travel #trees #amazing #fyp #facts",
-        "instagram": "This Living Root Bridge Grows Stronger Every Year\n\nBridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#shorts #india #facts",
-        "facebook": "Kudrat Ke Raaz #13 🔎 Bridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#shorts #india #nature #travel #trees #amazing",
-        "script": "Dekho, zinda pedon ki jadon se bane pul kaisa hota hai. Meghalaya ke gaon wale rubber tree ki jadon ko nadi ke upar guide karte hain. Yeh jadon aapas mein judkar decades mein ek solid structure banati hain. Aur yahin twist hai, yeh sadi galne ke bajay time ke sath aur strong hoti hain. Inmein se kuch bridges ek sath 50 logon ka weight utha sakte hain aur centuries tak chalte hain. Nature ne khud ek aisa highway banaya hai jo khud ko repair karta hai. Sach-sach batana, is zinda pul par chaloge ya nahi, comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIC8msR7qXb9Th5nUFtDY6UKkGNyXXIAAJ6CQACKZuRREeYGmqHD_HcPQQ",
-      "channel": "hi",
-      "message_id": 754,
-      "created": "2026-12-03T22:35:17.963332",
-      "scheduled": true
-    },
     "49a50bad37": {
       "vid": "20261204-011823-the-deepest-fish-ever-filmed-on-earth-hi",
       "post": {
@@ -4178,7 +4137,7 @@
   "comments_day": "2026-12-03",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-04 08:00",
+  "last_hi_slot": "2026-12-04 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7496,6 +7455,37 @@
         ]
       },
       "instagram": "This Indian Pitcher Plant Traps Many Bugs That Land\n\nThis carnivorous plant hides a deadly trap in the forests of India! 🌿\n\n👇 Would you touch this plant, yes or no?\n\n#nature #plants #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "This Living Root Bridge Grows Stronger Every Year",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/EwUcbFuxD-4",
+        "Facebook": "https://www.facebook.com/reel/2423120758514576",
+        "Instagram": "https://www.instagram.com/reel/DghLIGnt4x_/"
+      },
+      "created": "2026-12-03T22:34:08",
+      "theme": "nature",
+      "hook": "Dekho, zinda pedon ki jadon se bane pul kaisa hota hai.",
+      "series": "Kudrat Ke Raaz #13",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIC8msR7qXb9Th5nUFtDY6UKkGNyXXIAAJ6CQACKZuRREeYGmqHD_HcPQQ",
+      "youtube": {
+        "title": "This Living Root Bridge Grows Stronger Every Year | Kudrat Ke Raaz #13 #shorts",
+        "description": "Bridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#shorts #india #nature #travel #trees #amazing #shorts",
+        "tags": [
+          "shorts",
+          "india",
+          "nature",
+          "travel",
+          "trees",
+          "amazing",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "This Living Root Bridge Grows Stronger Every Year\n\nBridges grown from living trees in India! 🌳\n\n👇 Would you cross this living bridge, yes or no?\n\n#shorts #india #facts",
       "channel": "hi"
     }
   ],
