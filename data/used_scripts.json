@@ -766,5 +766,14 @@
     "hook_style": "secret",
     "hook": "A snailfish was filmed alive five miles underwater.",
     "date": "2026-12-04"
+  },
+  {
+    "id": "how-sloths-survive-on-hard-to-digest-leaves",
+    "title": "How Sloths Survive on Hard-to-Digest Leaves",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "you_body",
+    "hook": "You think sloths only starve when food runs out.",
+    "date": "2026-12-04"
   }
 ]

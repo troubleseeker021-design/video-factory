@@ -83,6 +83,47 @@
       "channel": "hi",
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
+    },
+    "b7158a3ebc": {
+      "vid": "20261204-172437-how-sloths-survive-on-hard-to-digest-leaves-hi",
+      "post": {
+        "title": "Sloth Ki Digestion Ka Sach",
+        "created": "2026-12-04T17:30:53",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Humein lagta hai sloth sirf tabhi bhookhe marte hain jab khana khatam ho jaata hai.",
+        "series": "Anokhe Jaanwar #16",
+        "question": "Kya sloth aapka favorite rainforest animal hai?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "you_body",
+        "youtube": {
+          "title": "Sloth Ki Digestion Ka Sach | Anokhe Jaanwar #16 #shorts",
+          "description": "Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #wildlifehindi #facts #shorts #nature #shorts\n\nImage credits:\nPhoto: Bennet Robin Fabian · Unsplash\nPhoto: Bernd 📷 Dittrich · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "sloth",
+            "sciencefacts",
+            "wildlifehindi",
+            "facts",
+            "shorts",
+            "nature",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥 #sloth #sciencefacts #wildlifehindi #facts #shorts #nature #fyp #facts",
+        "instagram": "Sloth Ki Digestion Ka Sach\n\nSloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #facts",
+        "facebook": "Anokhe Jaanwar #16 🔎 Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #wildlifehindi #facts #shorts #nature",
+        "script": "Humein lagta hai sloth sirf tabhi bhookhe marte hain jab khana khatam ho jaata hai. Lekin pet bharkar pattiyan khane ke baad bhi inhein bahut kam energy milti hai. Ab socho inka pet ek chhote solar powered blender ki tarah kaam karta hai. Zahreeli pattiyon ko pachane ke liye yeh pet ke bacteria par depend rehte hain. Aur yahin twist hai thanda temperature inki body heat girakar system slow kar deta hai. Isliye yeh slow metabolism aur low energy lifestyle par chalte hain. Kya sloth aapka favorite animal hai? Comment mein batao aur follow karo!",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDAmsS-RcQGxfSDN0mcWdknJ1wBXwYAAKaCgACKZuZRAX81GKhA6zVPQQ",
+      "channel": "hi",
+      "message_id": 770,
+      "created": "2026-12-04T17:32:08.267497",
+      "scheduled": true
     }
   },
   "history": [
@@ -4134,9 +4175,40 @@
         }
       },
       "stats_at": "2026-12-04T11:00:40"
+    },
+    {
+      "title": "How Sloths Survive on Hard-to-Digest Leaves",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/wFprjMn1pRU",
+        "Facebook": "https://www.facebook.com/reel/1479401630277420",
+        "Instagram": "https://www.instagram.com/reel/DgiPzW5hvPJ/"
+      },
+      "created": "2026-12-04T17:26:14",
+      "theme": "animals",
+      "hook": "You think sloths only starve when food runs out.",
+      "series": "Animal Secrets #16",
+      "hook_style": "you_body",
+      "file_id": "BAACAgEAAxkDAAIC_2sS-M8hbpiFhqhbYl_nYTLBCm-vAAKZCgACKZuZRMNFT8PrCQAB1z0E",
+      "youtube": {
+        "title": "How Sloths Survive on Hard-to-Digest Leaves | Animal Secrets #16 #shorts",
+        "description": "Sloths can literally starve while having a completely full belly during cold snaps. 🦥\n\n👇 Is the sloth your favorite rainforest animal, yes or no?\n\n#animals #wildlife #nature #science facts #sloth #biology #shorts\n\nImage credits:\nPhoto: Bennet Robin Fabian · Unsplash\nPhoto: Bernd 📷 Dittrich · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "animals",
+          "wildlife",
+          "nature",
+          "science facts",
+          "sloth",
+          "biology",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "How Sloths Survive on Hard-to-Digest Leaves\n\nSloths can literally starve while having a completely full belly during cold snaps. 🦥\n\n👇 Is the sloth your favorite rainforest animal, yes or no?\n\n#animals #wildlife #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-03 19:15",
+  "last_slot": "2026-12-04 11:15",
   "stats_day": "2026-12-04",
   "stats_problems": {},
   "followers": {
