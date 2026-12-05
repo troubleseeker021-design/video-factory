@@ -83,47 +83,6 @@
       "channel": "hi",
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
-    },
-    "346762c9f8": {
-      "vid": "20261205-011736-the-parasite-that-replaced-a-real-tongue-hi",
-      "post": {
-        "title": "Tongue Ki Jagah Zinda Parasite",
-        "created": "2026-12-05T01:20:43",
-        "source": "gemini:gemini-3.7-flash",
-        "theme": "ocean",
-        "hook": "Aapne kabhi kisi parasite ko asli zubaan bante nahi dekha hoga.",
-        "series": "Samundar Ke Rahasya #14",
-        "question": "Yeh creature genius hai ya nightmare fuel?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Tongue Ki Jagah Zinda Parasite | Samundar Ke Rahasya #14 #shorts",
-          "description": "Yeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #oceancreatures #marinebiology #desiyt #mindblown #shorts\n\nImage credits:\nPhoto: David Clode · Unsplash\nPhoto: Jonathan Kemper · Unsplash\nPhoto: Julia Joppien · Unsplash\nPhoto: dani grau · Unsplash\nPhoto: henry perks · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "sciencefacts",
-            "shorts",
-            "oceancreatures",
-            "marinebiology",
-            "desiyt",
-            "mindblown",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai! #sciencefacts #shorts #oceancreatures #marinebiology #desiyt #mindblown #fyp #facts",
-        "instagram": "Tongue Ki Jagah Zinda Parasite\n\nYeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #facts",
-        "facebook": "Samundar Ke Rahasya #14 🔎 Yeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #oceancreatures #marinebiology #desiyt #mindblown",
-        "script": "Aapne kabhi kisi parasite ko asli zubaan bante nahi dekha hoga. Humein lagta hai parasites sirf body barbaad karte hain lekin yeh bug bilkul alag hai. Pehle yeh gills ke raaste machhli ke muh mein ghuskar uski tongue ko jakad leta hai. Phir yeh uske blood vessels kaat deta hai jisse poori tongue sookhkar gir jaati hai. Aur yahin twist hai yeh parasite bachi hui muscle par khud permanently baith jaata hai. Ab machhli actually is zinda bug ko apni nayi tongue ki tarah use karti hai. Yeh creature aapko genius laga ya darawna comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDCmsTZy7kMxQpfMCUlhCZES1B3mBcAALaCgACKZuZRN0owzgHn720PQQ",
-      "channel": "hi",
-      "message_id": 778,
-      "created": "2026-12-05T01:21:50.736196",
-      "scheduled": true
     }
   },
   "history": [
@@ -4336,7 +4295,7 @@
   "comments_day": "2026-12-04",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-05 13:00",
+  "last_hi_slot": "2026-12-05 20:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7982,6 +7941,37 @@
         }
       },
       "stats_at": "2026-12-05T11:01:39"
+    },
+    {
+      "title": "Tongue Ki Jagah Zinda Parasite",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/lQvMh9giDPY",
+        "Facebook": "https://www.facebook.com/reel/4599406220386303",
+        "Instagram": "https://www.instagram.com/reel/Dgkf_sDoqrL/"
+      },
+      "created": "2026-12-05T01:20:43",
+      "theme": "ocean",
+      "hook": "Aapne kabhi kisi parasite ko asli zubaan bante nahi dekha hoga.",
+      "series": "Samundar Ke Rahasya #14",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIDCmsTZy7kMxQpfMCUlhCZES1B3mBcAALaCgACKZuZRN0owzgHn720PQQ",
+      "youtube": {
+        "title": "Tongue Ki Jagah Zinda Parasite | Samundar Ke Rahasya #14 #shorts",
+        "description": "Yeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #oceancreatures #marinebiology #desiyt #mindblown #shorts\n\nImage credits:\nPhoto: David Clode · Unsplash\nPhoto: Jonathan Kemper · Unsplash\nPhoto: Julia Joppien · Unsplash\nPhoto: dani grau · Unsplash\nPhoto: henry perks · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "sciencefacts",
+          "shorts",
+          "oceancreatures",
+          "marinebiology",
+          "desiyt",
+          "mindblown",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Tongue Ki Jagah Zinda Parasite\n\nYeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-05",
