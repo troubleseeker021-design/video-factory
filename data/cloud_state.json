@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "b7158a3ebc": {
-      "vid": "20261204-172437-how-sloths-survive-on-hard-to-digest-leaves-hi",
-      "post": {
-        "title": "Sloth Ki Digestion Ka Sach",
-        "created": "2026-12-04T17:30:53",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "animals",
-        "hook": "Humein lagta hai sloth sirf tabhi bhookhe marte hain jab khana khatam ho jaata hai.",
-        "series": "Anokhe Jaanwar #16",
-        "question": "Kya sloth aapka favorite rainforest animal hai?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "you_body",
-        "youtube": {
-          "title": "Sloth Ki Digestion Ka Sach | Anokhe Jaanwar #16 #shorts",
-          "description": "Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #wildlifehindi #facts #shorts #nature #shorts\n\nImage credits:\nPhoto: Bennet Robin Fabian · Unsplash\nPhoto: Bernd 📷 Dittrich · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "sloth",
-            "sciencefacts",
-            "wildlifehindi",
-            "facts",
-            "shorts",
-            "nature",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥 #sloth #sciencefacts #wildlifehindi #facts #shorts #nature #fyp #facts",
-        "instagram": "Sloth Ki Digestion Ka Sach\n\nSloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #facts",
-        "facebook": "Anokhe Jaanwar #16 🔎 Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #wildlifehindi #facts #shorts #nature",
-        "script": "Humein lagta hai sloth sirf tabhi bhookhe marte hain jab khana khatam ho jaata hai. Lekin pet bharkar pattiyan khane ke baad bhi inhein bahut kam energy milti hai. Ab socho inka pet ek chhote solar powered blender ki tarah kaam karta hai. Zahreeli pattiyon ko pachane ke liye yeh pet ke bacteria par depend rehte hain. Aur yahin twist hai thanda temperature inki body heat girakar system slow kar deta hai. Isliye yeh slow metabolism aur low energy lifestyle par chalte hain. Kya sloth aapka favorite animal hai? Comment mein batao aur follow karo!",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDAmsS-RcQGxfSDN0mcWdknJ1wBXwYAAKaCgACKZuZRAX81GKhA6zVPQQ",
-      "channel": "hi",
-      "message_id": 770,
-      "created": "2026-12-04T17:32:08.267497",
-      "scheduled": true
-    },
     "fd20da8cea": {
       "vid": "20261204-221940-why-sacred-lotus-leaves-barely-get-wet-hi",
       "post": {
@@ -4364,7 +4323,7 @@
   "comments_day": "2026-12-04",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-04 20:00",
+  "last_hi_slot": "2026-12-05 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -7900,6 +7859,37 @@
       "instagram": "Duniya Ki Sabse Gehri Machhli\n\nSamundar mein 8,336 meter neeche mili yeh anokhi snailfish! 🌊\n\n👇 Kya machhliyan isse bhi gehri jagah reh sakti hain?\n\n#ocean #deepsea #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "Sloth Ki Digestion Ka Sach",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/0J4PjvTxjyA",
+        "Facebook": "https://www.facebook.com/reel/1925831721739412",
+        "Instagram": "https://www.instagram.com/reel/DgjNmI2JKuV/"
+      },
+      "created": "2026-12-04T17:30:53",
+      "theme": "animals",
+      "hook": "Humein lagta hai sloth sirf tabhi bhookhe marte hain jab khana khatam ho jaata hai.",
+      "series": "Anokhe Jaanwar #16",
+      "hook_style": "you_body",
+      "file_id": "BAACAgEAAxkDAAIDAmsS-RcQGxfSDN0mcWdknJ1wBXwYAAKaCgACKZuZRAX81GKhA6zVPQQ",
+      "youtube": {
+        "title": "Sloth Ki Digestion Ka Sach | Anokhe Jaanwar #16 #shorts",
+        "description": "Sloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #wildlifehindi #facts #shorts #nature #shorts\n\nImage credits:\nPhoto: Bennet Robin Fabian · Unsplash\nPhoto: Bernd 📷 Dittrich · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "sloth",
+          "sciencefacts",
+          "wildlifehindi",
+          "facts",
+          "shorts",
+          "nature",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Sloth Ki Digestion Ka Sach\n\nSloth pet bhar ke khane ke baad bhi bhookh se mar sakte hain! 🦥\n\n👇 Kya sloth aapka favorite rainforest animal hai?\n\n#sloth #sciencefacts #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-04",
