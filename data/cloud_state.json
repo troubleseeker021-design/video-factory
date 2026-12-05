@@ -124,6 +124,47 @@
       "message_id": 788,
       "created": "2026-12-05T17:25:08.072137",
       "scheduled": true
+    },
+    "8843cf77fb": {
+      "vid": "20261205-221850-why-this-indian-lake-isn-t-a-volcano-hi",
+      "post": {
+        "title": "Lonar Lake Volcano Nahi Hai",
+        "created": "2026-12-05T22:22:30",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Lonar lake koi volcano nahi hai ise space se gire ek bahut bade meteorite ne banaya tha",
+        "series": "Kudrat Ke Raaz #15",
+        "question": "Kya aap is crater lake par jaana chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "contradiction",
+        "youtube": {
+          "title": "Lonar Lake Volcano Nahi Hai | Kudrat Ke Raaz #15 #shorts",
+          "description": "Lonar Lake koi volcano nahi space se gira meteorite tha ☄️\n\n👇 Kya aap is crater lake par jaana chahoge?\n\n#shorts #science #space #lonarlake #bharat #facts #shorts\n\nImage credits:\nPhoto: Adrián Valverde · Unsplash\nPhoto: Rich Martello · Unsplash\nPhoto: Srinidhi Koppisetty · Unsplash\nPhoto: Swapnil Bhoite · Unsplash\nPhoto: Theo Eilertsen Photography · Unsplash\nPhoto: Thomas Willmott · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "shorts",
+            "science",
+            "space",
+            "lonarlake",
+            "bharat",
+            "facts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Lonar Lake koi volcano nahi space se gira meteorite tha ☄️ #shorts #science #space #lonarlake #bharat #facts #fyp #facts",
+        "instagram": "Lonar Lake Volcano Nahi Hai\n\nLonar Lake koi volcano nahi space se gira meteorite tha ☄️\n\n👇 Kya aap is crater lake par jaana chahoge?\n\n#shorts #science #facts",
+        "facebook": "Kudrat Ke Raaz #15 🔎 Lonar Lake koi volcano nahi space se gira meteorite tha ☄️\n\n👇 Kya aap is crater lake par jaana chahoge?\n\n#shorts #science #space #lonarlake #bharat #facts",
+        "script": "Lonar lake koi volcano nahi hai ise space se gire ek bahut bade meteorite ne banaya tha Dashkon tak sabko laga ki Bharat ka yeh gehra crater ek purana volcano hai Phir scientists ko yahan maskelynite mila jo kanch jaisa material sirf bhayankar impact se banta hai Kareeb 50,000 saal pehle ek bahut massive meteorite superfast speed se yahan takraya Us shockwave ne pattharon ko pighla diya aur charon taraf pighla hua kanch bikher diya Scientists aaj bhi is lake ki research karte hain kyonki iski zameen bilkul Mars jaisi hai Kya aap is crater lake par jaana chahoge haan ya na comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDGGsUjvRRxXfJiRqy9EXBeQaHbInyAAJACQAC_iGhROhr6UaJPMpjPQQ",
+      "channel": "hi",
+      "message_id": 792,
+      "created": "2026-12-05T22:23:49.143929",
+      "scheduled": true
     }
   },
   "history": [
@@ -4353,9 +4394,40 @@
       },
       "instagram": "The Animal That Doesn't Need to Drink Water\n\nKangaroo rats survive their entire lives in scorching deserts without ever drinking a single drop of water. Here is how their bodies make it from scratch. 💧\n\n👇 Could you survive without drinking water for one day, yes or no?\n\n#animals #wildlife #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why This Indian Lake Isn't a Volcano",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/sDsfym579EQ",
+        "Facebook": "https://www.facebook.com/reel/1921631405471164",
+        "Instagram": "https://www.instagram.com/reel/DglV-gaAzeI/"
+      },
+      "created": "2026-12-05T22:20:21",
+      "theme": "nature",
+      "hook": "Lonar Lake isn't a volcano. A giant meteorite blasted it.",
+      "series": "Earth Secrets #15",
+      "hook_style": "contradiction",
+      "file_id": "BAACAgEAAxkDAAIDFWsUjqi9sowSJEsYb2V-UfiPs0vmAAI_CQAC_iGhRAxduFl8-fC3PQQ",
+      "youtube": {
+        "title": "Why This Indian Lake Isn't a Volcano | Earth Secrets #15 #shorts",
+        "description": "Lonar Lake in Maharashtra looks like an extinct volcano, but space had other plans ☄️\n\n👇 Would you visit this crater lake, yes or no?\n\n#nature #space #science #geology #india #lonarlake #shorts\n\nImage credits:\nPhoto: Adrián Valverde · Unsplash\nPhoto: Rich Martello · Unsplash\nPhoto: Srinidhi Koppisetty · Unsplash\nPhoto: Swapnil Bhoite · Unsplash\nPhoto: Theo Eilertsen Photography · Unsplash\nPhoto: Thomas Willmott · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "nature",
+          "space",
+          "science",
+          "geology",
+          "india",
+          "lonarlake",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why This Indian Lake Isn't a Volcano\n\nLonar Lake in Maharashtra looks like an extinct volcano, but space had other plans ☄️\n\n👇 Would you visit this crater lake, yes or no?\n\n#nature #space #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-05 11:15",
+  "last_slot": "2026-12-05 16:15",
   "stats_day": "2026-12-05",
   "stats_problems": {},
   "followers": {

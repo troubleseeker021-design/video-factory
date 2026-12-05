@@ -802,5 +802,14 @@
     "hook_style": "daily_habit",
     "hook": "Drinking water keeps you alive, but kangaroo rats rarely ever drink.",
     "date": "2026-12-05"
+  },
+  {
+    "id": "why-this-indian-lake-isn-t-a-volcano",
+    "title": "Why This Indian Lake Isn't a Volcano",
+    "theme": "nature",
+    "format": "myth",
+    "hook_style": "contradiction",
+    "hook": "Lonar Lake isn't a volcano. A giant meteorite blasted it.",
+    "date": "2026-12-05"
   }
 ]
