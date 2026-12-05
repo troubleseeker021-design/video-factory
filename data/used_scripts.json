@@ -784,5 +784,14 @@
     "hook_style": "daily_habit",
     "hook": "Water has a remarkably hard time wetting a sacred lotus leaf.",
     "date": "2026-12-04"
+  },
+  {
+    "id": "the-parasite-that-replaced-a-real-tongue",
+    "title": "The Parasite That Replaced a Real Tongue",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a parasite replace an entire living tongue.",
+    "date": "2026-12-05"
   }
 ]
