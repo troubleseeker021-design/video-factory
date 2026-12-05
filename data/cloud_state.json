@@ -83,6 +83,47 @@
       "channel": "hi",
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
+    },
+    "e50db9b419": {
+      "vid": "20261205-171821-the-animal-that-doesn-t-need-to-drink-water-hi",
+      "post": {
+        "title": "Bina Paani Ke Jeene Wala Animal",
+        "created": "2026-12-05T17:23:47",
+        "source": "gemini:gemini-3.8-flash",
+        "theme": "animals",
+        "hook": "Paani piye bina hum jee nahi sakte lekin kangaroo rats kabhi paani nahi peete",
+        "series": "Anokhe Jaanwar #17",
+        "question": "Kya aap ek din bina paani piye reh sakte hain yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "Bina Paani Ke Jeene Wala Animal | Anokhe Jaanwar #17 #shorts",
+          "description": "Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife #shorts",
+          "tags": [
+            "kangaroorat",
+            "animalfacts",
+            "sciencefacts",
+            "desiscience",
+            "shorts",
+            "wildlife",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧 #kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife #fyp #facts",
+        "instagram": "Bina Paani Ke Jeene Wala Animal\n\nKangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #facts",
+        "facebook": "Anokhe Jaanwar #17 🔎 Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife",
+        "script": "Paani piye bina hum jee nahi sakte lekin kangaroo rats kabhi paani nahi peete Actually ye sookhe beejon se apni body ke andar hi paani bana lete hain Jab inke cells nutrients todte hain toh hydrogen aur oxygen milkar paani ban jaate hain Aur sabse badi baat kya hai inki super kidneys paani ki ek boond waste nahi karti Ye bahut zyada concentrated urine nikaalte hain taaki body mein paani bacha rahe Yahan tak ki sote time apni naak fur mein chhupa lete hain taaki nami baahar na ude Matlab ye poori zindagi bina 1 ghoont piye bhi aaram se nikaal dete hain Kya aap 1 din bina paani piye reh sakte hain yes ya no comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDFGsUSPO04fYiBI9V2zo-BBUXf19IAAIMCQAC_iGhRNIwMsXth6r-PQQ",
+      "channel": "hi",
+      "message_id": 788,
+      "created": "2026-12-05T17:25:08.072137",
+      "scheduled": true
     }
   },
   "history": [
@@ -4281,9 +4322,40 @@
         }
       },
       "stats_at": "2026-12-05T11:00:34"
+    },
+    {
+      "title": "The Animal That Doesn't Need to Drink Water",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/22HGZEzGimE",
+        "Facebook": "https://www.facebook.com/reel/1482543137175209",
+        "Instagram": "https://www.instagram.com/reel/DgkzyyzAeak/"
+      },
+      "created": "2026-12-05T17:20:40",
+      "theme": "animals",
+      "hook": "Drinking water keeps you alive, but kangaroo rats rarely ever drink.",
+      "series": "Animal Secrets #17",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDEWsUSKXlCjNTCgzvxD3GEIK7RpfOAAILCQAC_iGhRJMPmTGvEivhPQQ",
+      "youtube": {
+        "title": "The Animal That Doesn't Need to Drink Water | Animal Secrets #17 #shorts",
+        "description": "Kangaroo rats survive their entire lives in scorching deserts without ever drinking a single drop of water. Here is how their bodies make it from scratch. 💧\n\n👇 Could you survive without drinking water for one day, yes or no?\n\n#animals #wildlife #nature #biology #sciencefacts #kangaroorat #shorts",
+        "tags": [
+          "animals",
+          "wildlife",
+          "nature",
+          "biology",
+          "sciencefacts",
+          "kangaroorat",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Animal That Doesn't Need to Drink Water\n\nKangaroo rats survive their entire lives in scorching deserts without ever drinking a single drop of water. Here is how their bodies make it from scratch. 💧\n\n👇 Could you survive without drinking water for one day, yes or no?\n\n#animals #wildlife #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-04 19:15",
+  "last_slot": "2026-12-05 11:15",
   "stats_day": "2026-12-05",
   "stats_problems": {},
   "followers": {

@@ -793,5 +793,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a parasite replace an entire living tongue.",
     "date": "2026-12-05"
+  },
+  {
+    "id": "the-animal-that-doesn-t-need-to-drink-water",
+    "title": "The Animal That Doesn't Need to Drink Water",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "Drinking water keeps you alive, but kangaroo rats rarely ever drink.",
+    "date": "2026-12-05"
   }
 ]
