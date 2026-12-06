@@ -165,6 +165,47 @@
       "message_id": 792,
       "created": "2026-12-05T22:23:49.143929",
       "scheduled": true
+    },
+    "ae890e9a73": {
+      "vid": "20261206-011621-why-this-indian-frog-lives-buried-underground-hi",
+      "post": {
+        "title": "Kyun Yeh Indian Purple Frog Zameen Ke Andar Rehta Hai",
+        "created": "2026-12-06T01:18:48",
+        "source": "gemini:gemini-3.7-flash",
+        "theme": "animals",
+        "hook": "Aap jis mitti par roz chalte ho uske neeche ek anokha purple frog rehta hai",
+        "series": "Anokhe Jaanwar #18",
+        "question": "Sach batana, is purple frog ko haath lagaoge ya nahi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "Kyun Yeh Indian Purple Frog Zameen Ke Andar Rehta Hai | Anokhe Jaanwar #18 #shorts",
+          "description": "India ka yeh ajeeb purple frog apni poori zindagi mitti ke neeche bitaata hai 🐸\n\n👇 Sach batana, is purple frog ko haath lagaoge ya nahi?\n\n#purplefrog #indiawildlife #sciencefacts #shorts #kyaaapkojantehai #wildlifeindia #shorts\n\nImage credits:\nPhoto: Alena Lisenkina · Unsplash\nPhoto: David Clode · Unsplash\nPhoto: Hongjin Wang · Unsplash\nPhoto: Oleksandr Kuzmin · Unsplash\nPhoto: Rahul · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "purplefrog",
+            "indiawildlife",
+            "sciencefacts",
+            "shorts",
+            "kyaaapkojantehai",
+            "wildlifeindia",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "India ka yeh ajeeb purple frog apni poori zindagi mitti ke neeche bitaata hai 🐸 #purplefrog #indiawildlife #sciencefacts #shorts #kyaaapkojantehai #wildlifeindia #fyp #facts",
+        "instagram": "Kyun Yeh Indian Purple Frog Zameen Ke Andar Rehta Hai\n\nIndia ka yeh ajeeb purple frog apni poori zindagi mitti ke neeche bitaata hai 🐸\n\n👇 Sach batana, is purple frog ko haath lagaoge ya nahi?\n\n#purplefrog #indiawildlife #facts",
+        "facebook": "Anokhe Jaanwar #18 🔎 India ka yeh ajeeb purple frog apni poori zindagi mitti ke neeche bitaata hai 🐸\n\n👇 Sach batana, is purple frog ko haath lagaoge ya nahi?\n\n#purplefrog #indiawildlife #sciencefacts #shorts #kyaaapkojantehai #wildlifeindia",
+        "script": "Aap jis mitti par roz chalte ho uske neeche ek anokha purple frog rehta hai Humein lagta hai har frog talaab mein rehta hai lekin India ka yeh purple frog hamesha mitti mein daba rehta hai Yeh apne khaas nukeele skull aur spade jaise pairo se zameen ko cheerkar andar ghus jaata hai Aur zameen ke neeche yeh apni patli snout se deemak ko vacuum ki tarah kheench leta hai Matlab yeh poora saal apni 99 percent zindagi zameen ke andhere mein hi bitaata hai Yeh sirf monsoon mein kareeb 2 weeks ke liye partner dhoondhne baahar nikalta hai Sach batana is ajeeb purple frog ko haath lagaoge ya nahi comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDHGsUuDoHnLQCP8ndyt6aVycV_H-VAAJXCQAC_iGhRN83mxbMHww9PQQ",
+      "channel": "hi",
+      "message_id": 796,
+      "created": "2026-12-06T01:19:55.266101",
+      "scheduled": true
     }
   },
   "history": [
@@ -4425,9 +4466,40 @@
       },
       "instagram": "Why This Indian Lake Isn't a Volcano\n\nLonar Lake in Maharashtra looks like an extinct volcano, but space had other plans ☄️\n\n👇 Would you visit this crater lake, yes or no?\n\n#nature #space #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why This Indian Frog Lives Buried Underground",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/WTKpnKgmmxY",
+        "Facebook": "https://www.facebook.com/reel/1819455576024648",
+        "Instagram": "https://www.instagram.com/reel/DglqIp8uWTm/"
+      },
+      "created": "2026-12-06T01:17:16",
+      "theme": "animals",
+      "hook": "You walk over soil daily, but purple frogs live underneath.",
+      "series": "Animal Secrets #18",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDGWsUt_oRlWkT_yM4iJQdnZIJ0M1rAAJWCQAC_iGhRHit95If2KXQPQQ",
+      "youtube": {
+        "title": "Why This Indian Frog Lives Buried Underground | Animal Secrets #18 #shorts",
+        "description": "India's bizarre purple frog spends almost its entire life underground 🐸\n\n👇 Would you touch this purple frog, yes or no?\n\n#animals #wildlife #naturelovers #sciencefacts #india #purplefrog #shorts\n\nImage credits:\nPhoto: Alena Lisenkina · Unsplash\nPhoto: David Clode · Unsplash\nPhoto: Hongjin Wang · Unsplash\nPhoto: Oleksandr Kuzmin · Unsplash\nPhoto: Rahul · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "animals",
+          "wildlife",
+          "naturelovers",
+          "sciencefacts",
+          "india",
+          "purplefrog",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why This Indian Frog Lives Buried Underground\n\nIndia's bizarre purple frog spends almost its entire life underground 🐸\n\n👇 Would you touch this purple frog, yes or no?\n\n#animals #wildlife #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-05 16:15",
+  "last_slot": "2026-12-05 19:15",
   "stats_day": "2026-12-05",
   "stats_problems": {},
   "followers": {

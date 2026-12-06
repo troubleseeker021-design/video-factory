@@ -811,5 +811,14 @@
     "hook_style": "contradiction",
     "hook": "Lonar Lake isn't a volcano. A giant meteorite blasted it.",
     "date": "2026-12-05"
+  },
+  {
+    "id": "why-this-indian-frog-lives-buried-underground",
+    "title": "Why This Indian Frog Lives Buried Underground",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "You walk over soil daily, but purple frogs live underneath.",
+    "date": "2026-12-06"
   }
 ]
