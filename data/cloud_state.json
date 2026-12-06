@@ -84,47 +84,6 @@
       "message_id": 714,
       "created": "2026-12-01T17:21:10.234597"
     },
-    "e50db9b419": {
-      "vid": "20261205-171821-the-animal-that-doesn-t-need-to-drink-water-hi",
-      "post": {
-        "title": "Bina Paani Ke Jeene Wala Animal",
-        "created": "2026-12-05T17:23:47",
-        "source": "gemini:gemini-3.8-flash",
-        "theme": "animals",
-        "hook": "Paani piye bina hum jee nahi sakte lekin kangaroo rats kabhi paani nahi peete",
-        "series": "Anokhe Jaanwar #17",
-        "question": "Kya aap ek din bina paani piye reh sakte hain yes ya no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "daily_habit",
-        "youtube": {
-          "title": "Bina Paani Ke Jeene Wala Animal | Anokhe Jaanwar #17 #shorts",
-          "description": "Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife #shorts",
-          "tags": [
-            "kangaroorat",
-            "animalfacts",
-            "sciencefacts",
-            "desiscience",
-            "shorts",
-            "wildlife",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧 #kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife #fyp #facts",
-        "instagram": "Bina Paani Ke Jeene Wala Animal\n\nKangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #facts",
-        "facebook": "Anokhe Jaanwar #17 🔎 Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife",
-        "script": "Paani piye bina hum jee nahi sakte lekin kangaroo rats kabhi paani nahi peete Actually ye sookhe beejon se apni body ke andar hi paani bana lete hain Jab inke cells nutrients todte hain toh hydrogen aur oxygen milkar paani ban jaate hain Aur sabse badi baat kya hai inki super kidneys paani ki ek boond waste nahi karti Ye bahut zyada concentrated urine nikaalte hain taaki body mein paani bacha rahe Yahan tak ki sote time apni naak fur mein chhupa lete hain taaki nami baahar na ude Matlab ye poori zindagi bina 1 ghoont piye bhi aaram se nikaal dete hain Kya aap 1 din bina paani piye reh sakte hain yes ya no comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDFGsUSPO04fYiBI9V2zo-BBUXf19IAAIMCQAC_iGhRNIwMsXth6r-PQQ",
-      "channel": "hi",
-      "message_id": 788,
-      "created": "2026-12-05T17:25:08.072137",
-      "scheduled": true
-    },
     "8843cf77fb": {
       "vid": "20261205-221850-why-this-indian-lake-isn-t-a-volcano-hi",
       "post": {
@@ -4511,7 +4470,7 @@
   "comments_day": "2026-12-05",
   "compile_week": "2026-W48",
   "report_week": "2026-W48",
-  "last_hi_slot": "2026-12-05 20:00",
+  "last_hi_slot": "2026-12-06 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -8187,6 +8146,37 @@
         ]
       },
       "instagram": "Tongue Ki Jagah Zinda Parasite\n\nYeh deep sea bug machhli ki poori tongue replace kar deta hai. Nature actually crazy hai!\n\n👇 Yeh creature genius hai ya nightmare fuel?\n\n#sciencefacts #shorts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Bina Paani Ke Jeene Wala Animal",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/R3SGnioC2vA",
+        "Facebook": "https://www.facebook.com/reel/1185398497507600",
+        "Instagram": "https://www.instagram.com/reel/DglyXQpvrWM/"
+      },
+      "created": "2026-12-05T17:23:47",
+      "theme": "animals",
+      "hook": "Paani piye bina hum jee nahi sakte lekin kangaroo rats kabhi paani nahi peete",
+      "series": "Anokhe Jaanwar #17",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDFGsUSPO04fYiBI9V2zo-BBUXf19IAAIMCQAC_iGhRNIwMsXth6r-PQQ",
+      "youtube": {
+        "title": "Bina Paani Ke Jeene Wala Animal | Anokhe Jaanwar #17 #shorts",
+        "description": "Kangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #sciencefacts #desiscience #shorts #wildlife #shorts",
+        "tags": [
+          "kangaroorat",
+          "animalfacts",
+          "sciencefacts",
+          "desiscience",
+          "shorts",
+          "wildlife",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Bina Paani Ke Jeene Wala Animal\n\nKangaroo rat poori zindagi bina paani ki ek boond piye desert mein survive karta hai. Dekho iski body paani kaise manufacture karti hai. 💧\n\n👇 Kya aap ek din bina paani piye reh sakte hain yes ya no?\n\n#kangaroorat #animalfacts #facts",
       "channel": "hi"
     }
   ],
