@@ -165,6 +165,80 @@
       "message_id": 796,
       "created": "2026-12-06T01:19:55.266101",
       "scheduled": true
+    },
+    "dc5931663c": {
+      "vid": "dc5931663c",
+      "post": {
+        "title": "Male Cymothoa Exigua Swells 3x Into Female",
+        "created": "2026-12-06T07:23:07",
+        "theme": "doc_clip",
+        "hook": "Male Swells Three Times Larger",
+        "series": "Documentary clip",
+        "question": "",
+        "needs_check": false,
+        "doubts": [],
+        "format": "doc_clip",
+        "hook_style": "doc_clip",
+        "youtube": {
+          "title": "Male Cymothoa Exigua Swells 3x Into Female #shorts",
+          "description": "The first male Cymothoa exigua to enter the mouth undergoes a hormonal shift and swells into a female three times larger. She then uses seven pairs of hooked legs to establish an unbreakable grip on the tongue. 🪝\n\nWatch the full documentary: https://youtube.com/watch?v=aUB9rffrTvc\n\n#shorts #documentary #facts",
+          "tags": [
+            "shorts",
+            "documentary",
+            "facts",
+            "nature",
+            "science"
+          ]
+        },
+        "instagram": "Male Cymothoa Exigua Swells 3x Into Female\n\nThe first male Cymothoa exigua to enter the mouth undergoes a hormonal shift and swells into a female three times larger. She then uses seven pairs of hooked legs to establish an unbreakable grip on the tongue. 🪝\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+        "facebook": "Male Cymothoa Exigua Swells 3x Into Female\n\nThe first male Cymothoa exigua to enter the mouth undergoes a hormonal shift and swells into a female three times larger. She then uses seven pairs of hooked legs to establish an unbreakable grip on the tongue. 🪝\n\nWatch the full documentary: https://youtube.com/watch?v=aUB9rffrTvc",
+        "tiktok": "The first male Cymothoa exigua to enter the mouth undergoes a hormonal shift and swells into a female three times larger. She then uses seven pairs of hooked legs to establish an unbreakable grip on the tongue. 🪝 #facts #documentary",
+        "script": "Cymothoa exigua is a sequential hermaphrodite. The first male to crawl from the gills into the mouth undergoes a hormonal shift, shedding its outer skin and swelling into a female three times larger than before. Her body is equipped with seven pairs of legs, each ending in a curved, needle-sharp hook. She climbs toward the base of the tongue and sinks these claws deep into the muscular tissue, establishing an unbreakable grip.",
+        "status": "review",
+        "doc_url": "https://youtube.com/watch?v=aUB9rffrTvc"
+      },
+      "file_id": "BAACAgEAAxkDAAIDIGsVDV4jKxVsCd2Fb0aiXmcJhSO4AAJ0CQAC_iGpRAcGzLujZQsnPQQ",
+      "channel": "en",
+      "created": "2026-12-06T07:23:07",
+      "doc_clip": true,
+      "post_after": "2026-12-07T19:15:00"
+    },
+    "dcc3b44c4f": {
+      "vid": "dcc3b44c4f",
+      "post": {
+        "title": "Female Parasite Detaches Only When Host Dies",
+        "created": "2026-12-06T07:23:30",
+        "theme": "doc_clip",
+        "hook": "Detaches Only When Host Fish Dies",
+        "series": "Documentary clip",
+        "question": "",
+        "needs_check": false,
+        "doubts": [],
+        "format": "doc_clip",
+        "hook_style": "doc_clip",
+        "youtube": {
+          "title": "Female Parasite Detaches Only When Host Dies #shorts",
+          "description": "When the host fish dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss. 🌊\n\nWatch the full documentary: https://youtube.com/watch?v=aUB9rffrTvc\n\n#shorts #documentary #facts",
+          "tags": [
+            "shorts",
+            "documentary",
+            "facts",
+            "nature",
+            "science"
+          ]
+        },
+        "instagram": "Female Parasite Detaches Only When Host Dies\n\nWhen the host fish dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss. 🌊\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+        "facebook": "Female Parasite Detaches Only When Host Dies\n\nWhen the host fish dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss. 🌊\n\nWatch the full documentary: https://youtube.com/watch?v=aUB9rffrTvc",
+        "tiktok": "When the host fish dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss. 🌊 #facts #documentary",
+        "script": "When the host fish eventually dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss, bringing her extraordinary life to a quiet close. Back on the reef, a young red snapper glides through the kelp, swallowing small fish with an organ that was never truly its own. What appeared at first to be a monster turns out to be something far more profound: nature's most audacious survivor.",
+        "status": "review",
+        "doc_url": "https://youtube.com/watch?v=aUB9rffrTvc"
+      },
+      "file_id": "BAACAgEAAxkDAAIDIWsVDXSbni_ojo-Oa7x4Em6LzophAAJ1CQAC_iGpRBq-f--oVYV6PQQ",
+      "channel": "en",
+      "created": "2026-12-06T07:23:30",
+      "doc_clip": true,
+      "post_after": "2026-12-09T19:15:00"
     }
   },
   "history": [
@@ -4456,6 +4530,16 @@
       },
       "instagram": "Why This Indian Frog Lives Buried Underground\n\nIndia's bizarre purple frog spends almost its entire life underground 🐸\n\n👇 Would you touch this purple frog, yes or no?\n\n#animals #wildlife #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Parasite That Replaced a Real Tongue",
+      "status": "weekly",
+      "links": {
+        "YouTube": "https://youtube.com/watch?v=aUB9rffrTvc"
+      },
+      "theme": "documentary",
+      "seed": "The Parasite That Replaced a Real Tongue",
+      "created": "2026-12-06T07:22:31"
     }
   ],
   "last_slot": "2026-12-05 19:15",
@@ -4468,7 +4552,7 @@
   },
   "repost_block": "2026-11-09-1",
   "comments_day": "2026-12-05",
-  "compile_week": "2026-W48",
+  "compile_week": "2026-W49",
   "report_week": "2026-W48",
   "last_hi_slot": "2026-12-06 08:00",
   "history_hi": [
