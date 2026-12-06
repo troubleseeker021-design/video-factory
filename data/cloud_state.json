@@ -198,6 +198,47 @@
       "message_id": 811,
       "created": "2026-12-06T17:24:13.132186",
       "scheduled": true
+    },
+    "24c0aecd56": {
+      "vid": "20261206-223521-this-fish-builds-giant-geometric-crop-circles-hi",
+      "post": {
+        "title": "Chhoti Machhli Ka 6 Foot Sand Art",
+        "created": "2026-12-06T22:39:50",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "animals",
+        "hook": "Samundar ke andar yeh chhoti si pufferfish 6 foot ke perfect design banati hai",
+        "series": "Anokhe Jaanwar #19",
+        "question": "Kya aap yeh sand art dekhne dive karoge, haan ya na?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "spec_paradox",
+        "youtube": {
+          "title": "Chhoti Machhli Ka 6 Foot Sand Art | Anokhe Jaanwar #19 #shorts",
+          "description": "Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers #shorts",
+          "tags": [
+            "oceanlife",
+            "pufferfish",
+            "amazingfacts",
+            "hindi",
+            "shorts",
+            "naturelovers",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡 #oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers #fyp #facts",
+        "instagram": "Chhoti Machhli Ka 6 Foot Sand Art\n\nEk chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #facts",
+        "facebook": "Anokhe Jaanwar #19 🔎 Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers",
+        "script": "Samundar ke andar yeh chhoti si pufferfish 6 foot ke perfect design banati hai Yeh apne fins aur pet ko ret par ragadkar ekdam symmetrical pattern banati hai Phir female aakar pura design check karti hai aur best artist ko hi partner chunti hai Aur jab tak ande na aayein yeh male lagatar apne ret ke mahal ko repair karta rehta hai Nature ka yeh sabse anokha aur kamaal ka architect hai Kya aap yeh dekhne dive karoge haan ya na comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDL2sV5Hof8isNL12kLErNS2QF9OsVAALhBgACBWawRFz6Amc4z37BPQQ",
+      "channel": "hi",
+      "message_id": 815,
+      "created": "2026-12-06T22:40:59.364614",
+      "scheduled": true
     }
   },
   "history": [
@@ -4584,9 +4625,40 @@
       },
       "instagram": "The Ocean That Vanishes Every Day\n\nAt Chandipur beach in India, the entire ocean retreats up to five kilometers twice a day. 🌊\n\n👇 Would you walk on this vanishing seabed, yes or no?\n\n#ocean #nature #facts",
       "channel": "en"
+    },
+    {
+      "title": "This Fish Builds Giant Geometric Crop Circles",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/t7qIs5KxAPk",
+        "Facebook": "https://www.facebook.com/reel/1491145246296276",
+        "Instagram": "https://www.instagram.com/reel/Dgn8vZZtBCV/"
+      },
+      "created": "2026-12-06T22:36:46",
+      "theme": "animals",
+      "hook": "A tiny pufferfish builds six-foot geometric crop circles underwater.",
+      "series": "Animal Secrets #19",
+      "hook_style": "spec_paradox",
+      "file_id": "BAACAgEAAxkDAAIDLGsV5DnVZYzI6hXft6EIvOksI_ybAALgBgACBWawRHzbpZUYKtsnPQQ",
+      "youtube": {
+        "title": "This Fish Builds Giant Geometric Crop Circles | Animal Secrets #19 #shorts",
+        "description": "This tiny artist builds underwater masterpieces just to find love. 🐡\n\n👇 Would you dive down to see this, yes or no?\n\n#animals #ocean #nature #fish #marine #science #shorts",
+        "tags": [
+          "animals",
+          "ocean",
+          "nature",
+          "fish",
+          "marine",
+          "science",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "This Fish Builds Giant Geometric Crop Circles\n\nThis tiny artist builds underwater masterpieces just to find love. 🐡\n\n👇 Would you dive down to see this, yes or no?\n\n#animals #ocean #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-06 11:15",
+  "last_slot": "2026-12-06 16:15",
   "stats_day": "2026-12-06",
   "stats_problems": {},
   "followers": {

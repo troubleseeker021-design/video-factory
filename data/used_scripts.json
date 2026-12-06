@@ -829,5 +829,14 @@
     "hook_style": "secret",
     "hook": "At Chandipur beach, the ocean seems to vanish every day.",
     "date": "2026-12-06"
+  },
+  {
+    "id": "this-fish-builds-giant-geometric-crop-circles",
+    "title": "This Fish Builds Giant Geometric Crop Circles",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "spec_paradox",
+    "hook": "A tiny pufferfish builds six-foot geometric crop circles underwater.",
+    "date": "2026-12-06"
   }
 ]
