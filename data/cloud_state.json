@@ -157,6 +157,47 @@
       "created": "2026-12-06T07:23:30",
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
+    },
+    "4baed1f56c": {
+      "vid": "20261206-171839-the-ocean-that-vanishes-every-day-hi",
+      "post": {
+        "title": "Har Din Gayab Hota Samundar",
+        "created": "2026-12-06T17:23:02",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Chandipur beach par samundar har din apni aankhon ke saamne gayab ho jaata hai",
+        "series": "Samundar Ke Rahasya #15",
+        "question": "Kya aap is khaali samundar par chaloge, yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Har Din Gayab Hota Samundar | Samundar Ke Rahasya #15 #shorts",
+          "description": "India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat #shorts",
+          "tags": [
+            "chandipur",
+            "sciencefacts",
+            "incredibleindia",
+            "ocean",
+            "shorts",
+            "bharat",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊 #chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat #fyp #facts",
+        "instagram": "Har Din Gayab Hota Samundar\n\nIndia ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #facts",
+        "facebook": "Samundar Ke Rahasya #15 🔎 India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat",
+        "script": "Chandipur beach par samundar har din apni aankhon ke saamne gayab ho jaata hai Low tide ke time Bay of Bengal ka paani poore 5 km peeche hat jaata hai Paani jaate hi peeche chhoot jaata hai meelon tak phaila bilkul khaali aur geela seafloor Aisa isliye hota hai kyunki yahan ka kinara bahut flat hai aur tides bahut strong Phir high tide aate hi paani waapas poori speed mein poore beach ko dubo deta hai Matlab aap samundar ki gehraai par aaram se paidal walk kar sakte hain Kya aap is khaali samundar par chaloge haan ya na comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDK2sVmjwg0EPLyvuTmYpjEn5bzFhMAAI2CAACBWaoROeKsUpP5WRHPQQ",
+      "channel": "hi",
+      "message_id": 811,
+      "created": "2026-12-06T17:24:13.132186",
+      "scheduled": true
     }
   },
   "history": [
@@ -4512,9 +4553,40 @@
       "theme": "documentary",
       "seed": "The Parasite That Replaced a Real Tongue",
       "created": "2026-12-06T07:22:31"
+    },
+    {
+      "title": "The Ocean That Vanishes Every Day",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/PKqDSBiZgAY",
+        "Facebook": "https://www.facebook.com/reel/2028496191180954",
+        "Instagram": "https://www.instagram.com/reel/DgnYfEez32E/"
+      },
+      "created": "2026-12-06T17:20:13",
+      "theme": "ocean",
+      "hook": "At Chandipur beach, the ocean seems to vanish every day.",
+      "series": "Ocean Secrets #15",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDKGsVmfjE-9tsTPtrsJ8SyvSvKshEAAI1CAACBWaoRA6bxUtDCiR3PQQ",
+      "youtube": {
+        "title": "The Ocean That Vanishes Every Day | Ocean Secrets #15 #shorts",
+        "description": "At Chandipur beach in India, the entire ocean retreats up to five kilometers twice a day. 🌊\n\n👇 Would you walk on this vanishing seabed, yes or no?\n\n#ocean #nature #science #india #phenomenon #beach #shorts",
+        "tags": [
+          "ocean",
+          "nature",
+          "science",
+          "india",
+          "phenomenon",
+          "beach",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Ocean That Vanishes Every Day\n\nAt Chandipur beach in India, the entire ocean retreats up to five kilometers twice a day. 🌊\n\n👇 Would you walk on this vanishing seabed, yes or no?\n\n#ocean #nature #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-05 19:15",
+  "last_slot": "2026-12-06 11:15",
   "stats_day": "2026-12-06",
   "stats_problems": {},
   "followers": {

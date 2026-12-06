@@ -820,5 +820,14 @@
     "hook_style": "daily_habit",
     "hook": "You walk over soil daily, but purple frogs live underneath.",
     "date": "2026-12-06"
+  },
+  {
+    "id": "the-ocean-that-vanishes-every-day",
+    "title": "The Ocean That Vanishes Every Day",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "At Chandipur beach, the ocean seems to vanish every day.",
+    "date": "2026-12-06"
   }
 ]
