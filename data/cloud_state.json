@@ -158,47 +158,6 @@
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
     },
-    "4baed1f56c": {
-      "vid": "20261206-171839-the-ocean-that-vanishes-every-day-hi",
-      "post": {
-        "title": "Har Din Gayab Hota Samundar",
-        "created": "2026-12-06T17:23:02",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "ocean",
-        "hook": "Chandipur beach par samundar har din apni aankhon ke saamne gayab ho jaata hai",
-        "series": "Samundar Ke Rahasya #15",
-        "question": "Kya aap is khaali samundar par chaloge, yes ya no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "secret",
-        "youtube": {
-          "title": "Har Din Gayab Hota Samundar | Samundar Ke Rahasya #15 #shorts",
-          "description": "India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat #shorts",
-          "tags": [
-            "chandipur",
-            "sciencefacts",
-            "incredibleindia",
-            "ocean",
-            "shorts",
-            "bharat",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊 #chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat #fyp #facts",
-        "instagram": "Har Din Gayab Hota Samundar\n\nIndia ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #facts",
-        "facebook": "Samundar Ke Rahasya #15 🔎 India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat",
-        "script": "Chandipur beach par samundar har din apni aankhon ke saamne gayab ho jaata hai Low tide ke time Bay of Bengal ka paani poore 5 km peeche hat jaata hai Paani jaate hi peeche chhoot jaata hai meelon tak phaila bilkul khaali aur geela seafloor Aisa isliye hota hai kyunki yahan ka kinara bahut flat hai aur tides bahut strong Phir high tide aate hi paani waapas poori speed mein poore beach ko dubo deta hai Matlab aap samundar ki gehraai par aaram se paidal walk kar sakte hain Kya aap is khaali samundar par chaloge haan ya na comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDK2sVmjwg0EPLyvuTmYpjEn5bzFhMAAI2CAACBWaoROeKsUpP5WRHPQQ",
-      "channel": "hi",
-      "message_id": 811,
-      "created": "2026-12-06T17:24:13.132186",
-      "scheduled": true
-    },
     "24c0aecd56": {
       "vid": "20261206-223521-this-fish-builds-giant-geometric-crop-circles-hi",
       "post": {
@@ -4742,7 +4701,7 @@
   "comments_day": "2026-12-06",
   "compile_week": "2026-W49",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-06 20:00",
+  "last_hi_slot": "2026-12-07 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -8562,6 +8521,37 @@
         ]
       },
       "instagram": "Kyun Yeh Indian Purple Frog Zameen Ke Andar Rehta Hai\n\nIndia ka yeh ajeeb purple frog apni poori zindagi mitti ke neeche bitaata hai 🐸\n\n👇 Sach batana, is purple frog ko haath lagaoge ya nahi?\n\n#purplefrog #indiawildlife #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Har Din Gayab Hota Samundar",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/Het_a1m50Ag",
+        "Facebook": "https://www.facebook.com/reel/3069117720147004",
+        "Instagram": "https://www.instagram.com/reel/DgoXLYwNmdr/"
+      },
+      "created": "2026-12-06T17:23:02",
+      "theme": "ocean",
+      "hook": "Chandipur beach par samundar har din apni aankhon ke saamne gayab ho jaata hai",
+      "series": "Samundar Ke Rahasya #15",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDK2sVmjwg0EPLyvuTmYpjEn5bzFhMAAI2CAACBWaoROeKsUpP5WRHPQQ",
+      "youtube": {
+        "title": "Har Din Gayab Hota Samundar | Samundar Ke Rahasya #15 #shorts",
+        "description": "India ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #incredibleindia #ocean #shorts #bharat #shorts",
+        "tags": [
+          "chandipur",
+          "sciencefacts",
+          "incredibleindia",
+          "ocean",
+          "shorts",
+          "bharat",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Har Din Gayab Hota Samundar\n\nIndia ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #facts",
       "channel": "hi"
     }
   ],
