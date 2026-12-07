@@ -239,6 +239,47 @@
       "message_id": 815,
       "created": "2026-12-06T22:40:59.364614",
       "scheduled": true
+    },
+    "560e02c73b": {
+      "vid": "20261207-012335-the-islands-that-actually-float-on-water-hi",
+      "post": {
+        "title": "Paani Par Tairte Hue Asli Taapu",
+        "created": "2026-12-07T01:33:24",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "nature",
+        "hook": "Bharat ke Loktak islands actually neeche zameen se jude hi nahi hain.",
+        "series": "Kudrat Ke Raaz #16",
+        "question": "Kya aap tairte island par ghar banaoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Paani Par Tairte Hue Asli Taapu | Kudrat Ke Raaz #16 #shorts",
+          "description": "India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #indiafacts #sciencefacts #shorts #travel #shorts",
+          "tags": [
+            "loktaklake",
+            "manipur",
+            "indiafacts",
+            "sciencefacts",
+            "shorts",
+            "travel",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️ #loktaklake #manipur #indiafacts #sciencefacts #shorts #travel #fyp #facts",
+        "instagram": "Paani Par Tairte Hue Asli Taapu\n\nIndia ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #facts",
+        "facebook": "Kudrat Ke Raaz #16 🔎 India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #indiafacts #sciencefacts #shorts #travel",
+        "script": "Bharat ke Loktak islands actually neeche zameen se jude hi nahi hain. Zyadaatar logon ko lagta hai islands lake ke neeche ki thos chattan hote hain. Par ye bade taapu actually sade gale paudhon ke tairte hue gadde hain. Aur sabse badi baat yeh 14 feet tak mote hain aur inpar poore ghar tike hain. Sukhe ke mausam mein yeh lake ke neeche jaakar nutrients lete hain aur phir upar tairte hain. Yeh poore planet par akela floating national park hai. Kya aap tairte island par ghar banaoge comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDNWsWDSwo0sYD83u19uya32eo49aeAALwBgACBWawRJQWXod-FZN5PQQ",
+      "channel": "hi",
+      "message_id": 821,
+      "created": "2026-12-07T01:34:37.353329",
+      "scheduled": true
     }
   },
   "history": [
@@ -4656,9 +4697,40 @@
       },
       "instagram": "This Fish Builds Giant Geometric Crop Circles\n\nThis tiny artist builds underwater masterpieces just to find love. 🐡\n\n👇 Would you dive down to see this, yes or no?\n\n#animals #ocean #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Islands That Actually Float on Water",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/tMMVMmLRJao",
+        "Facebook": "https://www.facebook.com/reel/1474168784891730",
+        "Instagram": "https://www.instagram.com/reel/DgoQnIDBY9M/"
+      },
+      "created": "2026-12-07T01:25:11",
+      "theme": "nature",
+      "hook": "India's Loktak islands aren't actually connected to land.",
+      "series": "Earth Secrets #16",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDMmsWDOdF3j-ssJP6ufAYjMbccY7yAALvBgACBWawREBMa9YxvrRMPQQ",
+      "youtube": {
+        "title": "The Islands That Actually Float on Water | Earth Secrets #16 #shorts",
+        "description": "India's Loktak Lake is home to phumdis—massive islands of living plant matter that float, sink, and support entire communities! 🏝️\n\n👇 Would you build a home on a floating island, yes or no?\n\n#nature #geography #india #loktaklake #wondersofnature #sciencefacts #shorts",
+        "tags": [
+          "nature",
+          "geography",
+          "india",
+          "loktaklake",
+          "wondersofnature",
+          "sciencefacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Islands That Actually Float on Water\n\nIndia's Loktak Lake is home to phumdis—massive islands of living plant matter that float, sink, and support entire communities! 🏝️\n\n👇 Would you build a home on a floating island, yes or no?\n\n#nature #geography #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-06 16:15",
+  "last_slot": "2026-12-06 19:15",
   "stats_day": "2026-12-06",
   "stats_problems": {},
   "followers": {

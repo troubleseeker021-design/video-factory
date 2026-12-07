@@ -838,5 +838,14 @@
     "hook_style": "spec_paradox",
     "hook": "A tiny pufferfish builds six-foot geometric crop circles underwater.",
     "date": "2026-12-06"
+  },
+  {
+    "id": "the-islands-that-actually-float-on-water",
+    "title": "The Islands That Actually Float on Water",
+    "theme": "nature",
+    "format": "myth",
+    "hook_style": "secret",
+    "hook": "India's Loktak islands aren't actually connected to land.",
+    "date": "2026-12-07"
   }
 ]
