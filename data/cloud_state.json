@@ -161,6 +161,47 @@
       "message_id": 831,
       "created": "2026-12-07T17:21:17.550838",
       "scheduled": true
+    },
+    "38514eabc2": {
+      "vid": "20261207-221825-the-giant-hole-in-the-indian-ocean-hi",
+      "post": {
+        "title": "Indian Ocean Ka Sabse Bada Gaddha",
+        "created": "2026-12-07T22:23:23",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Indian Ocean ka paani asal mein 300 feet neeche dhansa hua hai",
+        "series": "Samundar Ke Rahasya #16",
+        "question": "Kya aapko 300 feet ka gaddha mehsoos hoga?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "bold_fact",
+        "youtube": {
+          "title": "Indian Ocean Ka Sabse Bada Gaddha | Samundar Ke Rahasya #16 #shorts",
+          "description": "Indian Ocean mein samandar ka level 100 meter neeche gira hua hai jise gravity hole bolte hain 🌊\n\n👇 Kya aapko 300 feet ka gaddha mehsoos hoga?\n\n#indianocean #sciencefacts #vigyan #samandar #amazingfacts #shorts #shorts\n\nImage credits:\nPhoto: Ivan Bandura · Unsplash\nPhoto: Joel Vodell · Unsplash\nPhoto: Kartik · Unsplash\nPhoto: Shifaaz shamoon · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "indianocean",
+            "sciencefacts",
+            "vigyan",
+            "samandar",
+            "amazingfacts",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Indian Ocean mein samandar ka level 100 meter neeche gira hua hai jise gravity hole bolte hain 🌊 #indianocean #sciencefacts #vigyan #samandar #amazingfacts #shorts #fyp #facts",
+        "instagram": "Indian Ocean Ka Sabse Bada Gaddha\n\nIndian Ocean mein samandar ka level 100 meter neeche gira hua hai jise gravity hole bolte hain 🌊\n\n👇 Kya aapko 300 feet ka gaddha mehsoos hoga?\n\n#indianocean #sciencefacts #facts",
+        "facebook": "Samundar Ke Rahasya #16 🔎 Indian Ocean mein samandar ka level 100 meter neeche gira hua hai jise gravity hole bolte hain 🌊\n\n👇 Kya aapko 300 feet ka gaddha mehsoos hoga?\n\n#indianocean #sciencefacts #vigyan #samandar #amazingfacts #shorts",
+        "script": "Indian Ocean ka paani asal mein 300 feet neeche dhansa hua hai Humein lagta hai samandar ka water level har jagah bilkul flat hota hai Lekin India ke theek neeche gravity baaki duniya se kaafi weak hai Karodon saal pehle ek bahut purani tectonic plate mantle mein dhans gayi thi Bhaari chattano ki jagah halke magma ne le li jisse wahan mass kam ho gaya Isliye samandar ka paani khinchkar ek bahut bade gaddhe ki tarah neeche jhuk gaya Aap iske upar se ship chalakar nikal jaoge aur pata bhi nahi chalega Kya aapko 300 feet ka gaddha mehsoos hoga haan ya na comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDRWsXMkwv3AKIAthc1lboME0Q4SrmAALECgACBWa4RDly4QvW-VeQPQQ",
+      "channel": "hi",
+      "message_id": 837,
+      "created": "2026-12-07T22:25:17.087648",
+      "scheduled": true
     }
   },
   "history": [
@@ -4722,9 +4763,40 @@
       },
       "instagram": "Male Cymothoa Exigua Swells 3x Into Female\n\nThe first male Cymothoa exigua to enter the mouth undergoes a hormonal shift and swells into a female three times larger. She then uses seven pairs of hooked legs to establish an unbreakable grip on the tongue. 🪝\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "The Giant Hole in the Indian Ocean",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/TGZhelXHEB8",
+        "Facebook": "https://www.facebook.com/reel/1481715100013748",
+        "Instagram": "https://www.instagram.com/reel/DgqfvG0xbno/"
+      },
+      "created": "2026-12-07T22:19:25",
+      "theme": "ocean",
+      "hook": "The Indian Ocean physically sags over three hundred feet down.",
+      "series": "Ocean Secrets #16",
+      "hook_style": "bold_fact",
+      "file_id": "BAACAgEAAxkDAAIDQmsXMd35mXADekg4J-TRVq-cjg2XAALDCgACBWa4RErHThzA6wABWj0E",
+      "youtube": {
+        "title": "The Giant Hole in the Indian Ocean | Ocean Secrets #16 #shorts",
+        "description": "The Indian Ocean hides a massive gravitational dent where sea level drops over 100 meters. 🌊\n\n👇 Would you notice a 300-foot drop at sea, yes or no?\n\n#ocean #science #earth #geology #indianocean #geoidlow #shorts\n\nImage credits:\nPhoto: Ivan Bandura · Unsplash\nPhoto: Joel Vodell · Unsplash\nPhoto: Kartik · Unsplash\nPhoto: Shifaaz shamoon · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "ocean",
+          "science",
+          "earth",
+          "geology",
+          "indianocean",
+          "geoidlow",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Giant Hole in the Indian Ocean\n\nThe Indian Ocean hides a massive gravitational dent where sea level drops over 100 meters. 🌊\n\n👇 Would you notice a 300-foot drop at sea, yes or no?\n\n#ocean #science #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-07 11:15",
+  "last_slot": "2026-12-07 16:15",
   "stats_day": "2026-12-07",
   "stats_problems": {},
   "followers": {
