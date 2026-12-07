@@ -847,5 +847,14 @@
     "hook_style": "secret",
     "hook": "India's Loktak islands aren't actually connected to land.",
     "date": "2026-12-07"
+  },
+  {
+    "id": "the-river-predator-that-hunts-completely-blind",
+    "title": "The River Predator That Hunts Completely Blind",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You open your eyes daily, but Ganges dolphins are nearly blind.",
+    "date": "2026-12-07"
   }
 ]

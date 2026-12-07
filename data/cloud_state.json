@@ -157,6 +157,47 @@
       "created": "2026-12-06T07:23:30",
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
+    },
+    "76fad92539": {
+      "vid": "20261207-171602-the-river-predator-that-hunts-completely-blind-hi",
+      "post": {
+        "title": "Ganga Dolphin Bina Aankhon Ke Shikaar Kaise Karti Hai",
+        "created": "2026-12-07T17:20:01",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Aap daily subah uthte hi aankhein kholte ho lekin Ganga ki dolphin almost blind hoti hai.",
+        "series": "Anokhe Jaanwar #20",
+        "question": "Kya aap poore andhere mein bina dekhe chal sakte ho?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "Ganga Dolphin Bina Aankhon Ke Shikaar Kaise Karti Hai | Anokhe Jaanwar #20 #shorts",
+          "description": "Ganga ki dolphin bina lens ki aankhon ke bhi ultrasonic sound waves se 100 percent blind hunting karti hai 🐬\n\n👇 Kya aap poore andhere mein bina dekhe chal sakte ho?\n\n#science #facts #dolphin #india #wildlife #shorts #shorts",
+          "tags": [
+            "science",
+            "facts",
+            "dolphin",
+            "india",
+            "wildlife",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Ganga ki dolphin bina lens ki aankhon ke bhi ultrasonic sound waves se 100 percent blind hunting karti hai 🐬 #science #facts #dolphin #india #wildlife #shorts #fyp #facts",
+        "instagram": "Ganga Dolphin Bina Aankhon Ke Shikaar Kaise Karti Hai\n\nGanga ki dolphin bina lens ki aankhon ke bhi ultrasonic sound waves se 100 percent blind hunting karti hai 🐬\n\n👇 Kya aap poore andhere mein bina dekhe chal sakte ho?\n\n#science #dolphin #facts",
+        "facebook": "Anokhe Jaanwar #20 🔎 Ganga ki dolphin bina lens ki aankhon ke bhi ultrasonic sound waves se 100 percent blind hunting karti hai 🐬\n\n👇 Kya aap poore andhere mein bina dekhe chal sakte ho?\n\n#science #facts #dolphin #india #wildlife #shorts",
+        "script": "Aap daily subah uthte hi aankhein kholte ho lekin Ganga ki dolphin almost blind hoti hai. Dekho hota kya hai gande aur kaale paani mein rehte rehte inki aankhon ke lens hi khatam ho gaye. Isliye yeh raasta dhoondhne aur shikaar ke liye echolocation ka use karti hain. Matlab yeh ultrasonic sound clicks bhejti hain jo chhoti machhliyon se bounce back hoti hain. Aur sabse badi baat kya hai yeh nadi ke tal ko feel karne ke liye sideways tairti hain. Aur bina kuch dekhe bhi yeh tez machhliyon ko aasaani se pakad leti hain. Kya aap poore andhere mein raasta dhoondh sakte ho? Comment mein yes ya no likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDP2sW6wzX-YUlDUPU5YqHaYzhgF30AAKgCgACBWa4RIFdLij4JmOTPQQ",
+      "channel": "hi",
+      "message_id": 831,
+      "created": "2026-12-07T17:21:17.550838",
+      "scheduled": true
     }
   },
   "history": [
@@ -4659,9 +4700,40 @@
         }
       },
       "stats_at": "2026-12-07T11:00:42"
+    },
+    {
+      "title": "The River Predator That Hunts Completely Blind",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/vSLHGlz9k8U",
+        "Facebook": "https://www.facebook.com/reel/1649096336966598",
+        "Instagram": "https://www.instagram.com/reel/Dgp88xlNXT8/"
+      },
+      "created": "2026-12-07T17:18:01",
+      "theme": "animals",
+      "hook": "You open your eyes daily, but Ganges dolphins are nearly blind.",
+      "series": "Animal Secrets #20",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDPGsW6sQhj-cs1RiBu9mZS0ruLzRZAAKfCgACBWa4RGwELoZGkPUwPQQ",
+      "youtube": {
+        "title": "The River Predator That Hunts Completely Blind | Animal Secrets #20 #shorts",
+        "description": "India's Ganges river dolphin navigates pitch-black waters using biological radar 🐬\n\n👇 Could you navigate in total darkness, yes or no?\n\n#animals #wildlife #nature #ocean #science #gangesriverdolphin #shorts",
+        "tags": [
+          "animals",
+          "wildlife",
+          "nature",
+          "ocean",
+          "science",
+          "gangesriverdolphin",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The River Predator That Hunts Completely Blind\n\nIndia's Ganges river dolphin navigates pitch-black waters using biological radar 🐬\n\n👇 Could you navigate in total darkness, yes or no?\n\n#animals #wildlife #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-06 19:15",
+  "last_slot": "2026-12-07 11:15",
   "stats_day": "2026-12-07",
   "stats_problems": {},
   "followers": {
