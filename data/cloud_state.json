@@ -157,47 +157,6 @@
       "created": "2026-12-06T07:23:30",
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
-    },
-    "560e02c73b": {
-      "vid": "20261207-012335-the-islands-that-actually-float-on-water-hi",
-      "post": {
-        "title": "Paani Par Tairte Hue Asli Taapu",
-        "created": "2026-12-07T01:33:24",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "nature",
-        "hook": "Bharat ke Loktak islands actually neeche zameen se jude hi nahi hain.",
-        "series": "Kudrat Ke Raaz #16",
-        "question": "Kya aap tairte island par ghar banaoge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "secret",
-        "youtube": {
-          "title": "Paani Par Tairte Hue Asli Taapu | Kudrat Ke Raaz #16 #shorts",
-          "description": "India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #indiafacts #sciencefacts #shorts #travel #shorts",
-          "tags": [
-            "loktaklake",
-            "manipur",
-            "indiafacts",
-            "sciencefacts",
-            "shorts",
-            "travel",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️ #loktaklake #manipur #indiafacts #sciencefacts #shorts #travel #fyp #facts",
-        "instagram": "Paani Par Tairte Hue Asli Taapu\n\nIndia ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #facts",
-        "facebook": "Kudrat Ke Raaz #16 🔎 India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #indiafacts #sciencefacts #shorts #travel",
-        "script": "Bharat ke Loktak islands actually neeche zameen se jude hi nahi hain. Zyadaatar logon ko lagta hai islands lake ke neeche ki thos chattan hote hain. Par ye bade taapu actually sade gale paudhon ke tairte hue gadde hain. Aur sabse badi baat yeh 14 feet tak mote hain aur inpar poore ghar tike hain. Sukhe ke mausam mein yeh lake ke neeche jaakar nutrients lete hain aur phir upar tairte hain. Yeh poore planet par akela floating national park hai. Kya aap tairte island par ghar banaoge comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDNWsWDSwo0sYD83u19uya32eo49aeAALwBgACBWawRJQWXod-FZN5PQQ",
-      "channel": "hi",
-      "message_id": 821,
-      "created": "2026-12-07T01:34:37.353329",
-      "scheduled": true
     }
   },
   "history": [
@@ -4714,7 +4673,7 @@
   "comments_day": "2026-12-06",
   "compile_week": "2026-W49",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-07 13:00",
+  "last_hi_slot": "2026-12-07 20:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -8651,6 +8610,37 @@
         }
       },
       "stats_at": "2026-12-07T11:01:22"
+    },
+    {
+      "title": "Paani Par Tairte Hue Asli Taapu",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/pSRjkkcFWX4",
+        "Facebook": "https://www.facebook.com/reel/1101600079563142",
+        "Instagram": "https://www.instagram.com/reel/DgppksKuokB/"
+      },
+      "created": "2026-12-07T01:33:24",
+      "theme": "nature",
+      "hook": "Bharat ke Loktak islands actually neeche zameen se jude hi nahi hain.",
+      "series": "Kudrat Ke Raaz #16",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDNWsWDSwo0sYD83u19uya32eo49aeAALwBgACBWawRJQWXod-FZN5PQQ",
+      "youtube": {
+        "title": "Paani Par Tairte Hue Asli Taapu | Kudrat Ke Raaz #16 #shorts",
+        "description": "India ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #indiafacts #sciencefacts #shorts #travel #shorts",
+        "tags": [
+          "loktaklake",
+          "manipur",
+          "indiafacts",
+          "sciencefacts",
+          "shorts",
+          "travel",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Paani Par Tairte Hue Asli Taapu\n\nIndia ki Loktak Lake mein phumdis hain jo paani par tairte hain aur log inpar rehte hain! 🏝️\n\n👇 Kya aap tairte island par ghar banaoge?\n\n#loktaklake #manipur #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-07",
