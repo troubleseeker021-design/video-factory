@@ -158,47 +158,6 @@
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
     },
-    "24c0aecd56": {
-      "vid": "20261206-223521-this-fish-builds-giant-geometric-crop-circles-hi",
-      "post": {
-        "title": "Chhoti Machhli Ka 6 Foot Sand Art",
-        "created": "2026-12-06T22:39:50",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "animals",
-        "hook": "Samundar ke andar yeh chhoti si pufferfish 6 foot ke perfect design banati hai",
-        "series": "Anokhe Jaanwar #19",
-        "question": "Kya aap yeh sand art dekhne dive karoge, haan ya na?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "spec_paradox",
-        "youtube": {
-          "title": "Chhoti Machhli Ka 6 Foot Sand Art | Anokhe Jaanwar #19 #shorts",
-          "description": "Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers #shorts",
-          "tags": [
-            "oceanlife",
-            "pufferfish",
-            "amazingfacts",
-            "hindi",
-            "shorts",
-            "naturelovers",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡 #oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers #fyp #facts",
-        "instagram": "Chhoti Machhli Ka 6 Foot Sand Art\n\nEk chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #facts",
-        "facebook": "Anokhe Jaanwar #19 🔎 Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers",
-        "script": "Samundar ke andar yeh chhoti si pufferfish 6 foot ke perfect design banati hai Yeh apne fins aur pet ko ret par ragadkar ekdam symmetrical pattern banati hai Phir female aakar pura design check karti hai aur best artist ko hi partner chunti hai Aur jab tak ande na aayein yeh male lagatar apne ret ke mahal ko repair karta rehta hai Nature ka yeh sabse anokha aur kamaal ka architect hai Kya aap yeh dekhne dive karoge haan ya na comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDL2sV5Hof8isNL12kLErNS2QF9OsVAALhBgACBWawRFz6Amc4z37BPQQ",
-      "channel": "hi",
-      "message_id": 815,
-      "created": "2026-12-06T22:40:59.364614",
-      "scheduled": true
-    },
     "560e02c73b": {
       "vid": "20261207-012335-the-islands-that-actually-float-on-water-hi",
       "post": {
@@ -4701,7 +4660,7 @@
   "comments_day": "2026-12-06",
   "compile_week": "2026-W49",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-07 08:00",
+  "last_hi_slot": "2026-12-07 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -8552,6 +8511,37 @@
         ]
       },
       "instagram": "Har Din Gayab Hota Samundar\n\nIndia ke Chandipur beach par poora samundar har din 5 km peeche chala jaata hai! 🌊\n\n👇 Kya aap is khaali samundar par chaloge, yes ya no?\n\n#chandipur #sciencefacts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Chhoti Machhli Ka 6 Foot Sand Art",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/WeDe1cqPCn0",
+        "Facebook": "https://www.facebook.com/reel/1797530321478343",
+        "Instagram": "https://www.instagram.com/reel/Dgo5eGgzI53/"
+      },
+      "created": "2026-12-06T22:39:50",
+      "theme": "animals",
+      "hook": "Samundar ke andar yeh chhoti si pufferfish 6 foot ke perfect design banati hai",
+      "series": "Anokhe Jaanwar #19",
+      "hook_style": "spec_paradox",
+      "file_id": "BAACAgEAAxkDAAIDL2sV5Hof8isNL12kLErNS2QF9OsVAALhBgACBWawRFz6Amc4z37BPQQ",
+      "youtube": {
+        "title": "Chhoti Machhli Ka 6 Foot Sand Art | Anokhe Jaanwar #19 #shorts",
+        "description": "Ek chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #amazingfacts #hindi #shorts #naturelovers #shorts",
+        "tags": [
+          "oceanlife",
+          "pufferfish",
+          "amazingfacts",
+          "hindi",
+          "shorts",
+          "naturelovers",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Chhoti Machhli Ka 6 Foot Sand Art\n\nEk chhoti si pufferfish pyaar ke liye samundar mein masterpieces banati hai 🐡\n\n👇 Kya aap yeh sand art dekhne dive karoge, haan ya na?\n\n#oceanlife #pufferfish #facts",
       "channel": "hi"
     }
   ],
