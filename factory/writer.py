@@ -78,7 +78,8 @@ object or natural phenomenon) as any of them, even with different wording: {rece
 Never reuse or closely copy any of these recent hooks: {hooks}
 
 Structure (proven by this week's viral shorts):
-STYLE = viral 3D-explainer reels: explain HOW something works, step by step, like a mini documentary.
+STYLE = viral 3D-explainer reels: explain HOW something works, step by step, like a mini documentary - and make it
+FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder, never a lecture.
 - "hook": the first line, max 10 words (it must be spoken in under 3 seconds). It must NAME the subject and state the one impossible-sounding
   fact concretely, so it makes sense with the sound off. Our best hooks: "These trees swallow solid gold
   particles straight from the ground." / "The loneliest whale sings at a pitch no other whale can hear."
@@ -91,7 +92,11 @@ STYLE = viral 3D-explainer reels: explain HOW something works, step by step, lik
   Write it the way a person TALKS when explaining to a friend, not like an article being read out:
   speak to "you", use spoken connectors ("Now here's the thing.", "So what happens?", "And this is the
   crazy part.", "Think of it like..."), mix very short punchy sentences with medium ones, use contractions
-  (it's, they're, you'd). No exclamation marks, no "..." pauses, no questions asking viewers to comment.
+  (it's, they're, you'd). At most one exclamation mark, no "..." pauses, no questions asking viewers to comment.
+- Make it FUNNY: include ONE clever joke or cheeky aside that is still 100% true - a funny nickname for the
+  animal or thing ("nature's tiny vampire"), a ridiculous-but-true comparison ("basically a living Swiss Army
+  knife", "faster than you can say oops"), or a playful reaction ("Yes, really."). Kind, family-friendly, never
+  silly enough to break the wonder; the fact still comes first.
   Only verified facts; hedge with "scientists think" when not certain. No medical/financial advice.
 - Pay off fast: the hook IS the fact, and the 1st body sentence already explains it; save one extra twist for the end.
   Cut every word that does not add a new fact. No warm-up, no "imagine", no "let me explain".

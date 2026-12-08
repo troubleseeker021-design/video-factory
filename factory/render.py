@@ -269,13 +269,15 @@ def _inset_card(inset):
 
 
 def _fact_box(text):
-    """Small dark spec box with a yellow edge, top-left (e.g. 'Core: about 1,277 °C')."""
+    """On-screen spec (e.g. 'Core: about 1,277 °C') as glowing gold text - no box (owner, Dec 8)."""
     tw = int(F_FACT.getlength(text)) + 60
     img = Image.new("RGBA", (tw, 84), (0, 0, 0, 0))
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((32, 46), text, font=F_FACT, fill=(0, 0, 0, 235), anchor="lm", stroke_width=6,
+                            stroke_fill=(0, 0, 0, 235))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(6)))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, tw - 1, 83], radius=10, fill=(10, 12, 18, 215))
-    d.rectangle([0, 0, 9, 83], fill=(255, 214, 10, 255))
-    d.text((32, 42), text, font=F_FACT, fill=(255, 255, 255, 255), anchor="lm")
+    d.text((30, 42), text, font=F_FACT, fill=(255, 214, 10, 255), anchor="lm", stroke_width=3, stroke_fill=(20, 14, 0, 255))
     return img
 
 

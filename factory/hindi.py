@@ -33,6 +33,8 @@ transparent (not pardarshi), temperature (not taapmaan), oxygen, liver, planet, 
 (not gyaat hua), "matlab" (not arthaat). Example of the right style: "Yeh frog sote time apna 90 percent blood
 liver mein chhupa leta hai, aur iski body almost transparent ho jaati hai."
 Turn dry science into vivid desi images (dead cells -> "yeh asal mein ek kabristan hai").
+Keep it FUN (owner's wish, Dec 8): keep the English script's joke or cheeky comparison and make it land in desi style
+("yeh toh nature ka jugaad hai", "bhai, yeh toh asli superhero hai"), playful and witty, never silly or mean.
 If the topic touches daily life, open the hook from a habit everyone has ("Subah uthte hi jab aap...").
 Mix very short punchy sentences with medium ones.
 Simple everyday comparisons. No dramatic pauses, no "...", no questions to the viewer, no "follow" or "comment"
