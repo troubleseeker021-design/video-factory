@@ -37,6 +37,47 @@
       "created": "2026-12-06T07:23:30",
       "doc_clip": true,
       "post_after": "2026-12-09T19:15:00"
+    },
+    "9904caccac": {
+      "vid": "20261208-172330-the-storm-that-lights-up-the-night-sky-hi",
+      "post": {
+        "title": "Raat Ko Chamakne Wala Toofan",
+        "created": "2026-12-08T17:27:04",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "nature",
+        "hook": "Catatumbo lightning har raat hazaron baar chamakti hai aur rukne ka naam hi nahi leti.",
+        "series": "Kudrat Ke Raaz #17",
+        "question": "Kya aap is toofan ke neeche ek raat rukna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "spec_paradox",
+        "youtube": {
+          "title": "Raat Ko Chamakne Wala Toofan | Kudrat Ke Raaz #17 #shorts",
+          "description": "Venezuela ka Catatumbo storm har saal 160 raatein har ghante 300 baar bijli chamkata hai ⚡️\n\n👇 Kya aap is toofan ke neeche ek raat rukna chahoge?\n\n#catatumbo #lightning #sciencefacts #nature #amazingfacts #shorts #shorts\n\nImage credits:\nPhoto: Artur Stanulevich · Unsplash\nPhoto: Florian Pinkert · Unsplash\nPhoto: Matthew Ball · Unsplash\nPhoto: Nawfel Loudini · Unsplash\nPhoto: Nikolett Emmert · Unsplash\nPhoto: Sean Pierce · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "catatumbo",
+            "lightning",
+            "sciencefacts",
+            "nature",
+            "amazingfacts",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Venezuela ka Catatumbo storm har saal 160 raatein har ghante 300 baar bijli chamkata hai ⚡️ #catatumbo #lightning #sciencefacts #nature #amazingfacts #shorts #fyp #facts",
+        "instagram": "Raat Ko Chamakne Wala Toofan\n\nVenezuela ka Catatumbo storm har saal 160 raatein har ghante 300 baar bijli chamkata hai ⚡️\n\n👇 Kya aap is toofan ke neeche ek raat rukna chahoge?\n\n#catatumbo #lightning #facts",
+        "facebook": "Kudrat Ke Raaz #17 🔎 Venezuela ka Catatumbo storm har saal 160 raatein har ghante 300 baar bijli chamkata hai ⚡️\n\n👇 Kya aap is toofan ke neeche ek raat rukna chahoge?\n\n#catatumbo #lightning #sciencefacts #nature #amazingfacts #shorts",
+        "script": "Catatumbo lightning har raat hazaron baar chamakti hai aur rukne ka naam hi nahi leti. Pehle Caribbean ki garam hawayein Maracaibo Lake ke pahadon ki thandi hawa se takraati hain. Phir daldal se nikalti methane gas in baadlon ko ek giant battery ki tarah charge karti hai. Aur phir kya hota hai aasmaan har ghante lagbhag 300 baar bijli se chamak uthta hai. Purane time mein sailors is toofan ko nature ka personal GPS maankar raasta dhoondhte the. Aur sabse badi baat kya hai yeh natural lighthouse hawa mein bahut zyada ozone banata hai. Sach sach batana kya aap is toofan ke neeche ek raat rukoge comment mein likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDWGsYPjTU95QCqmNOftVwA4Y-QzRfAAKQCAACJa3ARNsvdPOypyfhPQQ",
+      "channel": "hi",
+      "message_id": 856,
+      "created": "2026-12-08T17:28:21.589797",
+      "scheduled": true
     }
   },
   "history": [
@@ -4787,9 +4828,40 @@
       "theme": "documentary",
       "seed": "The Tiny Shark That Bites Submarines",
       "created": "2026-12-08T08:07:34"
+    },
+    {
+      "title": "The Storm That Lights Up the Night Sky",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/dYaTfSEn3nw",
+        "Facebook": "https://www.facebook.com/reel/4850898701894800",
+        "Instagram": "https://www.instagram.com/reel/DgsijBVTeU_/"
+      },
+      "created": "2026-12-08T17:24:57",
+      "theme": "nature",
+      "hook": "Catatumbo lightning strikes thousands of times nightly, then refuses to stop.",
+      "series": "Earth Secrets #17",
+      "hook_style": "spec_paradox",
+      "file_id": "BAACAgEAAxkDAAIDVWsYPerP2wizzaBf4LWs4ruBht6yAAKPCAACJa3ARMFABb0DT3dvPQQ",
+      "youtube": {
+        "title": "The Storm That Lights Up the Night Sky | Earth Secrets #17 #shorts",
+        "description": "Venezuela's Catatumbo storm strikes nearly 300 times an hour for 160 nights a year ⚡️\n\n👇 Would you spend a night under this storm, yes or no?\n\n#nature #science #earth #weather #lightning #catatumbolightning #shorts\n\nImage credits:\nPhoto: Artur Stanulevich · Unsplash\nPhoto: Florian Pinkert · Unsplash\nPhoto: Matthew Ball · Unsplash\nPhoto: Nawfel Loudini · Unsplash\nPhoto: Nikolett Emmert · Unsplash\nPhoto: Sean Pierce · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "nature",
+          "science",
+          "earth",
+          "weather",
+          "lightning",
+          "catatumbolightning",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Storm That Lights Up the Night Sky\n\nVenezuela's Catatumbo storm strikes nearly 300 times an hour for 160 nights a year ⚡️\n\n👇 Would you spend a night under this storm, yes or no?\n\n#nature #science #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-07 19:15",
+  "last_slot": "2026-12-08 11:15",
   "stats_day": "2026-12-08",
   "stats_problems": {},
   "followers": {

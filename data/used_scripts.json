@@ -874,5 +874,14 @@
     "hook_style": "secret",
     "hook": "Jewel wasps hide a surgical toxin that zombifies living cockroaches.",
     "date": "2026-12-08"
+  },
+  {
+    "id": "the-storm-that-lights-up-the-night-sky",
+    "title": "The Storm That Lights Up the Night Sky",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "spec_paradox",
+    "hook": "Catatumbo lightning strikes thousands of times nightly, then refuses to stop.",
+    "date": "2026-12-08"
   }
 ]
