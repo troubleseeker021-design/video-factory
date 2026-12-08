@@ -71,13 +71,47 @@ def make():
             continue
         hid = None
         if hindi.enabled():
-            hid = hindi.make(vid, cfg)
+            if _story_due(cfg, st):  # Dec 8 test: some days Kya Sach Hai? gets a 60-100 s animal story instead
+                hid = _hindi_story(cfg, st)
+            if not hid:
+                hid = hindi.make(vid, cfg)
         _deliver(st, vid, cfg, "en")
         if hid:
             _deliver(st, hid, cfg, "hi")
     diary.status("idle")
     note("manager", "Great work everyone. Coffee break until the next video!", kind="idle")
     diary.flush()
+
+
+def _story_due(cfg, st):
+    """Hindi animal-story test (owner's yes, Dec 8): on Mon/Wed/Fri the first Hindi video of the day is a story."""
+    from zoneinfo import ZoneInfo
+    if not cfg.get("hindi_story", True):
+        return False
+    now = dt.datetime.now(ZoneInfo(cfg.get("timezone", "America/Edmonton")))
+    return now.weekday() in cfg.get("hindi_story_weekdays", [0, 2, 4]) and st.get("story_day") != now.strftime("%Y-%m-%d")
+
+
+def _hindi_story(cfg, st):
+    """Writes a 60-100 s animal drama (silent English draft for the timings and pictures), then makes the Hindi
+    video from it. The English draft is never posted. Returns the Hindi video id, or None (normal Hindi then)."""
+    from zoneinfo import ZoneInfo
+    from . import make_videos
+    st["story_day"] = dt.datetime.now(ZoneInfo(cfg.get("timezone", "America/Edmonton"))).strftime("%Y-%m-%d")
+    write_json(STATE_PATH, st)
+    sid = None
+    try:
+        sid = make_videos.make_one(dict(cfg, _story=True), no_voice=True)
+        hid = hindi.make(sid, cfg) if sid else None
+        if hid:
+            log("Hindi animal story made (Dec 8 test)")
+        return hid
+    except Exception as e:
+        log(f"Hindi animal story failed ({str(e)[:160]}) - making the normal Hindi video instead")
+        return None
+    finally:
+        if sid:
+            shutil.rmtree(os.path.join(REVIEW, sid), ignore_errors=True)
 
 
 def _deliver(st, vid, cfg, channel="en", preview_only=False):

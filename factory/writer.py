@@ -39,6 +39,16 @@ FORMATS = {
     "standard": "FORMAT: a standard fact story about ONE jaw-dropping subject.",
     "myth": ('FORMAT: "Myth vs truth". The hook states a popular belief most people think is true, '
              "the body shows why it is wrong and what is actually true, with the evidence."),
+    # Dec 8 test for Kya Sach Hai? (inspired by big Hindi wildlife-story reels): a 60-100 s animal drama
+    "story": ("FORMAT: ANIMAL STORY - a mini wildlife drama of 60 to 100 seconds (this OVERRIDES the length and hook "
+              "rules above). Pick ONE real, well-documented animal behaviour with built-in suspense: a hunt, an escape, "
+              "a courtship challenge, a fight between rivals, a mother protecting her young, or a clever survival trick. "
+              "The hook (max 14 words) names the animals and asks the big question the story answers, e.g. \"Will this "
+              "tiny lizard escape the desert's deadliest hunter?\". The body is 10 to 16 short sentences told like a nature "
+              "documentary scene in the present tense: set the scene, raise the stakes, a first attempt, a twist, the "
+              "climax, then the true, surprising outcome and the real science behind it. Put a mini cliffhanger every "
+              "3-4 lines (\"But she is not done yet.\") and one cheeky, true joke. Describe how this behaviour really "
+              "happens in nature, never an invented individual event or fake names. Total spoken length 170 to 250 words."),
 }
 # Proven Shorts hook styles (studied from top creators + our own Studio numbers). One is picked per video,
 # never the same twice in a row, and saved with the video so the weekly numbers show which style wins.
@@ -275,6 +285,10 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
                       + (f', but not "{last_theme}"' if last_theme else '') + '. Pick ONE single living thing or natural '
                       'wonder with one jaw-dropping, visual fact (like "Trees That Feed on Pure Gold" or "The Loneliest '
                       'Whale in the World"). Never a list of several things.')
+    if fmt == "story":  # animal drama for the Hindi channel test (Dec 8)
+        theme_rule = ('The "theme" MUST be "animals". Pick an animal story with real suspense that Indian viewers would '
+                      'love (an Indian animal about 1 time in 2: tiger, leopard, king cobra, mongoose, monitor lizard, '
+                      'crocodile, elephant, langur, peacock, eagle).')
     viewer = ""
     vq = read_json(QUESTIONS_FILE, [])
     if vq and random.random() < 0.35 and not want_places:
@@ -286,7 +300,7 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     done = {u.get("requested") for u in used if u.get("requested")}
     tq = [t for t in read_json(TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
     _gemini.requested = None
-    if tq and not want_places:
+    if tq and not want_places and fmt != "story":
         _gemini.requested = tq[0]["topic"]
         viewer = (f'\nTHIS VIDEO MUST BE ABOUT: {tq[0]["topic"]}. {tq[0].get("why", "")}\n')
         theme_rule = 'The "theme" MUST be whichever of "nature", "animals", "ocean" or "space" fits this topic best.'
@@ -300,6 +314,8 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     prompt = PROMPT.format(niche=cfg.get("niche", "facts"), recent="; ".join(recent_titles) or "none",
                            format=PLACES_FORMAT if want_places else FORMATS[fmt], theme_rule=theme_rule,
                            hooks="; ".join(hooks) or "none", viewer=viewer, insights=cfg.get("_insights", ""))
+    if fmt == "story":
+        prompt = prompt.replace("- Total spoken length 55 to 75 words", "- (ANIMAL STORY: total spoken length 170 to 250 words - ignore 55 to 75 words")
     recent_hooks = {_norm_hook(h) for h in hooks}
     for attempt in range(3):
         s = gemini_json(cfg, prompt)
@@ -313,7 +329,7 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
             log("  hook was too similar to a recent one - asking again")
             continue
         if (not want_places and not getattr(_plan, "want_tech", False) and not getattr(_plan, "want_grownup", False)
-                and not _gemini.requested and s.get("theme") in (last_theme, "places") and attempt == 0):
+                and not _gemini.requested and fmt != "story" and s.get("theme") in (last_theme, "places") and attempt == 0):
             log("  same series as last video - asking again")
             continue
         if not _fact_check(cfg, s):
@@ -430,6 +446,8 @@ def next_script(cfg):
     used = read_json(USED, [])
     used_ids = {u["id"] for u in used}
     want_places, fmt, last_theme = _plan(used)
+    if cfg.get("_story"):  # Hindi animal-story test: never a bank script or a places episode
+        want_places, fmt = False, "story"
     bank = read_json(BANK, [])
 
     script = None
@@ -508,7 +526,7 @@ MAX_WORDS = 85  # ~28 s of voice: Shorts of 11-30 s get the most views (Nov 2026
 
 def _trim(script):
     """Keep the video short: drop middle body lines (and their per-line extras) until it fits."""
-    if script.get("theme") == "places":
+    if script.get("theme") == "places" or script.get("format") == "story":
         return
     def words():
         return sum(len(x.split()) for x in [script["hook"], *script["body"], script["cta"]])
