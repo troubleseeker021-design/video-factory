@@ -53,9 +53,15 @@ How it must feel:
 - Total 950 to 1150 words.
 
 Return JSON only:
-{{"title": "SHORT YouTube title, 30-50 characters (4-8 words), names the subject + its shocking twist, easy to read on a phone (e.g. 'Earth's Biggest Waterfall Is Hidden Underwater', 'These Trees Grow Real Gold'), no colons, no hashtags",
-  "description": "2-3 sentence YouTube description with a playful hook",
-  "tags": ["8 search tags"],
+{{"titles": ["10 different title options, 30-55 characters each, written purely to make people click - mix the
+              angles: 3 curiosity-gap titles that hold back the key detail, 2 number-led titles, 2 high-stakes titles
+              (danger, something lost, a mystery), 2 story titles about a specific animal/place/event, and 1 that
+              promises an outcome nobody expects. Every title must be TRUE to the video"],
+  "title_why": "one sentence: why the chosen title will win the most clicks",
+  "search_keywords": ["5 short phrases people really type into YouTube search about this subject (e.g. 'deepest fish ever filmed', 'snailfish')"],
+  "title": "the single strongest of your 10 titles (copied exactly) - SHORT YouTube title, 30-50 characters (4-8 words), names the subject + its shocking twist, easy to read on a phone (e.g. 'Earth's Biggest Waterfall Is Hidden Underwater', 'These Trees Grow Real Gold'), no colons, no hashtags",
+  "description": "2-3 sentence YouTube description with a playful hook; the first sentence naturally contains the top search keyword",
+  "tags": ["8 search tags, starting with the search keywords"],
   "thumb": {{"top": "1-3 word white hook line in CAPS (e.g. A WATERFALL)",
             "main": "1-3 word yellow punch line in CAPS that completes it (e.g. UNDER THE OCEAN)",
             "number": "a short shocking REAL number from the story for a red badge (e.g. 3.5 KM DROP, 370 KM/H, 10,000 YEARS OLD), or null"}},
@@ -1173,9 +1179,16 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
             "\n\nA Hidden Facts HQ documentary. New Shorts every day and a new documentary every Sunday - "
             "subscribe so you don't miss one." + ("\n\nPhotos: " + "; ".join(credits) if credits else "") +
             "\n\n#documentary #nature #science #facts")
+    kws = [str(k) for k in (script.get("search_keywords") or []) if k][:5]
+    tags = list(dict.fromkeys(kws + [str(t) for t in (script.get("tags") or [])]))[:12]
+    if script.get("titles"):
+        log(f"  title picked from {len(script['titles'])} options: {script['title']} - {str(script.get('title_why', ''))[:120]}")
     post = {"youtube": {"title": script["title"][:95], "description": desc[:4900],
-                        "tags": (script.get("tags") or [])[:12] + ["documentary", "hidden facts hq"]},
+                        "tags": tags + ["documentary", "hidden facts hq"]},
+            "title_options": script.get("titles") or [],
             "question": None}
+    if not post["title_options"]:
+        post.pop("title_options")
     # where each paragraph is in the film - used to cut the best moments into Shorts (doc_clips)
     post["_clip_parts"] = [{"text": p["text"].strip(), "start": (offsets[i] + intro) if i else intro,
                             "end": (offsets[i] + intro if i else intro) + durs[i]} for i, p in enumerate(parts)]
