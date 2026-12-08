@@ -20,32 +20,41 @@ WORK = os.path.join(DATA, "_doc")
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 FAST = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS)]  # in-between files
 
-PROMPT = """You are the head writer of a premium, award-winning nature & science documentary series in the style of
-BBC Earth, National Geographic and Discovery Channel, for the YouTube channel Hidden Facts HQ. The writing must be
-broadcast quality: elegant, emotional, precise and full of wonder - never cheesy, never clickbait.
+PROMPT = """You are the head writer of a hit YouTube documentary series that people binge for fun - think the wonder of
+BBC Earth and Planet Earth mixed with the playful energy and humour of Kurzgesagt, Vox and the best science
+YouTubers - for the channel Hidden Facts HQ. Viewers should grin, gasp and keep watching. It must NEVER feel like a
+school lecture or a teacher at a whiteboard.
 
 Write ONE documentary episode (6 to 8 minutes of narration) that grows out of this topic that our viewers loved:
 "{seed_title}" ({seed_hook}).
-Go deeper and wider: the story behind it, how it works, where it happens, the people or animals involved,
-and what it means for us. It must feel like one smooth, connected journey - never a list of separate facts.
+Go deeper and wider: the story behind it, how it works, where it happens, the animals or people involved, and why it
+matters to us. One connected adventure - never a list of separate facts.
 
-Style rules:
-- Calm, warm, curious narrator voice. Vivid "picture this" storytelling: places, times, sounds, scale.
-- Open with a cold open whose VERY FIRST sentence states the single most jaw-dropping fact of the whole story (the
-  reason someone clicked - e.g. "There is a waterfall on Earth three times taller than Angel Falls, and no one has
-  ever seen it."), then a gripping moment, then one line promising what the viewer will understand by the end.
-  Then 5 chapters, then a reflective ending that ties back to the opening image.
+How it must feel:
+- A storyteller talking to ONE friend ("you"), full of wonder, excitement and warmth. Make the viewer feel the scale,
+  the strangeness and the beauty: "Picture this...", "Now here's where it gets weird.", "And this is the part nobody
+  expected."
+- Funny: gentle, clever humour every 30-40 seconds - playful comparisons, a cheeky aside, a funny nickname for the
+  star animal or object, a little joke about how ridiculous nature can be. Kind and family-friendly, never mean,
+  never silly enough to break the wonder, and the joke must still be TRUE to the facts.
+- Creative: explain every how/why with a vivid everyday comparison instead of textbook words (e.g. "its tongue fires
+  out faster than a car airbag", "that is as tall as 40 giraffes standing on each other's heads"). Turn numbers
+  into pictures the viewer can imagine.
+- Suspense: open loops and surprises. Tease a payoff early and pay it off later. Every chapter ends on a short
+  cliffhanger or a twist ("But the strangest part has not happened yet.").
+- Cold open: the VERY FIRST sentence is the single most jaw-dropping fact of the whole story (the reason someone
+  clicked), then a gripping moment, then a playful promise of what the viewer is about to discover. Then 5 chapters
+  with fun, intriguing names (e.g. "The World's Worst Houseguest", "Plot Twist Under the Sea"), then an ending full of
+  wonder that ties back to the opening image and leaves a smile.
 - Viewers decide in the first 30 seconds: no slow scene-setting before the big fact.
-- Every chapter ends with one short cliffhanger line that pulls the viewer into the next one, often a quiet
-  question ("But will anyone answer?", "So where did it all go?").
-- Simple words, short and medium sentences, concrete numbers, real names and places. 100% verified facts only;
-  say "scientists think" when uncertain. No exclamation marks, no "..." pauses, no "in this video", no
-  "like and subscribe".
+- Simple words, mostly short punchy sentences mixed with a few flowing ones, concrete numbers, real names and places.
+  100% true facts only; say "scientists think" when unsure. Exclamation marks are fine but rare. No "...", no "in
+  this video", no "like and subscribe".
 - Total 950 to 1150 words.
 
 Return JSON only:
 {{"title": "SHORT YouTube title, 30-50 characters (4-8 words), names the subject + its shocking twist, easy to read on a phone (e.g. 'Earth's Biggest Waterfall Is Hidden Underwater', 'These Trees Grow Real Gold'), no colons, no hashtags",
-  "description": "2-3 sentence YouTube description",
+  "description": "2-3 sentence YouTube description with a playful hook",
   "tags": ["8 search tags"],
   "thumb": {{"top": "1-3 word white hook line in CAPS (e.g. A WATERFALL)",
             "main": "1-3 word yellow punch line in CAPS that completes it (e.g. UNDER THE OCEAN)",
@@ -53,31 +62,23 @@ Return JSON only:
   "wiki": ["2-4 exact English Wikipedia article titles for real photos"],
   "keywords": ["4 short stock-photo search phrases for beautiful real photos of this story (e.g. eucalyptus forest)"],
   "parts": [
-    {{"chapter": "" for the cold open, otherwise a short chapter title,
+    {{"chapter": "" for the cold open, otherwise a short, fun chapter title,
       "text": "1 paragraph of narration, 2 to 4 sentences",
       "shots": ["one picture PER SENTENCE, in the same order as the sentences, so the picture on screen always
-               matches the exact words being spoken at that moment. Each: a cinematic landscape 16:9 shot that
-               shows exactly that sentence (subject, action, setting, light, camera), photorealistic
-               documentary still, no text. When the sentence explains HOW something works, make it a clear
-               cut-away / cross-section 3D illustration of the inside"],
+               matches the exact words being spoken at that moment. Each: a breathtaking, cinematic 16:9 shot that
+               shows exactly that sentence (subject, action, setting, magical light, dramatic camera angle - close-ups,
+               aerials, macro), photorealistic, vivid and full of wonder, no text. When the sentence uses a playful
+               comparison, show that comparison as a striking, surprising image"],
       "footage": "2-3 word stock VIDEO search for real moving footage that shows this paragraph (e.g. 'waterfall aerial',
                   'underwater current', 'earth rotating', 'eucalyptus forest'), or null",
       "ambience": "1-3 word nature sound of this paragraph's setting (e.g. 'waterfall', 'underwater', 'forest birds',
-                   'desert wind', 'ocean waves', 'rain', 'cave drips')",
-      "graphic": an on-screen teaching graphic that EXPLAINS this paragraph like a teacher at a whiteboard, or null.
-        One of:
-        {{"type": "steps", "title": "how it works", "items": ["step 1", "step 2", "step 3"]}}  (2-4 steps, max 6 words each)
-        {{"type": "number", "value": "40 m", "label": "how deep the roots reach", "compare": "as tall as a 13-storey building"}}
-        {{"type": "compare", "title": "", "items": [{{"label": "", "value": 40, "unit": "m"}}, {{"label": "", "value": 10, "unit": "m"}}]}}
-        {{"type": "facts", "title": "", "items": ["short fact", "short fact", "short fact"]}}  (2-3 facts, max 7 words each)
+                   'desert wind', 'ocean waves', 'rain', 'cave drips')"
       }}
   ]}}
 Use 22 to 30 parts in total (about 40 words each). The cold open is the first 2-3 parts with chapter "".
-Give a "graphic" to about half of the parts - every part that explains a process, a size, a number or a
-comparison. Numbers in graphics must be real and match the narration. Use null for purely emotional moments.
 """
 
-DOC_STYLE = ("photorealistic nature documentary still, BBC Earth cinematography, natural light, rich detail, "
+DOC_STYLE = ("breathtaking photorealistic nature documentary still, Planet Earth cinematography, magical light, vivid colour, rich detail, "
              "wide cinematic 16:9 composition, shallow depth of field, absolutely no text, no letters, no watermark")
 
 
@@ -840,19 +841,19 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     import wave
     import numpy as np
     voices = [cfg.get("doc_voice", "en-GB-RyanNeural"), "en-US-AndrewMultilingualNeural"]
-    rate = cfg.get("doc_voice_speed", "-12%")
+    rate = cfg.get("doc_voice_speed", "-3%")  # livelier storyteller pace (Dec 8; was -12%)
     pieces, offsets, t, sr, part_words, durs = [], [], 0.0, 44100, [], []
     for i, p in enumerate(parts):
         pdir = os.path.join(WORK, f"v{i:02d}")
         os.makedirs(pdir, exist_ok=True)
-        pw, pdur, pwords = voice.narrate(p["text"].strip(), cfg, pdir, voices=voices, rate=rate, pitch="-2Hz")
+        pw, pdur, pwords = voice.narrate(p["text"].strip(), cfg, pdir, voices=voices, rate=rate, pitch="+0Hz")
         with wave.open(pw, "rb") as w:
             sr = w.getframerate()
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, 2)
         nxt = parts[i + 1] if i + 1 < len(parts) else None
         new_chapter = bool(nxt and (nxt.get("chapter") or "").strip()
                            and (nxt.get("chapter") or "").strip().lower() != (p.get("chapter") or "").strip().lower())
-        gap = 2.0 if new_chapter else 1.0
+        gap = 1.4 if new_chapter else 0.6  # tighter pacing keeps it exciting (Dec 8)
         offsets.append(t)
         part_words.append(pwords or [])
         durs.append(len(audio) / sr)
@@ -1010,7 +1011,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
             sec = int(starts[i])
             chapters.append((f"{sec // 60}:{sec % 60:02d}", p["chapter"].strip()))
     gfx = 0  # teaching graphics, timed to the paragraph the narrator is reading
-    for i, p in enumerate(parts):
+    for i, p in enumerate(parts if cfg.get("doc_graphics", False) else []):  # no boxes on screen (owner, Dec 8)
         g = p.get("graphic")
         if not isinstance(g, dict) or not g.get("type"):
             continue
