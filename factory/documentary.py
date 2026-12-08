@@ -888,6 +888,8 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     if not script:
         raise RuntimeError("Documentary script could not be written (Gemini)")
     parts = [p for p in script["parts"] if (p.get("text") or "").strip()]
+    if cfg.get("doc_max_parts"):  # short preview (about 3 minutes): the cold open + the first chapters
+        parts = parts[:int(cfg["doc_max_parts"])]
     text = " ".join(p["text"].strip() for p in parts)
     log(f"  script: {len(parts)} parts, {len(text.split())} words - {script['title']}")
 

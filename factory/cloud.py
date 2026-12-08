@@ -873,7 +873,10 @@ def doc_preview():
     from . import documentary, growth
     st = _state()
     items = growth.doc_candidates(st)
-    documentary.make_and_upload(st, CHAT, items[:8], load_config(), growth._yt(), "unlisted")
+    cfg = load_config()
+    if os.environ.get("DOC_PREVIEW_SHORT", "1") == "1":
+        cfg["doc_max_parts"] = 10  # ~3-minute preview: enough to judge the style, uses far fewer AI pictures
+    documentary.make_and_upload(st, CHAT, items[:8], cfg, growth._yt(), "unlisted")
     write_json(STATE_PATH, st)
 
 
