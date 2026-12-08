@@ -883,5 +883,14 @@
     "hook_style": "spec_paradox",
     "hook": "Catatumbo lightning strikes thousands of times nightly, then refuses to stop.",
     "date": "2026-12-08"
+  },
+  {
+    "id": "how-weaver-ants-use-live-babies-as-glue-guns",
+    "title": "How Weaver Ants Use Live Babies as Glue Guns",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Weaver ants use their own living babies as glue guns.",
+    "date": "2026-12-08"
   }
 ]
