@@ -119,6 +119,47 @@
       "message_id": 837,
       "created": "2026-12-07T22:25:17.087648",
       "scheduled": true
+    },
+    "a60f1e2deb": {
+      "vid": "20261208-012042-the-wasp-that-brainwashes-cockroaches-hi",
+      "post": {
+        "title": "Cockroach Ko Zombie Banane Wala Wasp",
+        "created": "2026-12-08T01:29:27",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Yeh chhoti si wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai",
+        "series": "Anokhe Jaanwar #21",
+        "question": "Kudrat ka kamaal ya darawna sapna?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Cockroach Ko Zombie Banane Wala Wasp | Anokhe Jaanwar #21 #shorts",
+          "description": "Jewel wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai. 🐝\n\n👇 Kudrat ka kamaal ya darawna sapna?\n\n#science #facts #insects #biology #hindi #shorts #shorts",
+          "tags": [
+            "science",
+            "facts",
+            "insects",
+            "biology",
+            "hindi",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Jewel wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai. 🐝 #science #facts #insects #biology #hindi #shorts #fyp #facts",
+        "instagram": "Cockroach Ko Zombie Banane Wala Wasp\n\nJewel wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai. 🐝\n\n👇 Kudrat ka kamaal ya darawna sapna?\n\n#science #insects #facts",
+        "facebook": "Anokhe Jaanwar #21 🔎 Jewel wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai. 🐝\n\n👇 Kudrat ka kamaal ya darawna sapna?\n\n#science #facts #insects #biology #hindi #shorts",
+        "script": "Yeh chhoti si wasp cockroach ke brain ko hack karke use zinda zombie bana deti hai Pehle yeh wasp cockroach ko dank maarkar uski aage ki taangein paralyze karti hai Phir yeh apna dank seedhe cockroach ke brain ke andar ghusa deti hai Iska zahar cockroach ke bhaagne ke signal ko poori tarah block kar deta hai Aur sabse crazy baat pata hai kya hai Cockroach bina kisi virodh ke seedhe wasp ke andhere bil mein chala jaata hai Wahan yeh 1 ya 2 annde deti hai aur bacche cockroach ko andar se zinda khaate hain Yeh kudrat ka kamaal hai ya darawna sapna comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDTWsXXcFn0eg0pN_oV_byYrn02AaxAALgCgACBWa4RKB3ctjoSl7SPQQ",
+      "channel": "hi",
+      "message_id": 845,
+      "created": "2026-12-08T01:30:42.165885",
+      "scheduled": true
     }
   },
   "history": [
@@ -4742,9 +4783,40 @@
       },
       "instagram": "The Tree That Grows Its Own Nails\n\nThis tree ignores metal axes completely! 🌳\n\n👇 Could you chop this tree down, yes or no?\n\n#nature #trees #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Wasp That Brainwashes Cockroaches",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/5EeCDNxlABI",
+        "Facebook": "https://www.facebook.com/reel/1249262277927536",
+        "Instagram": "https://www.instagram.com/reel/Dgq089hJY7O/"
+      },
+      "created": "2026-12-08T01:22:15",
+      "theme": "animals",
+      "hook": "Jewel wasps hide a surgical toxin that zombifies living cockroaches.",
+      "series": "Animal Secrets #21",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDSmsXXXmlu1JcswGy7Em5j7-r75n9AALeCgACBWa4RPLQbMM_Uz8JPQQ",
+      "youtube": {
+        "title": "The Wasp That Brainwashes Cockroaches | Animal Secrets #21 #shorts",
+        "description": "The jewel wasp performs precise neurosurgery to turn cockroaches into living incubators. 🐝\n\n👇 Genius defense or terrifying nightmare?\n\n#animals #nature #science #insects #biology #jewelwasp #shorts",
+        "tags": [
+          "animals",
+          "nature",
+          "science",
+          "insects",
+          "biology",
+          "jewelwasp",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Wasp That Brainwashes Cockroaches\n\nThe jewel wasp performs precise neurosurgery to turn cockroaches into living incubators. 🐝\n\n👇 Genius defense or terrifying nightmare?\n\n#animals #nature #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-07 16:15",
+  "last_slot": "2026-12-07 19:15",
   "stats_day": "2026-12-07",
   "stats_problems": {},
   "followers": {

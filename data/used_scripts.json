@@ -865,5 +865,14 @@
     "hook_style": "bold_fact",
     "hook": "The Indian Ocean physically sags over three hundred feet down.",
     "date": "2026-12-07"
+  },
+  {
+    "id": "the-wasp-that-brainwashes-cockroaches",
+    "title": "The Wasp That Brainwashes Cockroaches",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Jewel wasps hide a surgical toxin that zombifies living cockroaches.",
+    "date": "2026-12-08"
   }
 ]
