@@ -68,16 +68,26 @@ Return JSON only:
                matches the exact words being spoken at that moment. Each: a breathtaking, cinematic 16:9 shot that
                shows exactly that sentence (subject, action, setting, magical light, dramatic camera angle - close-ups,
                aerials, macro), photorealistic, vivid and full of wonder, no text. When the sentence uses a playful
-               comparison, show that comparison as a striking, surprising image"],
+               comparison, show that comparison as a striking, surprising image. When the sentence explains HOW or
+               WHY something works, start the shot with the words "3D animated explainer:" and describe a colourful
+               Pixar / Kurzgesagt-style animated illustration (cut-away, inside view, motion arrows, simple clear
+               shapes) that makes the idea instantly easy to understand"],
       "footage": "2-3 word stock VIDEO search for real moving footage that shows this paragraph (e.g. 'waterfall aerial',
                   'underwater current', 'earth rotating', 'eucalyptus forest'), or null",
       "ambience": "1-3 word nature sound of this paragraph's setting (e.g. 'waterfall', 'underwater', 'forest birds',
-                   'desert wind', 'ocean waves', 'rain', 'cave drips')"
+                   'desert wind', 'ocean waves', 'rain', 'cave drips')",
+      "wow": an animated on-screen moment that helps the viewer GET it, or null:
+        {{"big": "the key number or 1-3 word idea, e.g. 3.5 KM or 0.001 SECONDS or TONGUE = GONE",
+          "small": "a fun everyday comparison or meaning in max 8 words, e.g. taller than 10 Eiffel Towers"}}
       }}
   ]}}
 Use 22 to 30 parts in total (about 40 words each). The cold open is the first 2-3 parts with chapter "".
+Give a "wow" to about one part in three - the moments with a big number, a size, a speed or a key idea. Every "big"
+and "small" must be TRUE and match the narration.
 """
 
+EXPLAIN_STYLE = ("colourful 3D animated explainer illustration, Pixar and Kurzgesagt style, clean simple shapes, soft "
+                 "studio lighting, vivid but friendly colours, wide cinematic 16:9, absolutely no text, no letters")
 DOC_STYLE = ("breathtaking photorealistic nature documentary still, Planet Earth cinematography, magical light, vivid colour, rich detail, "
              "wide cinematic 16:9 composition, shallow depth of field, absolutely no text, no letters, no watermark")
 
@@ -162,7 +172,8 @@ def _ai_still(prompt, path, seed):
     from io import BytesIO
     from PIL import Image
     from . import aiart
-    data = aiart._cloudflare(f"{prompt.strip().rstrip('.')}. {DOC_STYLE}", seed, force=True)
+    style = EXPLAIN_STYLE if "animated explainer" in prompt.lower() else DOC_STYLE  # explainer shots look animated
+    data = aiart._cloudflare(f"{prompt.strip().rstrip('.')}. {style}", seed, force=True)
     if not data:
         return None
     try:
@@ -436,6 +447,50 @@ def _facts_img(title, items, shown):
             d.text((x0 + 75, y + k * 48), ln, font=fi, fill=WHITE)
         y += 48 * min(3, len(_wrap(d, it, fi, x1 - x0 - 140))) + 50
     return img
+
+
+def _wow_img(big, small, scale=1.0, show_small=False, line=0.0):
+    """Boxless animated caption: big glowing word/number, a gold line drawing under it, a fun comparison below."""
+    from PIL import Image, ImageDraw, ImageFilter
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fb = _font("Anton-Regular.ttf", max(20, int(150 * scale)))
+    fs = _font("Poppins-Bold.ttf", 52)
+    cy = 250
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.text((W / 2, cy), big, font=fb, fill=(255, 190, 40, 200), anchor="mm")
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    sd.text((W / 2 + 4, cy + 8), big, font=fb, fill=(0, 0, 0, 230), anchor="mm")
+    if show_small and small:
+        sd.text((W / 2 + 3, cy + 140), small, font=fs, fill=(0, 0, 0, 230), anchor="mm")
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
+    d = ImageDraw.Draw(img)
+    d.text((W / 2, cy), big, font=fb, fill=(255, 220, 90, 255), anchor="mm", stroke_width=3, stroke_fill=(60, 30, 0, 255))
+    if line > 0:
+        tw = d.textlength(big, font=_font("Anton-Regular.ttf", 150)) + 80
+        x0 = W / 2 - tw / 2
+        d.line([(x0, cy + 92), (x0 + tw * min(1.0, line), cy + 92)], fill=(255, 196, 0, 255), width=6)
+    if show_small and small:
+        d.text((W / 2, cy + 138), small, font=fs, fill=(255, 255, 255, 255), anchor="mm", stroke_width=2,
+               stroke_fill=(0, 0, 0, 200))
+    return img
+
+
+def _wow_frames(w, a, b):
+    """-> [(image, start, end)]: pops in (small, big, settle), the gold line draws, then the comparison appears."""
+    big = str(w.get("big") or "").strip().upper()[:28]
+    small = str(w.get("small") or "").strip()[:60]
+    if not big or b - a < 2.5:
+        return []
+    b = min(b, a + 5.5)  # a quick moment, not a slide
+    return [(_wow_img(big, small, 0.6), a, a + 0.12),
+            (_wow_img(big, small, 1.12), a + 0.1, a + 0.24),
+            (_wow_img(big, small, 1.0, line=0.35), a + 0.22, a + 0.42),
+            (_wow_img(big, small, 1.0, line=0.75), a + 0.4, a + 0.62),
+            (_wow_img(big, small, 1.0, line=1.0), a + 0.6, a + 1.1),
+            (_wow_img(big, small, 1.0, line=1.0, show_small=True), a + 1.05, b)]
 
 
 def _graphic_frames(g, a, b):
@@ -1029,6 +1084,23 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
         except Exception as e:
             log(f"  (graphic skipped: {str(e)[:100]})")
     log(f"  teaching graphics: {gfx}")
+    wows = 0  # animated "wow" captions (Dec 8): no boxes, they pop in over the picture and fade away
+    for i, p in enumerate(parts):
+        w = p.get("wow")
+        if not isinstance(w, dict) or not w.get("big"):
+            continue
+        a = starts[i] + 1.0
+        b = (starts[i + 1] if i + 1 < len(starts) else total) - 0.4
+        try:
+            frames = _wow_frames(w, a, b)
+            for k, (png_img, ga, gb) in enumerate(frames):
+                png = f"w{i:02d}_{k}.png"
+                png_img.save(os.path.join(WORK, png))
+                over.append((png, ga, gb, (False, k == len(frames) - 1)))  # pops in, fades out
+            wows += bool(frames)
+        except Exception as e:
+            log(f"  (wow caption skipped: {str(e)[:100]})")
+    log(f"  animated wow captions: {wows}")
     busy = [(o[1], o[2]) for o in over if str(o[0]).startswith("ch")]
     cues = _sub_cues(parts, part_words, offsets, intro, total - 6.5) if cfg.get("doc_subtitles", True) else []
     log(f"  subtitles: {len(cues)} lines")
@@ -1040,6 +1112,8 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
             events.append((o[1], "whoosh", 0.16))
         elif name.startswith("g"):
             events.append((o[1] + 0.1, "pop", 0.09))
+        elif name.startswith("w") and name.endswith("_0.png"):
+            events.append((o[1], "pop", 0.14))
     fx = None
     try:
         fx = _sound_design(parts, starts, total, events, os.path.join(WORK, "fx.wav"))
