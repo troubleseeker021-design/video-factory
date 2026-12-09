@@ -892,5 +892,14 @@
     "hook_style": "bold_fact",
     "hook": "Weaver ants use their own living babies as glue guns.",
     "date": "2026-12-08"
+  },
+  {
+    "id": "the-deadly-lake-hidden-beneath-the-ocean",
+    "title": "The Deadly Lake Hidden Beneath the Ocean",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "you_body",
+    "hook": "You might think the deep ocean is uniform, but it hides bizarre brine pools.",
+    "date": "2026-12-09"
   }
 ]
