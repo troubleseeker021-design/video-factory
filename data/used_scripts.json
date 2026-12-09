@@ -919,5 +919,14 @@
     "hook_style": "secret",
     "hook": "Can a tiny mongoose use its secret genetic shield to beat a cobra?",
     "date": "2026-12-09"
+  },
+  {
+    "id": "the-plant-that-might-be-able-to-see",
+    "title": "The Plant That Might Be Able to See",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Plants can't see, but the Boquila vine copies plastic leaves.",
+    "date": "2026-12-09"
   }
 ]

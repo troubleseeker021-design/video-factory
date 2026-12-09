@@ -41,6 +41,47 @@
       "message_id": 874,
       "created": "2026-12-09T17:45:32.726454",
       "scheduled": true
+    },
+    "5466708029": {
+      "vid": "20261209-221942-the-plant-that-might-be-able-to-see-hi",
+      "post": {
+        "title": "Yeh Plant Asal Mein Dekh Sakta Hai",
+        "created": "2026-12-09T22:23:42",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Plants dekh nahi sakte lekin Boquila vine plastic ke patte bhi copy kar leti hai",
+        "series": "Kudrat Ke Raaz #18",
+        "question": "Kya plants sach mein dekh sakte hain?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "contradiction",
+        "youtube": {
+          "title": "Yeh Plant Asal Mein Dekh Sakta Hai | Kudrat Ke Raaz #18 #shorts",
+          "description": "Boquila vine bina touch kiye plastic ke patton ko bhi copy kar leti hai 🌿\n\n👇 Kya plants sach mein dekh sakte hain?\n\n#naturefacts #plants #sciencefacts #botany #experiment #shorts #shorts\n\nImage credits:\nPhoto: Cemrecan Yurtman · Unsplash\nPhoto: David Clode · Unsplash\nPhoto: Josefin · Unsplash\nPhoto: filippo mantini · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "naturefacts",
+            "plants",
+            "sciencefacts",
+            "botany",
+            "experiment",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Boquila vine bina touch kiye plastic ke patton ko bhi copy kar leti hai 🌿 #naturefacts #plants #sciencefacts #botany #experiment #shorts #fyp #facts",
+        "instagram": "Yeh Plant Asal Mein Dekh Sakta Hai\n\nBoquila vine bina touch kiye plastic ke patton ko bhi copy kar leti hai 🌿\n\n👇 Kya plants sach mein dekh sakte hain?\n\n#naturefacts #plants #facts",
+        "facebook": "Kudrat Ke Raaz #18 🔎 Boquila vine bina touch kiye plastic ke patton ko bhi copy kar leti hai 🌿\n\n👇 Kya plants sach mein dekh sakte hain?\n\n#naturefacts #plants #sciencefacts #botany #experiment #shorts",
+        "script": "Plants dekh nahi sakte lekin Boquila vine plastic ke patte bhi copy kar leti hai South America ki yeh vine jis ped par chadhti hai usi ki copy karne lagti hai Yeh apne patton ka shape color aur veins ka design bilkul badal deti hai Matlab yeh plant plants ki duniya ka asli undercover spy nikla Jab scientists ne iske paas nakli plastic ke patte tange isne unhein bhi copy kar liya Isne unhein touch tak nahi kiya isliye researchers maante hain ki shayad yeh dekh sakti hai Researchers ka kehna hai ki iske surface cells asal mein chhote lens ki tarah kaam karte hain Kya plants sach mein dekh sakte hain comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDcGsZ1WQHBF7vCmTHtA-8CGe5aZN3AAKvDAACKdrQRCwfgoP9fqC9PQQ",
+      "channel": "hi",
+      "message_id": 880,
+      "created": "2026-12-09T22:25:41.902430",
+      "scheduled": true
     }
   },
   "history": [
@@ -4997,9 +5038,40 @@
       },
       "instagram": "Female Parasite Detaches Only When Host Dies\n\nWhen the host fish dies of old age, the female detaches from the tongue stub for the very first time. Unable to swim in open water, she drifts into the dark abyss. 🌊\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "The Plant That Might Be Able to See",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ckXYwtlzius",
+        "Facebook": "https://www.facebook.com/reel/1862549308408574",
+        "Instagram": "https://www.instagram.com/reel/DgvpX5gpzXD/"
+      },
+      "created": "2026-12-09T22:20:53",
+      "theme": "nature",
+      "hook": "Plants can't see, but the Boquila vine copies plastic leaves.",
+      "series": "Earth Secrets #18",
+      "hook_style": "contradiction",
+      "file_id": "BAACAgEAAxkDAAIDbWsZ1PD-kHUsrkdK8A-D7wY8BoV8AAKuDAACKdrQRHbTEvQJBHAoPQQ",
+      "youtube": {
+        "title": "The Plant That Might Be Able to See | Earth Secrets #18 #shorts",
+        "description": "The Boquila vine can copy completely fake plastic leaves without even touching them. 🌿\n\n👇 Can plants see: real or illusion?\n\n#nature #plants #science #botany #biology #boquila #shorts\n\nImage credits:\nPhoto: Cemrecan Yurtman · Unsplash\nPhoto: David Clode · Unsplash\nPhoto: Josefin · Unsplash\nPhoto: filippo mantini · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "nature",
+          "plants",
+          "science",
+          "botany",
+          "biology",
+          "boquila",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Plant That Might Be Able to See\n\nThe Boquila vine can copy completely fake plastic leaves without even touching them. 🌿\n\n👇 Can plants see: real or illusion?\n\n#nature #plants #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-09 11:15",
+  "last_slot": "2026-12-09 16:15",
   "stats_day": "2026-12-09",
   "stats_problems": {},
   "followers": {
