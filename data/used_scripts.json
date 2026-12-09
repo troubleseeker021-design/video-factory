@@ -901,5 +901,23 @@
     "hook_style": "you_body",
     "hook": "You might think the deep ocean is uniform, but it hides bizarre brine pools.",
     "date": "2026-12-09"
+  },
+  {
+    "id": "why-it-s-so-hard-to-swat-a-housefly",
+    "title": "Why It's So Hard to Swat a Housefly",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "You swat houseflies daily, but they see you in slow-motion.",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "how-the-tiny-mongoose-defeats-deadly-cobras",
+    "title": "How the Tiny Mongoose Defeats Deadly Cobras",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "secret",
+    "hook": "Can a tiny mongoose use its secret genetic shield to beat a cobra?",
+    "date": "2026-12-09"
   }
 ]
