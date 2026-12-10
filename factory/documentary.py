@@ -169,7 +169,7 @@ def _end_card(title, path):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, H], fill=(4, 6, 14, 220))
     d.text((W / 2, H / 2 - 120), "DEKHNE KA SHUKRIYA" if LANG == "hi" else "THANKS FOR WATCHING", font=_font("Anton-Regular.ttf", 110), fill=(255, 255, 255, 255), anchor="mm")
-    d.text((W / 2, H / 2 + 10), "Kudrat ke raaz, har doosre Sunday" if LANG == "hi"
+    d.text((W / 2, H / 2 + 10), "Kudrat ke raaz, har Sunday" if LANG == "hi"
            else "A new Hidden Facts HQ documentary every Sunday", font=_font("Poppins-Bold.ttf", 44),
            fill=(255, 196, 0, 255), anchor="mm")
     d.rounded_rectangle([W / 2 - 230, H / 2 + 90, W / 2 + 230, H / 2 + 170], radius=40, fill=(230, 33, 23, 255))
@@ -1200,7 +1200,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
         log(f"  (thumbnail fallback: {str(e)[:100]})")
         _thumbnail(stills[min(2, len(stills) - 1)], script["title"], thumb)
     credits = sorted({r["credit"] for r in real})
-    sign = ("\n\nKya Sach Hai? ki documentary. Roz naye Shorts aur har doosre Sunday ek nayi documentary - "
+    sign = ("\n\nKya Sach Hai? ki documentary. Roz naye Shorts aur har Sunday ek nayi documentary - "
             "subscribe karna mat bhoolna!" if LANG == "hi" else "")
     desc = (f"{script.get('description', '')}\n\nChapters:\n" + "\n".join(f"{a} {b}" for a, b in chapters) +
             (sign or "\n\nA Hidden Facts HQ documentary. New Shorts every day and a new documentary every Sunday - "
@@ -1275,7 +1275,11 @@ def make_and_upload(st, chat, items, cfg, yt, privacy="public"):
 
 
 def _hindi_doc_week():
-    """Dec 10 (owner: "do all"): Kya Sach Hai? gets the documentary in Hindi every other Sunday (odd ISO weeks)."""
+    """Kya Sach Hai? gets the documentary in Hindi every Sunday (owner, Dec 10). Set "hindi_doc_every_other_week": true
+    in config.json for odd ISO weeks only."""
+    from .common import load_config
+    if not load_config().get("hindi_doc_every_other_week", False):
+        return True
     return int(dt.datetime.now().strftime("%V")) % 2 == 1
 
 
