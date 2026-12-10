@@ -82,6 +82,47 @@
       "message_id": 902,
       "created": "2026-12-10T17:24:42.156769",
       "scheduled": true
+    },
+    "bbab8140dc": {
+      "vid": "20261210-221814-the-himalayan-lake-full-of-skeletons-hi",
+      "post": {
+        "title": "Himalaya Ki Kankal Vali Lake Ka Rahasya",
+        "created": "2026-12-10T22:22:22",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Bharat ki Roopkund lake mein baraf ke neeche saikdon insani skeletons dabe hue hain.",
+        "series": "Kudrat Ke Raaz #20",
+        "question": "Kya tum Skeleton Lake par trekking karna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "bold_fact",
+        "youtube": {
+          "title": "Himalaya Ki Kankal Vali Lake Ka Rahasya | Kudrat Ke Raaz #20 #shorts",
+          "description": "Himalayas mein 16,000 feet upar ek aisi lake hai jahan sekdon insani skeletons mile hain. 💀 Aakhir kya hua tha yahan?\n\n👇 Kya tum Skeleton Lake par trekking karna chahoge?\n\n#shorts #roopkund #mystery #himalayas #sciencefacts #hindi #shorts",
+          "tags": [
+            "shorts",
+            "roopkund",
+            "mystery",
+            "himalayas",
+            "sciencefacts",
+            "hindi",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Himalayas mein 16,000 feet upar ek aisi lake hai jahan sekdon insani skeletons mile hain. 💀 Aakhir kya hua tha yahan? #shorts #roopkund #mystery #himalayas #sciencefacts #hindi #fyp #facts",
+        "instagram": "Himalaya Ki Kankal Vali Lake Ka Rahasya\n\nHimalayas mein 16,000 feet upar ek aisi lake hai jahan sekdon insani skeletons mile hain. 💀 Aakhir kya hua tha yahan?\n\n👇 Kya tum Skeleton Lake par trekking karna chahoge?\n\n#shorts #roopkund #facts",
+        "facebook": "Kudrat Ke Raaz #20 🔎 Himalayas mein 16,000 feet upar ek aisi lake hai jahan sekdon insani skeletons mile hain. 💀 Aakhir kya hua tha yahan?\n\n👇 Kya tum Skeleton Lake par trekking karna chahoge?\n\n#shorts #roopkund #mystery #himalayas #sciencefacts #hindi",
+        "script": "Bharat ki Roopkund lake mein baraf ke neeche saikdon insani skeletons dabe hue hain. Himalayas mein 16,000 feet ki height par jab baraf pighalti hai toh real insani haddiya baahar nikalti hain. Pehle scientists ko laga ki kisi ek bahut bade toofan ne sabko ek saath khatam kar diya tha. Lekin is mystery ka sabse bada twist toh abhi aage hai. 2019 ki DNA research mein pata chala ki yeh log ek saath nahi balki 1,000 saal ke gap mein mare the. Inmein se kuch log toh Europe se aaye the jisse yeh lake aaj bhi ek unsolved mystery hai. Kya tum Skeleton Lake par trekking karna chahoge? Comment mein batao aur follow karo!",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDh2sbJiBn8gz7mU4kWLcAATOsTht2BgAC3wsAAina4ESGcofPwfTTCz0E",
+      "channel": "hi",
+      "message_id": 903,
+      "created": "2026-12-10T22:22:25.614713",
+      "scheduled": true
     }
   },
   "history": [
@@ -9718,5 +9759,5 @@
     "Facebook": 1
   },
   "story_day": "2026-12-10",
-  "last_hi_only_slot": "2026-12-10 04:15"
+  "last_hi_only_slot": "2026-12-10 16:15"
 }

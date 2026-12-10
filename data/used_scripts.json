@@ -967,5 +967,15 @@
     "hook_style": "never_seen",
     "hook": "Standing on Venus is like being 900 meters underwater.",
     "date": "2026-12-10"
+  },
+  {
+    "id": "the-himalayan-lake-full-of-skeletons",
+    "title": "The Himalayan Lake Full of Skeletons",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Roopkund, the 'Skeleton Lake' in Uttarakhand: hundreds of human skeletons lie around a Himalayan lake at about 5,000 m; a 2019 DNA study found groups from different eras, some about 1,000 years apart",
+    "hook_style": "bold_fact",
+    "hook": "India's Roopkund Lake hides hundreds of human skeletons in ice.",
+    "date": "2026-12-10"
   }
 ]
