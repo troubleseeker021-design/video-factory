@@ -567,7 +567,7 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
     if script.get("lang", "en") == "en" and cfg.get("brand_sting", True):
         ev = [(0.0, "brand", 0.8)]  # the channel's signature opening sound (owner's pick Dec 1)
     elif script.get("lang") == "hi" and cfg.get("brand_sting", True):
-        ev = [(0.0, "brand_hi", 0.7)]  # Kya Sach Hai? has its own signature: "Mystery Pulse" (Dec 1)
+        ev = [(0.0, cfg.get("open_sound_hi", "sitar_mystery"), 0.7)]  # owner's pick Dec 10 (was "brand_hi", Mystery Pulse)
     else:
         ev = [(0.0, "impact", 0.9), (0.05, "whoosh", 0.5)]
     for sc in scenes:
@@ -580,7 +580,8 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
                 ev.append((sc["stat_t"] + k * 0.08, "tick", 0.6))
             ev.append((sc["stat_t"] + 0.7, "ding", 0.55))
     if f_on < duration:
-        ev += [(f_on, "pop", 0.45), (f_tap, "click", 0.8), (f_tap + 0.05, "bell", 0.5)]
+        close = cfg.get("close_sound", "soft_shimmer")  # owner's pick Dec 10, both channels (was pop + click + bell)
+        ev += [(f_tap, close, 0.7)] if close in SFX.BANK else [(f_on, "pop", 0.45), (f_tap, "click", 0.8), (f_tap + 0.05, "bell", 0.5)]
     sfx_path = SFX.build_track(ev, duration, os.path.join(workdir, "sfx.wav"))
 
     # ---- encoder ----

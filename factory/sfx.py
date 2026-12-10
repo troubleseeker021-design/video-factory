@@ -145,7 +145,73 @@ def brand_hi():
     return y / (np.abs(y).max() + 1e-9) * 0.9
 
 
-BANK = {"brand": brand, "brand_hi": brand_hi, "whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
+def _verb(s, wet):
+    y = s.copy()
+    for dly, g in [(0.029, .5), (0.043, .42), (0.067, .34), (0.101, .27), (0.149, .2), (0.223, .14), (0.311, .09)]:
+        d = int(dly * SR)
+        y[d:] += s[:-d] * g * wet
+    return y
+
+
+def _chime(f, dur=1.2, d=3):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * d * k)
+               for m, a, k in [(1, 1, 1), (2.76, .35, 1.6), (5.4, .15, 2.5)]) * _env(n, 0.003, 0)
+
+
+def _string(f, dur=0.8, damp=0.998, seed=0):
+    """Plucked string (Karplus-Strong)."""
+    n, N = int(dur * SR), int(SR / f)
+    buf = np.random.default_rng(seed).uniform(-1, 1, N)
+    out = np.zeros(n)
+    for i in range(n):
+        j = i % N
+        out[i] = buf[j]
+        buf[j] = damp * 0.5 * (buf[j] + buf[(j + 1) % N])
+    return out
+
+
+def _bayan(f=60, dur=0.9):
+    """Low tabla drum with its upward 'woomp' glide."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    ff = f * (1 + 0.6 * (1 - np.exp(-t * 8)))
+    return np.sin(2 * np.pi * np.cumsum(ff) / SR) * _env(n, 0.004, 5)
+
+
+def _put(out, s, t, g):
+    i = int(t * SR)
+    m = min(len(s), len(out) - i)
+    out[i:i + m] += s[:m] * g
+
+
+def sitar_mystery():
+    """Kya Sach Hai? opening (owner's pick Dec 10, "Sitar Mystery"): a sitar-style phrase over a low drum."""
+    out = np.zeros(int(1.6 * SR))
+    for i, f in enumerate([293.66, 349.23, 440.0]):
+        s = _string(f, 0.8, 0.998, seed=i)
+        s = s + 0.3 * np.sign(s) * np.abs(s) ** 0.5 * 0.4  # a little buzz, like a sitar's bridge
+        _put(out, s, i * 0.13, 0.5)
+    _put(out, _bayan(60, 0.9), 0.0, 0.6)
+    y = _verb(out, 0.55)
+    return y / (np.abs(y).max() + 1e-9) * 0.9
+
+
+def soft_shimmer():
+    """Closing sound for both channels (owner's pick Dec 10, "Soft Shimmer"): a gentle chime and a soft whoosh out."""
+    out = np.zeros(int(1.5 * SR))
+    _put(out, _chime(1567.98, 1.2, 2.2), 0, 0.6)
+    _put(out, _chime(2349.3, 1.0, 3), 0.09, 0.35)
+    n = int(0.6 * SR)
+    w = _band(np.random.default_rng(3).standard_normal(n), 500, 5000)
+    w = w / (np.abs(w).max() + 1e-9) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2 * 0.25
+    _put(out, w, 0.15, 1)
+    y = _verb(out, 0.6)
+    return y / (np.abs(y).max() + 1e-9) * 0.75
+
+
+BANK = {"sitar_mystery": sitar_mystery, "soft_shimmer": soft_shimmer, "brand": brand, "brand_hi": brand_hi, "whoosh": whoosh, "whoosh_down": lambda: whoosh(0.5, up=False), "pop": pop, "ding": ding,
         "impact": impact, "click": click, "bell": bell, "tick": tick, "riser": riser}
 
 
