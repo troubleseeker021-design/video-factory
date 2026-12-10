@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "make, poll, tick, stats, weekly, report, comments or hindi_test"
+        description: "make, poll, tick, stats, weekly, report, comments, hindi_make or hindi_test"
         default: "make"
         required: true
 
@@ -45,6 +45,16 @@ jobs:
           path: assets/models
           key: midas-small-v21
 
+      - name: Week
+        id: wk
+        run: echo "w=$(date -u +%G-W%V)" >> $GITHUB_OUTPUT
+
+      - name: Restore documentary pictures (for the Hindi version)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/doc_cache
+          key: doc-cache-${{ steps.wk.outputs.w }}
+
       - name: Pick task
         id: task
         run: |
@@ -77,6 +87,13 @@ jobs:
           VIDEOS_PER_RUN: ${{ vars.VIDEOS_PER_RUN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m factory.cloud ${{ steps.task.outputs.t }}
+
+      - name: Keep documentary pictures for the Hindi version
+        if: always() && hashFiles('data/doc_cache/.save') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/doc_cache
+          key: doc-cache-${{ steps.wk.outputs.w }}
 
       - name: Save progress
         if: always()
