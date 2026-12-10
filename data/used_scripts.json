@@ -948,5 +948,14 @@
     "hook_style": "secret",
     "hook": "The ocean hides a jellyfish longer than any blue whale.",
     "date": "2026-12-10"
+  },
+  {
+    "id": "when-a-leopard-attacks-a-porcupine",
+    "title": "When a Leopard Attacks a Porcupine",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "danger_warning",
+    "hook": "Never corner a harmless-looking Indian porcupine—can a hungry leopard survive its sharp counterattack?",
+    "date": "2026-12-10"
   }
 ]

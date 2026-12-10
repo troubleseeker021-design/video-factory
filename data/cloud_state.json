@@ -82,6 +82,47 @@
       "message_id": 885,
       "created": "2026-12-10T01:27:06.681213",
       "scheduled": true
+    },
+    "3248f69a5b": {
+      "vid": "20261210-101614-when-a-leopard-attacks-a-porcupine-hi",
+      "post": {
+        "title": "When a Leopard Attacks a Porcupine",
+        "created": "2026-12-10T10:24:33",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Ek seedhe sadhe dikhne wale Indian porcupine ko kabhi kamzor mat samajhna warna bhookha leopard bhi buri tarah pachtayega.",
+        "series": "Anokhe Jaanwar #25",
+        "question": "Would you touch a porcupine quill, yes or no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "danger_warning",
+        "youtube": {
+          "title": "When a Leopard Attacks a Porcupine | Anokhe Jaanwar #25 #shorts",
+          "description": "An Indian porcupine turns into a deadly backward spear to survive a leopard attack 🦔\n\n👇 Would you touch a porcupine quill, yes or no?\n\n#animals #wildlife #nature #india #leopard #porcupine #shorts\n\nImage credits:\nPhoto: A M · Unsplash\nPhoto: Daderot · CC0 · Wikimedia Commons\nPhoto: David Clode · Unsplash\nPhoto: Derek Otway · Unsplash\nPhoto: Diego Romeo · Unsplash\nPhoto: Edmund Loh · Unsplash\nPhoto: Halil Celik · Unsplash\nPhoto: Jessy Hoffmann · Unsplash\nPhoto: Kieran Wood · Unsplash\nPhoto: Photo Crafts Shop of Denver. · Public domain · Wikimedia Commons\nPhoto: Rob Potter · Unsplash\nPhoto: Sousse_museum_Smirat.jpg: Pascal Radigue · CC BY 3.0 · Wikimedia Commons\nPhoto: Tomáš Malík · Unsplash\nPhoto: Yosuke Ota · Unsplash\nPhoto: sunnyjosef · CC BY 4.0 · Wikimedia Commons\nVideo: Pixabay",
+          "tags": [
+            "animals",
+            "wildlife",
+            "nature",
+            "india",
+            "leopard",
+            "porcupine",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "An Indian porcupine turns into a deadly backward spear to survive a leopard attack 🦔 #animals #wildlife #nature #india #leopard #porcupine #fyp #facts",
+        "instagram": "When a Leopard Attacks a Porcupine\n\nAn Indian porcupine turns into a deadly backward spear to survive a leopard attack 🦔\n\n👇 Would you touch a porcupine quill, yes or no?\n\n#animals #wildlife #facts",
+        "facebook": "Anokhe Jaanwar #25 🔎 An Indian porcupine turns into a deadly backward spear to survive a leopard attack 🦔\n\n👇 Would you touch a porcupine quill, yes or no?\n\n#animals #wildlife #nature #india #leopard #porcupine",
+        "script": "Ek seedhe sadhe dikhne wale Indian porcupine ko kabhi kamzor mat samajhna warna bhookha leopard bhi buri tarah pachtayega. Jangal mein ek bhookha leopard is dheere chalne wale porcupine ko dekhta hai. Leopard ko lagta hai ki yeh dheela dhala jeev aasani se uska raat ka khana ban jayega. Lekin is seedhe sadhe jeev ki peeth par dhardaar kaanton ki ek bahut badi layer chhupi hoti hai. Khatra mehsus hote hi porcupine mudta hai aur apni poonch ke khookhale kaanton ko tezi se hilakar warning deta hai. Leopard japatta maarkar seedhe uski gardan dabochne ki koshish karta hai. Aur yahin par asli twist aata hai. Bhangne ke bajay yeh jeev ulti disha mein full speed mein leopard ki taraf charge kar deta hai. Attack karte hi uske teekhe kaante seedhe leopard ke chehre mein gahre dhans jaate hain. Leopard dard se karahta hua peeche hatta hai aur uske muh se khoon nikalne lagta hai. Phir bhi yeh shikari itni aasani se haar maanne ko taiyar nahi hota. Leopard apna bhaari panja maarkar porcupine ko palatne ki koshish karta hai. Lekin porcupine ki peeth ke sakht kaante har hamle ko nakaam kar dete hain. Yeh kaante kisi bhi hamlawar ke shareer mein ghuskar use gambheer roop se ghayal kar dete hain. Aakhirkaar zakhami aur past hokar leopard chupchap andhere jangal mein gaayab ho jata hai. Aur yeh vijeta porcupine shant hokar aaram se ped ki chaal khane lagta hai. Nature ka yeh ulta charge karne wala defense porcupine ko bade bade predators se bachata hai. Kya aap kabhi porcupine ke quill ko chhoone ki himmat karenge yes ya no? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDfGsafeQF7uTKR0unTbYKA_Z9qqI3AAJ8DwACKdrYRJqdVTjPv_v8PQQ",
+      "channel": "hi",
+      "message_id": 892,
+      "created": "2026-12-10T10:24:36.939520",
+      "scheduled": true
     }
   },
   "history": [
@@ -9497,6 +9538,6 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-09",
-  "last_hi_only_slot": "2026-12-09 16:15"
+  "story_day": "2026-12-10",
+  "last_hi_only_slot": "2026-12-10 04:15"
 }
