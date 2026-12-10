@@ -567,7 +567,7 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
     if script.get("lang", "en") == "en" and cfg.get("brand_sting", True):
         ev = [(0.0, "brand", 0.8)]  # the channel's signature opening sound (owner's pick Dec 1)
     elif script.get("lang") == "hi" and cfg.get("brand_sting", True):
-        ev = [(0.0, cfg.get("open_sound_hi", "sitar_mystery"), 0.7)]  # owner's pick Dec 10 (was "brand_hi", Mystery Pulse)
+        ev = [(0.0, cfg.get("open_sound_hi", "brand"), 0.7)]  # owner, Dec 10: same Deep Boom opening as Hidden Facts HQ
     else:
         ev = [(0.0, "impact", 0.9), (0.05, "whoosh", 0.5)]
     for sc in scenes:
