@@ -22,7 +22,8 @@ from .common import DATA, log, read_json, write_json
 BANK = os.path.join(DATA, "script_bank.json")
 USED = os.path.join(DATA, "used_scripts.json")
 QUESTIONS_FILE = os.path.join(DATA, "viewer_questions.json")
-TOPIC_QUEUE = os.path.join(DATA, "topic_queue.json")  # owner/Claude-requested topics (e.g. fresh science news), used first
+TOPIC_QUEUE = os.path.join(DATA, "topic_queue.json")
+HI_TOPIC_QUEUE = os.path.join(DATA, "hi_topic_queue.json")  # Dec 10: topics just for the extra Kya Sach Hai? videos  # owner/Claude-requested topics (e.g. fresh science news), used first
 # Every video belongs to a numbered series - gives viewers a reason to follow and binge.
 SERIES = {"space": "Space Secrets", "ocean": "Ocean Secrets", "nature": "Earth Secrets",  # "Secrets" family (Dec 1)
           "history": "Lost History", "body": "Body Facts", "science": "Science Shocks",
@@ -302,7 +303,7 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
         theme_rule += (' This time pick a subject Indian viewers know or can relate to: an animal, plant, place or '
                        'natural wonder found in India (or one famous there), still explained for a global audience.')
     done = {u.get("requested") for u in used if u.get("requested")}
-    tq = [t for t in read_json(TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
+    tq = [t for t in read_json(HI_TOPIC_QUEUE if cfg.get("_hindi_only") else TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
     _gemini.requested = None
     if tq and not want_places and fmt != "story":
         _gemini.requested = tq[0]["topic"]

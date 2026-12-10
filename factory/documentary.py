@@ -17,6 +17,8 @@ from .common import DATA, FONTS, ffmpeg_exe, log, read_json
 
 W, H, FPS = 1920, 1080, 30
 WORK = os.path.join(DATA, "_doc")
+CACHE = os.path.join(DATA, "doc_cache")  # Dec 10: the AI pictures + script, kept for the Hindi version (GitHub cache)
+LANG = "en"
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 FAST = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS)]  # in-between files
 
@@ -157,7 +159,7 @@ def _logo_bug(path):
     except Exception:
         pass
     d = ImageDraw.Draw(img)
-    d.text((W - 160, H - 97), "HIDDEN FACTS HQ", font=_font("Poppins-Bold.ttf", 22), fill=(255, 255, 255, 140), anchor="rm")
+    d.text((W - 160, H - 97), "KYA SACH HAI?" if LANG == "hi" else "HIDDEN FACTS HQ", font=_font("Poppins-Bold.ttf", 22), fill=(255, 255, 255, 140), anchor="rm")
     img.save(path)
 
 
@@ -166,8 +168,9 @@ def _end_card(title, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, H], fill=(4, 6, 14, 220))
-    d.text((W / 2, H / 2 - 120), "THANKS FOR WATCHING", font=_font("Anton-Regular.ttf", 110), fill=(255, 255, 255, 255), anchor="mm")
-    d.text((W / 2, H / 2 + 10), "A new Hidden Facts HQ documentary every Sunday", font=_font("Poppins-Bold.ttf", 44),
+    d.text((W / 2, H / 2 - 120), "DEKHNE KA SHUKRIYA" if LANG == "hi" else "THANKS FOR WATCHING", font=_font("Anton-Regular.ttf", 110), fill=(255, 255, 255, 255), anchor="mm")
+    d.text((W / 2, H / 2 + 10), "Kudrat ke raaz, har doosre Sunday" if LANG == "hi"
+           else "A new Hidden Facts HQ documentary every Sunday", font=_font("Poppins-Bold.ttf", 44),
            fill=(255, 196, 0, 255), anchor="mm")
     d.rounded_rectangle([W / 2 - 230, H / 2 + 90, W / 2 + 230, H / 2 + 170], radius=40, fill=(230, 33, 23, 255))
     d.text((W / 2, H / 2 + 130), "SUBSCRIBE", font=_font("Poppins-Bold.ttf", 44), fill=(255, 255, 255, 255), anchor="mm")
@@ -178,6 +181,11 @@ def _ai_still(prompt, path, seed):
     from io import BytesIO
     from PIL import Image
     from . import aiart
+    import hashlib
+    cached = os.path.join(CACHE, hashlib.sha1(prompt.strip().encode()).hexdigest()[:16] + ".jpg")
+    if os.path.exists(cached):  # the Hindi version reuses the English film's pictures (no extra AI quota)
+        shutil.copy(cached, path)
+        return path
     style = EXPLAIN_STYLE if "animated explainer" in prompt.lower() else DOC_STYLE  # explainer shots look animated
     data = aiart._cloudflare(f"{prompt.strip().rstrip('.')}. {style}", seed, force=True)
     if not data:
@@ -187,6 +195,11 @@ def _ai_still(prompt, path, seed):
         if min(img.size) < 400:
             return None
         _landscape(img).save(path, quality=93)
+        try:
+            os.makedirs(CACHE, exist_ok=True)
+            shutil.copy(path, cached)
+        except Exception:
+            pass
         return path
     except Exception:
         return None
@@ -869,7 +882,7 @@ def _shot_clip(still, secs, out, k):
     _run(["-i", still, "-vf", vf, "-frames:v", str(n), *FAST, "-an", out])
 
 
-def make(st, cfg, privacy="public", seed_item=None, upload=True):
+def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
     """Builds the week's documentary. Returns (video_path, post, chapters, thumb_path) or uploads it."""
     from . import music, voice, writer
     from .growth import _posted, score
@@ -883,9 +896,11 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
         items = [h for h in _posted(st) if h.get("status") != "weekly"]
         recent = [h for h in items if h.get("created", "") >= week_ago.isoformat()] or items[-10:]
         seed_item = max(recent, key=lambda h: (score(h), h.get("created", ""))) if recent else {"title": "The deep sea"}
-    log(f"Documentary: growing it out of '{seed_item.get('title')}'")
-    script = None
-    for _ in range(2):
+    if script is not None:  # the Hindi version: the English script, translated (make_hindi_and_upload)
+        seed_item = seed_item or {}
+    else:
+        log(f"Documentary: growing it out of '{seed_item.get('title')}'")
+    for _ in range(0 if script is not None else 2):
         s = writer.gemini_json(cfg, PROMPT.format(seed_title=seed_item.get("title", ""),
                                                   seed_hook=seed_item.get("hook", "")), temperature=0.9)
         if s and len(s.get("parts") or []) >= 12 and s.get("title"):
@@ -896,6 +911,13 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     parts = [p for p in script["parts"] if (p.get("text") or "").strip()]
     if cfg.get("doc_max_parts"):  # short preview (about 3 minutes): the cold open + the first chapters
         parts = parts[:int(cfg["doc_max_parts"])]
+    if LANG == "en" and privacy == "public":  # kept for the Hindi version (Dec 10)
+        try:
+            os.makedirs(CACHE, exist_ok=True)
+            with open(os.path.join(CACHE, "script.json"), "w", encoding="utf-8") as f:
+                json.dump(dict(script, parts=parts), f, ensure_ascii=False)
+        except Exception as e:
+            log(f"  (script not kept: {e})")
     text = " ".join(p["text"].strip() for p in parts)
     log(f"  script: {len(parts)} parts, {len(text.split())} words - {script['title']}")
 
@@ -905,6 +927,9 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     import numpy as np
     voices = [cfg.get("doc_voice", "en-GB-RyanNeural"), "en-US-AndrewMultilingualNeural"]
     rate = cfg.get("doc_voice_speed", "-3%")  # livelier storyteller pace (Dec 8; was -12%)
+    if LANG == "hi":
+        voices = [cfg.get("hindi_doc_voice", "hi-IN-MadhurNeural"), "hi-IN-SwaraNeural"]
+        rate = cfg.get("hindi_doc_voice_speed", "+0%")
     pieces, offsets, t, sr, part_words, durs = [], [], 0.0, 44100, [], []
     for i, p in enumerate(parts):
         pdir = os.path.join(WORK, f"v{i:02d}")
@@ -940,7 +965,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
     for i, p in enumerate(parts):
         prompts = p.get("shots") if isinstance(p.get("shots"), list) else []
         prompts = [str(x).strip() for x in prompts if str(x).strip()] or [p.get("shot") or p["text"]]
-        sents = [x for x in re.split(r"(?<=[.!?])\s+", p["text"].strip()) if x.strip()]
+        sents = [x for x in re.split(r"(?<=[.!?\u0964])\s+", p["text"].strip()) if x.strip()]
         ws = part_words[i]
         if 1 <= len(prompts) < len(sents) <= 6:  # the writer gave fewer pictures than sentences: add the missing ones
             prompts += [f"{prompts[0].split('.')[0]}, showing: {x}" for x in sents[len(prompts):]]
@@ -1110,10 +1135,10 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
             log(f"  (wow caption skipped: {str(e)[:100]})")
     log(f"  animated wow captions: {wows}")
     busy = [(o[1], o[2]) for o in over if str(o[0]).startswith("ch")]
-    cues = _sub_cues(parts, part_words, offsets, intro, total - 6.5) if cfg.get("doc_subtitles", True) else []
+    cues = _sub_cues(parts, part_words, offsets, intro, total - 6.5) if cfg.get("doc_subtitles", True) and LANG == "en" else []
     log(f"  subtitles: {len(cues)} lines")
     mus = music.pick_music(total, seed, WORK)
-    events = [(0.3, "brand", 0.45), (total - 6.2, "ding", 0.18)]  # channel signature sound over the title (Dec 1)
+    events = [(0.3, "brand_hi" if LANG == "hi" else "brand", 0.45), (total - 6.2, "ding", 0.18)]  # channel signature sound over the title (Dec 1)
     for o in over:
         name = str(o[0])
         if name.startswith("ch"):
@@ -1175,16 +1200,18 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True):
         log(f"  (thumbnail fallback: {str(e)[:100]})")
         _thumbnail(stills[min(2, len(stills) - 1)], script["title"], thumb)
     credits = sorted({r["credit"] for r in real})
+    sign = ("\n\nKya Sach Hai? ki documentary. Roz naye Shorts aur har doosre Sunday ek nayi documentary - "
+            "subscribe karna mat bhoolna!" if LANG == "hi" else "")
     desc = (f"{script.get('description', '')}\n\nChapters:\n" + "\n".join(f"{a} {b}" for a, b in chapters) +
-            "\n\nA Hidden Facts HQ documentary. New Shorts every day and a new documentary every Sunday - "
-            "subscribe so you don't miss one." + ("\n\nPhotos: " + "; ".join(credits) if credits else "") +
-            "\n\n#documentary #nature #science #facts")
+            (sign or "\n\nA Hidden Facts HQ documentary. New Shorts every day and a new documentary every Sunday - "
+                     "subscribe so you don't miss one.") + ("\n\nPhotos: " + "; ".join(credits) if credits else "") +
+            ("\n\n#documentary #hindi #facts #kyasachhai" if LANG == "hi" else "\n\n#documentary #nature #science #facts"))
     kws = [str(k) for k in (script.get("search_keywords") or []) if k][:5]
     tags = list(dict.fromkeys(kws + [str(t) for t in (script.get("tags") or [])]))[:12]
     if script.get("titles"):
         log(f"  title picked from {len(script['titles'])} options: {script['title']} - {str(script.get('title_why', ''))[:120]}")
     post = {"youtube": {"title": script["title"][:95], "description": desc[:4900],
-                        "tags": tags + ["documentary", "hidden facts hq"]},
+                        "tags": tags + (["documentary", "hindi documentary", "kya sach hai"] if LANG == "hi" else ["documentary", "hidden facts hq"])},
             "title_options": script.get("titles") or [],
             "question": None}
     if not post["title_options"]:
@@ -1229,6 +1256,13 @@ def make_and_upload(st, chat, items, cfg, yt, privacy="public"):
                                          "links": {"YouTube": url}, "theme": "documentary",
                                          "seed": (seed_item or {}).get("title"),
                                          "created": dt.datetime.now().isoformat(timespec="seconds")})
+    if privacy == "public" and cfg.get("hindi_doc", True) and _hindi_doc_week():
+        st["hi_doc_due"] = dt.datetime.now().strftime("%G-W%V")  # the Hindi version is made in the next quiet tick
+        os.makedirs(CACHE, exist_ok=True)
+        open(os.path.join(CACHE, ".save"), "w").close()  # tells GitHub to keep the pictures for it
+        log("  the Hindi version (Kya Sach Hai?) will be made next")
+    else:
+        shutil.rmtree(CACHE, ignore_errors=True)
     if privacy == "public" and cfg.get("doc_clips", True):
         try:  # its 2 best moments become Shorts (Monday + Wednesday 1:15 PM)
             from . import doc_clips
@@ -1237,4 +1271,87 @@ def make_and_upload(st, chat, items, cfg, yt, privacy="public"):
             log(f"  (documentary clips skipped: {str(e)[:200]})")
     os.remove(path)
     shutil.rmtree(WORK, ignore_errors=True)
+    return url
+
+
+def _hindi_doc_week():
+    """Dec 10 (owner: "do all"): Kya Sach Hai? gets the documentary in Hindi every other Sunday (odd ISO weeks)."""
+    return int(dt.datetime.now().strftime("%V")) % 2 == 1
+
+
+HI_PROMPT = """Translate this nature documentary into natural, exciting spoken HINDI for an Indian YouTube channel
+("Kya Sach Hai?"). Keep the fun storyteller tone, the jokes (make them desi where it fits) and every fact and number
+exactly. Same number of parts, same order. Return ONLY JSON:
+{{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
+  "description": "2-3 sentence YouTube description in Hinglish (Roman letters)",
+  "thumb": "2-4 word thumbnail text in Hinglish, CAPITALS",
+  "search_keywords": ["5 search phrases Indians type, Hinglish or English"],
+  "parts": [{{"say": "the narration in Hindi, Devanagari script, sentences end with a danda (\u0964), easy everyday Hindi (English words for science terms are fine)",
+             "chapter": "chapter name in Hinglish Roman letters (empty if the original is empty)",
+             "big": "the big caption in Roman letters/numbers (empty if none)",
+             "small": "the small caption in Hinglish Roman letters (empty if none)"}}]}}
+
+TITLE: {title}
+PARTS:
+{parts}"""
+
+
+def make_hindi_and_upload(st, chat, cfg, yt, privacy="public"):
+    """The Hindi version of this week's documentary for Kya Sach Hai?: the same pictures (from the cache),
+    translated narration in a Hindi voice, Hinglish title, chapters and captions."""
+    global LANG
+    from . import telegram as tg
+    from . import writer
+    src = read_json(os.path.join(CACHE, "script.json"), None)
+    if not src or not src.get("parts"):
+        log("Hindi documentary skipped: the English script was not kept")
+        return None
+    eng = src["parts"]
+    listing = "\n".join(json.dumps({"n": i, "text": p.get("text", ""), "chapter": p.get("chapter", ""),
+                                    "big": (p.get("wow") or {}).get("big", "") if isinstance(p.get("wow"), dict) else "",
+                                    "small": (p.get("wow") or {}).get("small", "") if isinstance(p.get("wow"), dict) else ""},
+                                   ensure_ascii=False) for i, p in enumerate(eng))
+    tr = None
+    for _ in range(2):
+        t = writer.gemini_json(cfg, HI_PROMPT.format(title=src.get("title", ""), parts=listing), temperature=0.6)
+        if t and len(t.get("parts") or []) == len(eng) and t.get("title"):
+            tr = t
+            break
+    if not tr:
+        raise RuntimeError("Hindi documentary: translation failed (Gemini)")
+    parts = []
+    for p, h in zip(eng, tr["parts"]):
+        q = dict(p, text=(h.get("say") or "").strip() or p.get("text", ""))
+        if (p.get("chapter") or "").strip():
+            q["chapter"] = (h.get("chapter") or "").strip() or p["chapter"]
+        if isinstance(p.get("wow"), dict) and p["wow"].get("big"):
+            q["wow"] = dict(p["wow"], big=h.get("big") or p["wow"]["big"], small=h.get("small") or p["wow"].get("small", ""))
+        parts.append(q)
+    script = dict(src, parts=parts, title=tr["title"], description=tr.get("description", ""),
+                  thumb=tr.get("thumb") or tr["title"], search_keywords=tr.get("search_keywords") or [], titles=None,
+                  tags=["hindi facts", "kudrat ke raaz", "rochak tathya"])
+    LANG = "hi"
+    try:
+        path, post, chapters, thumb, total = make(st, cfg, privacy, script=script)
+    finally:
+        LANG = "en"
+    url = yt.upload(path, post, privacy, short=False)
+    if privacy == "public":
+        try:
+            yt.add_to_playlist(yt.video_id(url), "Kya Sach Hai? Documentaries")
+        except Exception as e:
+            log(f"  (documentaries playlist skipped: {str(e)[:120]})")
+    try:
+        yt.set_thumbnail(yt.video_id(url), thumb)
+    except Exception as e:
+        log(f"  (documentary thumbnail skipped: {str(e)[:120]})")
+    if chat:
+        tg.send_message(chat, f"🇮🇳 Hindi documentary posted on Kya Sach Hai?: {post['youtube']['title']} "
+                              f"({int(total // 60)} min)\n{url}")
+    st.setdefault("history_hi", []).append({"title": post["youtube"]["title"], "status": "weekly",
+                                            "links": {"YouTube": url}, "theme": "documentary", "channel": "hi",
+                                            "created": dt.datetime.now().isoformat(timespec="seconds")})
+    os.remove(path)
+    shutil.rmtree(WORK, ignore_errors=True)
+    shutil.rmtree(CACHE, ignore_errors=True)
     return url

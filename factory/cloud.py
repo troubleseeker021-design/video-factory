@@ -114,6 +114,41 @@ def _hindi_story(cfg, st):
             shutil.rmtree(os.path.join(REVIEW, sid), ignore_errors=True)
 
 
+def make_hindi_only():
+    """Dec 10 (owner: "do all"): an extra Kya Sach Hai? video. The English draft is written silently with an
+    India-first topic (never posted), then made in Hindi. On story days the day's first Hindi video is a story."""
+    from . import make_videos
+    cfg = load_config()
+    st = _state()
+    try:
+        from . import growth
+        cfg["_insights"] = growth.insights(st)
+    except Exception as e:
+        log(f"(insights skipped: {e})")
+    diary.status("working")
+    hid = _hindi_story(cfg, st) if _story_due(cfg, st) else None
+    if not hid:
+        hcfg = dict(cfg, _hindi_only=True, india_topic_chance=cfg.get("hindi_india_topic_chance", 0.75))
+        for attempt in range(2):
+            sid = None
+            try:
+                sid = make_videos.make_one(hcfg, no_voice=True)
+                hid = hindi.make(sid, cfg) if sid else None
+            except Exception as e:
+                log(f"Extra Hindi video failed ({str(e)[:160]})")
+            finally:
+                if sid:
+                    shutil.rmtree(os.path.join(REVIEW, sid), ignore_errors=True)
+            if hid:
+                break
+    if hid:
+        _deliver(st, hid, cfg, "hi")
+    else:
+        tg.send_message(CHAT, "⚠️ The extra Hindi video failed to render. Check the GitHub Actions log.")
+    diary.status("idle")
+    diary.flush()
+
+
 def _deliver(st, vid, cfg, channel="en", preview_only=False):
     """Sends a finished video to Telegram, then posts it (autopilot) or waits for a tap.
     Videos whose facts the Writer is not sure about always wait for the owner's approval."""
@@ -210,7 +245,7 @@ def _hist(st, item):
 
 
 # ------------------------------------------------------------------ publish
-def _youtube(path, post, cover=None):
+def _youtube(path, post, cover=None, hi=False):
     from . import youtube_upload
     if not youtube_upload.prepare_token():
         return None
@@ -224,7 +259,8 @@ def _youtube(path, post, cover=None):
     q = post.get("question")
     if q:  # a question from the channel under the video gets people commenting
         try:
-            youtube_upload.comment(youtube_upload.video_id(url), f"🤔 {q} Tell us below 👇")
+            youtube_upload.comment(youtube_upload.video_id(url),  # Hinglish on Kya Sach Hai? (Dec 10)
+                                   f"🤔 {q} Comment mein batao 👇" if hi else f"🤔 {q} Tell us below 👇")
         except Exception as e:
             log(f"  (YouTube comment skipped: {str(e)[:120]})")
     if post.get("series") and privacy == "public":  # series playlist keeps viewers watching (Dec 3)
@@ -313,7 +349,7 @@ def _publish(item, local_path=None):
             log(f"  (could not take the cover from the video: {e})")
             cover = None
     jobs = [
-        ("YouTube", lambda: _youtube(path, post, cover)),
+        ("YouTube", lambda: _youtube(path, post, cover, hi=item.get("channel") == "hi")),
         ("Facebook", lambda: meta_upload.facebook_reel(path, post["facebook"], os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], cover)
          if "Facebook" in _platforms() else None),
         ("Instagram", lambda: meta_upload.instagram_reel(
@@ -527,7 +563,7 @@ def _post_queued_hindi(cfg, st):
     _auto_post(st, queue[0])
 
 
-def _due_slot(cfg, st, now=None):
+def _due_slot(cfg, st, now=None, times=None, last="last_slot"):
     """Return the scheduled slot (e.g. '2026-11-07 07:37') that still needs a video, or None.
     A missed slot is caught up to 3 hours late; each slot is made only once."""
     from zoneinfo import ZoneInfo
@@ -535,12 +571,12 @@ def _due_slot(cfg, st, now=None):
     now = now or dt.datetime.now(tz)
     due = None
     for day in (now.date() - dt.timedelta(days=1), now.date()):
-        for hm in cfg.get("make_times", DEFAULT_TIMES):
+        for hm in (times if times is not None else cfg.get("make_times", DEFAULT_TIMES)):
             h, m = map(int, hm.split(":"))
             t = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
             if t <= now <= t + dt.timedelta(hours=3):
                 due = t.strftime("%Y-%m-%d %H:%M")
-    if due and due != st.get("last_slot"):
+    if due and due != st.get(last):
         return due
     return None
 
@@ -567,6 +603,14 @@ def tick():
     st = _state()
     slot = _due_slot(cfg, st)
     asked = st.pop("make_now", False)
+    hslot = None if (slot or asked or not hindi.enabled()) else \
+        _due_slot(cfg, st, times=cfg.get("hindi_only_times", []), last="last_hi_only_slot")
+    if hslot:  # Dec 10: an extra Kya Sach Hai? video (the Hindi channel gets 3x the views per Short)
+        st["last_hi_only_slot"] = hslot
+        write_json(STATE_PATH, st)
+        log(f"Making an extra Hindi video now (slot {hslot}).")
+        make_hindi_only()
+        return
     if not slot and not asked:
         write_json(STATE_PATH, st)
         log("No video due right now.")
@@ -993,6 +1037,11 @@ def _growth_jobs(cfg):
             and _doc_week(week)):
         privacy = os.environ.get("YOUTUBE_PRIVACY") or cfg.get("youtube_privacy", "public")
         jobs.append(("compile_week", week, lambda: growth.compilation(st, CHAT, privacy)))
+    if (st.get("hi_doc_due") and st.get("hi_doc_done") != st["hi_doc_due"] and hindi.enabled()
+            and cfg.get("hindi_doc", True)):  # Dec 10: the Hindi version of the documentary, right after the English one
+        privacy = os.environ.get("YOUTUBE_PRIVACY") or cfg.get("youtube_privacy", "public")
+        jobs.append(("hi_doc_done", st["hi_doc_due"], lambda: _in_hi(lambda: __import__(
+            "factory.documentary", fromlist=["x"]).make_hindi_and_upload(st, CHAT, cfg, growth._yt(), privacy))))
     if st.get("report_now"):
         st.pop("report_now")
         if st.get("stats_day") == today:  # numbers not fresh yet today? get them first
@@ -1045,6 +1094,6 @@ def _reserve_ai_for_doc():
 
 if __name__ == "__main__":
     _reserve_ai_for_doc()
-    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview,
+    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only,
      "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
      "weekly": lambda: _growth_now("weekly"), "report": lambda: _growth_now("report")}[sys.argv[1]]()
