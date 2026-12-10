@@ -228,8 +228,10 @@ def _youtube(path, post, cover=None):
         except Exception as e:
             log(f"  (YouTube comment skipped: {str(e)[:120]})")
     if post.get("series") and privacy == "public":  # series playlist keeps viewers watching (Dec 3)
+        import re
+        series = re.sub(r"\s*(#\s*\d+|Ep\.?\s*\d+)\s*$", "", str(post["series"])).strip()  # "Ocean Secrets #12" -> "Ocean Secrets" (Dec 9 fix)
         try:
-            youtube_upload.add_to_playlist(youtube_upload.video_id(url), post["series"])
+            youtube_upload.add_to_playlist(youtube_upload.video_id(url), series)
         except Exception as e:
             log(f"  (playlist skipped: {str(e)[:120]})")
     return url
