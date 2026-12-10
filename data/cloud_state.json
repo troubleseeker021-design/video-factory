@@ -82,6 +82,47 @@
       "message_id": 880,
       "created": "2026-12-09T22:25:41.902430",
       "scheduled": true
+    },
+    "e7d68ea2dc": {
+      "vid": "20261210-010257-why-india-s-meteor-lake-turned-bright-pink-hi",
+      "post": {
+        "title": "Lonar Lake Achanak Bright Pink Kaise Hui",
+        "created": "2026-12-10T01:10:41",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Jab Lonar Lake achanak bright pink ho jaati hai toh kisi doosri duniya jaisi lagti hai",
+        "series": "Kudrat Ke Raaz #19",
+        "question": "Kya aap is pink paani ko chhoona chahoge, haan ya na?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "danger_warning",
+        "youtube": {
+          "title": "Lonar Lake Achanak Bright Pink Kaise Hui | Kudrat Ke Raaz #19 #shorts",
+          "description": "2020 mein India ki Lonar Lake achanak bright pink kaise ho gayi? Dekho iske peeche ka crazy science! 🔬\n\n👇 Kya aap is pink paani ko chhoona chahoge, haan ya na?\n\n#lonarlake #sciencefacts #shorts #amazingfacts #india #kudrat #shorts\n\nImage credits:\nPhoto: Adrián Valverde · Unsplash\nPhoto: Bit Cloud · Unsplash\nPhoto: Davide Pietralunga · Unsplash\nPhoto: Dylan Shaw · Unsplash\nPhoto: NASA, ESA, J. Hester and A. Loll (Arizon · Public domain · Wikimedia Commons\nPhoto: Rich Martello · Unsplash\nPhoto: Swapnil Bhoite · Unsplash\nPhoto: Vasilis Karkalas · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "lonarlake",
+            "sciencefacts",
+            "shorts",
+            "amazingfacts",
+            "india",
+            "kudrat",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "2020 mein India ki Lonar Lake achanak bright pink kaise ho gayi? Dekho iske peeche ka crazy science! 🔬 #lonarlake #sciencefacts #shorts #amazingfacts #india #kudrat #fyp #facts",
+        "instagram": "Lonar Lake Achanak Bright Pink Kaise Hui\n\n2020 mein India ki Lonar Lake achanak bright pink kaise ho gayi? Dekho iske peeche ka crazy science! 🔬\n\n👇 Kya aap is pink paani ko chhoona chahoge, haan ya na?\n\n#lonarlake #sciencefacts #facts",
+        "facebook": "Kudrat Ke Raaz #19 🔎 2020 mein India ki Lonar Lake achanak bright pink kaise ho gayi? Dekho iske peeche ka crazy science! 🔬\n\n👇 Kya aap is pink paani ko chhoona chahoge, haan ya na?\n\n#lonarlake #sciencefacts #shorts #amazingfacts #india #kudrat",
+        "script": "Jab Lonar Lake achanak bright pink ho jaati hai toh kisi doosri duniya jaisi lagti hai June 2020 mein 50,000 saal purana yeh crater sirf 2 se 3 din mein poora badal gaya Dekhne mein lagta hai koi bhayanak pollution hua hai lekin asli wajah aur bhi ajeeb thi Lake ka paani kam hone se usmein namak bahut badh gaya aur ek perfect mahaul ban gaya Phir Haloarchaea naam ke kharbon microbes ne wahan apni ek zabardast party shuru kar di Inhone dhoop se bachne ke liye laal carotenoid sunscreen banaya jisse poora paani pink ho gaya Kya aap is pink paani ko chhoona chahoge haan ya na comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDcWsZ_BM0kQZmC5YF7ODflGa_KVl8AAICDQACKdrQRF0y40_gnWWVPQQ",
+      "channel": "hi",
+      "message_id": 881,
+      "created": "2026-12-10T01:10:44.027263",
+      "scheduled": true
     }
   },
   "history": [
@@ -9403,5 +9444,6 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-09"
+  "story_day": "2026-12-09",
+  "last_hi_only_slot": "2026-12-09 16:15"
 }

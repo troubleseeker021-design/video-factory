@@ -928,5 +928,15 @@
     "hook_style": "contradiction",
     "hook": "Plants can't see, but the Boquila vine copies plastic leaves.",
     "date": "2026-12-09"
+  },
+  {
+    "id": "why-india-s-meteor-lake-turned-bright-pink",
+    "title": "Why India's Meteor Lake Turned Bright Pink",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Lonar Lake, Maharashtra: in June 2020 its water turned from green to pink within days - scientists traced it to salt-loving microbes (haloarchaea) blooming in the hot, salty, shallow water",
+    "hook_style": "danger_warning",
+    "hook": "Lonar Lake looks completely otherworldly when it turns bright pink.",
+    "date": "2026-12-10"
   }
 ]
