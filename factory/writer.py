@@ -63,8 +63,9 @@ HOOK_STYLES = {
                'e.g. "Casinos hide every clock so you lose track of time."'),
     "contradiction": ('State something everyone believes, then flip it in the same breath. '
                       'e.g. "Goldfish don\'t have three-second memories. They remember for months."'),
-    "spec_paradox": ('Describe the object by its most extreme spec, then add an unexpected second action. '
-                     'e.g. "A missile designed to drop sixteen bombs, then keep flying." (the hook of a 950K-view reel)'),
+    "danger_warning": ('Warn the viewer about one real, harmless-looking creature, plant or place, naming it and its danger. '
+                       'e.g. "Never pick up this pretty little cone snail." (fear + curiosity: the pattern of this '
+                       'week\'s viral nature Shorts; replaces spec_paradox, our weakest style at ~33% viewed)'),
     "daily_habit": ('Start from something the viewer does every day, then reveal the hidden danger or secret. '
                     'e.g. "That crust in your eyes every morning is a bacteria graveyard."'),
 }
@@ -110,6 +111,9 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
   Only verified facts; hedge with "scientists think" when not certain. No medical/financial advice.
 - Pay off fast: the hook IS the fact, and the 1st body sentence already explains it; save one extra twist for the end.
   Cut every word that does not add a new fact. No warm-up, no "imagine", no "let me explain".
+- OPEN LOOP (Dec 9 study of viral nature Shorts): the 2nd body sentence must promise a bigger surprise still to
+  come ("But that's not even the strangest part.", "And the scariest bit comes last."), and the last body line or
+  "cta" must deliver it. Pack one concrete number into most sentences (sizes, speeds, ages, depths).
 - "cta": one short, satisfying final line that wraps up the story (a last surprising detail or a punchy
   conclusion). No "follow", no "comment" - that part is added automatically after it.
 - Total spoken length 55 to 75 words (about 20 to 28 seconds). Shorts of 11-30 seconds get the most views;
