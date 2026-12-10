@@ -938,5 +938,15 @@
     "hook_style": "danger_warning",
     "hook": "Lonar Lake looks completely otherworldly when it turns bright pink.",
     "date": "2026-12-10"
+  },
+  {
+    "id": "the-ocean-creature-longer-than-a-blue-whale",
+    "title": "The Ocean Creature Longer Than a Blue Whale",
+    "theme": "ocean",
+    "format": "standard",
+    "requested": "The lion's mane jellyfish: the largest known specimen (washed up in Massachusetts Bay, 1870) had tentacles about 36.5 metres long - longer than a blue whale",
+    "hook_style": "secret",
+    "hook": "The ocean hides a jellyfish longer than any blue whale.",
+    "date": "2026-12-10"
   }
 ]

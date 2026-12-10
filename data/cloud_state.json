@@ -123,6 +123,47 @@
       "message_id": 881,
       "created": "2026-12-10T01:10:44.027263",
       "scheduled": true
+    },
+    "cea7b721d3": {
+      "vid": "20261210-012220-the-ocean-creature-longer-than-a-blue-whale-hi",
+      "post": {
+        "title": "Blue Whale Se Badi Jellyfish",
+        "created": "2026-12-10T01:25:37",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Samandar mein ek aisi jellyfish chhupi hai jo kisi bhi blue whale se zyada lambi hai.",
+        "series": "Samundar Ke Rahasya #18",
+        "question": "Kya aap iske paas swimming karoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Blue Whale Se Badi Jellyfish | Samundar Ke Rahasya #18 #shorts",
+          "description": "Yeh lion's mane jellyfish blue whale se bhi badi ho sakti hai aur marne ke baad bhi iska sting active rehta hai 🪼\n\n👇 Kya aap iske paas swimming karoge?\n\n#ocean #seacreatures #jellyfish #facts #deepsea #shorts #shorts\n\nImage credits:\nPhoto: Aung Aung · Unsplash\nPhoto: Diane Picchiottino · Unsplash\nPhoto: Ganapathy Kumar · Unsplash\nPhoto: Taylor Boivin · Unsplash\nPhoto: Trae Gould · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "ocean",
+            "seacreatures",
+            "jellyfish",
+            "facts",
+            "deepsea",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh lion's mane jellyfish blue whale se bhi badi ho sakti hai aur marne ke baad bhi iska sting active rehta hai 🪼 #ocean #seacreatures #jellyfish #facts #deepsea #shorts #fyp #facts",
+        "instagram": "Blue Whale Se Badi Jellyfish\n\nYeh lion's mane jellyfish blue whale se bhi badi ho sakti hai aur marne ke baad bhi iska sting active rehta hai 🪼\n\n👇 Kya aap iske paas swimming karoge?\n\n#ocean #seacreatures #facts",
+        "facebook": "Samundar Ke Rahasya #18 🔎 Yeh lion's mane jellyfish blue whale se bhi badi ho sakti hai aur marne ke baad bhi iska sting active rehta hai 🪼\n\n👇 Kya aap iske paas swimming karoge?\n\n#ocean #seacreatures #jellyfish #facts #deepsea #shorts",
+        "script": "Samandar mein ek aisi jellyfish chhupi hai jo kisi bhi blue whale se zyada lambi hai. 1865 mein pehli baar Massachusetts ke paas yeh giant lion's mane jellyfish mili thi. Lekin iski mind-blowing lambai toh bas shuruat hai aur yahin twist hai. Iska upar ka hissa 7 feet ka tha aur peeche bahte tentacles 120 feet lambe the. Matlab yeh paani mein tairta hua zahar ka ek pochha hai jo basketball court se bhi bada hai. Aur sabse badi baat kya hai poori tarah marne ke baad bhi iske toote tentacles dung maar sakte hain. Sach sach batana kya aap iske paas swimming karoge haan ya naa? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDdWsZ_-qPSmXB9NE8RdKaVTS3vmp0AAIHDQACKdrQRDTdy7-dYhv2PQQ",
+      "channel": "hi",
+      "message_id": 885,
+      "created": "2026-12-10T01:27:06.681213",
+      "scheduled": true
     }
   },
   "history": [
@@ -5110,9 +5151,40 @@
       },
       "instagram": "The Plant That Might Be Able to See\n\nThe Boquila vine can copy completely fake plastic leaves without even touching them. 🌿\n\n👇 Can plants see: real or illusion?\n\n#nature #plants #facts",
       "channel": "en"
+    },
+    {
+      "title": "The Ocean Creature Longer Than a Blue Whale",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/qq3Vk3wcpYw",
+        "Facebook": "https://www.facebook.com/reel/1708295257401851",
+        "Instagram": "https://www.instagram.com/reel/Dgv-HygKMQQ/"
+      },
+      "created": "2026-12-10T01:23:43",
+      "theme": "ocean",
+      "hook": "The ocean hides a jellyfish longer than any blue whale.",
+      "series": "Ocean Secrets #18",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDcmsZ_5V6rnW6YEHSv68gdi4nbfS-AAIGDQACKdrQREl_Su1BtmrMPQQ",
+      "youtube": {
+        "title": "The Ocean Creature Longer Than a Blue Whale | Ocean Secrets #18 #shorts",
+        "description": "The lion's mane jellyfish can grow longer than a blue whale, and its tentacles pack a punch even after death 🪼\n\n👇 Would you swim near it, yes or no?\n\n#ocean #animals #nature #seacreatures #jellyfish #deepsea #shorts\n\nImage credits:\nPhoto: Aung Aung · Unsplash\nPhoto: Diane Picchiottino · Unsplash\nPhoto: Ganapathy Kumar · Unsplash\nPhoto: Taylor Boivin · Unsplash\nPhoto: Trae Gould · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "ocean",
+          "animals",
+          "nature",
+          "seacreatures",
+          "jellyfish",
+          "deepsea",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Ocean Creature Longer Than a Blue Whale\n\nThe lion's mane jellyfish can grow longer than a blue whale, and its tentacles pack a punch even after death 🪼\n\n👇 Would you swim near it, yes or no?\n\n#ocean #animals #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-09 16:15",
+  "last_slot": "2026-12-09 19:15",
   "stats_day": "2026-12-09",
   "stats_problems": {},
   "followers": {
