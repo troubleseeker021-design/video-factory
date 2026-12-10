@@ -1122,8 +1122,8 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
         w = p.get("wow")
         if not isinstance(w, dict) or not w.get("big"):
             continue
-        a = starts[i] + 1.0
-        b = (starts[i + 1] if i + 1 < len(starts) else total) - 0.4
+        a = max(starts[i] + 1.0, intro + 1.0)  # never on top of the title card (owner, Dec 10)
+        b = min((starts[i + 1] if i + 1 < len(starts) else total) - 0.4, total - 6.6)  # nor the end card
         try:
             frames = _wow_frames(w, a, b)
             for k, (png_img, ga, gb) in enumerate(frames):
