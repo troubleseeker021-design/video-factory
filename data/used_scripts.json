@@ -957,5 +957,15 @@
     "hook_style": "danger_warning",
     "hook": "Never corner a harmless-looking Indian porcupine—can a hungry leopard survive its sharp counterattack?",
     "date": "2026-12-10"
+  },
+  {
+    "id": "why-venus-surface-pressure-will-crush-you-instantl",
+    "title": "Why Venus Surface Pressure Will Crush You Instantly",
+    "theme": "space",
+    "format": "standard",
+    "requested": "Venus: the surface pressure is about 92 times Earth's - like being roughly 900 metres under the ocean - and the surface is about 465 C, hot enough to melt lead",
+    "hook_style": "never_seen",
+    "hook": "Standing on Venus is like being 900 meters underwater.",
+    "date": "2026-12-10"
   }
 ]
