@@ -24,13 +24,14 @@ def _check(r):
     return data
 
 
-TRIAL = False  # Instagram "trial reels" - our Meta app has no permission for them yet (error code 10)
+TRIAL = True  # Instagram "trial reels" (owner, Dec 10): tried again; on error code 10 it falls back to a normal reel
+WANT_TRIAL = False  # set per video by the publisher: only videos marked "ig_trial" go out as trial reels
 
 
 def _create(ig_user_id, data):
     """Create the Reel container - as a trial reel when allowed, otherwise a normal reel."""
     global TRIAL
-    if TRIAL:
+    if TRIAL and WANT_TRIAL:
         try:
             trial = dict(data, trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))
             trial.pop("share_to_feed", None)

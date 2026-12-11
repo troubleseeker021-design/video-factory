@@ -134,6 +134,9 @@ def make_hindi_only():
             try:
                 sid = make_videos.make_one(hcfg, no_voice=True)
                 hid = hindi.make(sid, cfg) if sid else None
+                if hid and cfg.get("ig_trial_extra_hindi", True):  # Instagram trial reel (owner, Dec 10)
+                    pj = os.path.join(REVIEW, hid, "post.json")
+                    write_json(pj, dict(read_json(pj, {}), ig_trial=True))
             except Exception as e:
                 log(f"Extra Hindi video failed ({str(e)[:160]})")
             finally:
@@ -337,6 +340,9 @@ def _publish(item, local_path=None):
     else:
         tg.download(item["file_id"], path)
     post, results = item["post"], {}
+    meta_upload.WANT_TRIAL = bool(post.get("ig_trial"))  # extra Hindi videos test on non-followers first
+    if meta_upload.WANT_TRIAL:
+        log("  Instagram: posting as a trial reel (auto-graduates if it does well)")
     cover = os.path.join(os.path.dirname(local_path), "cover.jpg") if local_path else None
     if not cover or not os.path.exists(cover):  # e.g. queued Hindi videos: the first frame IS the thumbnail
         cover = os.path.join(REVIEW, "cover_from_video.jpg")
