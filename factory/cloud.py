@@ -680,6 +680,11 @@ def repost(st=None):
     diary.flush()
 
 
+def _posted_by_hand():
+    """Titles the owner already posted on Instagram himself (factory/ig_posted_by_hand.json): never auto-retry them."""
+    return set(read_json(os.path.join(os.path.dirname(__file__), "ig_posted_by_hand.json"), []))
+
+
 def retry_instagram(st):
     """Instagram sometimes refuses an upload (error 2207076). Every 6 hours, try again with the copy
     already on the Facebook Page, up to 3 times per video."""
@@ -689,7 +694,8 @@ def retry_instagram(st):
             links = h.get("links") or {}
             if not str(links.get("Instagram", "")).startswith("FAILED") or not str(links.get("Facebook", "")).startswith("http"):
                 continue
-            if h.get("ig_manual"):  # sent to you to post by hand - never auto-post it too
+            if h.get("ig_manual") or h.get("title") in _posted_by_hand():  # owner posted it himself - never again
+                h["ig_manual"] = True
                 continue
             if h.get("ig_tries", 0) >= 3 and h.get("ig_fix"):  # one extra try with the new re-encode fix
                 continue
