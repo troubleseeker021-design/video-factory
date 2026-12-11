@@ -977,5 +977,15 @@
     "hook_style": "bold_fact",
     "hook": "India's Roopkund Lake hides hundreds of human skeletons in ice.",
     "date": "2026-12-10"
+  },
+  {
+    "id": "why-you-should-never-pick-up-this-shell",
+    "title": "Why You Should Never Pick Up This Shell",
+    "theme": "ocean",
+    "format": "standard",
+    "requested": "The geographer cone snail (Conus geographus): a pretty shell whose harpoon-like tooth injects venom that has killed people; it is nicknamed the 'cigarette snail'",
+    "hook_style": "secret",
+    "hook": "Tropical beaches hide the lethal geography cone snail.",
+    "date": "2026-12-11"
   }
 ]

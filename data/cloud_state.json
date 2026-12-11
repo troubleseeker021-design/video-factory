@@ -123,6 +123,47 @@
       "message_id": 903,
       "created": "2026-12-10T22:22:25.614713",
       "scheduled": true
+    },
+    "18552afb26": {
+      "vid": "20261211-011634-why-you-should-never-pick-up-this-shell-hi",
+      "post": {
+        "title": "Yeh Sundar Shell Kabhi Mat Uthana",
+        "created": "2026-12-11T01:19:42",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Beach par pada yeh sundar shell asal mein duniya ka sabse deadly snail hai",
+        "series": "Samundar Ke Rahasya #19",
+        "question": "Beach par aisa shell uthaoge ya nahi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Yeh Sundar Shell Kabhi Mat Uthana | Samundar Ke Rahasya #19 #shorts",
+          "description": "Beach par dikhne wala yeh khubsurat shell chupa ke baitha hai ek lethal harpoon. 🐚\n\n👇 Beach par aisa shell uthaoge ya nahi?\n\n#oceanfacts #deadlyanimals #marinebiology #sciencefacts #wildlifehindi #shorts #shorts",
+          "tags": [
+            "oceanfacts",
+            "deadlyanimals",
+            "marinebiology",
+            "sciencefacts",
+            "wildlifehindi",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Beach par dikhne wala yeh khubsurat shell chupa ke baitha hai ek lethal harpoon. 🐚 #oceanfacts #deadlyanimals #marinebiology #sciencefacts #wildlifehindi #shorts #fyp #facts",
+        "instagram": "Yeh Sundar Shell Kabhi Mat Uthana\n\nBeach par dikhne wala yeh khubsurat shell chupa ke baitha hai ek lethal harpoon. 🐚\n\n👇 Beach par aisa shell uthaoge ya nahi?\n\n#oceanfacts #deadlyanimals #facts",
+        "facebook": "Samundar Ke Rahasya #19 🔎 Beach par dikhne wala yeh khubsurat shell chupa ke baitha hai ek lethal harpoon. 🐚\n\n👇 Beach par aisa shell uthaoge ya nahi?\n\n#oceanfacts #deadlyanimals #marinebiology #sciencefacts #wildlifehindi #shorts",
+        "script": "Beach par pada yeh sundar shell asal mein duniya ka sabse deadly snail hai Ise haath mein uthate hi andar se ek tez nukila harpoon nikalta hai Lekin asli scary baat toh iske baad shuru hoti hai Yeh body mein hundreds neurotoxins inject karke shikaar ko turant paralyze kar deta hai Iska koi antivenom nahi hai aur turant ilaaj na mile toh death pakki hai Log ise cigarette snail bolte hain kyunki iske dank ke baad sirf 1 cigarette jitna time bachta hai Kya aap beach par aisa shell uthaoge yes ya no comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDi2sbT-4YbLZv-TcTU4AbRBtcTqPDAAILDAACKdrgRITYluI8lUxWPQQ",
+      "channel": "hi",
+      "message_id": 907,
+      "created": "2026-12-11T01:20:47.830573",
+      "scheduled": true
     }
   },
   "history": [
@@ -5246,9 +5287,40 @@
       },
       "instagram": "Why Venus Surface Pressure Will Crush You Instantly\n\nVenus has the most extreme surface conditions in our solar system. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why You Should Never Pick Up This Shell",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/7nyLzboU5XA",
+        "Facebook": "https://www.facebook.com/reel/1475652841405855",
+        "Instagram": "https://www.instagram.com/reel/DgyiNStg7U1/"
+      },
+      "created": "2026-12-11T01:17:51",
+      "theme": "ocean",
+      "hook": "Tropical beaches hide the lethal geography cone snail.",
+      "series": "Ocean Secrets #19",
+      "hook_style": "secret",
+      "file_id": "BAACAgEAAxkDAAIDiGsbT7ARtWjoL6gEkEynj4hdGp0sAAIKDAACKdrgRJ2vkqBEnM-yPQQ",
+      "youtube": {
+        "title": "Why You Should Never Pick Up This Shell | Ocean Secrets #19 #shorts",
+        "description": "This stunning seashell hides a biological harpoon that packs lethal neurotoxins. 🐚\n\n👇 Would you pick up an unknown seashell, yes or no?\n\n#ocean #animals #marinebiology #wildlife #deadlyanimals #naturefacts #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "marinebiology",
+          "wildlife",
+          "deadlyanimals",
+          "naturefacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why You Should Never Pick Up This Shell\n\nThis stunning seashell hides a biological harpoon that packs lethal neurotoxins. 🐚\n\n👇 Would you pick up an unknown seashell, yes or no?\n\n#ocean #animals #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-10 11:15",
+  "last_slot": "2026-12-10 19:15",
   "stats_day": "2026-12-10",
   "stats_problems": {},
   "followers": {
