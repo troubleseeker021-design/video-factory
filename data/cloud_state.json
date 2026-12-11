@@ -1,47 +1,6 @@
 {
   "offset": 41248582,
   "pending": {
-    "5018afc96b": {
-      "vid": "20261210-171815-why-venus-surface-pressure-will-crush-you-instantl-hi",
-      "post": {
-        "title": "Venus Par Pressure Kitna Dangerous Hai",
-        "created": "2026-12-10T17:23:35",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "space",
-        "hook": "Shukr grah par khade hona yaani 900 meter paani ke andar hona hai",
-        "series": "Antariksh Ke Raaz #6",
-        "question": "Could you survive a minute on Venus, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Venus Par Pressure Kitna Dangerous Hai | Antariksh Ke Raaz #6 #shorts",
-          "description": "Venus ke surface conditions solar system mein sabse extreme hain. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #science #venus #planets #cosmos #shorts\n\nImage credits:\nPhoto: BoliviaInteligente · Unsplash\nPhoto: Chamfjord. · Unsplash\nPhoto: Richard Lin · Unsplash\nVideo: NASA",
-          "tags": [
-            "space",
-            "astronomy",
-            "science",
-            "venus",
-            "planets",
-            "cosmos",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Venus ke surface conditions solar system mein sabse extreme hain. 🌋✨ #space #astronomy #science #venus #planets #cosmos #fyp #facts",
-        "instagram": "Venus Par Pressure Kitna Dangerous Hai\n\nVenus ke surface conditions solar system mein sabse extreme hain. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #facts",
-        "facebook": "Antariksh Ke Raaz #6 🔎 Venus ke surface conditions solar system mein sabse extreme hain. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #science #venus #planets #cosmos",
-        "script": "Shukr grah par khade hona yaani 900 meter paani ke andar hona hai Yahan hawa ka pressure dharti se 92 guna zyada aapko daba deta hai Aur yeh toh tab hai jab aap 464 degree garmi mehsoos karte hain Bhai yeh sach mein lead ko bhi pighlane wali khatarnak garmi hai Isliye koi bhi space suit wahan zyada der tik nahi sakta Space ki duniya sach mein darawani hai Kya aap Shukr grah par ek minute bhi tik sakte hain, haan ya na? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDhmsa4FnNZuZY5Lm2dwRxYKFOqLLkAALMDwACKdrYROJq45-dFuyzPQQ",
-      "channel": "hi",
-      "message_id": 902,
-      "created": "2026-12-10T17:24:42.156769",
-      "scheduled": true
-    },
     "bbab8140dc": {
       "vid": "20261210-221814-the-himalayan-lake-full-of-skeletons-hi",
       "post": {
@@ -5291,7 +5250,7 @@
   "comments_day": "2026-12-10",
   "compile_week": "2026-W49",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-11 08:00",
+  "last_hi_slot": "2026-12-11 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -9778,6 +9737,37 @@
       "instagram": "Blue Whale Se Badi Jellyfish\n\nYeh lion's mane jellyfish blue whale se bhi badi ho sakti hai aur marne ke baad bhi iska sting active rehta hai 🪼\n\n👇 Kya aap iske paas swimming karoge?\n\n#ocean #seacreatures #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "Venus Par Pressure Kitna Dangerous Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/6Lu31xMxWYo",
+        "Facebook": "https://www.facebook.com/reel/1334681502115775",
+        "Instagram": "https://www.instagram.com/reel/DgzMsBptnOH/"
+      },
+      "created": "2026-12-10T17:23:35",
+      "theme": "space",
+      "hook": "Shukr grah par khade hona yaani 900 meter paani ke andar hona hai",
+      "series": "Antariksh Ke Raaz #6",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIDhmsa4FnNZuZY5Lm2dwRxYKFOqLLkAALMDwACKdrYROJq45-dFuyzPQQ",
+      "youtube": {
+        "title": "Venus Par Pressure Kitna Dangerous Hai | Antariksh Ke Raaz #6 #shorts",
+        "description": "Venus ke surface conditions solar system mein sabse extreme hain. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #science #venus #planets #cosmos #shorts\n\nImage credits:\nPhoto: BoliviaInteligente · Unsplash\nPhoto: Chamfjord. · Unsplash\nPhoto: Richard Lin · Unsplash\nVideo: NASA",
+        "tags": [
+          "space",
+          "astronomy",
+          "science",
+          "venus",
+          "planets",
+          "cosmos",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Venus Par Pressure Kitna Dangerous Hai\n\nVenus ke surface conditions solar system mein sabse extreme hain. 🌋✨\n\n👇 Could you survive a minute on Venus, yes or no?\n\n#space #astronomy #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-10",
