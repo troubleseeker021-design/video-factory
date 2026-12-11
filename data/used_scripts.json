@@ -987,5 +987,14 @@
     "hook_style": "secret",
     "hook": "Tropical beaches hide the lethal geography cone snail.",
     "date": "2026-12-11"
+  },
+  {
+    "id": "nuclear-pasta",
+    "title": "The Strongest Material in the Universe Is Called Pasta",
+    "theme": "space",
+    "format": "story",
+    "hook_style": "",
+    "hook": "The strongest material in the universe is called nuclear pasta.",
+    "date": "2026-12-11"
   }
 ]
