@@ -82,6 +82,48 @@
       "message_id": 920,
       "created": "2026-12-11T17:28:58.000537",
       "scheduled": true
+    },
+    "1ce096dfdd": {
+      "vid": "20261211-221653-why-cars-seem-to-roll-uphill-at-ladakh-s-magnetic--hi",
+      "post": {
+        "title": "Ladakh Ki Magnetic Hill Ka Asli Sach",
+        "created": "2026-12-11T22:19:58",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Ladakh ke Magnetic Hill par gaadiyaan apne aap upar chadhti dikhti hain.",
+        "series": "Kudrat Ke Raaz #22",
+        "question": "Aapko pehle kya laga: magnet ya aankhon ka dhokha?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "you_body",
+        "youtube": {
+          "title": "Ladakh Ki Magnetic Hill Ka Asli Sach | Kudrat Ke Raaz #22 #shorts",
+          "description": "Ladakh ki is mysterious sadak par gaadiyaan gravity ko maat deti lagti hain par sach to pure physics hai! 🚗\n\n👇 Aapko pehle kya laga: magnet ya aankhon ka dhokha?\n\n#shorts #ladakh #sciencefacts #travelindia #kudratkajaadu #magnetichill #shorts\n\nImage credits:\nPhoto: Anmol Arora · Unsplash\nPhoto: Rishabh Dharmani · Unsplash\nPhoto: Sydney Moore · Unsplash\nPhoto: Upbeat Nomad · Unsplash\nPhoto: Yasser Mir · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "shorts",
+            "ladakh",
+            "sciencefacts",
+            "travelindia",
+            "kudratkajaadu",
+            "magnetichill",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Ladakh ki is mysterious sadak par gaadiyaan gravity ko maat deti lagti hain par sach to pure physics hai! 🚗 #shorts #ladakh #sciencefacts #travelindia #kudratkajaadu #magnetichill #fyp #facts",
+        "instagram": "Ladakh Ki Magnetic Hill Ka Asli Sach\n\nLadakh ki is mysterious sadak par gaadiyaan gravity ko maat deti lagti hain par sach to pure physics hai! 🚗\n\n👇 Aapko pehle kya laga: magnet ya aankhon ka dhokha?\n\n#shorts #ladakh #facts",
+        "facebook": "Kudrat Ke Raaz #22 🔎 Ladakh ki is mysterious sadak par gaadiyaan gravity ko maat deti lagti hain par sach to pure physics hai! 🚗\n\n👇 Aapko pehle kya laga: magnet ya aankhon ka dhokha?\n\n#shorts #ladakh #sciencefacts #travelindia #kudratkajaadu #magnetichill",
+        "script": "Ladakh ke Magnetic Hill par gaadiyaan apne aap upar chadhti dikhti hain. Car neutral mein daalo aur wo jaadu ki tarah chadhai chadhne lagegi. Lekin asli twist toh is sadak ki science mein chhupa hai. Yahan 0 magnetic force hai matlab koi chumbak gaadi nahi kheench raha. Aaspas ke pahaad horizon chhupa lete hain aur nature ek mazedaar prank khelti hai. Road actually dhalan par neeche ja rahi hai lekin brain ko lagta hai chadhai hai. Sach batana magnet ya sirf aankhon ka dhokha comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIDmWscdxFFviSYsxlfqj6paAhLE8beAALzCQAC4PrhRPIdJM_H02W3PQQ",
+      "channel": "hi",
+      "message_id": 921,
+      "created": "2026-12-11T22:20:02.358162",
+      "scheduled": true
     }
   },
   "history": [
@@ -9961,5 +10003,5 @@
     "Facebook": 1
   },
   "story_day": "2026-12-11",
-  "last_hi_only_slot": "2026-12-11 04:15"
+  "last_hi_only_slot": "2026-12-11 16:15"
 }

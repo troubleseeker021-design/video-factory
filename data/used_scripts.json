@@ -1005,5 +1005,15 @@
     "hook_style": "daily_habit",
     "hook": "You poke touch-me-not plants daily, but they can actually habituate to it.",
     "date": "2026-12-11"
+  },
+  {
+    "id": "why-cars-seem-to-roll-uphill-at-ladakh-s-magnetic-",
+    "title": "Why Cars Seem to Roll Uphill at Ladakh's Magnetic Hill",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Magnetic Hill near Leh, Ladakh: cars in neutral seem to roll UPHILL - it is an optical illusion of the slope (a 'gravity hill'), not magnetism",
+    "hook_style": "you_body",
+    "hook": "Your car seems to roll uphill at Ladakh's Magnetic Hill.",
+    "date": "2026-12-11"
   }
 ]
