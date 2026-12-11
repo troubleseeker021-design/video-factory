@@ -996,5 +996,14 @@
     "hook_style": "",
     "hook": "The strongest material in the universe is called nuclear pasta.",
     "date": "2026-12-11"
+  },
+  {
+    "id": "how-touch-me-not-plants-habituate-to-stimuli",
+    "title": "How Touch-Me-Not Plants Habituate to Stimuli",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You poke touch-me-not plants daily, but they can actually habituate to it.",
+    "date": "2026-12-11"
   }
 ]
