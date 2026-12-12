@@ -1033,5 +1033,14 @@
     "hook_style": "contradiction",
     "hook": "A Bengal tiger is a powerful predator, but an Indian pangolin can stop one cold.",
     "date": "2026-12-12"
+  },
+  {
+    "id": "why-this-innocent-beach-tree-blisters-skin",
+    "title": "Why This Innocent Beach Tree Blisters Skin",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never shelter under this harmless-looking manchineel tree.",
+    "date": "2026-12-12"
   }
 ]
