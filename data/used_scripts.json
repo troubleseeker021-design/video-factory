@@ -1042,5 +1042,15 @@
     "hook_style": "danger_warning",
     "hook": "Never shelter under this harmless-looking manchineel tree.",
     "date": "2026-12-12"
+  },
+  {
+    "id": "the-village-where-everyone-has-a-whistle-name",
+    "title": "The Village Where Everyone Has a Whistle Name",
+    "theme": "nature",
+    "format": "myth",
+    "requested": "Kongthong, Meghalaya - the 'whistling village': mothers give every child a unique tune, and villagers call each other by these melodies",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a village that names people with whistles.",
+    "date": "2026-12-12"
   }
 ]

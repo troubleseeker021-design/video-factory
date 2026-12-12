@@ -82,6 +82,48 @@
       "message_id": 938,
       "created": "2026-12-12T17:22:28.559649",
       "scheduled": true
+    },
+    "e26923523d": {
+      "vid": "20261212-221638-the-village-where-everyone-has-a-whistle-name-hi",
+      "post": {
+        "title": "Yeh Gaon Logon Ko Seeti Se Bulata Hai",
+        "created": "2026-12-12T22:18:59",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "nature",
+        "hook": "Aapne kabhi aisa gaon nahi dekha hoga jahan logon ke naam seeti se rakhe jaate hain",
+        "series": "Kudrat Ke Raaz #24",
+        "question": "Aapko seeti wala naam chahiye ya normal naam?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Yeh Gaon Logon Ko Seeti Se Bulata Hai | Kudrat Ke Raaz #24 #shorts",
+          "description": "Meghalaya ke Kongthong gaon mein logon ka naam kisi shabd se nahi balki ek unique seeti ki dhun se hota hai 🎶\n\n👇 Aapko seeti wala naam chahiye ya normal naam?\n\n#shorts #kongthong #meghalaya #anokhigaon #facts #india #shorts\n\nImage credits:\nPhoto: Ashwina kumar · Unsplash\nPhoto: Bhuban Narzari · Unsplash\nPhoto: Ppyoonus · Public domain · Wikimedia Commons\nPhoto: Satyajit Bhowmik · Unsplash\nPhoto: Thanuj Mathew · Unsplash\nPhoto: Tshewe Rhakho · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "shorts",
+            "kongthong",
+            "meghalaya",
+            "anokhigaon",
+            "facts",
+            "india",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Meghalaya ke Kongthong gaon mein logon ka naam kisi shabd se nahi balki ek unique seeti ki dhun se hota hai 🎶 #shorts #kongthong #meghalaya #anokhigaon #facts #india #fyp #facts",
+        "instagram": "Yeh Gaon Logon Ko Seeti Se Bulata Hai\n\nMeghalaya ke Kongthong gaon mein logon ka naam kisi shabd se nahi balki ek unique seeti ki dhun se hota hai 🎶\n\n👇 Aapko seeti wala naam chahiye ya normal naam?\n\n#shorts #kongthong #facts",
+        "facebook": "Kudrat Ke Raaz #24 🔎 Meghalaya ke Kongthong gaon mein logon ka naam kisi shabd se nahi balki ek unique seeti ki dhun se hota hai 🎶\n\n👇 Aapko seeti wala naam chahiye ya normal naam?\n\n#shorts #kongthong #meghalaya #anokhigaon #facts #india",
+        "script": "Aapne kabhi aisa gaon nahi dekha hoga jahan logon ke naam seeti se rakhe jaate hain Humein lagta hai duniya mein har jagah naam sirf bolkar hi rakhe jaate hain Lekin Kongthong gaon mein yeh baat bilkul ulti saabit hoti hai Aur sabse crazy baat toh abhi baaki hai Yahan maa apne bachhe ke liye ek unique seeti wali dhun banati hai jaise uska personal ringtone Aur yeh dhun pahadon ki gehri ghaatiyon mein kayi kilometer tak goonjti hai Poore gaon ke log apni is seeti wali tune par zindagi bhar react karte hain Aap apna asli naam rakhoge ya seeti wali tune comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIDq2sdyFbVxDXfatXTLurY9vrAdHYhAAK6CAACua_wRBNK4jeQNQRUPQQ",
+      "channel": "hi",
+      "message_id": 939,
+      "created": "2026-12-12T22:19:03.393041",
+      "scheduled": true
     }
   },
   "history": [
@@ -10257,5 +10299,5 @@
     "Facebook": 1
   },
   "story_day": "2026-12-12",
-  "last_hi_only_slot": "2026-12-12 04:15"
+  "last_hi_only_slot": "2026-12-12 16:15"
 }
