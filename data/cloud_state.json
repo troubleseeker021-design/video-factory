@@ -1,47 +1,6 @@
 {
   "offset": 41248582,
   "pending": {
-    "f8b5cc30b2": {
-      "vid": "20261211-172252-how-touch-me-not-plants-habituate-to-stimuli-hi",
-      "post": {
-        "title": "Chhuimui Ki Gajab Memory",
-        "created": "2026-12-11T17:27:43",
-        "source": "gemini:gemini-3.8-flash",
-        "theme": "nature",
-        "hook": "Chhuimui ke plant ko chhedna sabko pasand hai lekin actually yeh plant tumhari aadat samajh jaata hai",
-        "series": "Kudrat Ke Raaz #21",
-        "question": "Kya plants ko pain feel hota hai, yes ya no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "daily_habit",
-        "youtube": {
-          "title": "Chhuimui Ki Gajab Memory | Kudrat Ke Raaz #21 #shorts",
-          "description": "Bina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿\n\n👇 Kya plants ko pain feel hota hai, yes ya no?\n\n#science #facts #plants #nature #hindifacts #shorts #shorts",
-          "tags": [
-            "science",
-            "facts",
-            "plants",
-            "nature",
-            "hindifacts",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Bina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿 #science #facts #plants #nature #hindifacts #shorts #fyp #facts",
-        "instagram": "Chhuimui Ki Gajab Memory\n\nBina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿\n\n👇 Kya plants ko pain feel hota hai, yes ya no?\n\n#science #plants #facts",
-        "facebook": "Kudrat Ke Raaz #21 🔎 Bina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿\n\n👇 Kya plants ko pain feel hota hai, yes ya no?\n\n#science #facts #plants #nature #hindifacts #shorts",
-        "script": "Chhuimui ke plant ko chhedna sabko pasand hai lekin actually yeh plant tumhari aadat samajh jaata hai Pehle ek halka touch electrical signal bhejta hai aur leaves ke cushions turant sikud jaate hain Aur yeh toh iska sabse kamaal superpower bhi nahi hai Scientists ne ise samajhne ke liye plant par baar-baar paani ki drops gira kar experiment kiya Phir plant drops ka aadi ho gaya aur usne leaves band karna band kar diya 0 brain cells hone ke baavajood isne prove kiya ki yeh thakaan nahi asli memory thi Matlab yeh touch-me-not alag-alag touch ke beech ka fark achhe se samajhta hai Kya plants ko bhi dard feel hota hai yes ya no comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDmGscMtmCxd4o35or2fUrI2O7sMqHAAKmCQAC4PrhRByqbYVprQ27PQQ",
-      "channel": "hi",
-      "message_id": 920,
-      "created": "2026-12-11T17:28:58.000537",
-      "scheduled": true
-    },
     "1ce096dfdd": {
       "vid": "20261211-221653-why-cars-seem-to-roll-uphill-at-ladakh-s-magnetic--hi",
       "post": {
@@ -5392,7 +5351,7 @@
   "comments_day": "2026-12-11",
   "compile_week": "2026-W49",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-12 08:00",
+  "last_hi_slot": "2026-12-12 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -10052,6 +10011,37 @@
         ]
       },
       "instagram": "Universe Ka Sabse Strong Material Hai Pasta\n\nLasagna in space! 🍝🌌\n\n👇 Kya aap is cosmic pasta ko dekhna chahoge?\n\n#space #physics #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Chhuimui Ki Gajab Memory",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/9e18Mv1UKcA",
+        "Facebook": "https://www.facebook.com/reel/2093435054707463",
+        "Instagram": "https://www.instagram.com/reel/Dg1xgAZNJS8/"
+      },
+      "created": "2026-12-11T17:27:43",
+      "theme": "nature",
+      "hook": "Chhuimui ke plant ko chhedna sabko pasand hai lekin actually yeh plant tumhari aadat samajh jaata hai",
+      "series": "Kudrat Ke Raaz #21",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDmGscMtmCxd4o35or2fUrI2O7sMqHAAKmCQAC4PrhRByqbYVprQ27PQQ",
+      "youtube": {
+        "title": "Chhuimui Ki Gajab Memory | Kudrat Ke Raaz #21 #shorts",
+        "description": "Bina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿\n\n👇 Kya plants ko pain feel hota hai, yes ya no?\n\n#science #facts #plants #nature #hindifacts #shorts #shorts",
+        "tags": [
+          "science",
+          "facts",
+          "plants",
+          "nature",
+          "hindifacts",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Chhuimui Ki Gajab Memory\n\nBina dimaag ke bhi chhuimui sab yaad rakhta hai 🌿\n\n👇 Kya plants ko pain feel hota hai, yes ya no?\n\n#science #plants #facts",
       "channel": "hi"
     }
   ],
