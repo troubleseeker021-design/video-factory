@@ -1015,5 +1015,14 @@
     "hook_style": "you_body",
     "hook": "Your car seems to roll uphill at Ladakh's Magnetic Hill.",
     "date": "2026-12-11"
+  },
+  {
+    "id": "why-moray-eels-have-a-secret-second-jaw",
+    "title": "Why Moray Eels Have a Secret Second Jaw",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen an eel launch a second jaw.",
+    "date": "2026-12-12"
   }
 ]

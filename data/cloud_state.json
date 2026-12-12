@@ -124,6 +124,47 @@
       "message_id": 921,
       "created": "2026-12-11T22:20:02.358162",
       "scheduled": true
+    },
+    "14b59c2a95": {
+      "vid": "20261212-011921-why-moray-eels-have-a-secret-second-jaw-hi",
+      "post": {
+        "title": "Moray Eel Ke Gale Mein Doosra Jaw Kyun Hota Hai",
+        "created": "2026-12-12T01:22:48",
+        "source": "gemini:gemini-3.8-flash",
+        "theme": "ocean",
+        "hook": "Aapne kabhi kisi eel ko gale se 2nd jaw nikaalte nahi dekha hoga",
+        "series": "Samundar Ke Rahasya #20",
+        "question": "Kya aap moray eel ke paas swimming karoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Moray Eel Ke Gale Mein Doosra Jaw Kyun Hota Hai | Samundar Ke Rahasya #20 #shorts",
+          "description": "Moray eel baaki machhliyon ki tarah shikar ko suck nahi kar sakti isliye nature ne ise Alien movie jaisa spring loaded 2nd jaw diya hai 🌊\n\n👇 Kya aap moray eel ke paas swimming karoge?\n\n#samundar #animals #sciencefacts #hindi #morayeel #deepsea #shorts",
+          "tags": [
+            "samundar",
+            "animals",
+            "sciencefacts",
+            "hindi",
+            "morayeel",
+            "deepsea",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Moray eel baaki machhliyon ki tarah shikar ko suck nahi kar sakti isliye nature ne ise Alien movie jaisa spring loaded 2nd jaw diya hai 🌊 #samundar #animals #sciencefacts #hindi #morayeel #deepsea #fyp #facts",
+        "instagram": "Moray Eel Ke Gale Mein Doosra Jaw Kyun Hota Hai\n\nMoray eel baaki machhliyon ki tarah shikar ko suck nahi kar sakti isliye nature ne ise Alien movie jaisa spring loaded 2nd jaw diya hai 🌊\n\n👇 Kya aap moray eel ke paas swimming karoge?\n\n#samundar #animals #facts",
+        "facebook": "Samundar Ke Rahasya #20 🔎 Moray eel baaki machhliyon ki tarah shikar ko suck nahi kar sakti isliye nature ne ise Alien movie jaisa spring loaded 2nd jaw diya hai 🌊\n\n👇 Kya aap moray eel ke paas swimming karoge?\n\n#samundar #animals #sciencefacts #hindi #morayeel #deepsea",
+        "script": "Aapne kabhi kisi eel ko gale se 2nd jaw nikaalte nahi dekha hoga Zyadatar machhliyan shikar ko vacuum ki tarah seedhe andar kheench leti hain Moray eel aisa nahi kar paati lekin asli twist ab aata hai Iske gale ke andar gehrai mein ek secret 2nd jaw chhipa hota hai Matlab daanton ke andar nukeele daanton ka ek aur set fit hai Yeh andar wala jaw aage aakar shikar ko dabochkar andar kheench leta hai Yeh duniya ka akela jeev hai jiske paas Alien movie jaisa real weapon hai Sach batana kya aap moray eel ke paas swimming karoge comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDnWscojM1Xbx400tWZWzZOTFDQxaSAAIbCgAC4PrhRFr5Sv3KX4LMPQQ",
+      "channel": "hi",
+      "message_id": 925,
+      "created": "2026-12-12T01:24:04.243692",
+      "scheduled": true
     }
   },
   "history": [
@@ -5347,9 +5388,40 @@
       },
       "instagram": "How Touch-Me-Not Plants Habituate to Stimuli\n\nMimosa pudica plants can learn and remember without a single brain cell 🌿\n\n👇 Do you think plants feel pain, yes or no?\n\n#nature #plants #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why Moray Eels Have a Secret Second Jaw",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/1lgYzQpqu8o",
+        "Facebook": "https://www.facebook.com/reel/1151979900971455",
+        "Instagram": "https://www.instagram.com/reel/Dg1HXUfTJEB/"
+      },
+      "created": "2026-12-12T01:20:49",
+      "theme": "ocean",
+      "hook": "You've never seen an eel launch a second jaw.",
+      "series": "Ocean Secrets #20",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIDmmscoeuLIwIKPYFpbk594BZTTAIoAAIaCgAC4PrhRBwgP6vGrIxtPQQ",
+      "youtube": {
+        "title": "Why Moray Eels Have a Secret Second Jaw | Ocean Secrets #20 #shorts",
+        "description": "Moray eels can't suck in prey like other fish, so nature gave them a terrifying spring-loaded second jaw straight out of an Alien movie. 🌊\n\n👇 Would you dive near a moray eel, yes or no?\n\n#ocean #animals #naturefacts #marinebiology #morayeel #deepsea #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "naturefacts",
+          "marinebiology",
+          "morayeel",
+          "deepsea",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why Moray Eels Have a Secret Second Jaw\n\nMoray eels can't suck in prey like other fish, so nature gave them a terrifying spring-loaded second jaw straight out of an Alien movie. 🌊\n\n👇 Would you dive near a moray eel, yes or no?\n\n#ocean #animals #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-11 11:15",
+  "last_slot": "2026-12-11 19:15",
   "stats_day": "2026-12-11",
   "stats_problems": {},
   "followers": {
