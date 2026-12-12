@@ -1024,5 +1024,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen an eel launch a second jaw.",
     "date": "2026-12-12"
+  },
+  {
+    "id": "why-tigers-can-t-break-this-animal-s-armor",
+    "title": "Why Tigers Can't Break This Animal's Armor",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "A Bengal tiger is a powerful predator, but an Indian pangolin can stop one cold.",
+    "date": "2026-12-12"
   }
 ]

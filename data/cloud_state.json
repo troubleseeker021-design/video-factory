@@ -83,6 +83,47 @@
       "message_id": 925,
       "created": "2026-12-12T01:24:04.243692",
       "scheduled": true
+    },
+    "00e36ea7c4": {
+      "vid": "20261212-101654-why-tigers-can-t-break-this-animal-s-armor-hi",
+      "post": {
+        "title": "Tiger Is Janwar Ka Armor Kyun Nahi Tod Sakta",
+        "created": "2026-12-12T10:25:27",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Bengal tiger jungle ka sabse khatarnak predator hai lekin ek chhota sa Indian pangolin use bhi rok deta hai",
+        "series": "Anokhe Jaanwar #26",
+        "question": "Kya tiger iska armor tod sakta hai?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "contradiction",
+        "youtube": {
+          "title": "Tiger Is Janwar Ka Armor Kyun Nahi Tod Sakta | Anokhe Jaanwar #26 #shorts",
+          "description": "Ek chhota sa pangolin aisi bowling ball ban jaata hai jise Bengal tiger bhi nahi tod sakta\n\n👇 Kya tiger iska armor tod sakta hai?\n\n#shorts #facts #wildlife #tiger #pangolin #hindifacts #shorts",
+          "tags": [
+            "shorts",
+            "facts",
+            "wildlife",
+            "tiger",
+            "pangolin",
+            "hindifacts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Ek chhota sa pangolin aisi bowling ball ban jaata hai jise Bengal tiger bhi nahi tod sakta #shorts #facts #wildlife #tiger #pangolin #hindifacts #fyp #facts",
+        "instagram": "Tiger Is Janwar Ka Armor Kyun Nahi Tod Sakta\n\nEk chhota sa pangolin aisi bowling ball ban jaata hai jise Bengal tiger bhi nahi tod sakta\n\n👇 Kya tiger iska armor tod sakta hai?\n\n#shorts #wildlife #facts",
+        "facebook": "Anokhe Jaanwar #26 🔎 Ek chhota sa pangolin aisi bowling ball ban jaata hai jise Bengal tiger bhi nahi tod sakta\n\n👇 Kya tiger iska armor tod sakta hai?\n\n#shorts #facts #wildlife #tiger #pangolin #hindifacts",
+        "script": "Bengal tiger jungle ka sabse khatarnak predator hai lekin ek chhota sa Indian pangolin use bhi rok deta hai Bharat ke jungle mein ek bhukha 400 pound ka Bengal tiger ek chhote pangolin ko gher leta hai Lekin is aamne saamne ki fight mein sabse ajeeb baat kuch aur hi hai Yeh dheema chalne wala pangolin itne tez predator se bhaagne ki koshish bhi nahi karta Balki turant gol ghoomkar keratin scales ki ek aisi ball ban jaata hai jise toda nahi ja sakta Bhaari bharkam tiger us par jhapatta hai aur apne jabdon se dabane lagta hai Lekin bhai pangolin ka asli game toh abhi shuru hua hai Ab dekho hota kya hai iske scales asal mein nature ka sabse solid armor suit hain Yeh hamare nakhuno jaise solid keratin se bane hain jo ek ke upar ek chade hote hain Matlab samajh lo yeh chhota sa jeev duniya ki sabse ziddi bowling ball hai Tiger gusse mein ise chabane panje maarne aur football ki tarah roll karne ki koshish karta hai Aur sabse crazy baat kya hai pangolin ka yeh defense 100 percent kaam kar jaata hai Iske kadak scales ki wajah se tiger ko pakadne ke liye koi soft jagah hi nahi milti Is kadak armor par poori energy barbaad karke jungle ka sabse bada shikari haar maan leta hai Bina kisi chot ke pangolin apni 4 foot ki body kholta hai aur chupchap nikal jaata hai Aise ek seedha saadha dikhne wala janwar jungle ke raja ko khali haath lauta deta hai Kya koi tiger kabhi iska armor tod payega comment mein haan ya naa batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDomsdIRos1QxYY-qW6nKWsyo0Qh4rAALZCQAC4PrpRF0brogoBGaxPQQ",
+      "channel": "hi",
+      "message_id": 930,
+      "created": "2026-12-12T10:25:30.853947",
+      "scheduled": true
     }
   },
   "history": [
@@ -10054,6 +10095,6 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-11",
-  "last_hi_only_slot": "2026-12-11 16:15"
+  "story_day": "2026-12-12",
+  "last_hi_only_slot": "2026-12-12 04:15"
 }
