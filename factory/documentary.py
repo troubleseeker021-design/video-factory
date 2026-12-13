@@ -12,6 +12,7 @@ import random
 import re
 import shutil
 import subprocess
+import time
 
 from .common import DATA, FONTS, ffmpeg_exe, log, read_json
 
@@ -36,9 +37,10 @@ How it must feel:
 - A storyteller talking to ONE friend ("you"), full of wonder, excitement and warmth. Make the viewer feel the scale,
   the strangeness and the beauty: "Picture this...", "Now here's where it gets weird.", "And this is the part nobody
   expected."
-- Funny: gentle, clever humour every 30-40 seconds - playful comparisons, a cheeky aside, a funny nickname for the
-  star animal or object, a little joke about how ridiculous nature can be. Kind and family-friendly, never mean,
-  never silly enough to break the wonder, and the joke must still be TRUE to the facts.
+- Funny: gentle, clever humour every 20-30 seconds, and at least one real laugh-out-loud moment per chapter -
+  playful comparisons, a cheeky aside, a funny nickname for the star animal or object, the animal's "inner thoughts",
+  a little joke about how ridiculous nature can be. Kind and family-friendly, never mean, never silly enough to break
+  the wonder, and the joke must still be TRUE to the facts.
 - Creative: explain every how/why with a vivid everyday comparison instead of textbook words (e.g. "its tongue fires
   out faster than a car airbag", "that is as tall as 40 giraffes standing on each other's heads"). Turn numbers
   into pictures the viewer can imagine.
@@ -74,13 +76,15 @@ Return JSON only:
       "text": "1 paragraph of narration, 2 to 4 sentences",
       "shots": ["one picture PER SENTENCE, in the same order as the sentences, so the picture on screen always
                matches the exact words being spoken at that moment. Each: a breathtaking, cinematic 16:9 shot that
-               shows exactly that sentence (subject, action, setting, magical light, dramatic camera angle - close-ups,
+               shows exactly that sentence - the same animal DOING the exact action that sentence describes (if it
+               says the frog digs underground, show the frog digging into the soil, in a cut-away of the ground;
+               never a generic portrait) (subject, action, setting, magical light, dramatic camera angle - close-ups,
                aerials, macro), photorealistic, vivid and full of wonder, no text. When the sentence uses a playful
                comparison, show that comparison as a striking, surprising image. When the sentence explains HOW or
                WHY something works, start the shot with the words "3D animated explainer:" and describe a colourful
                Pixar / Kurzgesagt-style animated illustration (cut-away, inside view, motion arrows, simple clear
                shapes) that makes the idea instantly easy to understand"],
-      "footage": "2-3 word stock VIDEO search for real moving footage that shows this paragraph (e.g. 'waterfall aerial',
+      "footage": "2-3 word stock VIDEO search for real moving footage that shows exactly what one of this paragraph's sentences describes (e.g. 'waterfall aerial',
                   'underwater current', 'earth rotating', 'eucalyptus forest'), or null",
       "ambience": "1-3 word nature sound of this paragraph's setting (e.g. 'waterfall', 'underwater', 'forest birds',
                    'desert wind', 'ocean waves', 'rain', 'cave drips')",
@@ -215,7 +219,7 @@ def _real_photos(titles, limit=6):
                 p = media._download(pic["url"], ".jpg")
                 img = Image.open(p)
                 if img.width >= 900 and img.width >= img.height:  # landscape photos only
-                    out.append({"path": p, "credit": pic["credit"]})
+                    out.append({"path": p, "credit": pic["credit"], "title": t})
             except Exception:
                 pass
             if len(out) >= limit:
@@ -927,14 +931,27 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
     import numpy as np
     voices = [cfg.get("doc_voice", "en-GB-RyanNeural"), "en-US-AndrewMultilingualNeural"]
     rate = cfg.get("doc_voice_speed", "-3%")  # livelier storyteller pace (Dec 8; was -12%)
-    if LANG == "hi":
-        voices = [cfg.get("hindi_doc_voice", "hi-IN-MadhurNeural"), "hi-IN-SwaraNeural"]
-        rate = cfg.get("hindi_doc_voice_speed", "+0%")
+    if LANG == "hi":  # owner, Dec 13: the same clear female voice as the Hindi Shorts (Gemini "Kore")
+        voices = ["hi-IN-SwaraNeural", cfg.get("hindi_voice") or "hi-IN-SwaraNeural"]
+        rate = cfg.get("hindi_voice_speed", "+6%")
+    gem_hi, gem_fails = cfg.get("hindi_gemini_voice", "Kore"), 0
     pieces, offsets, t, sr, part_words, durs = [], [], 0.0, 44100, [], []
     for i, p in enumerate(parts):
         pdir = os.path.join(WORK, f"v{i:02d}")
         os.makedirs(pdir, exist_ok=True)
-        pw, pdur, pwords = voice.narrate(p["text"].strip(), cfg, pdir, voices=voices, rate=rate, pitch="+0Hz")
+        pw = None
+        if LANG == "hi" and gem_hi and gem_fails < 2:
+            try:  # one line per sentence, so every picture can change exactly when its sentence starts
+                pw, pdur, pwords = voice.gemini_narrate(p.get("_sents") or [p["text"].strip()], cfg, pdir, gem_hi,
+                                                        lang="Hindi", tempo=cfg.get("hindi_gemini_tempo", 1.0))
+                gem_fails = 0
+                time.sleep(3)  # stay under the free voice limit
+            except Exception as e:
+                gem_fails += 1
+                log(f"  (Gemini Hindi voice failed on part {i + 1}: {str(e)[:100]} - Swara instead)")
+                pw = None
+        if pw is None:
+            pw, pdur, pwords = voice.narrate(p["text"].strip(), cfg, pdir, voices=voices, rate=rate, pitch="+0Hz")
         with wave.open(pw, "rb") as w:
             sr = w.getframerate()
             audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, 2)
@@ -965,7 +982,7 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
     for i, p in enumerate(parts):
         prompts = p.get("shots") if isinstance(p.get("shots"), list) else []
         prompts = [str(x).strip() for x in prompts if str(x).strip()] or [p.get("shot") or p["text"]]
-        sents = [x for x in re.split(r"(?<=[.!?\u0964])\s+", p["text"].strip()) if x.strip()]
+        sents = p.get("_sents") or [x for x in re.split(r"(?<=[.!?\u0964])\s+", p["text"].strip()) if x.strip()]
         ws = part_words[i]
         if 1 <= len(prompts) < len(sents) <= 6:  # the writer gave fewer pictures than sentences: add the missing ones
             prompts += [f"{prompts[0].split('.')[0]}, showing: {x}" for x in sents[len(prompts):]]
@@ -1002,12 +1019,19 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
     stock, si = None, 0  # Unsplash photos, fetched only if the AI pictures run out
     # real moving footage: one clip per paragraph (on its 2nd picture when it has several)
     want_clip, seen = set(), set()
+    _stop = {"the", "a", "an", "of", "in", "on", "and", "with", "its", "to", "at", "from", "shot", "close", "up"}
+
+    def _words(t):
+        return {w for w in re.findall(r"[a-z]+", str(t).lower()) if len(w) > 2 and w not in _stop}
     for k, (_, _, pi) in enumerate(shots):
         if pi in seen or not str(parts[pi].get("footage") or "").strip():
             continue
-        later = [j for j, s in enumerate(shots) if s[2] == pi]
-        want_clip.add(later[1] if len(later) > 1 else later[0])
         seen.add(pi)
+        q = _words(parts[pi]["footage"])  # put the real clip on the shot it actually shows (Dec 13: matching)
+        best = max(((len(q & _words(shots[j][0])), j) for j, s in enumerate(shots) if s[2] == pi
+                    and "animated explainer" not in shots[j][0].lower()), default=(0, None))
+        if best[0] >= 1 and best[1] is not None:
+            want_clip.add(best[1])
     stills, media_ = [], []
     ri = ai = vc = 0
     used_clips, used_photos = set(), set()
@@ -1019,7 +1043,8 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
                 media_.append(("vid", clip))
                 vc += 1
                 continue
-        use_real = real and ri < len(real) and i % 6 == 4
+        use_real = (real and ri < len(real) and i % 6 == 4 and "animated explainer" not in prompt.lower()
+                    and any(_words(r.get("title", "")) & _words(prompt) for r in real[ri:ri + 1]))  # only if it matches
         if use_real:
             from PIL import Image
             _landscape(Image.open(real[ri]["path"])).save(path, quality=93)
@@ -1284,13 +1309,18 @@ def _hindi_doc_week():
 
 
 HI_PROMPT = """Translate this nature documentary into natural, exciting spoken HINDI for an Indian YouTube channel
-("Kya Sach Hai?"). Keep the fun storyteller tone, the jokes (make them desi where it fits) and every fact and number
-exactly. Same number of parts, same order. Return ONLY JSON:
+("Kya Sach Hai?"). Keep every fact and number exactly. Make it MORE fun than the English: a friendly desi
+storyteller, playful desi comparisons and jokes ("yeh toh nature ka jugaad hai!"), but still true.
+VERY IMPORTANT: translate SENTENCE BY SENTENCE. Each part lists its English sentences ("sents"); "say" must have
+EXACTLY the same number of Hindi sentences, in the same order, each one meaning its English sentence - the pictures
+on screen change sentence by sentence, so they must match. Clear, simple everyday spoken Hindi (no heavy
+Sanskrit words; common English words like "scientists", "volcano" are fine), short sentences that are easy to say.
+Same number of parts, same order. Return ONLY JSON:
 {{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
   "description": "2-3 sentence YouTube description in Hinglish (Roman letters)",
   "thumb": "2-4 word thumbnail text in Hinglish, CAPITALS",
   "search_keywords": ["5 search phrases Indians type, Hinglish or English"],
-  "parts": [{{"say": "the narration in Hindi, Devanagari script, sentences end with a danda (\u0964), easy everyday Hindi (English words for science terms are fine)",
+  "parts": [{{"say": ["one Hindi sentence (Devanagari) per English sentence, same count and order"],
              "chapter": "chapter name in Hinglish Roman letters (empty if the original is empty)",
              "big": "the big caption in Roman letters/numbers (empty if none)",
              "small": "the small caption in Hinglish Roman letters (empty if none)"}}]}}
@@ -1311,7 +1341,8 @@ def make_hindi_and_upload(st, chat, cfg, yt, privacy="public"):
         log("Hindi documentary skipped: the English script was not kept")
         return None
     eng = src["parts"]
-    listing = "\n".join(json.dumps({"n": i, "text": p.get("text", ""), "chapter": p.get("chapter", ""),
+    _split = lambda t: [x for x in re.split(r"(?<=[.!?])\s+", str(t).strip()) if x.strip()]
+    listing = "\n".join(json.dumps({"n": i, "sents": _split(p.get("text", "")), "chapter": p.get("chapter", ""),
                                     "big": (p.get("wow") or {}).get("big", "") if isinstance(p.get("wow"), dict) else "",
                                     "small": (p.get("wow") or {}).get("small", "") if isinstance(p.get("wow"), dict) else ""},
                                    ensure_ascii=False) for i, p in enumerate(eng))
@@ -1319,13 +1350,22 @@ def make_hindi_and_upload(st, chat, cfg, yt, privacy="public"):
     for _ in range(2):
         t = writer.gemini_json(cfg, HI_PROMPT.format(title=src.get("title", ""), parts=listing), temperature=0.6)
         if t and len(t.get("parts") or []) == len(eng) and t.get("title"):
+            bad = sum(1 for p, h in zip(eng, t["parts"]) if not isinstance(h.get("say"), list)
+                      or len(h["say"]) != len(_split(p.get("text", ""))))
+            log(f"  Hindi translation: {len(eng) - bad}/{len(eng)} parts match sentence by sentence")
             tr = t
-            break
+            if bad <= len(eng) // 5:
+                break
     if not tr:
         raise RuntimeError("Hindi documentary: translation failed (Gemini)")
     parts = []
     for p, h in zip(eng, tr["parts"]):
-        q = dict(p, text=(h.get("say") or "").strip() or p.get("text", ""))
+        say = h.get("say")
+        say = [str(x).strip() for x in say if str(x).strip()] if isinstance(say, list) else [str(say or "").strip()]
+        say = [x if x[-1] in ".!?\u0964" else x + "\u0964" for x in say if x]
+        q = dict(p, text=" ".join(say) or p.get("text", ""))
+        if len(say) == len(_split(p.get("text", ""))):
+            q["_sents"] = say  # sentence i is spoken while English shot i is on screen
         if (p.get("chapter") or "").strip():
             q["chapter"] = (h.get("chapter") or "").strip() or p["chapter"]
         if isinstance(p.get("wow"), dict) and p["wow"].get("big"):
