@@ -1052,5 +1052,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a village that names people with whistles.",
     "date": "2026-12-12"
+  },
+  {
+    "id": "why-hornbill-mothers-seal-themselves-inside-trees",
+    "title": "Why Hornbill Mothers Seal Themselves Inside Trees",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You lock doors daily, but hornbills seal themselves inside trees.",
+    "date": "2026-12-13"
   }
 ]
