@@ -10434,6 +10434,16 @@
       "instagram": "Tiger Is Janwar Ka Armor Kyun Nahi Tod Sakta\n\nEk chhota sa pangolin aisi bowling ball ban jaata hai jise Bengal tiger bhi nahi tod sakta\n\n👇 Kya tiger iska armor tod sakta hai?\n\n#shorts #wildlife #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "Dinosaur Ke Zamane Ka Mendhak: India Ka Purple Frog!",
+      "status": "weekly",
+      "links": {
+        "YouTube": "https://youtube.com/watch?v=BGmGp1dKX30"
+      },
+      "theme": "documentary",
+      "channel": "hi",
+      "created": "2026-12-13T07:49:29"
     }
   ],
   "stats_day_hi": "2026-12-12",
@@ -10447,5 +10457,6 @@
   },
   "story_day": "2026-12-12",
   "last_hi_only_slot": "2026-12-12 16:15",
-  "hi_doc_due": "2026-W50"
+  "hi_doc_due": "2026-W50",
+  "hi_doc_done": "2026-W50"
 }
