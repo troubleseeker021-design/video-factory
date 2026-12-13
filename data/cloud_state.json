@@ -1,47 +1,6 @@
 {
   "offset": 41248582,
   "pending": {
-    "6bd86b4aff": {
-      "vid": "20261213-011714-why-hornbill-mothers-seal-themselves-inside-trees-hi",
-      "post": {
-        "title": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai",
-        "created": "2026-12-13T01:20:15",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "animals",
-        "hook": "Hum ghar ka darwaza lock karte hain lekin yeh hornbill khud ko ped mein chunwa leti hai",
-        "series": "Anokhe Jaanwar #27",
-        "question": "Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "daily_habit",
-        "youtube": {
-          "title": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai | Anokhe Jaanwar #27 #shorts",
-          "description": "Mother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺\n\n👇 Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?\n\n#shorts #animals #naturefacts #hornbill #wildlifeindia #sciencefacts #shorts\n\nImage credits:\nPhoto: Hersh Chauhan · Unsplash\nPhoto: K8 · Unsplash\nPhoto: Rohit Varma · Unsplash\nPhoto: Yaopey Yong · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "shorts",
-            "animals",
-            "naturefacts",
-            "hornbill",
-            "wildlifeindia",
-            "sciencefacts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Mother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺 #shorts #animals #naturefacts #hornbill #wildlifeindia #sciencefacts #fyp #facts",
-        "instagram": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai\n\nMother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺\n\n👇 Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?\n\n#shorts #animals #facts",
-        "facebook": "Anokhe Jaanwar #27 🔎 Mother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺\n\n👇 Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?\n\n#shorts #animals #naturefacts #hornbill #wildlifeindia #sciencefacts",
-        "script": "Hum ghar ka darwaza lock karte hain lekin yeh hornbill khud ko ped mein chunwa leti hai Ande dene se pehle mother hornbill ped ke ek khokhale chhed mein ghus jaati hai Phir wo bahar ka chhed poori tarah mitti se seal kar deti hai aur yahin twist hai Andar jaate hi wo apne saare pankh gira deti hai matlab wo ud bhi nahi sakti Ab bahar se uska partner ek chhote se chhed se din bhar use khana khilata hai Nature ka asli trust game hai yeh agar male ko kuch hua toh wo bhookh se mar jayegi Jab bachhe thode bade hote hain tab wo is deewar ko todkar bahar nikalti hai Sach batana kya aap 4 mahine aise band reh sakte ho comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDr2sd8xwHN8ExwHi0Mm8Q1zCFn9zDAALRCAACua_wRK_FUgABfDB1zj0E",
-      "channel": "hi",
-      "message_id": 943,
-      "created": "2026-12-13T01:21:33.133218",
-      "scheduled": true
-    },
     "dcda4c0826": {
       "vid": "dcda4c0826",
       "post": {
@@ -5572,7 +5531,7 @@
   "comments_day": "2026-12-12",
   "compile_week": "2026-W50",
   "report_week": "2026-W49",
-  "last_hi_slot": "2026-12-13 18:00",
+  "last_hi_slot": "2026-12-13 21:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -10576,6 +10535,38 @@
       "theme": "documentary",
       "channel": "hi",
       "created": "2026-12-13T15:37:16"
+    },
+    {
+      "title": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/YdttYeU3IAU",
+        "Facebook": "https://www.facebook.com/reel/1195830532896635",
+        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+      },
+      "created": "2026-12-13T01:20:15",
+      "theme": "animals",
+      "hook": "Hum ghar ka darwaza lock karte hain lekin yeh hornbill khud ko ped mein chunwa leti hai",
+      "series": "Anokhe Jaanwar #27",
+      "hook_style": "daily_habit",
+      "file_id": "BAACAgEAAxkDAAIDr2sd8xwHN8ExwHi0Mm8Q1zCFn9zDAALRCAACua_wRK_FUgABfDB1zj0E",
+      "youtube": {
+        "title": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai | Anokhe Jaanwar #27 #shorts",
+        "description": "Mother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺\n\n👇 Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?\n\n#shorts #animals #naturefacts #hornbill #wildlifeindia #sciencefacts #shorts\n\nImage credits:\nPhoto: Hersh Chauhan · Unsplash\nPhoto: K8 · Unsplash\nPhoto: Rohit Varma · Unsplash\nPhoto: Yaopey Yong · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "shorts",
+          "animals",
+          "naturefacts",
+          "hornbill",
+          "wildlifeindia",
+          "sciencefacts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Hornbill Khud Ko Ped Mein Band Kyun Karti Hai\n\nMother hornbill apne bachhon ke liye 4 mahine tak khud ko ped mein lock kar leti hai! 🪺\n\n👇 Kya aap 4 mahine ped mein band reh sakte ho, yes ya no?\n\n#shorts #animals #facts",
+      "channel": "hi",
+      "ig_manual": true
     }
   ],
   "stats_day_hi": "2026-12-13",
