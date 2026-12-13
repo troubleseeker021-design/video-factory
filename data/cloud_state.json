@@ -157,6 +157,47 @@
       "created": "2026-12-13T07:24:07",
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
+    },
+    "5e846af788": {
+      "vid": "20261213-101749-when-a-tiger-attacks-a-mother-sloth-bear-hi",
+      "post": {
+        "title": "Jab Bhaalu Ne Tiger Ko Bhaga Diya",
+        "created": "2026-12-13T10:25:40",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "animals",
+        "hook": "Hamein lagta hai tiger se sab darte hain lekin kya ek gussail maa tiger ko hara sakti hai?",
+        "series": "Anokhe Jaanwar #28",
+        "question": "Tiger or bear: who would you bet on?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "contradiction",
+        "youtube": {
+          "title": "Jab Bhaalu Ne Tiger Ko Bhaga Diya | Anokhe Jaanwar #28 #shorts",
+          "description": "Ek maa apne bachhon ke liye akele 250 kilo ke Bengal tiger se bhid gayi. 🐻 Ekdum unmissable wildlife fight!\n\n👇 Tiger or bear: who would you bet on?\n\n#shorts #wildlife #india #tiger #nature #animals #shorts\n\nImage credits:\nPhoto: Abhi Verma · Unsplash\nPhoto: Asiir · Public domain · Wikimedia Commons\nPhoto: Donnie Ray Crisp · Unsplash\nPhoto: G. Cuvier · Public domain · Wikimedia Commons\nPhoto: Geranimo · Unsplash\nPhoto: Hans Veth · Unsplash\nPhoto: Iconographia Zoologica · Public domain · Wikimedia Commons\nPhoto: Kartik Iyer · Unsplash\nPhoto: Mariomassone (talk) 21:00, 20 March 2010 · PD · Wikimedia Commons\nPhoto: Mike Marrah · Unsplash\nPhoto: Praniket Desai · Unsplash\nPhoto: Rishabh Pandoh · Unsplash\nPhoto: Trison Thomas · Unsplash\nPhoto: Wendi Wells · Unsplash\nPhoto: Wikimedia Commons · Public domain · Wikimedia Commons\nPhoto: Zooey Li · Unsplash\nPhoto: unknown Indus Valley Civilization sealma · Public domain · Wikimedia Commons\nVideo: Pixabay",
+          "tags": [
+            "shorts",
+            "wildlife",
+            "india",
+            "tiger",
+            "nature",
+            "animals",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Ek maa apne bachhon ke liye akele 250 kilo ke Bengal tiger se bhid gayi. 🐻 Ekdum unmissable wildlife fight! #shorts #wildlife #india #tiger #nature #animals #fyp #facts",
+        "instagram": "Jab Bhaalu Ne Tiger Ko Bhaga Diya\n\nEk maa apne bachhon ke liye akele 250 kilo ke Bengal tiger se bhid gayi. 🐻 Ekdum unmissable wildlife fight!\n\n👇 Tiger or bear: who would you bet on?\n\n#shorts #wildlife #facts",
+        "facebook": "Anokhe Jaanwar #28 🔎 Ek maa apne bachhon ke liye akele 250 kilo ke Bengal tiger se bhid gayi. 🐻 Ekdum unmissable wildlife fight!\n\n👇 Tiger or bear: who would you bet on?\n\n#shorts #wildlife #india #tiger #nature #animals",
+        "script": "Hamein lagta hai tiger se sab darte hain lekin kya ek gussail maa tiger ko hara sakti hai? Central India ke sukhe jungle mein kareeb 250 kilo ka Bengal tiger shikaar dhoondh raha hai Uski nazar aasan shikaar par padti hai ek sloth bear jo peeth par 2 bachhe le jaa rahi hai Jungle mein tiger hamesha dominate karte hain isliye yeh achanak jhaadiyon se explosive attack karta hai Lekin yeh bear bhaagne se saaf mana kar deti hai Balki woh turant ghoomti hai aur do pairon par khadi hokar double size ki lagne lagti hai Woh ajeeb si cheekh nikaalti hai aur 4 inch lambe panjon se hawa mein attack karti hai Chauka hua tiger aage lapakta hai aur dono dhool ke beech aapas mein bhid jaate hain Lekin maa abhi haar manne ke mood mein bilkul nahi hai Woh kisi gussail chainsaw ki tarah poori taakat se palatvaar karti hai Kandhe par gehre daant lagne ke baad bhi woh tiger ke sensitive naak par panje maarti rehti hai Apex predators ke liye haddi tootna matlab seedha maut ka risk hota hai Khoon se lathpath hokar yeh vishaal tiger peeche hat kar jhaadiyon mein bhaag jaata hai Puri fight ke dauran bachhe maa ki body se chipke rahe aur unhein ek kharoch tak nahi aayi Biologists maante hain ki inki chhaati ka white nishaan tiger ko darane ke liye hi evolve hua hai Desi jungle mein ek maa ki himmat sabse bade shikaari ko bhi ulte pair dauda sakti hai Tiger ya bear aap kiske fan ho comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDumsecqgk9QH1PrQW1FP7Tie4yb3gAAKpCQACua_4RGdc2tvSJikWPQQ",
+      "channel": "hi",
+      "message_id": 954,
+      "created": "2026-12-13T10:25:44.912641",
+      "scheduled": true
     }
   },
   "history": [
@@ -10445,8 +10486,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-12",
-  "last_hi_only_slot": "2026-12-12 16:15",
+  "story_day": "2026-12-13",
+  "last_hi_only_slot": "2026-12-13 04:15",
   "hi_doc_due": "2026-W50",
   "hi_doc_done": "2026-W50"
 }

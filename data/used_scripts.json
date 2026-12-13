@@ -1061,5 +1061,14 @@
     "hook_style": "daily_habit",
     "hook": "You lock doors daily, but hornbills seal themselves inside trees.",
     "date": "2026-12-13"
+  },
+  {
+    "id": "when-a-tiger-attacks-a-mother-sloth-bear",
+    "title": "When a Tiger Attacks a Mother Sloth Bear",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "You think tigers fear nothing, but can one defeat an angry mother sloth bear?",
+    "date": "2026-12-13"
   }
 ]
