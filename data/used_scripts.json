@@ -1079,5 +1079,15 @@
     "hook_style": "never_seen",
     "hook": "You've never seen the Boomerang Nebula outfreeze empty space.",
     "date": "2026-12-13"
+  },
+  {
+    "id": "the-truth-behind-india-s-suicidal-birds",
+    "title": "The Truth Behind India's 'Suicidal' Birds",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "Jatinga, Assam: on some foggy autumn nights, birds fly down toward village lights - not 'bird suicide', but birds disoriented by fog, wind and light",
+    "hook_style": "daily_habit",
+    "hook": "You flip lights daily, but Jatinga's birds aren't committing suicide.",
+    "date": "2026-12-13"
   }
 ]
