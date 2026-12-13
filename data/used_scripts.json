@@ -1070,5 +1070,14 @@
     "hook_style": "contradiction",
     "hook": "You think tigers fear nothing, but can one defeat an angry mother sloth bear?",
     "date": "2026-12-13"
+  },
+  {
+    "id": "the-coldest-natural-place-in-the-known-universe",
+    "title": "The Coldest Natural Place in the Known Universe",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen the Boomerang Nebula outfreeze empty space.",
+    "date": "2026-12-13"
   }
 ]

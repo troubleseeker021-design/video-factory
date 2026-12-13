@@ -115,6 +115,47 @@
       "message_id": 954,
       "created": "2026-12-13T10:25:44.912641",
       "scheduled": true
+    },
+    "97a893a5f9": {
+      "vid": "20261213-171844-the-coldest-natural-place-in-the-known-universe-hi",
+      "post": {
+        "title": "Universe Ki Sabse Thandi Jagah",
+        "created": "2026-12-13T17:22:28",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "space",
+        "hook": "Boomerang Nebula pure deep space se bhi zyada thanda hai",
+        "series": "Antariksh Ke Raaz #8",
+        "question": "Cosmic freezer mein jaana chahoge, haan ya na?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Universe Ki Sabse Thandi Jagah | Antariksh Ke Raaz #8 #shorts",
+          "description": "Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #universe #shorts #antriksh #knowledge #shorts",
+          "tags": [
+            "spacehindi",
+            "sciencefacts",
+            "universe",
+            "shorts",
+            "antriksh",
+            "knowledge",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️ #spacehindi #sciencefacts #universe #shorts #antriksh #knowledge #fyp #facts",
+        "instagram": "Universe Ki Sabse Thandi Jagah\n\nBoomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #facts",
+        "facebook": "Antariksh Ke Raaz #8 🔎 Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #universe #shorts #antriksh #knowledge",
+        "script": "Boomerang Nebula pure deep space se bhi zyada thanda hai Deep space ka normal temperature minus 270 degree Celsius hota hai Lekin asli twist toh iske andar chhupa hua hai Yahan ek marta hua taara 600,000 km per hour ki speed se gas phekta hai Ek giant fridge ki tarah phailkar yeh sirf 1 Kelvin tak thanda ho jaata hai Matlab Big Bang ke bache hue radiation se bhi zyada thanda sach mein Yeh kudrat ki iklauti aisi jagah hai jo space se bhi garmi kheenchti hai Kya aap is cosmic freezer mein jaana chahoge haan ya na comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIDxWse1Jez1KLZjx24WVBK61ILqX2vAALaCQACua_4RNZOnQ1SOLnZPQQ",
+      "channel": "hi",
+      "message_id": 965,
+      "created": "2026-12-13T17:23:36.630046",
+      "scheduled": true
     }
   },
   "history": [
@@ -5517,9 +5558,40 @@
       "theme": "documentary",
       "seed": "Why This Indian Frog Lives Buried Underground",
       "created": "2026-12-13T07:22:23"
+    },
+    {
+      "title": "The Coldest Natural Place in the Known Universe",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/vLnVMKcPK7Q",
+        "Facebook": "https://www.facebook.com/reel/1838163140633932",
+        "Instagram": "https://www.instagram.com/reel/Dg5Z-z0tWxQ/"
+      },
+      "created": "2026-12-13T17:20:32",
+      "theme": "space",
+      "hook": "You've never seen the Boomerang Nebula outfreeze empty space.",
+      "series": "Space Secrets #8",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIDwmse1Fbp1A6JFez_jMeY5dmaMMJ9AALZCQACua_4RN6o-uCHH5csPQQ",
+      "youtube": {
+        "title": "The Coldest Natural Place in the Known Universe | Space Secrets #8 #shorts",
+        "description": "Deep inside the Boomerang Nebula, an expanding dying star created a cosmic freezer colder than space itself. ❄️\n\n👇 Would you visit this cosmic freezer, yes or no?\n\n#space #science #astronomy #universe #physics #cosmology #shorts",
+        "tags": [
+          "space",
+          "science",
+          "astronomy",
+          "universe",
+          "physics",
+          "cosmology",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Coldest Natural Place in the Known Universe\n\nDeep inside the Boomerang Nebula, an expanding dying star created a cosmic freezer colder than space itself. ❄️\n\n👇 Would you visit this cosmic freezer, yes or no?\n\n#space #science #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-12 19:15",
+  "last_slot": "2026-12-13 11:15",
   "stats_day": "2026-12-13",
   "stats_problems": {},
   "followers": {
