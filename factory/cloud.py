@@ -1104,6 +1104,15 @@ def _reserve_ai_for_doc():
         log(f"(AI reserve check skipped: {str(e)[:100]})")
 
 
+def hindi_doc_redo():
+    """Run workflow > task: hindi_doc_redo - makes this week's Hindi documentary again with the fixes (owner, Dec 13),
+    as an UNLISTED video for checking first. Needs this week's documentary pictures (GitHub cache, same ISO week)."""
+    from . import documentary, growth
+    st, cfg = _state(), load_config()
+    _in_hi(lambda: documentary.make_hindi_and_upload(st, CHAT, cfg, growth._yt(), "unlisted"))
+    write_json(STATE_PATH, st)
+
+
 def anim(task):
     """Animated-explainer sample (owner, Dec 13): anim_sample | anim_redo_3_4 | anim_revid_2 | anim_reassemble.
     Never posts: the result goes to the 'anim-sample' branch for checking first."""
@@ -1119,6 +1128,6 @@ if __name__ == "__main__":
         anim(sys.argv[1])
         sys.exit(0)
     _reserve_ai_for_doc()
-    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only,
+    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only, "hindi_doc_redo": hindi_doc_redo,
      "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
      "weekly": lambda: _growth_now("weekly"), "report": lambda: _growth_now("report")}[sys.argv[1]]()
