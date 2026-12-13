@@ -1104,7 +1104,20 @@ def _reserve_ai_for_doc():
         log(f"(AI reserve check skipped: {str(e)[:100]})")
 
 
+def anim(task):
+    """Animated-explainer sample (owner, Dec 13): anim_sample | anim_redo_3_4 | anim_revid_2 | anim_reassemble.
+    Never posts: the result goes to the 'anim-sample' branch for checking first."""
+    from . import anim_sample
+    nums = [int(x) for x in task.split("_")[2:] if x.isdigit()]
+    anim_sample.run(redo=nums if task.startswith("anim_redo") else None,
+                    revid=nums if task.startswith("anim_revid") else None,
+                    reassemble=task == "anim_reassemble")
+
+
 if __name__ == "__main__":
+    if sys.argv[1].startswith("anim_"):
+        anim(sys.argv[1])
+        sys.exit(0)
     _reserve_ai_for_doc()
     {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only,
      "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
