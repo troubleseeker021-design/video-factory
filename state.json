@@ -1,11 +1,12 @@
 {
- "spent_usd": 0.9396,
+ "spent_usd": 1.4996,
  "log": [
   "2026-12-14 09:37 picture x1 $0.15",
   "2026-12-14 09:37 picture x2 $0.15",
   "2026-12-14 09:37 picture x3 $0.04",
   "2026-12-14 09:38 picture x4 $0.04",
-  "2026-12-14 09:44 motion x2 $0.56"
+  "2026-12-14 09:44 motion x2 $0.56",
+  "2026-12-14 09:46 motion x4 $0.56"
  ],
  "cands": {
   "r1": [
@@ -682,6 +683,7 @@
   "x4": "https://v3b.fal.media/files/b/0ab65f4c/jVj2g72PtGlXVsyNGpGBp_d7937Zy5.png"
  },
  "moves": {
-  "x2": "https://v3b.fal.media/files/b/0ab65f72/2ZLRfNaUCH-O95i16CSaU_output.mp4"
+  "x2": "https://v3b.fal.media/files/b/0ab65f72/2ZLRfNaUCH-O95i16CSaU_output.mp4",
+  "x4": "https://v3b.fal.media/files/b/0ab65f7b/yzUJv8e-oubh4oYlitCjN_output.mp4"
  }
 }
