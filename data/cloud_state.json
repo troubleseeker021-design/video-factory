@@ -115,6 +115,47 @@
       "message_id": 979,
       "created": "2026-12-14T10:27:18.434064",
       "scheduled": true
+    },
+    "7fc45f7ef2": {
+      "vid": "20261214-171649-the-mystery-of-the-world-s-singing-sand-dunes-hi",
+      "post": {
+        "title": "Dahadte Hue Ret Ke Teele",
+        "created": "2026-12-14T17:24:34",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "nature",
+        "hook": "Aapne socha bhi nahi hoga ki desert ke teele aise dahad sakte hain",
+        "series": "Kudrat Ke Raaz #25",
+        "question": "Kya aap singing sand dunes dekhna chahoge, yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Dahadte Hue Ret Ke Teele | Kudrat Ke Raaz #25 #shorts",
+          "description": "Thar Desert ke singing dunes rock concert se bhi zyada loud dahad sakte hain! 🏜️\n\n👇 Kya aap singing sand dunes dekhna chahoge, yes ya no?\n\n#sciencefacts #geology #thardesert #shortsindia #amazingfacts #travel #shorts",
+          "tags": [
+            "sciencefacts",
+            "geology",
+            "thardesert",
+            "shortsindia",
+            "amazingfacts",
+            "travel",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Thar Desert ke singing dunes rock concert se bhi zyada loud dahad sakte hain! 🏜️ #sciencefacts #geology #thardesert #shortsindia #amazingfacts #travel #fyp #facts",
+        "instagram": "Dahadte Hue Ret Ke Teele\n\nThar Desert ke singing dunes rock concert se bhi zyada loud dahad sakte hain! 🏜️\n\n👇 Kya aap singing sand dunes dekhna chahoge, yes ya no?\n\n#sciencefacts #geology #facts",
+        "facebook": "Kudrat Ke Raaz #25 🔎 Thar Desert ke singing dunes rock concert se bhi zyada loud dahad sakte hain! 🏜️\n\n👇 Kya aap singing sand dunes dekhna chahoge, yes ya no?\n\n#sciencefacts #geology #thardesert #shortsindia #amazingfacts #travel",
+        "script": "Aapne socha bhi nahi hoga ki desert ke teele aise dahad sakte hain Duniya ke kuch deserts mein jab quartz sand ke grains neeche slide karte hain toh ek deep musical sound nikaalte hain Aur sabse crazy baat yeh vibration 100 decibels paar kar jaati hai bilkul kisi loud rock concert ki tarah Aur yahin twist hai barish mein yeh bilkul silent rehte hain kyunki sand ke grains aapas mein chipak jaate hain Bas sahi dune par kadam rakho aur desert aapse seedhe baat karne lagega Kya aap aise gaate desert jana chahoge comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAID22sgJqXiH9ssrhWKPiyLVlld2QO2AAIYCQACLugAAUV_O0S84_n-Kz0E",
+      "channel": "hi",
+      "message_id": 987,
+      "created": "2026-12-14T17:25:58.199197",
+      "scheduled": true
     }
   },
   "history": [
@@ -5615,9 +5656,40 @@
         }
       },
       "stats_at": "2026-12-14T11:00:46"
+    },
+    {
+      "title": "The Mystery of the World's Singing Sand Dunes",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/mAZcO6L2NvE",
+        "Facebook": "https://www.facebook.com/reel/1472777875037195",
+        "Instagram": "https://www.instagram.com/reel/Dg7_ChtCLh6/"
+      },
+      "created": "2026-12-14T17:18:43",
+      "theme": "nature",
+      "hook": "You might not expect desert dunes to roar like this.",
+      "series": "Earth Secrets #25",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAID2GsgJlW-iZ_6CI8SIhNW_0SI6kBcAAIXCQACLugAAUVF5i30hTSf8D0E",
+      "youtube": {
+        "title": "The Mystery of the World's Singing Sand Dunes | Earth Secrets #25 #shorts",
+        "description": "The Thar Desert's singing sands can roar louder than a concert! 🏜️\n\n👇 Would you visit singing sand dunes, yes or no?\n\n#nature #desert #india #science #travel #geology #shorts",
+        "tags": [
+          "nature",
+          "desert",
+          "india",
+          "science",
+          "travel",
+          "geology",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Mystery of the World's Singing Sand Dunes\n\nThe Thar Desert's singing sands can roar louder than a concert! 🏜️\n\n👇 Would you visit singing sand dunes, yes or no?\n\n#nature #desert #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-13 19:15",
+  "last_slot": "2026-12-14 11:15",
   "stats_day": "2026-12-14",
   "stats_problems": {},
   "followers": {

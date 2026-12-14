@@ -1107,5 +1107,14 @@
     "hook_style": "daily_habit",
     "hook": "Can a nesting egret escape an Indian crocodile using real wooden bait?",
     "date": "2026-12-14"
+  },
+  {
+    "id": "the-mystery-of-the-world-s-singing-sand-dunes",
+    "title": "The Mystery of the World's Singing Sand Dunes",
+    "theme": "nature",
+    "format": "myth",
+    "hook_style": "never_seen",
+    "hook": "You might not expect desert dunes to roar like this.",
+    "date": "2026-12-14"
   }
 ]
