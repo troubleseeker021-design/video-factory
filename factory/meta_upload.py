@@ -178,17 +178,25 @@ def _fit_for_instagram(path):
     import subprocess
     from .common import ffmpeg_exe
     dur = _duration(path)
-    f = min(1.3, dur / IG_MAX_S) if dur and dur > IG_MAX_S + 1 else 1.0
+    f = min(1.35, dur / IG_MAX_S) if dur and dur > IG_MAX_S + 1 else 1.0
     out = os.path.splitext(path)[0] + "_ig.mp4"
-    vf = (f"setpts=PTS/{f:.4f}," if f > 1 else "") + "scale=1080:1920,fps=30"
-    af = ["-af", f"atempo={f:.4f}"] if f > 1 else []
+    cap = 58.0  # Dec 14: every refused Hindi story was over 60 s on Instagram - keep the Instagram copy under a minute
+    end = min(dur / f, cap) if dur else 0
+    trim = bool(dur) and dur / f > cap
+    vf = (f"setpts=PTS/{f:.4f}," if f > 1 else "") + "scale=1080:1920,fps=30" + \
+         (f",fade=t=out:st={end - 1:.2f}:d=1" if trim else "")
+    af = ["-af", ",".join(([f"atempo={f:.4f}"] if f > 1 else []) + ([f"afade=t=out:st={end - 1:.2f}:d=1"] if trim else []))] \
+        if (f > 1 or trim) else []
+    if trim:
+        af += ["-t", f"{end:.2f}"]
+        log(f"  Instagram copy trimmed to {end:.0f}s (was {dur / f:.0f}s after speed-up)")
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", path, "-vf", vf, *af,
                     "-c:v", "libx264", "-preset", "medium", "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p",
                     "-crf", "24", "-maxrate", "1500k", "-bufsize", "3000k", "-g", "60", "-r", "30",
                     "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", out],
                    check=True, timeout=600)
     mb = os.path.getsize(out) / 1e6
-    log(f"  Instagram copy: {dur:.0f}s -> {dur / f:.0f}s, {mb:.1f} MB" + (f" (played {f:.2f}x faster)" if f > 1 else ""))
+    log(f"  Instagram copy: {dur:.0f}s -> {_duration(out):.0f}s, {mb:.1f} MB" + (f" (played {f:.2f}x faster)" if f > 1 else ""))
     return out
 
 
