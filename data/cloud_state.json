@@ -1,43 +1,6 @@
 {
   "offset": 41248582,
   "pending": {
-    "dcda4c0826": {
-      "vid": "dcda4c0826",
-      "post": {
-        "title": "Indian Purple Frog Surfaces Only One Day a Year",
-        "created": "2026-12-13T07:23:38",
-        "theme": "doc_clip",
-        "hook": "Surfaces Only One Single Day",
-        "series": "Documentary clip",
-        "question": "",
-        "needs_check": false,
-        "doubts": [],
-        "format": "doc_clip",
-        "hook_style": "doc_clip",
-        "youtube": {
-          "title": "Indian Purple Frog Surfaces Only One Day a Year #shorts",
-          "description": "Living up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nWatch the full documentary: https://youtube.com/watch?v=B_UKIRHGYZk\n\n#shorts #documentary #facts",
-          "tags": [
-            "shorts",
-            "documentary",
-            "facts",
-            "nature",
-            "science"
-          ]
-        },
-        "instagram": "Indian Purple Frog Surfaces Only One Day a Year\n\nLiving up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
-        "facebook": "Indian Purple Frog Surfaces Only One Day a Year\n\nLiving up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nWatch the full documentary: https://youtube.com/watch?v=B_UKIRHGYZk",
-        "tiktok": "Living up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸 #facts #documentary",
-        "script": "Right now, beneath the rainforest floor of southern India, an animal shaped like a purplish blob of jelly is living up to four meters underground, and it only comes up for one single day a year. You could hike over its secret bunker a hundred times and never know it was there. It is the Indian purple frog, and it is easily one of the strangest creatures on our planet. Picture a creature that looks like a miniature bloated doughnut with a tiny pig snout and glossy greyish purple skin. Nature clea",
-        "status": "review",
-        "doc_url": "https://youtube.com/watch?v=B_UKIRHGYZk"
-      },
-      "file_id": "BAACAgEAAxkDAAIDtWseR_1uKvaHfrBGiO0crB4KCkzpAAKVCQACua_4RJZxJuJYC_9ZPQQ",
-      "channel": "en",
-      "created": "2026-12-13T07:23:38",
-      "doc_clip": true,
-      "post_after": "2026-12-14T19:15:00"
-    },
     "dc623e237b": {
       "vid": "dc623e237b",
       "post": {
@@ -5686,6 +5649,34 @@
         ]
       },
       "instagram": "The Mystery of the World's Singing Sand Dunes\n\nThe Thar Desert's singing sands can roar louder than a concert! 🏜️\n\n👇 Would you visit singing sand dunes, yes or no?\n\n#nature #desert #facts",
+      "channel": "en"
+    },
+    {
+      "title": "Indian Purple Frog Surfaces Only One Day a Year",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/cIlKd9Q03eQ",
+        "Facebook": "https://www.facebook.com/reel/1488221752640822",
+        "Instagram": "https://www.instagram.com/reel/Dg8Lxr8MSdX/"
+      },
+      "created": "2026-12-13T07:23:38",
+      "theme": "doc_clip",
+      "hook": "Surfaces Only One Single Day",
+      "series": "Documentary clip",
+      "hook_style": "doc_clip",
+      "file_id": "BAACAgEAAxkDAAIDtWseR_1uKvaHfrBGiO0crB4KCkzpAAKVCQACua_4RJZxJuJYC_9ZPQQ",
+      "youtube": {
+        "title": "Indian Purple Frog Surfaces Only One Day a Year #shorts",
+        "description": "Living up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nWatch the full documentary: https://youtube.com/watch?v=B_UKIRHGYZk\n\n#shorts #documentary #facts",
+        "tags": [
+          "shorts",
+          "documentary",
+          "facts",
+          "nature",
+          "science"
+        ]
+      },
+      "instagram": "Indian Purple Frog Surfaces Only One Day a Year\n\nLiving up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
     }
   ],
