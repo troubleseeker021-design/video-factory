@@ -90,6 +90,8 @@ def _cloudflare(prompt, seed, force=False):
         except urllib.error.HTTPError as e:
             msg = e.read()[:200].decode("utf-8", "ignore")
             log(f"  AI art: Cloudflare {model.split('/')[-1]} failed: {e.code} {msg}")
+            if "nsfw" in msg.lower():  # a false alarm on ONE prompt (e.g. "mating") - keep the model for the rest (Dec 14)
+                return None
             if e.code in (400, 404, 429):  # not available / free allowance used up - stop trying this run
                 _CF_BAD.add(model)
         except Exception as e:
