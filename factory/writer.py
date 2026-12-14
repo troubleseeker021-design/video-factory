@@ -41,15 +41,17 @@ FORMATS = {
     "myth": ('FORMAT: "Myth vs truth". The hook states a popular belief most people think is true, '
              "the body shows why it is wrong and what is actually true, with the evidence."),
     # Dec 8 test for Kya Sach Hai? (inspired by big Hindi wildlife-story reels): a 60-100 s animal drama
-    "story": ("FORMAT: ANIMAL STORY - a mini wildlife drama of 60 to 100 seconds (this OVERRIDES the length and hook "
+    "story": ("FORMAT: ANIMAL STORY - a mini wildlife drama of 45 to 55 seconds, it MUST fit Instagram's 1-minute limit "
+              "(this OVERRIDES the length and hook "
               "rules above). Pick ONE real, well-documented animal behaviour with built-in suspense: a hunt, an escape, "
               "a courtship challenge, a fight between rivals, a mother protecting her young, or a clever survival trick. "
               "The hook (max 14 words) names the animals and asks the big question the story answers, e.g. \"Will this "
-              "tiny lizard escape the desert's deadliest hunter?\". The body is 10 to 16 short sentences told like a nature "
-              "documentary scene in the present tense: set the scene, raise the stakes, a first attempt, a twist, the "
-              "climax, then the true, surprising outcome and the real science behind it. Put a mini cliffhanger every "
-              "3-4 lines (\"But she is not done yet.\") and one cheeky, true joke. Describe how this behaviour really "
-              "happens in nature, never an invented individual event or fake names. Total spoken length 170 to 250 words."),
+              "tiny lizard escape the desert's deadliest hunter?\". The body is 8 to 11 short, punchy sentences told like a nature "
+              "documentary scene in the present tense, and it still covers the WHOLE story: set the scene, raise the "
+              "stakes, a first attempt, a twist, the climax, then the true, surprising outcome and the real science "
+              "behind it - say each beat in one tight sentence, no filler. Put a mini cliffhanger every "
+              "3 lines (\"But she is not done yet.\") and one cheeky, true joke. Describe how this behaviour really "
+              "happens in nature, never an invented individual event or fake names. Total spoken length 110 to 135 words (counted with the hook and the last line)."),
 }
 # Proven Shorts hook styles (studied from top creators + our own Studio numbers). One is picked per video,
 # never the same twice in a row, and saved with the video so the weekly numbers show which style wins.
@@ -320,7 +322,7 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
                            format=PLACES_FORMAT if want_places else FORMATS[fmt], theme_rule=theme_rule,
                            hooks="; ".join(hooks) or "none", viewer=viewer, insights=cfg.get("_insights", ""))
     if fmt == "story":
-        prompt = prompt.replace("- Total spoken length 55 to 75 words", "- (ANIMAL STORY: total spoken length 170 to 250 words - ignore 55 to 75 words")
+        prompt = prompt.replace("- Total spoken length 55 to 75 words", "- (ANIMAL STORY: total spoken length 110 to 135 words, 45-55 seconds - ignore 55 to 75 words")
     recent_hooks = {_norm_hook(h) for h in hooks}
     for attempt in range(3):
         s = gemini_json(cfg, prompt)
