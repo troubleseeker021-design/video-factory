@@ -43,12 +43,26 @@ button{font:700 11px Orbitron;letter-spacing:1.5px;color:var(--bg);background:li
 button:hover{filter:brightness(1.1)}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font:500 11.5px 'JetBrains Mono',monospace;color:var(--mute);margin-top:12px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(4,6,13,.55)}
+.tabs a{font:600 12px Inter;color:var(--text);text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.tabs a:hover{border-color:var(--cyan);color:var(--cyan)}.tabs a.hi{border-color:rgba(255,209,102,.5);color:var(--gold)}
+.tabs button{padding:7px 12px;font-size:10px}
 @media(max-width:980px){.wrap{grid-template-columns:1fr;padding:10px}.feed{max-height:250px}header em{display:none}}
 </style>
 </head>
 <body>
 <header><img src="logo.png" alt=""><b>HIDDEN FACTS <span>HQ</span></b><em>LIVE COMMAND CENTER</em>
 <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">connecting…</span></div></header>
+<nav class="tabs" id="tabs"><button id="openAll">OPEN ALL</button>
+ <a target="_blank" rel="noopener" href="https://studio.youtube.com/channel/UCuGKyUL8SSlF0x8GFwdsoFQ">Studio · Hidden Facts HQ</a>
+ <a target="_blank" rel="noopener" class="hi" href="https://studio.youtube.com/channel/UC_eWfHpU46tTu2COp31Y37g">Studio · Kya Sach Hai?</a>
+ <a target="_blank" rel="noopener" href="https://www.youtube.com/@HiddenFactsHQ-z8z">Channel · Hidden Facts HQ</a>
+ <a target="_blank" rel="noopener" href="https://github.com/troubleseeker021-design/video-factory/actions">GitHub runs</a>
+ <a target="_blank" rel="noopener" href="https://www.instagram.com/hiddenfacts.hq/">Instagram · hiddenfacts.hq</a>
+ <a target="_blank" rel="noopener" class="hi" href="https://www.instagram.com/kya_sach_hai.facts/">Instagram · kya_sach_hai.facts</a>
+ <a target="_blank" rel="noopener" href="https://developers.facebook.com/apps/">Meta apps</a>
+</nav>
+<script>document.getElementById("openAll").onclick=()=>[...document.querySelectorAll("#tabs a")].forEach(a=>window.open(a.href,"_blank"));</script>
 <div class="wrap">
   <div class="stage"><canvas id="c"></canvas></div>
   <div class="side">
