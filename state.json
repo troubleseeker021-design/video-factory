@@ -1,6 +1,8 @@
 {
- "spent_usd": 0.0,
- "log": [],
+ "spent_usd": 0.15,
+ "log": [
+  "2026-12-14 09:37 picture x1 $0.15"
+ ],
  "cands": {
   "r1": [
    {
@@ -668,5 +670,8 @@
     "q": "moray eel face"
    }
   ]
+ },
+ "pics": {
+  "x1": "https://v3b.fal.media/files/b/0ab65f45/72l0_tPZgGMJyhy4QUz5-_6k4OagEp.png"
  }
 }
