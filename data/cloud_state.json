@@ -5638,13 +5638,13 @@
   "stats_problems": {},
   "followers": {
     "YouTube": 20,
-    "Instagram": 3,
+    "Instagram": 2,
     "Facebook": 0
   },
   "repost_block": "2026-11-09-1",
   "comments_day": "2026-12-13",
   "compile_week": "2026-W50",
-  "report_week": "2026-W49",
+  "report_week": "2026-W50",
   "last_hi_slot": "2026-12-13 21:00",
   "history_hi": [
     {
@@ -10686,9 +10686,9 @@
   "stats_day_hi": "2026-12-13",
   "stats_problems_history_hi": {},
   "ig_retry_block": "2026-12-13-3",
-  "report_week_hi": "2026-W49",
+  "report_week_hi": "2026-W50",
   "followers_history_hi": {
-    "YouTube": 4,
+    "YouTube": 7,
     "Instagram": 1,
     "Facebook": 1
   },
