@@ -1116,5 +1116,15 @@
     "hook_style": "never_seen",
     "hook": "You might not expect desert dunes to roar like this.",
     "date": "2026-12-14"
+  },
+  {
+    "id": "the-parasite-that-turns-snails-into-living-caterpi",
+    "title": "The Parasite That Turns Snails into Living Caterpillar Bait",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "The zombie snail parasite (Leucochloridium): it swells inside a snail's eye-stalks and pulses like a caterpillar so birds eat the snail",
+    "hook_style": "secret",
+    "hook": "A parasitic worm hides inside snails to fool hungry birds.",
+    "date": "2026-12-14"
   }
 ]

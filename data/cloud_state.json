@@ -119,6 +119,48 @@
       "message_id": 987,
       "created": "2026-12-14T17:25:58.199197",
       "scheduled": true
+    },
+    "e4d8908eba": {
+      "vid": "20261214-221707-the-parasite-that-turns-snails-into-living-caterpi-hi",
+      "post": {
+        "title": "Zombie Snail Ka Disco Parasite",
+        "created": "2026-12-14T22:20:45",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "animals",
+        "hook": "Ek parasite keeda snail ke andar ghuskar bhookhi chidiyon ko ullu banata hai.",
+        "series": "Anokhe Jaanwar #31",
+        "question": "Kya aap is zombie snail ko touch karoge, yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "secret",
+        "youtube": {
+          "title": "Zombie Snail Ka Disco Parasite | Anokhe Jaanwar #31 #shorts",
+          "description": "Yeh parasite snail ko zinda bait bana deta hai! Dekho nature ka mind-control game.\n\n👇 Kya aap is zombie snail ko touch karoge, yes ya no?\n\n#sciencefacts #shorts #naturelovers #zombiesnail #hindiscience #crazyfacts #shorts",
+          "tags": [
+            "sciencefacts",
+            "shorts",
+            "naturelovers",
+            "zombiesnail",
+            "hindiscience",
+            "crazyfacts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh parasite snail ko zinda bait bana deta hai! Dekho nature ka mind-control game. #sciencefacts #shorts #naturelovers #zombiesnail #hindiscience #crazyfacts #fyp #facts",
+        "instagram": "Zombie Snail Ka Disco Parasite\n\nYeh parasite snail ko zinda bait bana deta hai! Dekho nature ka mind-control game.\n\n👇 Kya aap is zombie snail ko touch karoge, yes ya no?\n\n#sciencefacts #shorts #facts",
+        "facebook": "Anokhe Jaanwar #31 🔎 Yeh parasite snail ko zinda bait bana deta hai! Dekho nature ka mind-control game.\n\n👇 Kya aap is zombie snail ko touch karoge, yes ya no?\n\n#sciencefacts #shorts #naturelovers #zombiesnail #hindiscience #crazyfacts",
+        "script": "Ek parasite keeda snail ke andar ghuskar bhookhi chidiyon ko ullu banata hai. Yeh seedha snail ki aankhon mein jaakar unhein chamakti caterpillar jaisi disco light bana deta hai. Aur sabse daravni baat kya hai yeh snail ke poore dimaag ko hack kar leta hai. Andhere mein chhupne wala snail ab dhoop mein oonche paudhon par chadhkar show-off karta hai. Chidiya ise juicy keeda samajhkar jhapti hai aur uski aankhon ko noch leti hai. Gazab baat yeh hai ki snail bach jaata hai aur uski aankhein dobara ug aati hain. Kya aap is zombie snail ko haath lagaoge yes ya no? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAID3msga7_Exm2D8LPtxzbUsbYb9ZD_AAJYCQACLugAAUX6Ve6uvrteHT0E",
+      "channel": "hi",
+      "message_id": 990,
+      "created": "2026-12-14T22:20:48.941570",
+      "scheduled": true
     }
   },
   "history": [
@@ -10929,7 +10971,7 @@
     "Facebook": 1
   },
   "story_day": "2026-12-14",
-  "last_hi_only_slot": "2026-12-14 04:15",
+  "last_hi_only_slot": "2026-12-14 16:15",
   "hi_doc_due": "2026-W50",
   "hi_doc_done": "2026-W50"
 }
