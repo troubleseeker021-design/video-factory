@@ -1,7 +1,8 @@
 {
- "spent_usd": 0.15,
+ "spent_usd": 0.3,
  "log": [
-  "2026-12-14 09:37 picture x1 $0.15"
+  "2026-12-14 09:37 picture x1 $0.15",
+  "2026-12-14 09:37 picture x2 $0.15"
  ],
  "cands": {
   "r1": [
@@ -672,6 +673,7 @@
   ]
  },
  "pics": {
-  "x1": "https://v3b.fal.media/files/b/0ab65f45/72l0_tPZgGMJyhy4QUz5-_6k4OagEp.png"
+  "x1": "https://v3b.fal.media/files/b/0ab65f45/72l0_tPZgGMJyhy4QUz5-_6k4OagEp.png",
+  "x2": "https://v3b.fal.media/files/b/0ab65f47/QJdYR-9EtweYoFUKOJjIR_ObhoqUmM.png"
  }
 }
