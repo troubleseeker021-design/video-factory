@@ -75,47 +75,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "97a893a5f9": {
-      "vid": "20261213-171844-the-coldest-natural-place-in-the-known-universe-hi",
-      "post": {
-        "title": "Universe Ki Sabse Thandi Jagah",
-        "created": "2026-12-13T17:22:28",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "space",
-        "hook": "Boomerang Nebula pure deep space se bhi zyada thanda hai",
-        "series": "Antariksh Ke Raaz #8",
-        "question": "Cosmic freezer mein jaana chahoge, haan ya na?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Universe Ki Sabse Thandi Jagah | Antariksh Ke Raaz #8 #shorts",
-          "description": "Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #universe #shorts #antriksh #knowledge #shorts",
-          "tags": [
-            "spacehindi",
-            "sciencefacts",
-            "universe",
-            "shorts",
-            "antriksh",
-            "knowledge",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️ #spacehindi #sciencefacts #universe #shorts #antriksh #knowledge #fyp #facts",
-        "instagram": "Universe Ki Sabse Thandi Jagah\n\nBoomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #facts",
-        "facebook": "Antariksh Ke Raaz #8 🔎 Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #universe #shorts #antriksh #knowledge",
-        "script": "Boomerang Nebula pure deep space se bhi zyada thanda hai Deep space ka normal temperature minus 270 degree Celsius hota hai Lekin asli twist toh iske andar chhupa hua hai Yahan ek marta hua taara 600,000 km per hour ki speed se gas phekta hai Ek giant fridge ki tarah phailkar yeh sirf 1 Kelvin tak thanda ho jaata hai Matlab Big Bang ke bache hue radiation se bhi zyada thanda sach mein Yeh kudrat ki iklauti aisi jagah hai jo space se bhi garmi kheenchti hai Kya aap is cosmic freezer mein jaana chahoge haan ya na comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDxWse1Jez1KLZjx24WVBK61ILqX2vAALaCQACua_4RNZOnQ1SOLnZPQQ",
-      "channel": "hi",
-      "message_id": 965,
-      "created": "2026-12-13T17:23:36.630046",
-      "scheduled": true
-    },
     "cc961b6982": {
       "vid": "20261213-221654-the-truth-behind-india-s-suicidal-birds-hi",
       "post": {
@@ -5676,7 +5635,7 @@
   "comments_day": "2026-12-13",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-14 08:00",
+  "last_hi_slot": "2026-12-14 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -10744,6 +10703,37 @@
       "instagram": "Jab Bhaalu Ne Tiger Ko Bhaga Diya\n\nEk maa apne bachhon ke liye akele 250 kilo ke Bengal tiger se bhid gayi. 🐻 Ekdum unmissable wildlife fight!\n\n👇 Tiger or bear: who would you bet on?\n\n#shorts #wildlife #facts",
       "channel": "hi",
       "ig_manual": true
+    },
+    {
+      "title": "Universe Ki Sabse Thandi Jagah",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/F1wljNQAB5Q",
+        "Facebook": "https://www.facebook.com/reel/1218604577789293",
+        "Instagram": "https://www.instagram.com/reel/Dg68OFYsWRU/"
+      },
+      "created": "2026-12-13T17:22:28",
+      "theme": "space",
+      "hook": "Boomerang Nebula pure deep space se bhi zyada thanda hai",
+      "series": "Antariksh Ke Raaz #8",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAIDxWse1Jez1KLZjx24WVBK61ILqX2vAALaCQACua_4RNZOnQ1SOLnZPQQ",
+      "youtube": {
+        "title": "Universe Ki Sabse Thandi Jagah | Antariksh Ke Raaz #8 #shorts",
+        "description": "Boomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #universe #shorts #antriksh #knowledge #shorts",
+        "tags": [
+          "spacehindi",
+          "sciencefacts",
+          "universe",
+          "shorts",
+          "antriksh",
+          "knowledge",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Universe Ki Sabse Thandi Jagah\n\nBoomerang Nebula deep space se bhi zyada thanda kaise ho gaya? Ek dying star ka cosmic fridge jugaad! ❄️\n\n👇 Cosmic freezer mein jaana chahoge, haan ya na?\n\n#spacehindi #sciencefacts #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-13",
