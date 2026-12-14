@@ -1127,6 +1127,9 @@ if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
+    if sys.argv[1].startswith("eel_"):  # realistic Moray eel Short, made in checked steps (owner, Dec 14)
+        __import__("factory.eel_real", fromlist=["x"]).run(sys.argv[1])
+        sys.exit(0)
     _reserve_ai_for_doc()
     {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only, "hindi_doc_redo": hindi_doc_redo,
      "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
