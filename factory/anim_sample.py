@@ -33,7 +33,8 @@ CHAR = ("a cute ORIGINAL moray eel character: emerald-green smooth skin with sma
 SAME = ("Keep EXACTLY the same moray eel character, colours, eyes, face and 3D animated film style as the "
         "reference image. ")
 NEG = ("blur, distort, low quality, text, letters, watermark, logo, extra eyes, extra heads, deformed, melting, "
-       "clownfish, orange fish, fish with a face, body changing shape")
+       "clownfish, orange fish, fish with a face, body changing shape, fins, fish tail, dorsal fin, eel turning "
+       "into a fish, extra animals, fish flying out of the mouth")
 
 # one line of narration per scene; the picture changes when its line starts
 SCENES = [
@@ -46,29 +47,32 @@ SCENES = [
     {"line": "Most fish slurp their food in, but a moray's head is too skinny to slurp.",
      "img": "The same eel beside a small plain silver sardine-like fish with realistic fish eyes and no cartoon face, the eel's narrow head shown in clear side profile, "
             "the eel puzzled and squinting at the fish, coral reef background",
-     "move": "The small silver fish swims in front of the eel's narrow head, the eel sucks in water but the fish "
-             "does not move, the eel looks puzzled; the eel's body keeps exactly the same shape, gentle camera drift",
+     "move": "Static camera. The eel stays in the same place and pose; it purses its lips and tries to suck, a few "
+             "tiny bubbles, but the small silver fish just hovers in front of its mouth and does not get closer; the "
+             "eel frowns, puzzled. The eel's head and body keep exactly the same shape and size",
      "label": "TOO NARROW TO SLURP", "color": (235, 64, 52)},
     {"line": "So it keeps a backup jaw tucked deep in its throat.",
      "img": "Side-view educational cutaway of the same eel's head and throat: the skin of the throat is softly "
             "translucent glowing blue, and BEHIND the front teeth, deep inside the throat, a second smaller set of "
             "glowing golden jaws with tiny teeth is clearly visible; the eyes stay normal; dark blue water, magical "
             "but clear",
-     "move": "Slow push-in on the translucent glowing head, the hidden golden second jaw inside the throat pulses "
-             "with light and twitches ready, soft sparkles",
+     "move": "Very slow push-in, the eel stays still with exactly the same shape: a smooth eel with no fins and no "
+             "tail fin. Only the hidden golden second jaw inside the translucent throat glows brighter and twitches "
+             "twice, soft sparkles",
      "label": "JAW 2: HIDDEN IN THE THROAT", "color": (255, 196, 0)},
     {"line": "It bites with jaw number one, then jaw number two shoots forward and grabs the fish.",
      "img": "Side view of the same eel with its mouth wide open holding a small plain silver sardine-like fish with realistic fish eyes and no cartoon face in its front teeth, and the "
             "second glowing golden inner jaw has shot forward out of its throat into the open mouth and clamps onto "
             "the fish, dynamic action, water motion",
-     "move": "The glowing golden inner jaw pulls the silver fish back from the front teeth into the eel's throat, "
-             "fast snappy action, then the mouth closes; the eel keeps exactly the same shape",
+     "move": "The glowing golden inner jaw yanks the silver fish backward, deeper into the eel's mouth and down its "
+             "throat until the fish is gone inside; the fish never leaves the mouth; then the mouth closes with a "
+             "satisfied gulp. The eel keeps exactly the same shape",
      "label": "JAW 1 BITES  +  JAW 2 GRABS", "color": (60, 200, 90)},
     {"line": "And drags it straight down. A built-in conveyor belt! Would you want a backup jaw?",
      "img": "The same eel with a satisfied happy smile and closed contented eyes, cheeks slightly puffed after "
             "swallowing, tiny bubbles, warm golden light, coral reef",
-     "move": "No fish anywhere. The eel smiles happily, gives a playful wink to the camera and bobs gently, bubbles "
-             "float up; its head and body keep exactly the same shape and size",
+     "move": "Only the eel, no other fish or animals appear. The eel smiles happily, gives a playful wink to the "
+             "camera and bobs gently in place, bubbles float up; its head and body keep exactly the same shape",
      "label": "DISCOVERED IN 2007", "color": (64, 156, 255)},
 ]
 PRICES = {"fal-ai/nano-banana-pro": 0.15, "fal-ai/nano-banana/edit": 0.0398,
@@ -197,7 +201,7 @@ def run(redo=None, revid=None, reassemble=False):
             ep = "fal-ai/kling-video/v3/pro/image-to-video"
             res = _fal(ep, {"start_image_url": img_url, "prompt": f"{sc['move']}. 3D animated feature film style, "
                             "smooth natural motion, same character throughout", "duration": "5",
-                            "generate_audio": False, "negative_prompt": NEG, "cfg_scale": 0.5})
+                            "generate_audio": False, "negative_prompt": NEG, "cfg_scale": 0.7})
             vid_url = res["video"]["url"]
             cost += PRICES[ep]
             log(f"  scene {i}: motion made (Kling 3 Pro)")
@@ -269,6 +273,7 @@ def assemble(cfg):
         _chip(sc["label"], sc["color"], p)
         over.append((p, a + 0.35, a + min(d, 3.4) - 0.1))
     k = 0
+    nxt = [words[i + 1]["start"] if i + 1 < len(words) else 1e9 for i in range(len(words))]
     for c in counts:
         group = words[k:k + c]
         for g in range(0, len(group), 3):
@@ -276,7 +281,7 @@ def assemble(cfg):
             for j, w in enumerate(chunk):
                 p = os.path.join(work, f"cap{k + g + j}.png")
                 _caption([x["word"] for x in chunk], j, p)
-                end = chunk[j + 1]["start"] if j + 1 < len(chunk) else w["end"] + 0.15
+                end = chunk[j + 1]["start"] if j + 1 < len(chunk) else min(w["end"] + 0.15, nxt[k + g + j])
                 over.append((p, lead + w["start"], lead + max(end, w["start"] + 0.12)))
         k += c
     # 3. sound: Deep Boom, a whoosh on every cut, Soft Shimmer at the end, music under the voice
