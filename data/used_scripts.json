@@ -1098,5 +1098,14 @@
     "hook_style": "you_body",
     "hook": "Your arms could actually fly you across Saturn's moon Titan.",
     "date": "2026-12-14"
+  },
+  {
+    "id": "mugger-crocodiles-hunt-using-wooden-bait",
+    "title": "Mugger Crocodiles Hunt Using Wooden Bait",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "daily_habit",
+    "hook": "Can a nesting egret escape an Indian crocodile using real wooden bait?",
+    "date": "2026-12-14"
   }
 ]

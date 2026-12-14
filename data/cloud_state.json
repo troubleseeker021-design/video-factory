@@ -157,6 +157,47 @@
       "message_id": 972,
       "created": "2026-12-14T01:20:18.848165",
       "scheduled": true
+    },
+    "04b0d720c4": {
+      "vid": "20261214-102034-mugger-crocodiles-hunt-using-wooden-bait-hi",
+      "post": {
+        "title": "Mugger Crocodile Ka Lakdi Wala Shikari Trap",
+        "created": "2026-12-14T10:27:14",
+        "source": "gemini:gemini-3.7-flash",
+        "theme": "animals",
+        "hook": "Ek bagula crocodile ke is gajab trap se shayad hi bach payega",
+        "series": "Anokhe Jaanwar #30",
+        "question": "Kya reptiles tools use kar sakte hain, yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "daily_habit",
+        "youtube": {
+          "title": "Mugger Crocodile Ka Lakdi Wala Shikari Trap | Anokhe Jaanwar #30 #shorts",
+          "description": "Bharat ke mugger crocodile lakdi ka lalach dekar shikaar karte hain! 🐊\n\n👇 Kya reptiles tools use kar sakte hain, yes ya no?\n\n#crocodile #wildlifehindi #animals #sciencefacts #nature #shorts #shorts\n\nImage credits:\nPhoto: Anton Savinov · Unsplash\nPhoto: Biswarup Ganguly · CC BY 3.0 · Wikimedia Commons\nPhoto: Haim Charbit · Unsplash\nPhoto: Juno Jo · Unsplash\nPhoto: K. Mitch Hodge · Unsplash\nPhoto: LARAM · Unsplash\nPhoto: LOGAN WEAVER | @LGNWVR · Unsplash\nPhoto: Nathanaël Desmeules · Unsplash\nPhoto: Trương Tuyết Ly · Unsplash\nPhoto: Wildmishra · CC BY 3.0 · Wikimedia Commons\nPhoto: alam kusuma · Unsplash\nPhoto: iuliu illes · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "crocodile",
+            "wildlifehindi",
+            "animals",
+            "sciencefacts",
+            "nature",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Bharat ke mugger crocodile lakdi ka lalach dekar shikaar karte hain! 🐊 #crocodile #wildlifehindi #animals #sciencefacts #nature #shorts #fyp #facts",
+        "instagram": "Mugger Crocodile Ka Lakdi Wala Shikari Trap\n\nBharat ke mugger crocodile lakdi ka lalach dekar shikaar karte hain! 🐊\n\n👇 Kya reptiles tools use kar sakte hain, yes ya no?\n\n#crocodile #wildlifehindi #facts",
+        "facebook": "Anokhe Jaanwar #30 🔎 Bharat ke mugger crocodile lakdi ka lalach dekar shikaar karte hain! 🐊\n\n👇 Kya reptiles tools use kar sakte hain, yes ya no?\n\n#crocodile #wildlifehindi #animals #sciencefacts #nature #shorts",
+        "script": "Ek bagula crocodile ke is gajab trap se shayad hi bach payega Bharat ki ek shant nadi mein yeh bagula ghosla banane ke liye sukhi lakdiyan dhoondh raha hai Paani ke theek neeche 12-foot lamba ek crocodile bilkul shant tair raha hai Lekin yeh bhari-bharkam shikari attack karne ki bilkul jaldbazi mein nahi hai Ulta isne apne munh ke upar sukhi tehniyan balance karke rakhi hui hain Matlab yeh duniya ki sabse khatarnak free ki lakdi ki dukaan ban chuka hai Bechara bagula in perfect lakdiyon ko dekhkar bina soche samjhe paas aa jata hai Aur jaise hi woh tehni uthane jhukta hai nadi mein dhamaka ho jata hai Haddiyan tod dene wale jabde milliseconds mein paani se bahar aakar band ho jaate hain Scientists ka maanna hai ki yeh crocodiles duniya ke pehle reptiles hain jo tools ka use karte hain Aur yeh lakdi wala trap chidiyon ke nesting season mein sabse zyada kaam karta hai Toh agli baar tairti lakdi dikhe toh sambhal jaana kyunki neeche tez daant ho sakte hain Sach-sach batana kya crocodile ko itna chaalaak socha tha comment mein yes ya no likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAID02sfxIZtEUt_poYZdXleozGXfu5GAALeCAACLugAAUVf-Fm5zFGisD0E",
+      "channel": "hi",
+      "message_id": 979,
+      "created": "2026-12-14T10:27:18.434064",
+      "scheduled": true
     }
   },
   "history": [
@@ -10745,8 +10786,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-13",
-  "last_hi_only_slot": "2026-12-13 16:15",
+  "story_day": "2026-12-14",
+  "last_hi_only_slot": "2026-12-14 04:15",
   "hi_doc_due": "2026-W50",
   "hi_doc_done": "2026-W50"
 }
