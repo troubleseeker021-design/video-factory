@@ -75,47 +75,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "888f5d27e1": {
-      "vid": "20261214-011617-why-humans-could-actually-fly-on-titan-hi",
-      "post": {
-        "title": "Titan Par Insaan Kaise Udd Sakte Hain",
-        "created": "2026-12-14T01:19:00",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "space",
-        "hook": "Saturn ke moon Titan par aap apne haathon se udd sakte ho.",
-        "series": "Antariksh Ke Raaz #9",
-        "question": "Kya aap Titan par wings laga kar uddna chahoge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "you_body",
-        "youtube": {
-          "title": "Titan Par Insaan Kaise Udd Sakte Hain | Antariksh Ke Raaz #9 #shorts",
-          "description": "Saturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐\n\n👇 Kya aap Titan par wings laga kar uddna chahoge?\n\n#space #sciencefacts #titan #solarsystem #vigyan #shorts #shorts\n\nImage credits:\nPhoto: Adam Miller · Unsplash\nPhoto: Alex Shuper · Unsplash\nPhoto: Alexey Sabulevskiy · Unsplash\nPhoto: NASA, ESA, J. Hester and A. Loll (Arizon · Public domain · Wikimedia Commons\nPhoto: NASA/JPL · Public domain · Wikimedia Commons\nPhoto: Paris Bilal · Unsplash\nVideo: NASA\nVideo: Pixabay",
-          "tags": [
-            "space",
-            "sciencefacts",
-            "titan",
-            "solarsystem",
-            "vigyan",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Saturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐 #space #sciencefacts #titan #solarsystem #vigyan #shorts #fyp #facts",
-        "instagram": "Titan Par Insaan Kaise Udd Sakte Hain\n\nSaturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐\n\n👇 Kya aap Titan par wings laga kar uddna chahoge?\n\n#space #sciencefacts #facts",
-        "facebook": "Antariksh Ke Raaz #9 🔎 Saturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐\n\n👇 Kya aap Titan par wings laga kar uddna chahoge?\n\n#space #sciencefacts #titan #solarsystem #vigyan #shorts",
-        "script": "Saturn ke moon Titan par aap apne haathon se udd sakte ho. Dekho Titan ki gravity Earth se sirf 14 percent hi hai. Lekin asli twist chhipa hai iske bahut ghane atmosphere mein. Yahan ka air pressure apni Earth se 50 percent zyada bhaari hai. Bas haathon par pankh baandho aur tumhari normal body power tumhe udda degi. Bas jacket pehan lena kyonki yahan ka temperature minus 179 degree rehta hai. Kya aap Titan par uddna chahoge yes ya no comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIDzGsfRFFRIpCNyF1foI1A4mwzEY20AALyBwACua8AAUWoUATrtyTAWj0E",
-      "channel": "hi",
-      "message_id": 972,
-      "created": "2026-12-14T01:20:18.848165",
-      "scheduled": true
-    },
     "04b0d720c4": {
       "vid": "20261214-102034-mugger-crocodiles-hunt-using-wooden-bait-hi",
       "post": {
@@ -5670,7 +5629,7 @@
   "comments_day": "2026-12-13",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-14 18:00",
+  "last_hi_slot": "2026-12-14 21:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -10863,6 +10822,37 @@
         ]
       },
       "instagram": "Jatinga Bird Suicide Ka Asli Sach\n\nJatinga ka famous bird suicide asal mein ek bada nature glitch hai! 🏮\n\n👇 Kya aap bird suicide myth par vishwas karte the, haan ya naa?\n\n#jatinga #sciencefacts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Titan Par Insaan Kaise Udd Sakte Hain",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/fP7v-_BddM4",
+        "Facebook": "https://www.facebook.com/reel/1148231531436759",
+        "Instagram": "https://www.instagram.com/reel/Dg7yESaNFSI/"
+      },
+      "created": "2026-12-14T01:19:00",
+      "theme": "space",
+      "hook": "Saturn ke moon Titan par aap apne haathon se udd sakte ho.",
+      "series": "Antariksh Ke Raaz #9",
+      "hook_style": "you_body",
+      "file_id": "BAACAgEAAxkDAAIDzGsfRFFRIpCNyF1foI1A4mwzEY20AALyBwACua8AAUWoUATrtyTAWj0E",
+      "youtube": {
+        "title": "Titan Par Insaan Kaise Udd Sakte Hain | Antariksh Ke Raaz #9 #shorts",
+        "description": "Saturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐\n\n👇 Kya aap Titan par wings laga kar uddna chahoge?\n\n#space #sciencefacts #titan #solarsystem #vigyan #shorts #shorts\n\nImage credits:\nPhoto: Adam Miller · Unsplash\nPhoto: Alex Shuper · Unsplash\nPhoto: Alexey Sabulevskiy · Unsplash\nPhoto: NASA, ESA, J. Hester and A. Loll (Arizon · Public domain · Wikimedia Commons\nPhoto: NASA/JPL · Public domain · Wikimedia Commons\nPhoto: Paris Bilal · Unsplash\nVideo: NASA\nVideo: Pixabay",
+        "tags": [
+          "space",
+          "sciencefacts",
+          "titan",
+          "solarsystem",
+          "vigyan",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Titan Par Insaan Kaise Udd Sakte Hain\n\nSaturn ke giant moon Titan par insaan bina kisi engine ke udd sakte hain 🪐\n\n👇 Kya aap Titan par wings laga kar uddna chahoge?\n\n#space #sciencefacts #facts",
       "channel": "hi"
     }
   ],
