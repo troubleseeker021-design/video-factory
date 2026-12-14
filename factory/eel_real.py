@@ -107,14 +107,17 @@ FILM = [
     [("r3", 1.0, "in")],
     [("r35", 1.0, "pan")],
     [("r4", 0.45, "in"), ("x1", 0.55, "out")],
-    [("x2", 1.0, "in")],
-    [("x3", 0.45, "hold"), ("x4", 0.55, "in")],
+    [("x2", 1.0, "still")],
+    [("x3", 0.45, "still"), ("x4", 0.55, "still")],
     [("r7", 1.0, "in")],
     [("r8", 1.0, "pan")],
     [("r85", 1.0, "in_fast")],
     [("r9", 1.0, "in_slow")],
 ]
 MOVED = ("x2", "x3", "x4")
+# side-view X-rays: the AI drew a small pectoral fin at the left edge, but morays have no pectoral fins,
+# so these shots are cropped from ~20 % across (same 9:16 shape) to keep the fin out (the jaw starts at 21-25 %)
+XCROP = {"x2": 0.185, "x3": 0.198, "x4": 0.2}
 
 
 # ------------------------------------------------------------------ branch store (keeps every step's results)
@@ -320,19 +323,22 @@ def _move_filter(kind, d):
     """Camera move on a 1080x1920 shot: slow zoom in / out / fast punch-in / sideways pan."""
     n = max(1, int(round(d * FPS)))
     z = {"in": f"1.0+0.12*on/{n}", "in_slow": f"1.0+0.07*on/{n}", "in_fast": f"1.0+0.22*min(on/{n}*2.5\\,1)",
-         "out": f"1.14-0.14*on/{n}", "hold": "1.03", "pan": "1.12"}.get(kind, "1.0")
+         "out": f"1.14-0.14*on/{n}", "hold": "1.03", "pan": "1.12", "still": "1.0"}.get(kind, "1.0")
     x = f"(iw-iw/zoom)*on/{n}" if kind == "pan" else "(iw-iw/zoom)/2"
     # zoom on a 2x-sized frame so the move stays smooth (no 1-pixel jitter)
     return (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
             f"setsar=1")
 
 
-def _fit(src, start, d, kind, out, xray=False):
+def _fit(src, start, d, kind, out, xray=False, fx=0.5, pre=0.0):
     cdur = _probe_dur(src) or d
     avail = max(0.5, cdur - start)
     slow = min(1.6, max(1.0, d / avail))  # real clip a bit short: slow it (nature footage looks fine slowed)
     grade = "eq=contrast=1.12:saturation=0.92:brightness=-0.03,vignette=PI/4.5" if not xray else "eq=contrast=1.05"
-    vf = (f"setpts={slow:.4f}*(PTS-STARTPTS),scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+    # fx = where the vertical crop sits across a wide clip (0 = left edge, 0.5 = middle, 1 = right edge)
+    pc = f"crop=iw*{1 - pre:.3f}:ih*{1 - pre:.3f}:iw*{pre:.3f}:ih*{pre / 2:.3f}," if pre else ""
+    vf = (f"setpts={slow:.4f}*(PTS-STARTPTS),{pc}scale={W}:{H}:force_original_aspect_ratio=increase,"
+          f"crop={W}:{H}:(iw-{W})*{fx:.3f}:(ih-{H})/2,"
           f"fps={FPS},{grade},tpad=stop_mode=clone:stop_duration={d + 1:.2f},trim=duration={d:.3f},"
           f"setpts=PTS-STARTPTS,{_move_filter(kind, d)},format=yuv420p")
     args = ["-ss", f"{start:.2f}"] if start > 0 else []
@@ -352,12 +358,12 @@ def build(picks):
     for shot in REAL:
         if shot not in picks:
             raise RuntimeError(f"no clip picked for {shot}")
-        k, start = picks[shot]
-        c = st["cands"][shot][k]
-        src[shot] = (_get(c["url"], os.path.join(work, f"{shot}.mp4")), start)
+        pool, k, start, fx = picks[shot]
+        c = st["cands"][pool][k]
+        src[shot] = (_get(c["url"], os.path.join(work, f"{shot}.mp4")), start, fx)
     for pid in XPICS:
         mv = os.path.join(OUT, "xray", f"{pid}.mp4")
-        src[pid] = (mv if (pid in MOVED and os.path.exists(mv)) else os.path.join(OUT, "xray", f"{pid}.png"), 0.0)
+        src[pid] = (mv if (pid in MOVED and os.path.exists(mv)) else os.path.join(OUT, "xray", f"{pid}.png"), 0.0, 0.5)
         if not os.path.exists(src[pid][0]):
             raise RuntimeError(f"X-ray {pid} is missing")
     # 2. voice (Charon, the English channel voice) + where each line starts
@@ -411,7 +417,7 @@ def build(picks):
         tr = (XF if dis else 0.04) if nxt is not None else 0.0
         trans.append(tr)
         p = os.path.join(work, f"s{i}.mp4")
-        _fit(src[pid][0], src[pid][1], d + tr, kind, p, xray=pid[0] == "x")
+        _fit(src[pid][0], src[pid][1], d + tr, kind, p, xray=pid[0] == "x", fx=src[pid][2], pre=XCROP.get(pid, 0.0))
         parts.append(p)
     # join: xfade where a dissolve is wanted, a plain cut otherwise
     inputs, fc, cur, off = [], [], "[0:v]", 0.0
@@ -485,12 +491,16 @@ def build(picks):
 
 
 def _parse_picks(arg):
-    """'1=2,2=0@1.5' -> {'r1': (2, 0.0), 'r2': (0, 1.5)}"""
+    """'1=r8.2@1.5^0.3,2=0' -> shot r1 uses candidate 2 of shot r8's list from 1.5 s, crop at 30 % across;
+    shot r2 uses its own candidate 0 (start 0 s, crop in the middle)."""
     out = {}
     for part in filter(None, arg.split(",")):
         shot, val = part.split("=")
-        k, _, start = val.partition("@")
-        out[f"r{shot.strip().lstrip('r')}"] = (int(k), float(start or 0))
+        shot = f"r{shot.strip().lstrip('r')}"
+        val, _, fx = val.partition("^")
+        val, _, start = val.partition("@")
+        pool, _, k = val.rpartition(".")
+        out[shot] = (pool or shot, int(k), float(start or 0), float(fx or 0.5))
     return out
 
 
