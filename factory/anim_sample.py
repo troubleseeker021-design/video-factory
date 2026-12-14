@@ -32,7 +32,8 @@ CHAR = ("a cute ORIGINAL moray eel character: emerald-green smooth skin with sma
         "expressive amber eyes, a rounded friendly face and a toothy but friendly grin")
 SAME = ("Keep EXACTLY the same moray eel character, colours, eyes, face and 3D animated film style as the "
         "reference image. ")
-NEG = "blur, distort, low quality, text, letters, watermark, logo, extra eyes, extra heads, deformed, melting"
+NEG = ("blur, distort, low quality, text, letters, watermark, logo, extra eyes, extra heads, deformed, melting, "
+       "clownfish, orange fish, fish with a face, body changing shape")
 
 # one line of narration per scene; the picture changes when its line starts
 SCENES = [
@@ -43,30 +44,31 @@ SCENES = [
              "gentle swaying, bubbles rising, slow cinematic push-in",
      "label": "SECRET SECOND JAW", "color": (255, 196, 0)},
     {"line": "Most fish slurp their food in, but a moray's head is too skinny to slurp.",
-     "img": "The same eel beside a small striped orange fish, the eel's narrow head shown in clear side profile, "
+     "img": "The same eel beside a small plain silver sardine-like fish with realistic fish eyes and no cartoon face, the eel's narrow head shown in clear side profile, "
             "the eel puzzled and squinting at the fish, coral reef background",
-     "move": "The small orange fish darts around the eel's narrow head, the eel tries to slurp it but nothing "
-             "happens, the eel looks puzzled, gentle camera drift",
+     "move": "The small silver fish swims in front of the eel's narrow head, the eel sucks in water but the fish "
+             "does not move, the eel looks puzzled; the eel's body keeps exactly the same shape, gentle camera drift",
      "label": "TOO NARROW TO SLURP", "color": (235, 64, 52)},
     {"line": "So it keeps a backup jaw tucked deep in its throat.",
-     "img": "Educational x-ray cutaway of the same eel's head and neck: the skin turns softly translucent glowing "
-            "blue, revealing a second smaller set of glowing golden jaws with tiny teeth hidden deep inside its "
-            "throat, dark blue water background, magical but clear",
+     "img": "Side-view educational cutaway of the same eel's head and throat: the skin of the throat is softly "
+            "translucent glowing blue, and BEHIND the front teeth, deep inside the throat, a second smaller set of "
+            "glowing golden jaws with tiny teeth is clearly visible; the eyes stay normal; dark blue water, magical "
+            "but clear",
      "move": "Slow push-in on the translucent glowing head, the hidden golden second jaw inside the throat pulses "
              "with light and twitches ready, soft sparkles",
      "label": "JAW 2: HIDDEN IN THE THROAT", "color": (255, 196, 0)},
     {"line": "It bites with jaw number one, then jaw number two shoots forward and grabs the fish.",
-     "img": "The same eel biting a small striped orange fish with its front jaws, mouth open, and a second inner "
-            "jaw with golden teeth lunging forward from inside its throat to grab the fish, dynamic action, "
-            "water motion",
-     "move": "The eel bites the small orange fish with its front jaws, then a second inner jaw shoots forward from "
-             "inside its throat and clamps onto the fish, fast snappy action, then settles",
+     "img": "Side view of the same eel with its mouth wide open holding a small plain silver sardine-like fish with realistic fish eyes and no cartoon face in its front teeth, and the "
+            "second glowing golden inner jaw has shot forward out of its throat into the open mouth and clamps onto "
+            "the fish, dynamic action, water motion",
+     "move": "The glowing golden inner jaw pulls the silver fish back from the front teeth into the eel's throat, "
+             "fast snappy action, then the mouth closes; the eel keeps exactly the same shape",
      "label": "JAW 1 BITES  +  JAW 2 GRABS", "color": (60, 200, 90)},
     {"line": "And drags it straight down. A built-in conveyor belt! Would you want a backup jaw?",
      "img": "The same eel with a satisfied happy smile and closed contented eyes, cheeks slightly puffed after "
             "swallowing, tiny bubbles, warm golden light, coral reef",
-     "move": "The eel gulps, the small fish disappears down its throat, the eel smiles happily and gives a playful "
-             "wink to the camera, bubbles float up",
+     "move": "No fish anywhere. The eel smiles happily, gives a playful wink to the camera and bobs gently, bubbles "
+             "float up; its head and body keep exactly the same shape and size",
      "label": "DISCOVERED IN 2007", "color": (64, 156, 255)},
 ]
 PRICES = {"fal-ai/nano-banana-pro": 0.15, "fal-ai/nano-banana/edit": 0.0398,
