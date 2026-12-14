@@ -1089,5 +1089,14 @@
     "hook_style": "daily_habit",
     "hook": "You flip lights daily, but Jatinga's birds aren't committing suicide.",
     "date": "2026-12-13"
+  },
+  {
+    "id": "why-humans-could-actually-fly-on-titan",
+    "title": "Why Humans Could Actually Fly on Titan",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your arms could actually fly you across Saturn's moon Titan.",
+    "date": "2026-12-14"
   }
 ]
