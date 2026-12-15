@@ -1126,5 +1126,14 @@
     "hook_style": "secret",
     "hook": "A parasitic worm hides inside snails to fool hungry birds.",
     "date": "2026-12-14"
+  },
+  {
+    "id": "why-saturn-has-a-giant-hexagon-storm",
+    "title": "Why Saturn Has a Giant Hexagon Storm",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a storm shaped like a hexagon.",
+    "date": "2026-12-15"
   }
 ]

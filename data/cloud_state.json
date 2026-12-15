@@ -161,6 +161,47 @@
       "message_id": 990,
       "created": "2026-12-14T22:20:48.941570",
       "scheduled": true
+    },
+    "5ca7803ef5": {
+      "vid": "20261215-011754-why-saturn-has-a-giant-hexagon-storm-hi",
+      "post": {
+        "title": "Saturn Ka Giant Hexagon Toofan",
+        "created": "2026-12-15T01:21:19",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "space",
+        "hook": "Gol toofan toh sabne dekhe hain lekin Saturn par 6 konon wala hexagon toofan ghoom raha hai.",
+        "series": "Antariksh Ke Raaz #10",
+        "question": "Kya aap is toofan mein drone bhejoge yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "never_seen",
+        "youtube": {
+          "title": "Saturn Ka Giant Hexagon Toofan | Antariksh Ke Raaz #10 #shorts",
+          "description": "Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #saturn #solarsystem #nasa #shorts #shorts\n\nImage credits:\nVideo: Pixabay",
+          "tags": [
+            "space",
+            "sciencefacts",
+            "saturn",
+            "solarsystem",
+            "nasa",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐 #space #sciencefacts #saturn #solarsystem #nasa #shorts #fyp #facts",
+        "instagram": "Saturn Ka Giant Hexagon Toofan\n\nSaturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #facts",
+        "facebook": "Antariksh Ke Raaz #10 🔎 Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #saturn #solarsystem #nasa #shorts",
+        "script": "Gol toofan toh sabne dekhe hain lekin Saturn par 6 konon wala hexagon toofan ghoom raha hai. Saturn ke north pole par ek aisa vortex ghoomta hai jiski har side kareeb 9,000 miles lambi hai. Yahan superfast jet stream behti hai lekin asli twist toh kuch aur hi hai. 200 miles per hour ki raftaar wali hawayen milkar yeh perfect 6 konon wala pattern banati hain. Aur is poore system ke bilkul center mein ek bahut bada toofani vortex ghoom raha hai. Hairani ki baat yeh hai ki 1981 mein discover hone ke baad se yeh shape bilkul waisi hi hai. Kya aap is toofan mein drone udane ki himmat karoge yes ya no comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAID4msgllg5oRGyoLFbruiTchVXVSamAAJzCQACLugAAUWKsRjo5ei0tj0E",
+      "channel": "hi",
+      "message_id": 994,
+      "created": "2026-12-15T01:22:33.219226",
+      "scheduled": true
     }
   },
   "history": [
@@ -5720,9 +5761,40 @@
       },
       "instagram": "Indian Purple Frog Surfaces Only One Day a Year\n\nLiving up to four meters underground in southern India, the Indian purple frog resembles a purplish blob of jelly. This subterranean creature only emerges above ground for one single day a year. 🐸\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "Why Saturn Has a Giant Hexagon Storm",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/wTiMGDMaWwE",
+        "Facebook": "https://www.facebook.com/reel/1476865287934416",
+        "Instagram": "https://www.instagram.com/reel/Dg81ledvhmc/"
+      },
+      "created": "2026-12-15T01:19:30",
+      "theme": "space",
+      "hook": "You've never seen a storm shaped like a hexagon.",
+      "series": "Space Secrets #10",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAID32sglhHKpiTPkxbRVjiOQZEnF8PhAAJyCQACLugAAUWI02fQ4EXACj0E",
+      "youtube": {
+        "title": "Why Saturn Has a Giant Hexagon Storm | Space Secrets #10 #shorts",
+        "description": "Saturn's north pole hides a bizarre geometric hurricane wide enough to swallow Earth twice over. 🪐\n\n👇 Would you fly a drone into this storm, yes or no?\n\n#space #astronomy #science #saturn #nasa #solarsystem #shorts\n\nImage credits:\nVideo: Pixabay",
+        "tags": [
+          "space",
+          "astronomy",
+          "science",
+          "saturn",
+          "nasa",
+          "solarsystem",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why Saturn Has a Giant Hexagon Storm\n\nSaturn's north pole hides a bizarre geometric hurricane wide enough to swallow Earth twice over. 🪐\n\n👇 Would you fly a drone into this storm, yes or no?\n\n#space #astronomy #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-14 11:15",
+  "last_slot": "2026-12-14 19:15",
   "stats_day": "2026-12-14",
   "stats_problems": {},
   "followers": {
