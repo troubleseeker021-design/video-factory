@@ -1,0 +1,661 @@
+"""Realistic wildlife Shorts - the test month (owner's yes, Dec 15). Same look as the Moray eel reel that got
+10x the usual Instagram plays: real footage (Pexels + Pixabay, free) + at most 2 AI X-ray shots of what no camera
+can film, Charon voice, our captions / label chips / Deep Boom / whooshes / Soft Shimmer.
+
+  Sun / Tue / Thu 13:15  real_make   writes + fact-checks the script, picks the clips, makes the X-ray shots,
+                                     cuts the video and puts it on the 'real-shorts' branch for checking (NOT posted)
+  (Claude checks every frame + every fact, then)  real_ok:<slug>  or  real_no:<slug>
+  Mon / Wed / Fri 16:30  posts the oldest APPROVED video on YouTube + Instagram (never an unchecked one)
+
+Money: every fal.ai call is checked against a hard cap per video (config real_cap_usd, default $2.00)."""
+import base64
+import datetime as dt
+import json
+import os
+import random
+import shutil
+import subprocess
+import tempfile
+import time
+import urllib.parse
+
+import requests
+
+from . import eel_real as E
+from .anim_sample import _caption, _chip, _fal, _get, _probe_dur
+from .common import DATA, ffmpeg_exe, load_config, log, read_json, write_json
+
+BRANCH = "real-shorts"
+OUT = os.path.join(DATA, "real_shorts")
+TOPICS = os.path.join(DATA, "real_topics.json")
+W, H, FPS = 1080, 1920, 30
+PRICES = {"fal-ai/nano-banana-pro": 0.15, "fal-ai/nano-banana": 0.0398,
+          "fal-ai/kling-video/v3/pro/image-to-video": 0.112 * 5}
+COLORS = [(235, 64, 52), (255, 196, 0), (64, 156, 255), (60, 200, 90), (255, 140, 0)]
+
+PLAN_PROMPT = """You write a 45-55 second vertical wildlife Short for the YouTube channel "Hidden Facts HQ" about:
+TOPIC: {topic}
+Use ONLY facts stated in these Wikipedia articles (they are the fact-check source - anything else is cut):
+{src}
+
+Style: realistic nature documentary, a little scary and gripping, for adults (NOT for kids, no jokes about cute
+animals). Short punchy sentences. Line 1 is a shocking hook that makes people stay. Build curiosity, reveal the
+hidden body part or behaviour in the middle, end with a question viewers answer in the comments.
+
+Return JSON:
+{{"title": "max 70 characters, curiosity title, no hashtags",
+  "lines": ["10 or 11 narration lines, 135-150 words in total, each line 6-20 words"],
+  "labels": ["one 1-4 word UPPERCASE label per line (a number, a fact, a body part), or \\"\\" for none"],
+  "shots": [one per line: {{"type": "real", "search": ["3 stock-footage searches, most specific first, each must
+              contain the animal's common name, e.g. \\"octopus swimming\\", \\"octopus\\""]}}
+            or, for AT MOST 2 lines that show anatomy INSIDE the body no camera can film:
+            {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
+              long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}],
+  "wiki": ["the exact Wikipedia article titles you used"],
+  "caption": "2-sentence caption with the key fact and the question, then 6 hashtags"}}
+Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
+
+VISION_PROMPT = """These are stills from {n} stock videos, labelled #0..#{last} (some videos have 2-3 stills).
+The narration line over this shot is: "{line}"
+The shot must clearly show a REAL {animal} (not a drawing, not a toy, not another animal, no people, no text).
+Pick the ONE best video for this line, or -1 if none clearly shows a real {animal}.
+The video will be cropped to a tall vertical frame: say where the animal is across the picture (0 = left edge,
+0.5 = middle, 1 = right edge). Return JSON: {{"pick": number, "x": number, "why": "few words"}}"""
+
+
+# ------------------------------------------------------------------ helpers
+def _cfg_key(cfg):
+    return (cfg.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY", "")).strip()
+
+
+def _vision(cfg, prompt, images):
+    """Gemini looking at pictures (free tier). images = list of (label, jpeg bytes)."""
+    from .writer import _models
+    key = _cfg_key(cfg)
+    parts = [{"text": prompt}]
+    for label, data in images:
+        parts += [{"text": label}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}}]
+    body = {"contents": [{"parts": parts}], "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
+    for model in _models(key)[:3]:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, json=body, timeout=180)
+            txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return json.loads(txt.removeprefix("```json").removesuffix("```").strip())
+        except Exception as e:
+            log(f"  Gemini vision ({model}) failed: {type(e).__name__} {str(e)[:100]}")
+    return None
+
+
+def _git(args, **kw):
+    return subprocess.run(["git", *args], capture_output=True, text=True, **kw)
+
+
+def _pull():
+    shutil.rmtree(OUT, ignore_errors=True)
+    hdr, url = E._git_auth()
+    auth = ["-c", f"http.https://github.com/.extraheader={hdr}"] if hdr else []
+    if _git([*auth, "clone", "-q", "--depth", "1", "-b", BRANCH, url, OUT]).returncode != 0:
+        os.makedirs(OUT, exist_ok=True)
+        _git(["-C", OUT, "init", "-q", "-b", BRANCH], check=True)
+    return read_json(os.path.join(OUT, "index.json"), {"videos": {}})
+
+
+def _push(idx, msg):
+    write_json(os.path.join(OUT, "index.json"), idx)
+    hdr, url = E._git_auth()
+    g = ["-C", OUT]
+    _git([*g, "config", "user.name", "video-factory-bot"], check=True)
+    _git([*g, "config", "user.email", "factory-bot@users.noreply.github.com"], check=True)
+    if hdr:
+        _git([*g, "config", "http.https://github.com/.extraheader", hdr], check=True)
+    _git([*g, "add", "-A"], check=True)
+    _git([*g, "commit", "-q", "-m", msg])
+    r = _git([*g, "push", "-q", url, f"{BRANCH}:{BRANCH}"], timeout=600)
+    if r.returncode != 0:
+        raise RuntimeError(f"could not save to the '{BRANCH}' branch: {r.stderr[-300:]}")
+    log(f"  saved to the '{BRANCH}' branch: {msg}")
+
+
+class Wallet:
+    """Hard cap per video: refuses BEFORE a paid call that would go over (nothing is charged then)."""
+
+    def __init__(self, cap, rec):
+        self.cap, self.rec = cap, rec
+        rec.setdefault("spent_usd", 0.0)
+
+    def can(self, ep):
+        return self.rec["spent_usd"] + PRICES[ep] <= self.cap + 1e-9
+
+    def pay(self, ep, what):
+        if not self.can(ep):
+            raise RuntimeError(f"cap: {what} would pass the ${self.cap:.2f} limit for this video - skipped, nothing charged")
+        return PRICES[ep]
+
+    def charged(self, ep, what):
+        self.rec["spent_usd"] = round(self.rec["spent_usd"] + PRICES[ep], 4)
+        log(f"  {what}: ${PRICES[ep]:.2f} (this video ${self.rec['spent_usd']:.2f} of ${self.cap:.2f})")
+
+
+# ------------------------------------------------------------------ 1. topic + script (fact-checked)
+def _next_topic(idx):
+    topics = read_json(TOPICS, [])
+    done = {v.get("topic") for v in idx["videos"].values()}
+    for t in topics:
+        if t["topic"] not in done:
+            return t
+    return None
+
+
+def _script(cfg, t):
+    from .writer import _fact_check, _wiki_text, gemini_json
+    src = _wiki_text(t["wiki"], limit=9000)
+    if len(src) < 800:
+        raise RuntimeError(f"no Wikipedia text for {t['wiki']}")
+    for attempt in range(3):
+        p = gemini_json(cfg, PLAN_PROMPT.format(topic=t["topic"], src=src[:26000]), temperature=0.8)
+        try:
+            lines, labels, shots = p["lines"], p["labels"], p["shots"]
+            assert 9 <= len(lines) <= 12 and len(labels) == len(lines) == len(shots)
+            assert shots[0]["type"] == "real" and shots[-1]["type"] == "real"
+            assert sum(s.get("type") == "xray" for s in shots) <= 2
+            words = sum(len(l.split()) for l in lines)
+            assert 110 <= words <= 165, f"{words} words"
+        except Exception as e:
+            log(f"  script attempt {attempt + 1} not usable ({type(e).__name__} {str(e)[:80]}) - asking again")
+            continue
+        # the factory's independent fact-check (corrects or cuts any line Wikipedia does not support)
+        s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": p["title"],
+             "wiki": list(dict.fromkeys([*t["wiki"], *(p.get("wiki") or [])]))[:3], "labels": labels, "visuals": shots}
+        if not _fact_check(cfg, s):
+            log("  fact-check rejected this script - asking again")
+            continue
+        lines = [s["hook"], *s["body"], s["cta"]]
+        if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":
+            continue
+        return {"title": s["title"], "lines": lines, "labels": s["labels"], "shots": s["visuals"],
+                "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked"))}
+    raise RuntimeError("could not get a fact-checked script in 3 tries")
+
+
+# ------------------------------------------------------------------ 2. real footage (free) picked by Gemini vision
+def _thumbs(c):
+    out = []
+    for u in c["thumbs"][:3]:
+        try:
+            r = requests.get(u, timeout=30)
+            if r.ok and len(r.content) > 2000:
+                from PIL import Image
+                import io
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                im.thumbnail((480, 480))
+                b = io.BytesIO()
+                im.save(b, "JPEG", quality=80)
+                out.append(b.getvalue())
+        except Exception:
+            pass
+    return out
+
+
+def _search(q):
+    out = []
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if key:
+        try:
+            vids = requests.get("https://api.pexels.com/videos/search?" + urllib.parse.urlencode({"query": q, "per_page": 10}),
+                                headers={"Authorization": key}, timeout=30).json().get("videos", [])
+        except Exception:
+            vids = []
+        for v in vids:
+            files = [f for f in v.get("video_files", []) if f.get("link") and (f.get("height") or 0) >= 720]
+            if files and (v.get("duration") or 0) >= 4:
+                f = min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))
+                pics = [p["picture"] for p in (v.get("video_pictures") or [])][::4][:3] or [v.get("image")]
+                out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics})
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if key:
+        try:
+            hits = requests.get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+                {"key": key, "q": q[:90], "per_page": 15, "safesearch": "true"}), timeout=30).json().get("hits", [])
+        except Exception:
+            hits = []
+        for h in hits:
+            vs = h.get("videos") or {}
+            for size in ("large", "medium"):
+                v = vs.get(size) or {}
+                if v.get("url") and (v.get("height") or 0) >= 720 and (v.get("size") or 0) < 90 * (1 << 20) \
+                        and (h.get("duration") or 0) >= 4:
+                    out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"),
+                                "thumbs": [x for x in [v.get("thumbnail"), (vs.get("medium") or {}).get("thumbnail")] if x]})
+                    break
+    return out
+
+
+def _pick_real(cfg, animal, line, queries, used):
+    cands, seen = [], set()
+    for q in queries:
+        for c in _search(q):
+            if c["id"] not in used and c["id"] not in seen:
+                seen.add(c["id"])
+                cands.append(c)
+        if len(cands) >= 10:
+            break
+    cands = cands[:10]
+    imgs, owner = [], []
+    for i, c in enumerate(cands):
+        for b in _thumbs(c):
+            imgs.append((f"#{i}", b))
+            owner.append(i)
+    if not imgs:
+        return None
+    ans = _vision(cfg, VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs)
+    try:
+        k = int(ans["pick"])
+        if 0 <= k < len(cands):
+            c = cands[k]
+            c["fx"] = min(1.0, max(0.0, float(ans.get("x", 0.5))))
+            c["why"] = str(ans.get("why", ""))[:80]
+            return c
+    except Exception:
+        pass
+    return None
+
+
+# ------------------------------------------------------------------ 3. AI X-ray shots (paid, capped)
+XSTYLE = ("Scientific X-ray and 3D blueprint visualisation in the style of a high-end wildlife documentary: a deep "
+          "navy-black background with a faint cyan technical grid, the anatomically correct animal rendered as "
+          "translucent glowing cyan skin and wireframe, bones visible in pale white-blue, the key inner part glowing "
+          "bright orange. Realistic proportions, dramatic, NOT a cartoon, no cartoon face. Vertical 9:16 composition "
+          "with the subject in the middle of the frame. No text, no letters, no numbers, no labels, no arrows, no watermark")
+XNEG = ("cartoon, cute, smile, text, letters, numbers, watermark, logo, extra heads, extra eyes, deformed, melting, "
+        "morphing, body changing shape, extra animals, blur")
+
+
+def _xray(wallet, subject, motion, folder, i):
+    ep = "fal-ai/nano-banana-pro"
+    wallet.pay(ep, f"X-ray picture {i}")
+    res = _fal(ep, {"prompt": f"{subject}. {XSTYLE}",
+                    "aspect_ratio": "9:16", "num_images": 1, "output_format": "png", "resolution": "1K"})
+    wallet.charged(ep, f"X-ray picture {i}")
+    img = res["images"][0]["url"]
+    png = _get(img, os.path.join(folder, f"x{i}.png"))
+    ep = "fal-ai/kling-video/v3/pro/image-to-video"
+    if not wallet.can(ep):
+        log(f"  X-ray {i}: no money left for motion under the cap - using the still with a slow zoom")
+        return png
+    wallet.pay(ep, f"X-ray motion {i}")
+    res = _fal(ep, {"start_image_url": img, "prompt": f"Static camera. {motion}. Everything else keeps exactly the same "
+                    "shape and position. Realistic documentary X-ray visualisation, smooth subtle motion",
+                    "duration": "5", "generate_audio": False, "negative_prompt": XNEG, "cfg_scale": 0.7})
+    wallet.charged(ep, f"X-ray motion {i}")
+    return _get(res["video"]["url"], os.path.join(folder, f"x{i}.mp4"))
+
+
+def _ai_still(wallet, animal, line, folder, i):
+    """No real clip found: one realistic photo-style AI still ($0.04) with a slow zoom."""
+    ep = "fal-ai/nano-banana"
+    wallet.pay(ep, f"AI still {i}")
+    res = _fal(ep, {"prompt": f"Award-winning wildlife documentary photograph of a real {animal}: {line}. Natural "
+                    "habitat, photorealistic, sharp focus, dramatic natural light, vertical 9:16, no text, no people",
+                    "aspect_ratio": "9:16", "num_images": 1, "output_format": "png"})
+    wallet.charged(ep, f"AI still {i}")
+    return _get(res["images"][0]["url"], os.path.join(folder, f"s{i}.png"))
+
+
+# ------------------------------------------------------------------ 3b. Hindi version (free: same pictures)
+HI_PROMPT = """Translate this wildlife Short line by line for the Hindi YouTube channel "Kya Sach Hai?".
+Natural, exciting everyday spoken Hindi (no heavy Sanskrit words; common English words like "scientists" are fine),
+a gripping storyteller, a little scary - keep EVERY fact and number exactly, add nothing new.
+EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
+Return ONLY JSON:
+{{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
+  "caption": "2 sentences in Hinglish (Roman letters) with the key fact and a question, then 6 hashtags",
+  "lines": ["{n} Hindi lines in Devanagari"],
+  "roman": ["the same {n} lines written in Roman letters (Hinglish), for on-screen captions"],
+  "labels": ["{n} labels: 1-4 words in Roman letters/numbers, UPPERCASE, or \"\" where the English label is empty"]}}
+TITLE: {title}
+LINES:
+{lines}
+LABELS: {labels}"""
+
+
+def _hindi(cfg, plan):
+    from .writer import gemini_json
+    n = len(plan["lines"])
+    for attempt in range(3):
+        t = gemini_json(cfg, HI_PROMPT.format(n=n, title=plan["title"], labels=json.dumps(plan["labels"]),
+                                              lines="\n".join(f"{i + 1}. {x}" for i, x in enumerate(plan["lines"]))),
+                        temperature=0.5)
+        try:
+            assert len(t["lines"]) == len(t["roman"]) == len(t["labels"]) == n and t["title"] and t["caption"]
+            t["lines"] = [x if x.strip()[-1:] in ".!?\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]
+            return t
+        except Exception as e:
+            log(f"  Hindi translation attempt {attempt + 1} not usable ({type(e).__name__}) - asking again")
+    return None
+
+
+# ------------------------------------------------------------------ 4. the cut (free)
+def _render(cfg, plan, src, folder, hi=None):
+    """hi = the Hindi version for Kya Sach Hai? (same pictures): {"lines": Devanagari, "roman": Hinglish captions,
+    "labels": [...]} - spoken by Kore (the Hindi Shorts voice), captions in Roman Hinglish like our Hindi Shorts."""
+    from . import music, sfx, voice
+    lines, work = (hi["lines"] if hi else plan["lines"]), tempfile.mkdtemp(prefix="real_")
+    wav = None
+    try:
+        if hi:
+            wav, vdur, words = voice.gemini_narrate(lines, cfg, work, cfg.get("hindi_gemini_voice", "Kore"),
+                                                    lang="Hindi", tempo=cfg.get("hindi_gemini_tempo", 1.0))
+        else:
+            wav, vdur, words = voice.gemini_narrate(lines, cfg, work, cfg.get("english_gemini_voice", "Charon"),
+                                                    lang="English", tempo=cfg.get("english_gemini_tempo", 1.0))
+    except Exception as e:
+        log(f"  Gemini voice failed ({str(e)[:120]}) - using the Microsoft voice")
+    if wav is None:
+        wav, vdur, words = voice.narrate(" ".join(lines), cfg, work,
+                                         voices=["hi-IN-SwaraNeural", "hi-IN-MadhurNeural"] if hi else None)
+    counts = [len(l.split()) for l in lines]
+    if len(words) != sum(counts):
+        allw = [w for l in lines for w in l.split()]
+        tot = sum(len(w) + 1 for w in allw)
+        t, words = 0.05, []
+        for w in allw:
+            dd = (vdur - 0.1) * (len(w) + 1) / tot
+            words.append({"word": w, "start": t, "end": t + dd})
+            t += dd
+    lead, room = 0.6, 58.0 - 0.6 - 1.8
+    if vdur > room:
+        f = vdur / room
+        if f > 1.12:
+            raise RuntimeError(f"voice is {vdur:.1f}s - too long for Instagram's limit")
+        fast = os.path.join(work, "voice_fast.wav")
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", wav, "-af", f"atempo={f:.4f}", fast], check=True)
+        wav, vdur = fast, vdur / f
+        words = [{**w, "start": w["start"] / f, "end": w["end"] / f} for w in words]
+    total = lead + vdur + 1.8
+    lstart, k = [], 0
+    for c in counts:
+        lstart.append(0.0 if not k else lead + words[k]["start"] - 0.05)
+        k += c
+    lend = lstart[1:] + [total]
+    moves = ["in_fast", "out", "in", "pan", "in", "out", "in", "pan", "in", "out", "in_slow", "in"]
+    shots = []
+    for i, (a, b) in enumerate(zip(lstart, lend)):
+        kind = "still" if src[i]["kind"] == "xray_mp4" else (moves[i % len(moves)] if i < len(lines) - 1 else "in_slow")
+        if i == 0:
+            kind = "in_fast"
+        shots.append((i, a, b - a, kind))
+    XF, parts, trans = 0.45, [], []
+    for j, (i, a, d, kind) in enumerate(shots):
+        nxt = j + 1 < len(shots)
+        dis = nxt and (src[i]["kind"].startswith("xray") != src[i + 1]["kind"].startswith("xray"))
+        tr = (XF if dis else 0.04) if nxt else 0.0
+        trans.append(tr)
+        p = os.path.join(work, f"s{j}.mp4")
+        # +0.1 s spare: each part is rounded to whole frames, and a part even 1 frame shorter than its cut point
+        # makes ffmpeg's xfade stop the whole film there
+        E._fit(src[i]["path"], src[i].get("start", 0.0), d + tr + 0.1, kind, p, xray=src[i]["kind"].startswith("xray"),
+               fx=src[i].get("fx", 0.5))
+        parts.append(p)
+    inputs, fc, cur, off = [], [], "[0:v]", 0.0
+    for p in parts:
+        inputs += ["-i", p]
+    for j in range(1, len(parts)):
+        off += shots[j - 1][2]
+        fc.append(f"{cur}[{j}:v]xfade=transition=fade:duration={trans[j - 1]}:offset={off:.3f}[j{j}]")
+        cur = f"[j{j}]"
+    film = os.path.join(work, "film.mp4")
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", cur,
+                    "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+                    film], check=True, timeout=1800)
+    over = []
+    # captions: English = the spoken words; Hindi = the Roman Hinglish line spread over the time its Hindi line is spoken
+    if hi:
+        cwords, ccounts, k = [], [], 0
+        for c, rline in zip(counts, hi["roman"]):
+            grp = words[k:k + c] or [{"start": 0.0, "end": 0.5}]
+            t0, t1 = grp[0]["start"], max(grp[-1]["end"], grp[0]["start"] + 0.5)
+            rw = rline.split() or ["..."]
+            tot, t = sum(len(w) + 1 for w in rw), t0
+            for w in rw:
+                dd = (t1 - t0) * (len(w) + 1) / tot
+                cwords.append({"word": w, "start": t, "end": t + dd})
+                t += dd
+            ccounts.append(len(rw))
+            k += c
+    else:
+        cwords, ccounts = words, counts
+    for i, lab in enumerate(hi["labels"] if hi else plan["labels"]):
+        if lab and lab.strip():
+            p = os.path.join(work, f"chip{i}.png")
+            _chip(lab.strip().upper()[:26], COLORS[i % len(COLORS)], p)
+            over.append((p, lstart[i] + 0.35, lstart[i] + min(lend[i] - lstart[i], 3.6) - 0.1))
+    nxt = [cwords[i + 1]["start"] if i + 1 < len(cwords) else 1e9 for i in range(len(cwords))]
+    k = 0
+    for c in ccounts:
+        group = cwords[k:k + c]
+        for g in range(0, len(group), 3):
+            chunk = group[g:g + 3]
+            for j, w in enumerate(chunk):
+                p = os.path.join(work, f"cap{k + g + j}.png")
+                _caption([x["word"] for x in chunk], j, p)
+                end = chunk[j + 1]["start"] if j + 1 < len(chunk) else min(w["end"] + 0.15, nxt[k + g + j])
+                over.append((p, lead + w["start"], lead + max(end, w["start"] + 0.12)))
+        k += c
+    xi = [i for i in range(len(lines)) if src[i]["kind"].startswith("xray")]
+    ev = [(0.0, "brand", 0.8)] + [(a - 0.12, "whoosh", 0.4) for _, a, _, _ in shots[1:]]
+    if xi:
+        ev += [(lstart[xi[0]] + 0.1, "impact", 0.7)]
+        if xi[0] > 0:
+            ev += [(lstart[xi[0]] - 0.9, "riser", 0.5)]
+    ev += [(total - 1.5, "soft_shimmer", 0.7)]
+    fx = sfx.build_track(ev, total, os.path.join(work, "sfx.wav"))
+    mus = music.pick_music(total, random.randint(1, 99), work)
+    cur_film = film
+    for bi in range(0, len(over), 24):
+        batch = over[bi:bi + 24]
+        args = ["-i", cur_film]
+        for p, a, b in batch:
+            args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{max(0.2, b - a):.2f}", "-i", p]
+        fc, cur = [], "[0:v]"
+        for n, (p, a, b) in enumerate(batch, 1):
+            fade = (["fade=t=in:st=0:d=0.25:alpha=1", f"fade=t=out:st={max(0.0, b - a - 0.25):.2f}:d=0.25:alpha=1"]
+                    if "chip" in p else [])
+            fc.append(f"[{n}:v]" + ",".join(["format=rgba", *fade, f"setpts=PTS-STARTPTS+{a:.3f}/TB"]) + f"[o{n}]")
+            fc.append(f"{cur}[o{n}]overlay=0:0:eof_action=pass[v{n}]")
+            cur = f"[v{n}]"
+        nf = os.path.join(work, f"ov{bi}.mp4")
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *args, "-filter_complex", ";".join(fc), "-map", cur,
+                        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
+                        "-r", str(FPS), nf], check=True, timeout=1800)
+        cur_film = nf
+    fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=2[vo][key]",
+          f"[2:a]volume=0.10,afade=t=out:st={total - 2:.2f}:d=2[mu]",
+          "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]",
+          "[vo][mud][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+    out = os.path.join(folder, "video_hi.mp4" if hi else "video.mp4")
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", cur_film, "-i", wav, "-i", mus, "-i", fx,
+                    "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, timeout=1800)
+    got = _video_dur(out)
+    if got < total - 1.0:
+        raise RuntimeError(f"the cut came out {got:.1f}s instead of {total:.1f}s - not saved")
+    shutil.rmtree(work, ignore_errors=True)
+    return total
+
+
+def _video_dur(path):
+    """Length of the PICTURE track (the file's own length also counts the sound, so it can hide a short picture)."""
+    import re
+    p = subprocess.run([ffmpeg_exe(), "-i", path, "-map", "0:v:0", "-c", "copy", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=300)
+    t = re.findall(r"time=(\d+):(\d+):([\d.]+)", p.stderr)
+    return int(t[-1][0]) * 3600 + int(t[-1][1]) * 60 + float(t[-1][2]) if t else 0.0
+
+
+def make(notify=None):
+    cfg = load_config()
+    idx = _pull()
+    t = _next_topic(idx)
+    if not t:
+        if notify:
+            notify("🎬 Realistic Shorts: the topic list is used up - Claude needs to add more topics.")
+        log("Realistic Shorts: no topics left")
+        return None
+    slug = dt.datetime.now().strftime("%m%d-") + "".join(ch for ch in t["topic"].lower() if ch.isalnum() or ch == " ") \
+        .strip().replace(" ", "-")[:40]
+    folder = os.path.join(OUT, slug)
+    os.makedirs(folder, exist_ok=True)
+    rec = {"topic": t["topic"], "status": "making", "made": time.strftime("%Y-%m-%d %H:%M")}
+    idx["videos"][slug] = rec
+    wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)), rec)
+    try:
+        plan = _script(cfg, t)
+        log(f"Realistic Short: '{plan['title']}' ({len(plan['lines'])} lines, fact-checked={plan['fact_checked']})")
+        src, used = [], set()
+        for i, (line, shot) in enumerate(zip(plan["lines"], plan["shots"])):
+            if shot.get("type") == "xray":
+                try:
+                    p = _xray(wallet, shot.get("subject", line), shot.get("motion", "the inner part glows and moves gently"),
+                              folder, i)
+                    src.append({"kind": "xray_mp4" if p.endswith(".mp4") else "xray_png", "path": p})
+                    continue
+                except Exception as e:
+                    log(f"  X-ray shot {i} skipped ({str(e)[:120]}) - using real footage instead")
+                    shot = {"type": "real", "search": [t["animal"]]}
+            c = _pick_real(cfg, t["animal"], line, [*shot.get("search", []), t["animal"]], used)
+            if c:
+                used.add(c["id"])
+                path = _get(c["url"], os.path.join(tempfile.gettempdir(), f"real_{slug}_{i}.mp4"))
+                start = 0.0
+                dur = _probe_dur(path) or 0
+                if dur > 12:
+                    start = round(random.uniform(1.0, min(dur - 8, 6.0)), 1)
+                src.append({"kind": "real", "path": path, "fx": c["fx"], "start": start, "id": c["id"], "why": c["why"]})
+                log(f"  shot {i}: {c['id']} ({c['why']}), crop at {c['fx']:.2f}")
+            else:
+                p = _ai_still(wallet, t["animal"], line, folder, i)
+                src.append({"kind": "ai_still", "path": p})
+                log(f"  shot {i}: no real clip of the {t['animal']} - AI photo still")
+        total = _render(cfg, plan, src, folder)
+        tags = [w.strip("#") for w in plan["caption"].split() if w.startswith("#")]
+        rec.update({"status": "review", "title": plan["title"], "duration_s": round(total, 1), "plan": plan,
+                    "shots": [{k: v for k, v in s.items() if k != "path"} for s in src], "tags": tags})
+        # the Hindi version for Kya Sach Hai? - same pictures, Hindi voice + Hinglish captions (costs nothing extra)
+        if cfg.get("real_shorts_hindi", True):
+            try:
+                hi = _hindi(cfg, plan)
+                if hi:
+                    hi_total = _render(cfg, plan, src, folder, hi=hi)
+                    hslug = slug + "-hi"
+                    idx["videos"][hslug] = {"topic": t["topic"] + " (Hindi)", "channel": "hi", "status": "review",
+                                            "made": rec["made"], "title": hi["title"], "duration_s": round(hi_total, 1),
+                                            "folder": slug, "file": "video_hi.mp4", "spent_usd": 0.0,
+                                            "plan": {"caption": hi["caption"], "lines": hi["lines"], "roman": hi["roman"]},
+                                            "tags": [w.strip("#") for w in hi["caption"].split() if w.startswith("#")]}
+                    log(f"  Hindi version made: {hi['title']} ({hi_total:.0f}s)")
+            except Exception as e:
+                log(f"  Hindi version failed ({str(e)[:160]}) - the English one is still fine")
+        write_json(os.path.join(folder, "plan.json"), rec)
+        for s in src:  # the big real clips are not kept (only our cut, the X-rays and stills go on the branch)
+            if s["kind"] == "real":
+                try:
+                    os.remove(s["path"])
+                except OSError:
+                    pass
+        _push(idx, f"Realistic Short ready for checking: {plan['title']} (${rec['spent_usd']:.2f})")
+        if notify:
+            notify(f"🎬 New realistic Short made (not posted): {plan['title']}\n{total:.0f}s, fal.ai ${rec['spent_usd']:.2f}. "
+                   "Claude checks every frame and fact before it posts.")
+        return slug
+    except Exception as e:
+        rec.update({"status": "failed", "error": str(e)[:300]})
+        try:
+            _push(idx, f"Realistic Short failed: {t['topic']}")
+        except Exception:
+            pass
+        raise
+
+
+def decide(slug, ok, note=""):
+    idx = _pull()
+    rec = idx["videos"].get(slug)
+    if not rec:
+        raise SystemExit(f"no realistic Short called {slug}")
+    if rec.get("status") not in ("review", "approved", "rejected"):
+        raise SystemExit(f"{slug} is '{rec.get('status')}' - it cannot be approved now")
+    rec["status"], rec["checked"] = ("approved" if ok else "rejected"), time.strftime("%Y-%m-%d %H:%M")
+    if note:
+        rec["note"] = note[:300]
+    _push(idx, f"{'Approved' if ok else 'Rejected'} after checking: {rec.get('title', slug)}")
+
+
+def _post_item(rec):
+    if rec.get("channel") == "hi":
+        cap = rec["plan"]["caption"].strip()
+        tags = rec.get("tags") or ["kyasachhai", "animalfacts", "hindi", "shorts"]
+        return {"channel": "hi", "post": {
+            "title": rec["title"],
+            "youtube": {"title": f"{rec['title']} #shorts"[:100], "description": cap + ("" if "#shorts" in cap.lower() else " #shorts"),
+                        "tags": tags[:15]},
+            "instagram": cap, "facebook": cap, "tiktok": cap}}
+    title = rec["title"]
+    tags = rec.get("tags") or ["animalfacts", "wildlife", "naturefacts", "hiddenfacts", "shorts"]
+    caption = rec["plan"]["caption"].strip()
+    desc = caption + ("" if "#shorts" in caption.lower() else " #shorts")
+    return {"channel": "en", "post": {
+        "title": title,
+        "youtube": {"title": f"{title} #shorts"[:100], "description": desc, "tags": tags[:15]},
+        "instagram": caption, "facebook": caption, "tiktok": caption}}
+
+
+def post_due(cfg, st, publish, notify=None):
+    """Posts the oldest APPROVED realistic Short of each channel at its slot. Unchecked videos are never posted.
+    English: Mon/Wed/Fri 4:30 PM Alberta. Hindi (Kya Sach Hai?): Mon/Wed/Fri 7:00 PM India time."""
+    from zoneinfo import ZoneInfo
+    for ch, default in (("en", {"days": [0, 2, 4], "time": "16:30", "tz": cfg.get("timezone", "America/Edmonton")}),
+                        ("hi", {"days": [0, 2, 4], "time": "19:00", "tz": "Asia/Kolkata"})):
+        sch = cfg.get("real_post" if ch == "en" else "real_post_hi", default)
+        now = dt.datetime.now(ZoneInfo(sch.get("tz", default["tz"])))
+        h, m = map(int, sch["time"].split(":"))
+        slot = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        key = f"{ch} " + slot.strftime("%Y-%m-%d %H:%M")
+        if now.weekday() not in sch["days"] or not slot <= now <= slot + dt.timedelta(hours=3) \
+                or key in st.get("real_posted_slots", []):
+            continue
+        st["real_posted_slots"] = [*st.get("real_posted_slots", [])[-20:], key]
+        if _post_one(ch, publish, notify):
+            return True
+    return False
+
+
+def _post_one(ch, publish, notify):
+    idx = _pull()
+    ready = sorted((s for s, v in idx["videos"].items() if v.get("status") == "approved" and v.get("channel", "en") == ch),
+                   key=lambda s: idx["videos"][s].get("made", ""))
+    if not ready:
+        log("Realistic Short slot: nothing approved to post")
+        return False
+    slug = ready[0]
+    rec = idx["videos"][slug]
+    results = publish(_post_item(rec), os.path.join(OUT, rec.get("folder", slug), rec.get("file", "video.mp4")))
+    rec["status"], rec["posted"], rec["results"] = "posted", time.strftime("%Y-%m-%d %H:%M"), results
+    _push(idx, f"Posted: {rec['title']}")
+    if notify:
+        notify(f"🚀 Realistic Short posted: {rec['title']}\n" + "\n".join(f"{k}: {v}" for k, v in results.items()))
+    return True
+
+
+def make_due(cfg, st):
+    from zoneinfo import ZoneInfo
+    sch = cfg.get("real_make", {"days": [6, 1, 3], "time": "13:15"})
+    now = dt.datetime.now(ZoneInfo(cfg.get("timezone", "America/Edmonton")))
+    h, m = map(int, sch["time"].split(":"))
+    slot = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    key = slot.strftime("%Y-%m-%d %H:%M")
+    if cfg.get("real_shorts", False) and now.weekday() in sch["days"] and slot <= now <= slot + dt.timedelta(hours=3) \
+            and st.get("last_real_make") != key:
+        st["last_real_make"] = key
+        return True
+    return False

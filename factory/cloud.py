@@ -618,6 +618,19 @@ def tick():
         make_hindi_only()
         return
     if not slot and not asked:
+        try:  # realistic wildlife Shorts test month (owner, Dec 15): made Sun/Tue/Thu, posted Mon/Wed/Fri once checked
+            from . import real_shorts
+            say = (lambda m: tg.send_message(CHAT, m)) if CHAT else None
+            if real_shorts.post_due(cfg, st, publish, say):
+                write_json(STATE_PATH, st)
+                return
+            if real_shorts.make_due(cfg, st):
+                write_json(STATE_PATH, st)
+                real_shorts.make(say)
+                return
+        except Exception:
+            log(f"Realistic Short failed:\n{traceback.format_exc()}")
+            write_json(STATE_PATH, st)
         write_json(STATE_PATH, st)
         log("No video due right now.")
         _growth_jobs(cfg)
@@ -1126,6 +1139,14 @@ def anim(task):
 if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
+        sys.exit(0)
+    if sys.argv[1].startswith("real_"):  # real_make | real_ok:<slug> | real_no:<slug>
+        from . import real_shorts
+        a = sys.argv[1]
+        if a == "real_make":
+            real_shorts.make((lambda m: tg.send_message(CHAT, m)) if CHAT else None)
+        else:
+            real_shorts.decide(a.split(":", 1)[1], a.startswith("real_ok"))
         sys.exit(0)
     if sys.argv[1].startswith("eel_"):  # realistic Moray eel Short, made in checked steps (owner, Dec 14)
         __import__("factory.eel_real", fromlist=["x"]).run(sys.argv[1])
