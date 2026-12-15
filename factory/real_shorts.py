@@ -90,14 +90,20 @@ def _vision(cfg, prompt, images):
     for label, data in images:
         parts += [{"text": label}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}}]
     body = {"contents": [{"parts": parts}], "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
-    for model in _models(key)[:3]:
-        try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": key}, json=body, timeout=180)
-            txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-            return json.loads(txt.removeprefix("```json").removesuffix("```").strip())
-        except Exception as e:
-            log(f"  Gemini vision ({model}) failed: {type(e).__name__} {str(e)[:100]}")
+    for attempt in range(2):  # Dec 15: the free tier is often busy - wait and try once more
+        for model in _models(key)[:3]:
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, json=body, timeout=90)
+                j = r.json()
+                if "candidates" not in j:
+                    log(f"  Gemini vision ({model}): {r.status_code} {str(j.get('error', j.get('promptFeedback', '')))[:140]}")
+                    continue
+                txt = j["candidates"][0]["content"]["parts"][0]["text"].strip()
+                return json.loads(txt.removeprefix("```json").removesuffix("```").strip())
+            except Exception as e:
+                log(f"  Gemini vision ({model}) failed: {type(e).__name__} {str(e)[:100]}")
+        time.sleep(25)
     return None
 
 
@@ -154,7 +160,7 @@ class Wallet:
 # ------------------------------------------------------------------ 1. topic + script (fact-checked)
 def _next_topic(idx):
     topics = read_json(TOPICS, [])
-    done = {v.get("topic") for v in idx["videos"].values()}
+    done = {v.get("topic") for v in idx["videos"].values() if v.get("status") not in ("failed", "making")}
     for t in topics:
         if t["topic"] not in done:
             return t
@@ -200,14 +206,14 @@ def _script(cfg, t):
 # ------------------------------------------------------------------ 2. real footage (free) picked by Gemini vision
 def _thumbs(c):
     out = []
-    for u in c["thumbs"][:3]:
+    for u in c["thumbs"][:1]:  # one small still per clip keeps the request light (Dec 15: 30 big stills failed)
         try:
             r = requests.get(u, timeout=30)
             if r.ok and len(r.content) > 2000:
                 from PIL import Image
                 import io
                 im = Image.open(io.BytesIO(r.content)).convert("RGB")
-                im.thumbnail((480, 480))
+                im.thumbnail((384, 384))
                 b = io.BytesIO()
                 im.save(b, "JPEG", quality=80)
                 out.append(b.getvalue())
@@ -230,7 +236,7 @@ def _search(q):
             if files and (v.get("duration") or 0) >= 4:
                 f = min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))
                 pics = [p["picture"] for p in (v.get("video_pictures") or [])][::4][:3] or [v.get("image")]
-                out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics})
+                out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics, "q": q})
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if key:
         try:
@@ -240,11 +246,11 @@ def _search(q):
             hits = []
         for h in hits:
             vs = h.get("videos") or {}
-            for size in ("large", "medium"):
+            for size in ("medium", "large"):  # medium = 1920x1080: plenty for our crop, 4x faster than 4K
                 v = vs.get(size) or {}
                 if v.get("url") and (v.get("height") or 0) >= 720 and (v.get("size") or 0) < 90 * (1 << 20) \
                         and (h.get("duration") or 0) >= 4:
-                    out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"),
+                    out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"), "q": q,
                                 "thumbs": [x for x in [v.get("thumbnail"), (vs.get("medium") or {}).get("thumbnail")] if x]})
                     break
     return out
@@ -259,7 +265,7 @@ def _pick_real(cfg, animal, line, queries, used):
                 cands.append(c)
         if len(cands) >= 10:
             break
-    cands = cands[:10]
+    cands = cands[:8]
     imgs, owner = [], []
     for i, c in enumerate(cands):
         for b in _thumbs(c):
@@ -267,7 +273,13 @@ def _pick_real(cfg, animal, line, queries, used):
             owner.append(i)
     if not imgs:
         return None
+    time.sleep(4)  # spread the requests out: the free Gemini tier allows only a few per minute
     ans = _vision(cfg, VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs)
+    if ans is None:  # Gemini down: the best-ranked Pexels/Pixabay clip of the FIRST (most specific) search instead
+        first = [c for c in cands if c.get("q") == queries[0]] or cands[:1]
+        c = first[0]
+        c["fx"], c["why"] = 0.5, "top search result (Gemini vision busy)"
+        return c
     try:
         k = int(ans["pick"])
         if 0 <= k < len(cands):
@@ -429,7 +441,7 @@ def _render(cfg, plan, src, folder, hi=None):
         cur = f"[j{j}]"
     film = os.path.join(work, "film.mp4")
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", cur,
-                    "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+                    "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     film], check=True, timeout=1800)
     over = []
     # captions: English = the spoken words; Hindi = the Roman Hinglish line spread over the time its Hindi line is spoken
@@ -504,7 +516,7 @@ def _render(cfg, plan, src, folder, hi=None):
             cur = f"[v{n}]"
         nf = os.path.join(work, f"ov{bi}.mp4")
         subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *args, "-filter_complex", ";".join(fc), "-map", cur,
-                        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
+                        "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p",
                         "-r", str(FPS), nf], check=True, timeout=1800)
         cur_film = nf
     fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=3[vo][key][key2]",
@@ -612,6 +624,8 @@ def make(notify=None):
         tags = [w.strip("#") for w in plan["caption"].split() if w.startswith("#")]
         rec.update({"status": "review", "title": plan["title"], "duration_s": round(total, 1), "plan": plan,
                     "shots": [{k: v for k, v in s.items() if k != "path"} for s in src], "tags": tags})
+        write_json(os.path.join(folder, "plan.json"), rec)
+        _push(idx, f"Realistic Short ready for checking: {plan['title']} (${rec['spent_usd']:.2f})")  # saved before Hindi
         # the Hindi version for Kya Sach Hai? - same pictures, Hindi voice + Hinglish captions (costs nothing extra)
         if cfg.get("real_shorts_hindi", True):
             try:
@@ -634,7 +648,7 @@ def make(notify=None):
                     os.remove(s["path"])
                 except OSError:
                     pass
-        _push(idx, f"Realistic Short ready for checking: {plan['title']} (${rec['spent_usd']:.2f})")
+        _push(idx, f"Hindi version saved: {plan['title']}")
         if notify:
             notify(f"🎬 New realistic Short made (not posted): {plan['title']}\n{total:.0f}s, fal.ai ${rec['spent_usd']:.2f}. "
                    "Claude checks every frame and fact before it posts.")

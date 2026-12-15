@@ -325,8 +325,8 @@ def _move_filter(kind, d):
     z = {"in": f"1.0+0.12*on/{n}", "in_slow": f"1.0+0.07*on/{n}", "in_fast": f"1.0+0.22*min(on/{n}*2.5\\,1)",
          "out": f"1.14-0.14*on/{n}", "hold": "1.03", "pan": "1.12", "still": "1.0"}.get(kind, "1.0")
     x = f"(iw-iw/zoom)*on/{n}" if kind == "pan" else "(iw-iw/zoom)/2"
-    # zoom on a 2x-sized frame so the move stays smooth (no 1-pixel jitter)
-    return (f"scale={W * 2}:{H * 2}:flags=lanczos,zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
+    # zoom on a 1.5x-sized frame: smooth enough (no visible jitter) and about 2x faster than 2x (Dec 15)
+    return (f"scale={W * 3 // 2}:{H * 3 // 2}:flags=bicubic,zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"
             f"setsar=1")
 
 
@@ -345,7 +345,7 @@ def _fit(src, start, d, kind, out, xray=False, fx=0.5, pre=0.0):
     if src.endswith(".png"):
         args = ["-loop", "1", "-t", f"{d + 0.5:.2f}"]
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *args, "-i", src, "-an", "-vf", vf, "-t", f"{d:.3f}",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-r", str(FPS), out], check=True, timeout=900)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-r", str(FPS), out], check=True, timeout=900)
 
 
 def build(picks):
