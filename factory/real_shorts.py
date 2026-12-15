@@ -985,8 +985,19 @@ def fix(slug):
     plan, folder = dict(en["plan"]), os.path.join(OUT, slug)
     lines = list(plan["lines"])
     cap = str(plan.get("caption") or "")
-    fact1 = re.split(r"(?<=[.!?])\s", cap.strip(), maxsplit=1)[0] if cap.strip() else ""
     hook_raw = str(plan.get("hook_text") or "")
+    # Claude's line-by-line corrections after checking Wikipedia by hand (data/real_fixes.json): the automatic
+    # checker missed "Bohlinia brought long necks into Africa" twice (Dec 15) - a hand check always has the last word
+    man = read_json(os.path.join(DATA, "real_fixes.json"), {}).get(slug, {})
+    for k, v in (man.get("lines") or {}).items():
+        if 0 <= int(k) < len(lines):
+            log(f"  hand correction, line {k}: '{lines[int(k)][:60]}' -> '{v[:60]}'")
+            lines[int(k)] = v
+    if man.get("caption"):
+        cap = man["caption"]
+    if man.get("hook_text"):
+        hook_raw = man["hook_text"]
+    fact1 = re.split(r"(?<=[.!?])\s", cap.strip(), maxsplit=1)[0] if cap.strip() else ""
     shots_plan = [dict(x) for x in plan["shots"]]
     s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": en.get("title") or plan["title"],
          "wiki": plan.get("wiki") or [], "labels": list(plan["labels"]), "visuals": shots_plan,
@@ -1008,6 +1019,8 @@ def fix(slug):
         sh = old[i]
         if sh["kind"] == "real":
             src.append({**sh, "path": _get(_clip_url(sh["id"]), os.path.join(tmp, f"{sh['id']}_{i}.mp4"))})
+        elif sh["kind"] == "photo" and sh.get("title") and _wiki_photo(sh["title"], folder, i):  # newest background
+            src.append({**sh, "path": os.path.join(folder, f"w{i}.png")})
         else:
             name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png", "photo": f"w{i}.png"}[sh["kind"]]
             src.append({**sh, "path": os.path.join(folder, name)})
