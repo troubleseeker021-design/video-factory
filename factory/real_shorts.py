@@ -216,17 +216,58 @@ def _script(cfg, t):
         snd = p.get("sounds")
         if isinstance(snd, list) and len(snd) == len(lines):
             s["art"] = [str(x or "") for x in snd]  # 'art' = a per-line list the fact-check trims together with its line
-        if not _fact_check(cfg, s, paid_backup=True) or not s.get("fact_checked"):
+        hook_raw = str(p.get("hook_text") or "")
+        cap = str(p.get("caption") or "")
+        fact1 = re.split(r"(?<=[.!?])\s", cap.strip(), maxsplit=1)[0] if cap.strip() else ""
+        s["extra"] = [re.sub(EMOJI_RE, "", hook_raw).strip(), fact1]  # Dec 15: "10 FOOT NECKS" slipped through unchecked
+        if not _fact_check(cfg, s, paid_backup=True, src_limit=20000) or not s.get("fact_checked"):
             log("  fact-check rejected this script (or could not run) - asking again")
             continue
+        emo = re.findall(EMOJI_RE, hook_raw)
+        hook_text = (s["extra"][0] + (" " + emo[0] if emo else "")).strip()
+        if fact1 and s["extra"][1] != fact1:
+            cap = cap.replace(fact1, s["extra"][1], 1)
         lines = [s["hook"], *s["body"], s["cta"]]
+        _named_to_wiki(lines, s["visuals"], t.get("animal", ""))
         if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":
             continue
-        return {"title": s["title"], "hook_text": str(p.get("hook_text") or "").upper()[:48],
+        return {"title": s["title"], "hook_text": hook_text.upper()[:48],
                 "lines": lines, "labels": s["labels"], "shots": s["visuals"],
-                "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked")),
+                "caption": cap, "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked")),
                 "sounds": s.get("art") or [""] * len(lines), "emojis": s.get("emojis") or [""] * len(lines), "ambience": str(p.get("ambience") or "")[:40]}
     raise RuntimeError("could not get a fact-checked script in 3 tries")
+
+
+GENUS_RE = r"\b([A-Z][a-z]{3,}(?:therium|ceras|cyon|don|saurus|ops|ia|us|um|ix|yx|is))\b"
+NOT_NAMES = {"Africa", "Asia", "India", "Australia", "America", "Antarctica", "Arabia", "Russia", "Indonesia", "Malaysia",
+             "Tanzania", "Kenya", "Namibia", "Zambia", "Ethiopia", "Somalia", "Nigeria", "Liberia", "Siberia", "Patagonia",
+             "California", "Tasmania", "Bolivia", "Colombia", "Scandinavia", "Mongolia", "Georgia", "Croatia", "Austria",
+             "Octopus", "Virus", "Genus", "Bonus", "Focus", "Status", "Plus", "Thus", "Previous", "Famous", "Serious",
+             "Hippopotamus", "Platypus", "Nautilus", "Walrus", "Cactus", "Eucalyptus", "Acacia", "Fungus", "Hibiscus",
+             "Asparagus", "Narcissus", "Uranus", "Venus", "Mercury", "Jupiter", "Sirius", "Ursus", "Magnolia", "Begonia",
+             "Gardenia", "Dahlia", "Fuchsia", "Wisteria", "Bacteria", "Algae", "Sometimes", "Previously", "Tremendous"}
+PLACE_WORDS = {"in", "into", "to", "from", "across", "through", "at", "of", "near", "around", "over"}
+
+
+def _named_to_wiki(lines, shots, animal=""):
+    """Dec 15: the script named the ancestor Bohlinia but showed a modern giraffe - every named extinct animal
+    (a genus name like Samotherium, Bohlinia, Climacoceras) gets its real Wikipedia picture instead."""
+    have = {str(s.get("title", "")).lower() for s in shots if s.get("type") == "wiki"}
+    for i, (ln, sh) in enumerate(zip(lines, shots)):
+        if i in (0, len(lines) - 1) or sh.get("type") != "real":
+            continue
+        for mt in re.finditer(GENUS_RE, ln):
+            m = mt.group(1)
+            before = ln[:mt.start()].split()
+            if before and before[-1].lower().strip(",") in PLACE_WORDS:  # "into Africa", "in Tanzania" are places
+                continue
+            if animal and (m.lower() in animal.lower() or animal.lower().split()[-1] in m.lower()):
+                continue
+            if m not in NOT_NAMES and m.lower() not in have:
+                shots[i] = {"type": "wiki", "title": m, "search": sh.get("search", [])}
+                have.add(m.lower())
+                log(f"  shot {i}: names '{m}' - will show its Wikipedia picture")
+                break
 
 
 # ------------------------------------------------------------------ 2. real footage (free) picked by Gemini vision
@@ -408,7 +449,7 @@ def _wiki_photo(title, folder, i):
             out = os.path.join(folder, f"w{i}.png")
             from PIL import ImageFilter
             pic = Image.open(raw).convert("RGBA")
-            cut_out = pic.getextrema()[3][0] < 250  # a cut-out picture (transparent around the fossil)
+            cut_out = True  # Dec 15: a blurred copy of a dark museum photo made a beige blob - always the clean dark stage
             fg = pic.copy()
             fg.thumbnail((W - 60, int(H * 0.62)))
             if cut_out:  # soft dark museum background, never a black frame with a blurred blob (Dec 15)
@@ -457,8 +498,10 @@ Return ONLY JSON:
   "caption": "2 sentences in Hinglish (Roman letters) with the key fact and a question, then 6 hashtags",
   "lines": ["{n} Hindi lines in Devanagari"],
   "roman": ["the same {n} lines written in Roman letters (Hinglish), for on-screen captions"],
-  "labels": ["{n} labels: 1-4 words in Roman letters/numbers, UPPERCASE, or \"\" where the English label is empty"],
-  "hook_text": "the on-screen hook in Hinglish Roman letters, 3-6 words, UPPERCASE, ending with ONE fitting emoji"}}
+  "labels": ["{n} labels TRANSLATED into Hinglish (Hindi words in Roman letters, NOT English), 1-4 words, UPPERCASE,
+              e.g. NECK COMBAT -> GARDAN KI JUNG, ANCIENT ANCESTOR -> PURANA PURVAJ; numbers stay; \"\" where empty"],
+  "hook_text": "the on-screen hook TRANSLATED into Hinglish (Hindi words in Roman letters, NOT English), 3-6 words,
+                UPPERCASE, same facts and numbers, ending with ONE fitting emoji"}}
 TITLE: {title}
 ON-SCREEN HOOK: {hook}
 LINES:
@@ -476,6 +519,11 @@ def _hindi(cfg, plan):
                         temperature=0.5, paid_backup=True)
         try:
             assert len(t["lines"]) == len(t["roman"]) == len(t["labels"]) == n and t["title"] and t["caption"]
+            same = [a for a, b in zip(t["labels"], plan["labels"]) if a and b and a.strip().upper() == b.strip().upper()
+                    and re.search("[A-Z]{3}", a.upper())]
+            hk = re.sub(EMOJI_RE, "", str(t.get("hook_text", ""))).strip().upper()
+            assert len(same) <= 2, f"labels left in English: {same[:3]}"  # Dec 15: all labels came back in English
+            assert hk and hk != re.sub(EMOJI_RE, "", plan.get("hook_text", "")).strip().upper(), "hook left in English"
             t["lines"] = [x if x.strip()[-1:] in ".!?\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]
             return t
         except Exception as e:
@@ -924,6 +972,77 @@ def recut(slug, hi_hook=None, wiki=None):
         _push(idx, f"Hindi re-cut too: {hrec.get('title', slug)}")
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"Re-cut done: {slug} (${en.get('spent_usd', 0):.2f} in total)")
+
+
+def fix(slug):
+    """Checks a made Short again with the newest, stricter fact-check (spoken lines, on-screen hook, caption) and
+    cuts both versions again with the SAME pictures - wrong lines are corrected, named ancestors get their
+    Wikipedia picture, Hindi is translated again. Costs about $0.02 (no new X-rays or AI pictures)."""
+    from .writer import _fact_check
+    cfg = load_config()
+    idx = _pull()
+    en, hrec = idx["videos"][slug], idx["videos"].get(slug + "-hi")
+    plan, folder = dict(en["plan"]), os.path.join(OUT, slug)
+    lines = list(plan["lines"])
+    cap = str(plan.get("caption") or "")
+    fact1 = re.split(r"(?<=[.!?])\s", cap.strip(), maxsplit=1)[0] if cap.strip() else ""
+    hook_raw = str(plan.get("hook_text") or "")
+    shots_plan = [dict(x) for x in plan["shots"]]
+    s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": en.get("title") or plan["title"],
+         "wiki": plan.get("wiki") or [], "labels": list(plan["labels"]), "visuals": shots_plan,
+         "art": list(plan.get("sounds") or [""] * len(lines)), "facts": list(range(len(lines))),
+         "extra": [re.sub(EMOJI_RE, "", hook_raw).strip(), fact1]}
+    if not _fact_check(cfg, s, paid_backup=True, src_limit=20000) or not s.get("fact_checked"):
+        raise SystemExit("the stricter fact-check could not save this video - remake it instead")
+    keep = s["facts"]  # which of the old lines (and so which pictures) survived
+    new_lines = [s["hook"], *s["body"], s["cta"]]
+    emo = re.findall(EMOJI_RE, hook_raw)
+    plan.update({"lines": new_lines, "labels": s["labels"], "sounds": s["art"], "shots": s["visuals"],
+                 "hook_text": (s["extra"][0] + (" " + emo[0] if emo else "")).upper(),
+                 "caption": cap.replace(fact1, s["extra"][1], 1) if fact1 else cap, "fact_checked": True})
+    en["title"] = plan["title"] = s["title"]
+    tmp = tempfile.mkdtemp(prefix="fix_")
+    old = en["shots"]
+    src = []
+    for i in keep:
+        sh = old[i]
+        if sh["kind"] == "real":
+            src.append({**sh, "path": _get(_clip_url(sh["id"]), os.path.join(tmp, f"{sh['id']}_{i}.mp4"))})
+        else:
+            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png", "photo": f"w{i}.png"}[sh["kind"]]
+            src.append({**sh, "path": os.path.join(folder, name)})
+    animal = next((t["animal"] for t in read_json(TOPICS, []) if t["topic"] == en["topic"]), "")
+    for j, (ln, sh) in enumerate(zip(new_lines, src)):
+        if 0 < j < len(new_lines) - 1 and sh["kind"] in ("real", "ai_still"):
+            for mt in re.finditer(GENUS_RE, ln):
+                m = mt.group(1)
+                before = ln[:mt.start()].split()
+                if m in NOT_NAMES or (before and before[-1].lower().strip(",") in PLACE_WORDS) or \
+                        (animal and animal.lower().split()[-1] in m.lower()):
+                    continue
+                p = _wiki_photo(m, folder, j)
+                if p:
+                    src[j] = {"kind": "photo", "path": p, "title": m}
+                    break
+    if len(src) > 2 and not src[0]["kind"].startswith("xray"):
+        src[-1] = dict(src[0], loop=True)
+    total = _render(cfg, plan, src, folder)
+    en.update({"status": "review", "plan": plan, "duration_s": round(total, 1), "redone": time.strftime("%Y-%m-%d %H:%M"),
+               "shots": [{k: v for k, v in x.items() if k != "path"} for x in src]})
+    write_json(os.path.join(folder, "plan.json"), en)
+    _push(idx, f"Checked again and re-cut: {plan['title']}")
+    if hrec:
+        hi = _hindi(cfg, plan)
+        if hi:
+            ht = _render(cfg, plan, src, folder, hi=hi)
+            hrec.update({"status": "review", "title": hi["title"], "duration_s": round(ht, 1),
+                         "redone": time.strftime("%Y-%m-%d %H:%M"),
+                         "plan": {"caption": hi["caption"], "lines": hi["lines"], "roman": hi["roman"],
+                                  "labels": hi["labels"], "hook_text": hi.get("hook_text", "")},
+                         "tags": [w.strip("#") for w in hi["caption"].split() if w.startswith("#")]})
+            _push(idx, f"Hindi re-cut too: {hi['title']}")
+    shutil.rmtree(tmp, ignore_errors=True)
+    log(f"Fixed and re-cut: {slug}")
 
 
 def redo(slug):

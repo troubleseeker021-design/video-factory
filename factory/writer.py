@@ -380,7 +380,9 @@ Wikipedia and the numbered LINES of a short video script. For EACH line decide w
 (numbers, names, dates, superlatives like "only", "first", "largest", "never", and cause and effect) is supported
 by the SOURCE, or is basic, uncontroversial knowledge any encyclopedia would confirm. Connecting phrases
 ("Here's the crazy part"), questions and harmless comparisons count as supported. Be strict with numbers and
-superlatives: a number that differs from the source, or an exaggeration, is NOT supported.
+superlatives: a number that differs from the source, or an exaggeration, is NOT supported. A claim the source makes
+about a DIFFERENT animal, ancestor, person or place (e.g. the source says a descendant did it, not this one) is NOT
+supported. Short on-screen texts (e.g. "10 FOOT NECKS") are checked the same way - every number must match the source.
 The LAST line is the video TITLE: check it the same way.
 For every line that is NOT supported, also write "fix": the same line rewritten so it IS fully supported by the
 SOURCE - keep the same subject, the same short punchy spoken style and about the same length, correct the number
@@ -416,18 +418,41 @@ def _wiki_text(titles, limit=12000):
     return "\n\n".join(out)
 
 
-def _fact_check(cfg, s, paid_backup=False):
+def _fact_check(cfg, s, paid_backup=False, src_limit=12000):
     """Independent check (Nov 27): every spoken claim AND the title must be backed by the Wikipedia articles the
     script names. Unsupported lines are corrected by the checker (Nov 30: rejecting whole topics drained the backup
     bank); a line that cannot be corrected is cut, and an uncorrectable hook, ending or title rejects the topic."""
-    src = _wiki_text([str(t) for t in (s.get("wiki") or []) if t])
+    src = _wiki_text([str(t) for t in (s.get("wiki") or []) if t], limit=src_limit)
     if len(src) < 500:
         log("  fact-check: no Wikipedia source found for this topic - trying another topic")
         return False
+    extra = [str(x) for x in (s.get("extra") or [])]  # on-screen texts (e.g. the realistic Shorts' hook), checked too
     lines = [s["hook"], *s["body"], s["cta"], s.get("title", "")]
     n = len(lines)  # spoken lines are 0..n-2, the title is n-1
-    res = gemini_json(cfg, FACT_PROMPT.format(src=src[:30000], lines="\n".join(f"{i}. {x}" for i, x in enumerate(lines))),
+    allx = [*lines[:-1], *extra, lines[-1]]  # the title stays LAST (the prompt says so)
+    res = gemini_json(cfg, FACT_PROMPT.format(src=src[:max(30000, src_limit * 3)],
+                                              lines="\n".join(f"{i}. {x}" for i, x in enumerate(allx))),
                       temperature=0.1, paid_backup=paid_backup)
+    rows = res.get("lines") if isinstance(res, dict) else None
+    if extra and isinstance(rows, list):  # map the checker's numbers back: extras sit between the ending and the title
+        ne, keep = len(extra), []
+        for x in rows:
+            try:
+                i = int(x.get("i"))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if n - 1 <= i < n - 1 + ne:
+                k = i - (n - 1)
+                if x.get("ok") is False:
+                    fix = str(x.get("fix") or "").strip()
+                    if not fix:
+                        log(f"  fact-check: on-screen text '{extra[k]}' not supported ({x.get('why', '')}) - rejected")
+                        return False
+                    log(f"  fact-check: corrected on-screen text '{extra[k]}' -> '{fix}'")
+                    s["extra"][k] = fix
+                continue
+            keep.append(dict(x, i=n - 1 if i == n - 1 + ne else i))
+        res = {"lines": keep}
     rows = res.get("lines") if isinstance(res, dict) else None
     if not isinstance(rows, list):
         log("  fact-check: the checker did not answer - the video will wait for the owner's approval")

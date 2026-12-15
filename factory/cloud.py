@@ -1152,6 +1152,8 @@ if __name__ == "__main__":
             hook, _, wk = rest.partition("~")
             wiki = {int(k): v for k, _, v in (x.partition("=") for x in wk.split(",") if "=" in x)}
             real_shorts.recut(slug, hook.replace("_", " ") or None, wiki)
+        elif a.startswith("real_fix:"):  # real_fix:<slug> = stricter fact-check + re-cut with the same pictures
+            real_shorts.fix(a.split(":", 1)[1])
         elif a.startswith("real_redo:"):  # real_redo:<slug> = make that topic again with the newest rules
             real_shorts.redo(a.split(":", 1)[1])
         elif a.startswith("real_rehi:"):  # real_rehi:<slug>~NEW_HINDI_HOOK (underscores = spaces, shell-safe)
