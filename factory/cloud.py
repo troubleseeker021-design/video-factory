@@ -1145,6 +1145,9 @@ if __name__ == "__main__":
         a = sys.argv[1]
         if a == "real_make":
             real_shorts.make((lambda m: tg.send_message(CHAT, m)) if CHAT else None)
+        elif a.startswith("real_recut:"):  # real_recut:<slug>~OPTIONAL_NEW_HINDI_HOOK
+            slug, _, hook = a.split(":", 1)[1].partition("~")
+            real_shorts.recut(slug, hook.replace("_", " ") or None)
         elif a.startswith("real_rehi:"):  # real_rehi:<slug>~NEW_HINDI_HOOK (underscores = spaces, shell-safe)
             slug, _, hook = a.split(":", 1)[1].partition("~")
             real_shorts.rehindi(slug, hook.replace("_", " "))

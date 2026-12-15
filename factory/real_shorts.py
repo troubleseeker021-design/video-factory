@@ -53,14 +53,16 @@ animals). Short punchy sentences. What works best on Shorts/Reels (Dec 2026 rese
 Return JSON:
 {{"title": "max 70 characters, curiosity title, no hashtags",
   "hook_text": "3-6 word on-screen text for the first 2 seconds (most people start with the sound OFF), UPPERCASE,
-                e.g. \"20 HEADBUTTS A SECOND\"",
+                ending with ONE fitting emoji, e.g. \"20 HEADBUTTS A SECOND 🤯\"",
   "lines": ["10 or 11 narration lines, 135-150 words in total, each line 6-20 words"],
   "labels": ["one 1-4 word UPPERCASE label per line (a number, a fact, a body part), or \\"\\" for none"],
   "shots": [one per line: {{"type": "real", "search": ["3 stock-footage searches, most specific first, each must
-              contain the animal's common name, e.g. \\"octopus swimming\\", \\"octopus\\""]}}
+              contain the animal's common name AND the exact action the line describes, e.g. for 'males fight
+              with their necks' -> \\"giraffes fighting necks\\", \\"giraffe necking\\", \\"giraffes fighting\\""]}}
             or, for AT MOST 2 lines that show anatomy INSIDE the body no camera can film:
             {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
               long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}],
+  "emojis": ["one per line: ONE emoji that fits the line (e.g. 🦒 🧠 💥 ⚡ 🩸 😱), or \"\" for none - at most 6 lines"],
   "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
               drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 5 lines with a sound"],
   "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
@@ -72,7 +74,10 @@ Rules: lines, labels and shots have the SAME length. The first and last shots ar
 VISION_PROMPT = """These are stills from {n} stock videos, labelled #0..#{last} (some videos have 2-3 stills).
 The narration line over this shot is: "{line}"
 The shot must clearly show a REAL {animal} (not a drawing, not a toy, not another animal, no people, no text).
-Pick the ONE best video for this line, or -1 if none clearly shows a real {animal}.
+If the line describes something the animal DOES (fighting, eating from tall trees, hunting, running, drinking...),
+the picked video MUST show exactly that action - the owner wants the picture to prove what the voice says.
+If the line is general, any clear, beautiful shot of the {animal} is fine.
+Pick the ONE best video for this line, or -1 if none clearly shows a real {animal} (doing that action, when there is one).
 The video will be cropped to a tall vertical frame: say where the animal is across the picture (0 = left edge,
 0.5 = middle, 1 = right edge). Return JSON: {{"pick": number, "x": number, "why": "few words"}}"""
 
@@ -187,6 +192,9 @@ def _script(cfg, t):
         # the factory's independent fact-check (corrects or cuts any line Wikipedia does not support)
         s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": p["title"],
              "wiki": list(dict.fromkeys([*t["wiki"], *(p.get("wiki") or [])]))[:3], "labels": labels, "visuals": shots}
+        emj = p.get("emojis")
+        if isinstance(emj, list) and len(emj) == len(lines):
+            s["emojis"] = [str(x or "").strip()[:8] for x in emj]  # trimmed with its line by the fact-check
         snd = p.get("sounds")
         if isinstance(snd, list) and len(snd) == len(lines):
             s["art"] = [str(x or "") for x in snd]  # 'art' = a per-line list the fact-check trims together with its line
@@ -196,10 +204,10 @@ def _script(cfg, t):
         lines = [s["hook"], *s["body"], s["cta"]]
         if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":
             continue
-        return {"title": s["title"], "hook_text": str(p.get("hook_text") or "").upper()[:40],
+        return {"title": s["title"], "hook_text": str(p.get("hook_text") or "").upper()[:48],
                 "lines": lines, "labels": s["labels"], "shots": s["visuals"],
                 "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked")),
-                "sounds": s.get("art") or [""] * len(lines), "ambience": str(p.get("ambience") or "")[:40]}
+                "sounds": s.get("art") or [""] * len(lines), "emojis": s.get("emojis") or [""] * len(lines), "ambience": str(p.get("ambience") or "")[:40]}
     raise RuntimeError("could not get a fact-checked script in 3 tries")
 
 
@@ -376,7 +384,7 @@ Return ONLY JSON:
   "lines": ["{n} Hindi lines in Devanagari"],
   "roman": ["the same {n} lines written in Roman letters (Hinglish), for on-screen captions"],
   "labels": ["{n} labels: 1-4 words in Roman letters/numbers, UPPERCASE, or \"\" where the English label is empty"],
-  "hook_text": "the on-screen hook in Hinglish Roman letters, 3-6 words, UPPERCASE"}}
+  "hook_text": "the on-screen hook in Hinglish Roman letters, 3-6 words, UPPERCASE, ending with ONE fitting emoji"}}
 TITLE: {title}
 ON-SCREEN HOOK: {hook}
 LINES:
@@ -501,6 +509,25 @@ def _render(cfg, plan, src, folder, hi=None):
             p = os.path.join(work, f"chip{i}.png")
             _chip(lab.strip().upper()[:26], COLORS[i % len(COLORS)], p)
             over.append((p, lstart[i] + 0.35, lstart[i] + min(lend[i] - lstart[i], 3.6) - 0.1))
+    pops = []
+    try:  # up to 5 emoji stickers on lines that name something we have an emoji for (same as our regular Shorts)
+        from . import emoji as EMO
+        used, given = [], plan.get("emojis") or []
+        for i, ln in enumerate(plan["lines"][:len(lines)]):
+            if i == 0 or len(used) >= 5 or src[i]["kind"].startswith("xray"):
+                continue
+            e = (given[i] if i < len(given) and given[i] and given[i] not in used else None) or EMO.pick(ln, used) \
+                or next((v for k, v in ANIMAL_EMOJI.items() if k in ln.lower() and v not in used), None)
+            if not e:
+                continue
+            p = _sticker(e, os.path.join(work, f"chip_emo{i}.png"))
+            if p:
+                used.append(e)
+                a = lstart[i] + 0.3
+                over.append((p, a, min(a + 1.6, lend[i] - 0.1)))
+                pops.append(a)
+    except Exception as ex:
+        log(f"  emoji stickers skipped ({ex})")
     nxt = [cwords[i + 1]["start"] if i + 1 < len(cwords) else 1e9 for i in range(len(cwords))]
     k = 0
     for c in ccounts:
@@ -519,6 +546,7 @@ def _render(cfg, plan, src, folder, hi=None):
         ev += [(lstart[xi[0]] + 0.1, "impact", 0.7)]
         if xi[0] > 0:
             ev += [(lstart[xi[0]] - 0.9, "riser", 0.5)]
+    ev += [(a, "pop", 0.5) for a in pops]
     ev += [(total - 1.2, "soft_shimmer", 0.6)]
     fx = sfx.build_track(ev, total, os.path.join(work, "sfx.wav"))
     # real wildlife sound: a quiet habitat bed + the animal's own sounds on the lines that talk about them
@@ -570,12 +598,36 @@ def _render(cfg, plan, src, folder, hi=None):
     return total
 
 
+ANIMAL_EMOJI = {"giraffe": "🦒", "owl": "🦉", "woodpecker": "🐦", "octopus": "🐙", "shark": "🦈", "crocodile": "🐊",
+                "snake": "🐍", "hummingbird": "🐦", "jellyfish": "🪼", "seahorse": "🐠", "cuttlefish": "🦑", "frog": "🐸",
+                "elephant": "🐘", "chameleon": "🦎", "eel": "🐍", "bird": "🐦", "brain": "🧠", "heart": "❤️",
+                "blood": "🩸", "bone": "🦴", "eye": "👁️", "fight": "💥", "attack": "💥", "poison": "☠️", "venom": "☠️"}
+EMOJI_RE = "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF][\uFE0F\u200D\U0001F000-\U0001FAFF]*"
+
+
+def _sticker(e, path):
+    """A 3D emoji sticker on the right side, above the captions (like our regular Shorts)."""
+    from PIL import Image
+    from . import emoji as EMO
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    em = EMO.image(e, 230)
+    if em is None:
+        return None
+    img.alpha_composite(em, (W - em.width - 70, int(H * 0.56) - em.height))
+    img.save(path)
+    return path
+
+
 def _hook_img(text, path):
     """2-line hook text in the middle of the frame: white Anton with a thick black outline, last word yellow."""
     from PIL import Image, ImageDraw, ImageFont
     from .common import FONTS
+    import re
+    from . import emoji as EMO
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    emo = re.findall(EMOJI_RE, text)
+    text = re.sub(EMOJI_RE, "", text).strip()
     words = text.split()
     half = max(1, (len(words) + 1) // 2)
     rows = [" ".join(words[:half]), " ".join(words[half:])] if len(words) > 2 else [text]
@@ -593,6 +645,13 @@ def _hook_img(text, path):
                    stroke_width=12, stroke_fill=(0, 0, 0, 255))
             x += d.textlength(w + " ", font=f)
         y += int(size * 1.12)
+    if emo:  # the emoji sits under the words, big
+        try:
+            e = EMO.image(emo[0], int(size * 1.3))
+            if e is not None:
+                img.alpha_composite(e, ((W - e.width) // 2, y + 10))
+        except Exception as ex:
+            log(f"  hook emoji skipped ({ex})")
     img.save(path)
 
 
@@ -731,6 +790,49 @@ def rehindi(slug, hook):
     shutil.rmtree(tmp, ignore_errors=True)
     _push(idx, f"Hindi version cut again with the hook '{hook}'")
     log(f"Hindi version re-cut ({total:.0f}s) with hook: {hook}")
+
+
+def recut(slug, hi_hook=None):
+    """Picks the real clips again (with the clip checker: the action the voice describes must be on screen) and cuts
+    the English + Hindi versions again. X-ray shots and AI pictures are kept, so it costs only ~$0.02."""
+    cfg = load_config()
+    idx = _pull()
+    en, hrec = idx["videos"][slug], idx["videos"].get(slug + "-hi")
+    plan, folder = en["plan"], os.path.join(OUT, slug)
+    animal = next((t["animal"] for t in read_json(TOPICS, []) if t["topic"] == en["topic"]), en["topic"].split()[0].lower())
+    wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
+    src, used, tmp = [], set(), tempfile.mkdtemp(prefix="recut_")
+    for i, (line, sh) in enumerate(zip(plan["lines"], en["shots"])):
+        if sh["kind"] != "real":
+            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png"}[sh["kind"]]
+            src.append({**sh, "path": os.path.join(folder, name)})
+            continue
+        q = (plan["shots"][i].get("search") if i < len(plan["shots"]) else None) or [animal]
+        c = _pick_real(cfg, animal, line, [*q, animal], used, wallet)
+        if c:
+            used.add(c["id"])
+            p = _get(c["url"], os.path.join(tmp, f"{c['id']}.mp4"))
+            src.append({"kind": "real", "path": p, "fx": c["fx"], "start": 0.0, "id": c["id"], "why": c["why"]})
+            log(f"  shot {i}: {c['id']} ({c['why']})")
+        else:
+            p = _ai_still(wallet, animal, line, folder, i)
+            src.append({"kind": "ai_still", "path": p})
+            log(f"  shot {i}: no real clip shows it - AI photo")
+    if len(src) > 2 and src[0]["kind"] == "real" and src[-1]["kind"] == "real":
+        src[-1] = dict(src[0], loop=True)
+    total = _render(cfg, plan, src, folder)
+    en.update({"status": "review", "duration_s": round(total, 1), "redone": time.strftime("%Y-%m-%d %H:%M"),
+               "shots": [{k: v for k, v in x.items() if k != "path"} for x in src]})
+    _push(idx, f"Re-cut with matching clips: {en.get('title', slug)}")
+    if hrec:
+        hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"], "labels": plan["labels"],
+              "hook_text": (hi_hook or hrec.get("hook_text") or "").upper()}
+        ht = _render(cfg, plan, src, folder, hi=hi)
+        hrec.update({"status": "review", "duration_s": round(ht, 1), "hook_text": hi["hook_text"],
+                     "redone": time.strftime("%Y-%m-%d %H:%M")})
+        _push(idx, f"Hindi re-cut too: {hrec.get('title', slug)}")
+    shutil.rmtree(tmp, ignore_errors=True)
+    log(f"Re-cut done: {slug} (${en.get('spent_usd', 0):.2f} in total)")
 
 
 def decide(slug, ok, note=""):
