@@ -1153,5 +1153,15 @@
     "hook_style": "you_body",
     "hook": "India's Neelakurinji flowers paint your mountains purple every twelve years.",
     "date": "2026-12-15"
+  },
+  {
+    "id": "the-flying-snake-that-swims-through-air",
+    "title": "The Flying Snake That Swims Through Air",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "The Indian flying snake (Chrysopelea ornata): it flattens its body and glides from tree to tree, wriggling in the air",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a snake fly between high trees.",
+    "date": "2026-12-15"
   }
 ]
