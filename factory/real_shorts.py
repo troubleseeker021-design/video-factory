@@ -236,7 +236,8 @@ def _search(q):
             if files and (v.get("duration") or 0) >= 4:
                 f = min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))
                 pics = [p["picture"] for p in (v.get("video_pictures") or [])][::4][:3] or [v.get("image")]
-                out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics, "q": q})
+                out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics, "q": q,
+                            "text": str(v.get("url", "")).replace("-", " ").lower()})
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if key:
         try:
@@ -251,34 +252,58 @@ def _search(q):
                 if v.get("url") and (v.get("height") or 0) >= 720 and (v.get("size") or 0) < 90 * (1 << 20) \
                         and (h.get("duration") or 0) >= 4:
                     out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"), "q": q,
+                                "text": str(h.get("tags", "")).lower(),
                                 "thumbs": [x for x in [v.get("thumbnail"), (vs.get("medium") or {}).get("thumbnail")] if x]})
                     break
     return out
 
 
-def _pick_real(cfg, animal, line, queries, used):
+def _fal_vision(prompt, urls, wallet=None):
+    """Picks the clip by LOOKING at it (Dec 15: Gemini's free tier ran out of quota, so this goes through fal.ai -
+    Gemini Flash via OpenRouter, about $0.001 a shot). Returns the parsed JSON answer or None."""
+    try:
+        res = _fal("openrouter/router/vision", {"prompt": prompt, "model": "google/gemini-3.8-flash", "image_urls": urls,
+                                                "temperature": 0.1, "max_tokens": 300}, timeout=300)
+        cost = float((res.get("usage") or {}).get("cost") or 0.0)
+        if wallet is not None:
+            wallet.rec["spent_usd"] = round(wallet.rec.get("spent_usd", 0.0) + cost, 4)
+        txt = str(res.get("output", ""))
+        i, j = txt.find("{"), txt.rfind("}")
+        return json.loads(txt[i:j + 1]) if i >= 0 < j else None
+    except Exception as e:
+        log(f"  fal vision failed: {str(e)[:160]}")
+        return None
+
+
+def _pick_real(cfg, animal, line, queries, used, wallet=None):
     cands, seen = [], set()
     for q in queries:
         for c in _search(q):
             if c["id"] not in used and c["id"] not in seen:
                 seen.add(c["id"])
                 cands.append(c)
-        if len(cands) >= 10:
+        if len(cands) >= 14:
             break
-    cands = cands[:8]
-    imgs, owner = [], []
-    for i, c in enumerate(cands):
-        for b in _thumbs(c):
-            imgs.append((f"#{i}", b))
-            owner.append(i)
-    if not imgs:
+    # only clips whose stock title / tags actually name the animal (Dec 15: a ruler, horse fur and empty trees got in)
+    word = animal.lower().split()[-1]
+    tagged = [c for c in cands if word in c.get("text", "") or word.rstrip("s") in c.get("text", "")]
+    cands = (tagged or cands)[:8]
+    if not cands:
         return None
-    time.sleep(4)  # spread the requests out: the free Gemini tier allows only a few per minute
-    ans = _vision(cfg, VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs)
-    if ans is None:  # Gemini down: the best-ranked Pexels/Pixabay clip of the FIRST (most specific) search instead
-        first = [c for c in cands if c.get("q") == queries[0]] or cands[:1]
-        c = first[0]
-        c["fx"], c["why"] = 0.5, "top search result (Gemini vision busy)"
+    urls = [c["thumbs"][0] for c in cands if c.get("thumbs")]
+    if len(urls) != len(cands):
+        cands = [c for c in cands if c.get("thumbs")]
+    ans = _fal_vision(VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
+                      "\nThe images are given in order: the first is #0, the second #1, and so on.", urls, wallet)
+    if ans is None:
+        imgs = [(f"#{i}", b) for i, c in enumerate(cands) for b in _thumbs(c)]
+        ans = _vision(cfg, VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) \
+            if imgs else None
+    if ans is None:  # nothing could look: only a clip whose tags name the animal, never a random one
+        if not tagged:
+            return None
+        c = tagged[0]
+        c["fx"], c["why"] = 0.5, "tags name the animal (vision unavailable)"
         return c
     try:
         k = int(ans["pick"])
@@ -604,7 +629,7 @@ def make(notify=None):
                 except Exception as e:
                     log(f"  X-ray shot {i} skipped ({str(e)[:120]}) - using real footage instead")
                     shot = {"type": "real", "search": [t["animal"]]}
-            c = _pick_real(cfg, t["animal"], line, [*shot.get("search", []), t["animal"]], used)
+            c = _pick_real(cfg, t["animal"], line, [*shot.get("search", []), t["animal"]], used, wallet)
             if c:
                 used.add(c["id"])
                 path = _get(c["url"], os.path.join(tempfile.gettempdir(), f"real_{slug}_{i}.mp4"))
