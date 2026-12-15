@@ -1,0 +1,219 @@
+{
+  "topic": "Giraffe heart and blood pressure in its long neck",
+  "status": "review",
+  "made": "2026-12-15 18:58",
+  "spent_usd": 1.4598,
+  "title": "The Extreme Engineering Inside a Giraffe's Neck",
+  "duration_s": 57.3,
+  "plan": {
+    "title": "The Extreme Engineering Inside a Giraffe's Neck",
+    "hook_text": "19 FOOT LIVING CRANE",
+    "lines": [
+      "A male giraffe violently swings its massive neck as a weapon.",
+      "Wielding this extreme structure requires an evolutionary secret hidden deep inside its skeleton.",
+      "As the tallest living terrestrial animals, giraffes browse high acacia leaves beyond rival reach.",
+      "But surviving at such towering heights created a brutal engineering challenge for their body.",
+      "Eight million years ago, expanding dry savannahs forced ancient ancestors to adapt or die.",
+      "Early ancestors like Samotherium had neck vertebrae halfway between an okapi and modern giraffes.",
+      "Natural selection gradually elongated these specific neck bones into massive structural beams.",
+      "The hidden secret lies in these giant cervical vertebrae, engineered like a built-in crane.",
+      "This modified skeleton provides immense mechanical strength without collapsing under its own weight.",
+      "It grants dominant males terrifying leverage during violent necking bouts for female mating access.",
+      "Every brutal impact relies on this ancient evolutionary design, and that is why..."
+    ],
+    "labels": [
+      "NECK COMBAT",
+      "SECRET SKELETON",
+      "TALLEST ANIMAL",
+      "ANATOMY CHALLENGE",
+      "SAVANNAH EMERGENCE",
+      "TRANSITIONAL FOSSIL",
+      "EVOLUTIONARY SHIFT",
+      "CERVICAL VERTEBRAE",
+      "CRANE STRUCTURE",
+      "DOMINANT MALES",
+      ""
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "giraffe necking fight",
+          "giraffe fighting",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "giraffe walking savannah",
+          "giraffe tall neck",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "giraffe eating acacia",
+          "giraffe browsing trees",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "giraffe standing tall",
+          "giraffe savannah",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "african savannah landscape",
+          "savannah wildlife",
+          "giraffe habitat"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "okapi standing in forest",
+          "okapi animal",
+          "giraffe relative"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "side view of giraffe neck showing extreme lengthening of cervical vertebrae bones",
+        "motion": "slow tilt upwards along the cervical vertebrae"
+      },
+      {
+        "type": "xray",
+        "subject": "detailed view of individual massive giraffe cervical vertebra supporting heavy muscular attachments",
+        "motion": "gentle 3D rotation of the cervical vertebra"
+      },
+      {
+        "type": "real",
+        "search": [
+          "giraffe running savannah",
+          "giraffe walking slow",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "male giraffes necking",
+          "giraffe combat fight",
+          "giraffe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "giraffe herd savannah",
+          "giraffe silhouette sunset",
+          "giraffe"
+        ]
+      }
+    ],
+    "caption": "Giraffes evolved elongated cervical vertebrae to browse high acacia trees and win intense necking battles. Which animal adaptation surprises you the most? Send this to someone who loves wild animal facts! #giraffe #wildlife #nature #savannah #animals #evolution",
+    "wiki": [
+      "Giraffe",
+      "Evolution",
+      "Taxonomy"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "thud impact sound",
+      "",
+      "",
+      "",
+      "wind blowing savannah",
+      "",
+      "",
+      "",
+      "",
+      "heavy blow impact",
+      ""
+    ],
+    "ambience": "savanna wind ambience"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb81661",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb81466",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb307557",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 3.2,
+      "id": "pb85687",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb218644",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 3.2,
+      "id": "pb180687",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 4.6,
+      "id": "pb82399",
+      "why": "tags name the animal (vision unavailable)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb81661",
+      "why": "tags name the animal (vision unavailable)",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "giraffe",
+    "wildlife",
+    "nature",
+    "savannah",
+    "animals",
+    "evolution"
+  ]
+}
