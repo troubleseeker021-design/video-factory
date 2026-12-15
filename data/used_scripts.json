@@ -1135,5 +1135,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a storm shaped like a hexagon.",
     "date": "2026-12-15"
+  },
+  {
+    "id": "do-peacocks-actually-fight-cobras",
+    "title": "Do Peacocks Actually Fight Cobras?",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "Peacocks look fragile, but can this flashy bird really kill a deadly cobra?",
+    "date": "2026-12-15"
   }
 ]
