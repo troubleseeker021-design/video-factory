@@ -86,8 +86,8 @@ def track(total, bed_query, cues, path, bed_gain=0.22, cue_gain=0.6, cue_max=4.0
                 reps = int(np.ceil(n / len(a)))
                 a = np.tile(a, (reps, 1))[:n]
                 f = np.ones(n, dtype=np.float32)
-                k = min(int(1.0 * SR), n // 4)
-                f[:k], f[-k:] = np.linspace(0, 1, k), np.linspace(1, 0, k)
+                k, k2 = min(int(0.3 * SR), n // 4), min(int(0.2 * SR), n // 4)  # short fades: the loop stays seamless
+                f[:k], f[-k2:] = np.linspace(0.3, 1, k), np.linspace(1, 0.3, k2)
                 peak = float(np.abs(a).max()) or 1.0
                 out += a / peak * bed_gain * f[:, None]
                 got += 1

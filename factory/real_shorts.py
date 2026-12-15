@@ -61,7 +61,10 @@ Return JSON:
               with their necks' -> \\"giraffes fighting necks\\", \\"giraffe necking\\", \\"giraffes fighting\\""]}}
             or, for AT MOST 2 lines that show anatomy INSIDE the body no camera can film:
             {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
-              long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}],
+              long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}
+            or, for a line about a NAMED thing no camera can film today - an extinct ancestor or fossil (e.g.
+            Samotherium), a scientist, a famous discovery or place:
+            {{"type": "wiki", "title": "the exact English Wikipedia article title, e.g. Samotherium"}}],
   "emojis": ["one per line: ONE emoji that fits the line (e.g. 🦒 🧠 💥 ⚡ 🩸 😱), or \"\" for none - at most 6 lines"],
   "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
               drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 5 lines with a sound"],
@@ -69,6 +72,8 @@ Return JSON:
                \"underwater ambience\", \"savanna ambience\"",
   "wiki": ["the exact Wikipedia article titles you used"],
   "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
+Every line needs a picture that PROVES what the voice says at that moment (the fight when it talks about fighting,
+eating from tall trees when it talks about eating, the ancestor's fossil when it names the ancestor).
 Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
 
 VISION_PROMPT = """These are stills from {n} stock videos, labelled #0..#{last} (some videos have 2-3 stills).
@@ -361,6 +366,29 @@ def _xray(wallet, subject, motion, folder, i):
     return _get(res["video"]["url"], os.path.join(folder, f"x{i}.mp4"))
 
 
+def _wiki_photo(title, folder, i):
+    """A free Wikimedia Commons picture of a named thing (fossil, ancestor, scientist...), saved as PNG. None if none."""
+    from PIL import Image
+    from . import media
+    try:
+        for im in media.wiki_images(str(title).replace("_", " "), limit=3):
+            raw = media._download(im["url"], ".jpg")
+            out = os.path.join(folder, f"w{i}.png")
+            from PIL import ImageFilter
+            pic = Image.open(raw).convert("RGB")
+            # whole picture fitted to the width on a blurred copy of itself (a fossil photo is never cropped away)
+            bg = pic.resize((W, H)).filter(ImageFilter.GaussianBlur(40))
+            fg = pic.copy()
+            fg.thumbnail((W - 60, int(H * 0.62)))
+            bg.paste(fg, ((W - fg.width) // 2, int(H * 0.40) - fg.height // 2))
+            bg.save(out)
+            log(f"  shot {i}: Wikipedia picture of '{title}' ({im.get('credit', '')[:60]})")
+            return out
+    except Exception as e:
+        log(f"  Wikipedia picture of '{title}' failed: {str(e)[:120]}")
+    return None
+
+
 def _ai_still(wallet, animal, line, folder, i):
     """No real clip found: one realistic photo-style AI still ($0.04) with a slow zoom."""
     ep = "fal-ai/nano-banana"
@@ -541,20 +569,20 @@ def _render(cfg, plan, src, folder, hi=None):
                 over.append((p, lead + w["start"], lead + max(end, w["start"] + 0.12)))
         k += c
     xi = [i for i in range(len(lines)) if src[i]["kind"].startswith("xray")]
-    ev = [(0.0, "brand", 0.8)] + [(a - 0.12, "whoosh", 0.4) for _, a, _, _ in shots[1:]]
+    ev = [(0.0, "brand", 0.8)] + [(a - 0.12, "whoosh", 0.4) for _, a, _, _ in shots[1:-1]]
     if xi:
         ev += [(lstart[xi[0]] + 0.1, "impact", 0.7)]
         if xi[0] > 0:
             ev += [(lstart[xi[0]] - 0.9, "riser", 0.5)]
     ev += [(a, "pop", 0.5) for a in pops]
-    ev += [(total - 1.2, "soft_shimmer", 0.6)]
+    # no closing chime (Dec 15, owner): the end flows straight back into the start, like one continuous video
     fx = sfx.build_track(ev, total, os.path.join(work, "sfx.wav"))
     # real wildlife sound: a quiet habitat bed + the animal's own sounds on the lines that talk about them
     nat = None
     try:
         from . import ambience
         snd = plan.get("sounds") or []
-        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines)]) if q][:5]
+        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines) - 1]) if q][:5]
         bed = plan.get("ambience") or ambience.bed_for(plan.get("title", ""))
         nat = ambience.track(total, bed, cues, os.path.join(work, "nature.wav"))
     except Exception as e:
@@ -579,7 +607,7 @@ def _render(cfg, plan, src, folder, hi=None):
                         "-r", str(FPS), nf], check=True, timeout=1800)
         cur_film = nf
     fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=3[vo][key][key2]",
-          f"[2:a]volume=0.10,afade=t=out:st={total - 2:.2f}:d=2[mu]",
+          f"[2:a]volume=0.10,afade=t=out:st={total - 0.25:.2f}:d=0.25[mu]",
           "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]"]
     if nat:  # nature sound dips a little under the voice so every word stays clear
         fc += ["[4:a]volume=1.0[na]", "[na][key2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=500[nad]",
@@ -694,6 +722,11 @@ def make(notify=None):
                 except Exception as e:
                     log(f"  X-ray shot {i} skipped ({str(e)[:120]}) - using real footage instead")
                     shot = {"type": "real", "search": [t["animal"]]}
+            if shot.get("type") == "wiki" and shot.get("title"):
+                p = _wiki_photo(shot["title"], folder, i)
+                if p:
+                    src.append({"kind": "photo", "path": p, "title": shot["title"]})
+                    continue
             c = _pick_real(cfg, t["animal"], line, [*shot.get("search", []), t["animal"]], used, wallet)
             if c:
                 used.add(c["id"])
@@ -792,7 +825,7 @@ def rehindi(slug, hook):
     log(f"Hindi version re-cut ({total:.0f}s) with hook: {hook}")
 
 
-def recut(slug, hi_hook=None):
+def recut(slug, hi_hook=None, wiki=None):
     """Picks the real clips again (with the clip checker: the action the voice describes must be on screen) and cuts
     the English + Hindi versions again. X-ray shots and AI pictures are kept, so it costs only ~$0.02."""
     cfg = load_config()
@@ -802,9 +835,15 @@ def recut(slug, hi_hook=None):
     animal = next((t["animal"] for t in read_json(TOPICS, []) if t["topic"] == en["topic"]), en["topic"].split()[0].lower())
     wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
     src, used, tmp = [], set(), tempfile.mkdtemp(prefix="recut_")
+    wiki = wiki or {}
     for i, (line, sh) in enumerate(zip(plan["lines"], en["shots"])):
-        if sh["kind"] != "real":
-            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png"}[sh["kind"]]
+        if i in wiki:  # the owner asked for the real picture of a named thing here (e.g. the ancestor's fossil)
+            p = _wiki_photo(wiki[i], folder, i)
+            if p:
+                src.append({"kind": "photo", "path": p, "title": wiki[i]})
+                continue
+        if sh["kind"] not in ("real", "ai_still"):  # X-rays and Wikipedia pictures stay
+            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "photo": f"w{i}.png"}[sh["kind"]]
             src.append({**sh, "path": os.path.join(folder, name)})
             continue
         q = (plan["shots"][i].get("search") if i < len(plan["shots"]) else None) or [animal]

@@ -1146,8 +1146,10 @@ if __name__ == "__main__":
         if a == "real_make":
             real_shorts.make((lambda m: tg.send_message(CHAT, m)) if CHAT else None)
         elif a.startswith("real_recut:"):  # real_recut:<slug>~OPTIONAL_NEW_HINDI_HOOK
-            slug, _, hook = a.split(":", 1)[1].partition("~")
-            real_shorts.recut(slug, hook.replace("_", " ") or None)
+            slug, _, rest = a.split(":", 1)[1].partition("~")  # real_recut:<slug>~HOOK~5=Samotherium,8=Okapi
+            hook, _, wk = rest.partition("~")
+            wiki = {int(k): v for k, _, v in (x.partition("=") for x in wk.split(",") if "=" in x)}
+            real_shorts.recut(slug, hook.replace("_", " ") or None, wiki)
         elif a.startswith("real_rehi:"):  # real_rehi:<slug>~NEW_HINDI_HOOK (underscores = spaces, shell-safe)
             slug, _, hook = a.split(":", 1)[1].partition("~")
             real_shorts.rehindi(slug, hook.replace("_", " "))
