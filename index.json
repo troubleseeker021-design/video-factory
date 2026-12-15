@@ -272,145 +272,153 @@
     },
     "1215-giraffe-heart-and-blood-pressure-in-its-": {
       "topic": "Giraffe heart and blood pressure in its long neck",
-      "status": "redo",
-      "made": "2026-12-15 18:58",
-      "spent_usd": 1.7275,
-      "title": "The Extreme Engineering Inside a Giraffe's Neck",
-      "duration_s": 58.0,
+      "status": "review",
+      "made": "2026-12-15 21:40",
+      "spent_usd": 1.1399,
+      "title": "Why Giraffes Have Such Massive Necks",
+      "duration_s": 51.5,
       "plan": {
-        "title": "The Extreme Engineering Inside a Giraffe's Neck",
-        "hook_text": "19 FOOT LIVING CRANE",
+        "title": "Why Giraffes Have Such Massive Necks",
+        "hook_text": "SLAMMING 10 FOOT NECKS 🤯",
         "lines": [
-          "A male giraffe violently swings its massive neck as a weapon.",
-          "Wielding this extreme structure requires an evolutionary secret hidden deep inside its skeleton.",
-          "As the tallest living terrestrial animals, giraffes browse high acacia leaves beyond rival reach.",
-          "But surviving at such towering heights created a brutal engineering challenge for their body.",
-          "Eight million years ago, expanding dry savannahs forced ancient ancestors to adapt or die.",
-          "Early ancestors like Samotherium had neck vertebrae halfway between an okapi and modern giraffes.",
-          "Natural selection gradually elongated these specific neck bones into massive structural beams.",
-          "The hidden secret lies in these giant cervical vertebrae, engineered like a built-in crane.",
-          "This modified skeleton provides immense mechanical strength without collapsing under its own weight.",
-          "It grants dominant males terrifying leverage during violent necking bouts for female mating access.",
-          "Every brutal impact relies on this ancient evolutionary design, and that is why..."
+          "A giant male giraffe slams his massive neck into a rival.",
+          "How did these huge creatures evolve such crazy long bodies without falling over?",
+          "Surviving on dry African savannahs, they needed to reach leaves high up in acacia trees.",
+          "Try browsing at those heights, and you would need a firefighter's long ladder.",
+          "Millions of years ago, their ancient ancestors looked just like medium-sized antelopes.",
+          "First, the neck bones closest to the head lengthened like an expanding telescope.",
+          "An ancient fossil called Samotherium stood right in between an okapi and modern giraffes.",
+          "Later, an ancestor named Bohlinia brought those long necks straight into Africa.",
+          "Today, the boys are built different, using heavy necks like swinging wrecking balls.",
+          "Winning these violent combat bouts gives dominant males access to the ladies.",
+          "And whenever two big rivals collide in battle..."
         ],
         "labels": [
           "NECK COMBAT",
-          "SECRET SKELETON",
-          "TALLEST ANIMAL",
-          "ANATOMY CHALLENGE",
-          "SAVANNAH EMERGENCE",
-          "TRANSITIONAL FOSSIL",
-          "EVOLUTIONARY SHIFT",
-          "CERVICAL VERTEBRAE",
-          "CRANE STRUCTURE",
-          "DOMINANT MALES",
-          ""
+          "EVOLUTION PUZZLE",
+          "ACACIA TREES",
+          "TREE HEIGHTS",
+          "ANCIENT ANCESTOR",
+          "NECK BONES",
+          "SAMOTHERIUM",
+          "BOHLINIA",
+          "BUILT DIFFERENT",
+          "DOMINANCE",
+          "BATTLE"
         ],
         "shots": [
           {
             "type": "real",
             "search": [
-              "giraffe necking fight",
-              "giraffe fighting",
-              "giraffe"
+              "giraffes fighting necks",
+              "giraffe necking",
+              "giraffes fighting"
             ]
           },
           {
             "type": "real",
             "search": [
               "giraffe walking savannah",
-              "giraffe tall neck",
-              "giraffe"
-            ]
-          },
-          {
-            "type": "real",
-            "search": [
-              "giraffe eating acacia",
-              "giraffe browsing trees",
-              "giraffe"
-            ]
-          },
-          {
-            "type": "real",
-            "search": [
               "giraffe standing tall",
-              "giraffe savannah",
-              "giraffe"
+              "giraffe side view"
             ]
           },
           {
             "type": "real",
             "search": [
-              "african savannah landscape",
-              "savannah wildlife",
-              "giraffe habitat"
+              "giraffe eating acacia leaves",
+              "giraffe browsing high tree",
+              "giraffe eating leaves"
             ]
           },
           {
             "type": "real",
             "search": [
-              "okapi standing in forest",
-              "okapi animal",
-              "giraffe relative"
+              "firefighter ladder extension",
+              "fire truck ladder tall",
+              "person climbing ladder"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "antelope running savannah",
+              "small antelope eating leaves",
+              "antelope standing wild"
             ]
           },
           {
             "type": "xray",
-            "subject": "side view of giraffe neck showing extreme lengthening of cervical vertebrae bones",
-            "motion": "slow tilt upwards along the cervical vertebrae"
+            "subject": "side view of a giraffe neck showing its elongated neck bones lengthening near the head",
+            "motion": "the neck bones slowly stretch outward like a telescope"
           },
           {
-            "type": "xray",
-            "subject": "detailed view of individual massive giraffe cervical vertebra supporting heavy muscular attachments",
-            "motion": "gentle 3D rotation of the cervical vertebra"
+            "type": "wiki",
+            "title": "Samotherium"
+          },
+          {
+            "type": "wiki",
+            "title": "Bohlinia"
           },
           {
             "type": "real",
             "search": [
-              "giraffe running savannah",
-              "giraffe walking slow",
-              "giraffe"
+              "male giraffes slamming necks combat",
+              "giraffes swinging necks fight",
+              "giraffes neck combat"
             ]
           },
           {
             "type": "real",
             "search": [
-              "male giraffes necking",
-              "giraffe combat fight",
-              "giraffe"
+              "giraffes mating ritual",
+              "giraffe male and female togetherness",
+              "giraffes courtship"
             ]
           },
           {
             "type": "real",
             "search": [
-              "giraffe herd savannah",
-              "giraffe silhouette sunset",
-              "giraffe"
+              "giraffes fighting aggressive",
+              "two male giraffes necking combat",
+              "giraffes battle savannah"
             ]
           }
         ],
-        "caption": "Giraffes evolved elongated cervical vertebrae to browse high acacia trees and win intense necking battles. Which animal adaptation surprises you the most? Send this to someone who loves wild animal facts! #giraffe #wildlife #nature #savannah #animals #evolution",
+        "caption": "Giraffes evolved long necks to reach high tree leaves and win powerful combat battles for mating rights. Did you know giraffes use their necks as weapons? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
         "wiki": [
           "Giraffe",
-          "Evolution",
-          "Taxonomy"
+          "Samotherium",
+          "Bohlinia"
         ],
         "fact_checked": true,
         "sounds": [
-          "thud impact sound",
+          "heavy thud impact",
+          "",
+          "leaves chewing crunch",
           "",
           "",
           "",
-          "wind blowing savannah",
+          "",
+          "",
+          "loud neck thud",
+          "",
+          "savanna wind blow"
+        ],
+        "emojis": [
           "",
           "",
           "",
           "",
-          "heavy blow impact",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
           ""
         ],
-        "ambience": "savanna wind ambience"
+        "ambience": "savanna nature wind ambience"
       },
       "shots": [
         {
@@ -418,61 +426,53 @@
         },
         {
           "kind": "real",
-          "fx": 0.6,
+          "fx": 0.62,
           "start": 0.0,
           "id": "pb81466",
-          "why": "Clear, beautiful full-body shot of a wild giraffe showcasing its anatomy"
+          "why": "Full-body view of a wild giraffe showcasing its tall body"
         },
         {
           "kind": "ai_still"
         },
         {
-          "kind": "real",
-          "fx": 0.42,
-          "start": 0.0,
-          "id": "pb227950",
-          "why": "majestic full-body shot highlighting towering height against a vast landscape"
+          "kind": "ai_still"
         },
         {
-          "kind": "real",
-          "fx": 0.2,
-          "start": 0.0,
-          "id": "pb218644",
-          "why": "multiple giraffes in a dry savannah landscape"
+          "kind": "ai_still"
+        },
+        {
+          "kind": "xray_mp4"
         },
         {
           "kind": "photo",
           "title": "Samotherium"
         },
         {
-          "kind": "xray_mp4"
-        },
-        {
-          "kind": "xray_mp4"
-        },
-        {
           "kind": "real",
-          "fx": 0.52,
-          "start": 0.0,
-          "id": "pb249458",
-          "why": "Full body shot showing the giraffe's immense skeletal structure and weight-beari"
+          "fx": 0.42,
+          "start": 3.6,
+          "id": "pb227950",
+          "why": "Majestic shot showcasing the giraffe's long neck against an expansive African la"
         },
         {
           "kind": "ai_still"
         },
         {
           "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still",
+          "loop": true
         }
       ],
       "tags": [
-        "giraffe",
-        "wildlife",
-        "nature",
+        "giraffes",
         "savannah",
-        "animals",
-        "evolution"
-      ],
-      "redone": "2026-12-15 20:25"
+        "wildlife",
+        "naturefacts",
+        "evolution",
+        "animalbehavior"
+      ]
     },
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
