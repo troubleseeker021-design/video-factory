@@ -167,11 +167,13 @@ def _slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
 
 
-def gemini_json(cfg, prompt, temperature=1.0):
-    """Ask Gemini for a JSON answer (tries several free models). Returns dict or None."""
+def gemini_json(cfg, prompt, temperature=1.0, paid_backup=False):
+    """Ask Gemini for a JSON answer (tries several free models). Returns dict or None.
+    paid_backup=True: when Google's free quota is used up, ask the same Gemini model through fal.ai instead
+    (about $0.005 a call - used only by the realistic Shorts, which must never stop for a free quota)."""
     key = cfg.get("gemini_api_key", "").strip()
     if not key:
-        return None
+        return _fal_json(prompt, temperature) if paid_backup else None
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
@@ -191,7 +193,31 @@ def gemini_json(cfg, prompt, temperature=1.0):
                 return out
             except Exception as e:  # timeouts, busy (503), retired model (404) -> try the next one
                 log(f"Gemini ({model}) failed: {e}")
+        if paid_backup:  # Dec 15: the free quota ran out mid-day and a realistic Short failed - no waiting
+            break
         time.sleep(20)  # Google busy? wait a moment and go round once more
+    return _fal_json(prompt, temperature) if paid_backup else None
+
+
+def _fal_json(prompt, temperature):
+    """The same Gemini Flash, paid through fal.ai's OpenRouter (FAL_KEY). Returns dict or None."""
+    import os
+    if not os.environ.get("FAL_KEY"):
+        return None
+    from .anim_sample import _fal
+    for model in ("google/gemini-3.8-flash", "google/gemini-3.8-flash"):  # one retry: OpenRouter is sometimes busy
+        try:
+            res = _fal("openrouter/router", {"prompt": prompt + "\n\nReply with the JSON only, no other text.",
+                                             "model": model, "temperature": temperature, "reasoning": True,
+                                             "max_tokens": 16000}, timeout=600)
+            txt = str(res.get("output", "")).strip().removeprefix("```json").removesuffix("```").strip()
+            i, j = txt.find("{"), txt.rfind("}")
+            out = json.loads(txt[i:j + 1])
+            out["_model"] = "fal:" + model
+            log(f"Gemini via fal.ai ({model}) answered (${float((res.get('usage') or {}).get('cost') or 0):.4f})")
+            return out
+        except Exception as e:
+            log(f"Gemini via fal.ai ({model}) failed: {str(e)[:200]}")
     return None
 
 
@@ -390,7 +416,7 @@ def _wiki_text(titles, limit=12000):
     return "\n\n".join(out)
 
 
-def _fact_check(cfg, s):
+def _fact_check(cfg, s, paid_backup=False):
     """Independent check (Nov 27): every spoken claim AND the title must be backed by the Wikipedia articles the
     script names. Unsupported lines are corrected by the checker (Nov 30: rejecting whole topics drained the backup
     bank); a line that cannot be corrected is cut, and an uncorrectable hook, ending or title rejects the topic."""
@@ -401,7 +427,7 @@ def _fact_check(cfg, s):
     lines = [s["hook"], *s["body"], s["cta"], s.get("title", "")]
     n = len(lines)  # spoken lines are 0..n-2, the title is n-1
     res = gemini_json(cfg, FACT_PROMPT.format(src=src[:30000], lines="\n".join(f"{i}. {x}" for i, x in enumerate(lines))),
-                      temperature=0.1)
+                      temperature=0.1, paid_backup=paid_backup)
     rows = res.get("lines") if isinstance(res, dict) else None
     if not isinstance(rows, list):
         log("  fact-check: the checker did not answer - the video will wait for the owner's approval")

@@ -344,6 +344,8 @@ def _publish(item, local_path=None):
     if meta_upload.WANT_TRIAL:
         log("  Instagram: posting as a trial reel (auto-graduates if it does well)")
     cover = os.path.join(os.path.dirname(local_path), "cover.jpg") if local_path else None
+    if local_path and os.path.basename(local_path) == "video_hi.mp4":  # realistic Shorts: the Hindi one has its own cover
+        cover = os.path.join(os.path.dirname(local_path), "cover_hi.jpg")
     if not cover or not os.path.exists(cover):  # e.g. queued Hindi videos: the first frame IS the thumbnail
         cover = os.path.join(REVIEW, "cover_from_video.jpg")
         try:

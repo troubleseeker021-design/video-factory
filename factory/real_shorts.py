@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import tempfile
@@ -50,6 +51,8 @@ unless the source says exactly that. Short punchy sentences. What works best on 
 - The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
   story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
 - The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
+- FUN SLANG: say it like a cool friend - "the ladies" instead of "females", "the big guys" / "the boys" instead of
+  "males", "bestie", "no cap", "built different", "absolute unit" (at most 3 slang words per video, always clear).
 - FUN in every video: at least 3 witty, playful everyday comparisons (e.g. "a built-in seatbelt for its brain",
   "like a garden hose that never kinks") and talk TO the viewer ("try it - your neck stops at about a quarter turn"),
   never silly or babyish.
@@ -57,7 +60,7 @@ unless the source says exactly that. Short punchy sentences. What works best on 
 Return JSON:
 {{"title": "max 70 characters, curiosity title, no hashtags",
   "hook_text": "3-6 word on-screen text for the first 2 seconds (most people start with the sound OFF), UPPERCASE,
-                ending with ONE fitting emoji, e.g. \"20 HEADBUTTS A SECOND 🤯\"",
+                ending with ONE fitting emoji (the emoji is used ONLY on the thumbnail), e.g. \"20 HEADBUTTS A SECOND 🤯\"",
   "lines": ["10 or 11 narration lines, 135-150 words in total, each line 6-20 words"],
   "labels": ["one 1-4 word UPPERCASE label per line (a number, a fact, a body part), or \\"\\" for none"],
   "shots": [one per line: {{"type": "real", "search": ["3 stock-footage searches, most specific first, each must
@@ -69,7 +72,6 @@ Return JSON:
             or, for a line about a NAMED thing no camera can film today - an extinct ancestor or fossil (e.g.
             Samotherium), a scientist, a famous discovery or place:
             {{"type": "wiki", "title": "the exact English Wikipedia article title, e.g. Samotherium"}}],
-  "emojis": ["one per line: ONE emoji that fits the line (e.g. 🦒 🧠 💥 ⚡ 🩸 😱), or \"\" for none - at most 6 lines"],
   "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
               drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 5 lines with a sound"],
   "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
@@ -77,8 +79,9 @@ Return JSON:
   "wiki": ["the exact Wikipedia article titles you used"],
   "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
 Every line needs a picture that PROVES what the voice says at that moment (the fight when it talks about fighting,
-eating from tall trees when it talks about eating, a sharp head turn when it talks about sharp turns, the ancestor's
-fossil when it names the ancestor). If a line talks about PEOPLE or ANOTHER animal (a comparison), show THAT, not the
+eating from tall trees when it talks about eating, a sharp head turn when it talks about sharp turns, mating /
+courtship when it talks about mating or the ladies, the ancestor's fossil when it names the ancestor). The searches for
+such a line name that exact action (e.g. "giraffes mating", "giraffe courtship", "owl turning head fast"). If a line talks about PEOPLE or ANOTHER animal (a comparison), show THAT, not the
 main animal: {{"type": "wiki", "title": "Cervical vertebrae"}} for the human neck, or {{"type": "real", "animal":
 "the other animal or person", "search": [...]}}. An X-ray shows ONLY the main animal's own body.
 Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
@@ -190,7 +193,10 @@ def _script(cfg, t):
     if len(src) < 800:
         raise RuntimeError(f"no Wikipedia text for {t['wiki']}")
     for attempt in range(3):
-        p = gemini_json(cfg, PLAN_PROMPT.format(topic=t["topic"], src=src[:26000]), temperature=0.8)
+        p = gemini_json(cfg, PLAN_PROMPT.format(topic=t["topic"], src=src[:26000]), temperature=0.8, paid_backup=True)
+        if not isinstance(p, dict):
+            log(f"  script attempt {attempt + 1}: no answer from Gemini - asking again")
+            continue
         try:
             lines, labels, shots = p["lines"], p["labels"], p["shots"]
             assert 9 <= len(lines) <= 12 and len(labels) == len(lines) == len(shots)
@@ -210,8 +216,8 @@ def _script(cfg, t):
         snd = p.get("sounds")
         if isinstance(snd, list) and len(snd) == len(lines):
             s["art"] = [str(x or "") for x in snd]  # 'art' = a per-line list the fact-check trims together with its line
-        if not _fact_check(cfg, s):
-            log("  fact-check rejected this script - asking again")
+        if not _fact_check(cfg, s, paid_backup=True) or not s.get("fact_checked"):
+            log("  fact-check rejected this script (or could not run) - asking again")
             continue
         lines = [s["hook"], *s["body"], s["cta"]]
         if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":
@@ -281,8 +287,8 @@ def _search(q):
 def _fal_vision(prompt, urls, wallet=None):
     """Picks the clip by LOOKING at it (Dec 15: Gemini's free tier ran out of quota, so this goes through fal.ai -
     Gemini Flash via OpenRouter, about $0.001 a shot). Returns the parsed JSON answer or None."""
-    # Dec 15: gemini-3.8-flash on this endpoint insists on "reasoning" - try 2.5 Flash first, then 3.8 with reasoning on
-    for model, reason in (("google/gemini-2.5-flash", False), ("google/gemini-3.8-flash", True)):
+    # Dec 15: 2.5 Flash is retired on fal.ai, and 3.8 Flash insists on "reasoning" - 3.8 with reasoning, one retry
+    for model, reason in (("google/gemini-3.8-flash", True), ("google/gemini-3.8-flash", True)):
         try:
             res = _fal("openrouter/router/vision", {"prompt": prompt + "\nAnswer with the JSON only.", "model": model,
                                                     "image_urls": urls, "temperature": 0.1, "max_tokens": 1200,
@@ -316,14 +322,18 @@ def _pick_real(cfg, animal, line, queries, used, wallet=None):
     cands = (tagged or cands)[:8]
     if not cands:
         return None
-    urls = [c["thumbs"][0] for c in cands if c.get("thumbs")]
-    if len(urls) != len(cands):
-        cands = [c for c in cands if c.get("thumbs")]
-    ans = _fal_vision(VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
+    cands = [c for c in cands if c.get("thumbs")]
+    urls = [c["thumbs"][0] for c in cands]
+    if not cands:
+        return None
+    VP = VISION_PROMPT  # a comparison line about people may show people
+    if animal.lower() in ("person", "people", "human", "man", "woman", "humans"):
+        VP = VISION_PROMPT.replace(", no people", "").replace("not another animal", "not an animal")
+    ans = _fal_vision(VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
                       "\nThe images are given in order: the first is #0, the second #1, and so on.", urls, wallet)
     if ans is None:
         imgs = [(f"#{i}", b) for i, c in enumerate(cands) for b in _thumbs(c)]
-        ans = _vision(cfg, VISION_PROMPT.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) \
+        ans = _vision(cfg, VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) \
             if imgs else None
     if ans is None:  # nothing could look: only a clip whose tags name the animal, never a random one
         if not tagged:
@@ -397,13 +407,20 @@ def _wiki_photo(title, folder, i):
             raw = media._download(im["url"], ".jpg")
             out = os.path.join(folder, f"w{i}.png")
             from PIL import ImageFilter
-            pic = Image.open(raw).convert("RGB")
-            # whole picture fitted to the width on a blurred copy of itself (a fossil photo is never cropped away)
-            bg = pic.resize((W, H)).filter(ImageFilter.GaussianBlur(40))
+            pic = Image.open(raw).convert("RGBA")
+            cut_out = pic.getextrema()[3][0] < 250  # a cut-out picture (transparent around the fossil)
             fg = pic.copy()
             fg.thumbnail((W - 60, int(H * 0.62)))
-            bg.paste(fg, ((W - fg.width) // 2, int(H * 0.40) - fg.height // 2))
-            bg.save(out)
+            if cut_out:  # soft dark museum background, never a black frame with a blurred blob (Dec 15)
+                from PIL import ImageDraw
+                bg = Image.new("RGBA", (W, H), (18, 20, 24, 255))
+                glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(glow).ellipse((int(W * 0.1), int(H * 0.2), int(W * 0.9), int(H * 0.6)), fill=(70, 74, 82, 255))
+                bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(160)))
+            else:  # a normal photo: fitted whole on a blurred copy of itself (a fossil photo is never cropped away)
+                bg = pic.convert("RGB").resize((W, H)).filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
+            bg.alpha_composite(fg, ((W - fg.width) // 2, int(H * 0.40) - fg.height // 2))
+            bg.convert("RGB").save(out)
             log(f"  shot {i}: Wikipedia picture of '{title}' ({im.get('credit', '')[:60]})")
             return out
     except Exception as e:
@@ -415,8 +432,12 @@ def _ai_still(wallet, animal, line, folder, i):
     """No real clip found: one realistic photo-style AI still ($0.04) with a slow zoom."""
     ep = "fal-ai/nano-banana"
     wallet.pay(ep, f"AI still {i}")
-    res = _fal(ep, {"prompt": f"Award-winning wildlife documentary photograph of a real {animal}: {line}. Natural "
-                    "habitat, photorealistic, sharp focus, dramatic natural light, vertical 9:16, no text, no people",
+    human = animal.lower() in ("person", "people", "human", "man", "woman", "humans")
+    prompt = (f"Documentary photograph of a real person showing: {line}. Photorealistic, natural light, vertical 9:16, "
+              "no text, no animals, no famous person") if human else \
+        (f"Award-winning wildlife documentary photograph of a real {animal}: {line}. Natural habitat, photorealistic, "
+         "sharp focus, dramatic natural light, vertical 9:16, no text, no people, nothing explicit")
+    res = _fal(ep, {"prompt": prompt,
                     "aspect_ratio": "9:16", "num_images": 1, "output_format": "png"})
     wallet.charged(ep, f"AI still {i}")
     return _get(res["images"][0]["url"], os.path.join(folder, f"s{i}.png"))
@@ -425,7 +446,9 @@ def _ai_still(wallet, animal, line, folder, i):
 # ------------------------------------------------------------------ 3b. Hindi version (free: same pictures)
 HI_PROMPT = """Translate this wildlife Short line by line for the Hindi YouTube channel "Kya Sach Hai?".
 Natural, exciting everyday spoken Hindi (no heavy Sanskrit words; common English words like "scientists" are fine),
-a gripping storyteller who is FUN - playful desi comparisons are welcome ("yeh toh nature ka jugaad hai!").
+a gripping storyteller who is FUN - playful desi comparisons and fun desi slang are welcome ("yeh toh nature ka
+jugaad hai!", "bhai ne gardan se hi talwar bana li", "full swag mein"). Say "maada" / "maadaayein" for female animals
+(never "female"), "nar" for males.
 SIMPLE words a 12-year-old understands: no medical or science words (say "gardan ki haddiyan", "khoon ki nasein",
 not difficult terms). Keep EVERY fact and number exactly, add nothing new.
 EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
@@ -450,7 +473,7 @@ def _hindi(cfg, plan):
         t = gemini_json(cfg, HI_PROMPT.format(n=n, title=plan["title"], labels=json.dumps(plan["labels"]),
                                               hook=plan.get("hook_text", ""),
                                               lines="\n".join(f"{i + 1}. {x}" for i, x in enumerate(plan["lines"]))),
-                        temperature=0.5)
+                        temperature=0.5, paid_backup=True)
         try:
             assert len(t["lines"]) == len(t["roman"]) == len(t["labels"]) == n and t["title"] and t["caption"]
             t["lines"] = [x if x.strip()[-1:] in ".!?\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]
@@ -553,32 +576,14 @@ def _render(cfg, plan, src, folder, hi=None):
     hook = (hi.get("hook_text") if hi else plan.get("hook_text")) or ""
     if hook.strip():  # big on-screen hook for the first 2 s (most viewers start with the sound off)
         p = os.path.join(work, "chip_hook.png")
-        _hook_img(hook.strip().upper(), p)
+        _hook_img(re.sub(EMOJI_RE, "", hook).strip().upper(), p)  # no emoji in the video (owner, Dec 15)
         over.append((p, 0.0, min(2.3, lend[0])))
     for i, lab in enumerate(hi["labels"] if hi else plan["labels"]):
         if lab and lab.strip() and not (i == 0 and hook.strip()):  # line 1 already has the big hook text
             p = os.path.join(work, f"chip{i}.png")
             _chip(lab.strip().upper()[:26], COLORS[i % len(COLORS)], p)
             over.append((p, lstart[i] + 0.35, lstart[i] + min(lend[i] - lstart[i], 3.6) - 0.1))
-    pops = []
-    try:  # up to 5 emoji stickers on lines that name something we have an emoji for (same as our regular Shorts)
-        from . import emoji as EMO
-        used, given = [], plan.get("emojis") or []
-        for i, ln in enumerate(plan["lines"][:len(lines)]):
-            if i == 0 or len(used) >= 5 or src[i]["kind"].startswith("xray"):
-                continue
-            e = (given[i] if i < len(given) and given[i] and given[i] not in used else None) or EMO.pick(ln, used) \
-                or next((v for k, v in ANIMAL_EMOJI.items() if k in ln.lower() and v not in used), None)
-            if not e:
-                continue
-            p = _sticker(e, os.path.join(work, f"chip_emo{i}.png"))
-            if p:
-                used.append(e)
-                a = lstart[i] + 0.3
-                over.append((p, a, min(a + 1.6, lend[i] - 0.1)))
-                pops.append(a)
-    except Exception as ex:
-        log(f"  emoji stickers skipped ({ex})")
+    pops = []  # Dec 15 (owner): emojis only on the thumbnail, never inside the video
     nxt = [cwords[i + 1]["start"] if i + 1 < len(cwords) else 1e9 for i in range(len(cwords))]
     k = 0
     for c in ccounts:
@@ -611,6 +616,12 @@ def _render(cfg, plan, src, folder, hi=None):
     except Exception as e:
         log(f"  wildlife sound skipped ({str(e)[:120]})")
     mus = music.pick_music(total, random.randint(1, 99), work)
+    if hook.strip():  # the thumbnail / cover: the opening picture + the hook WITH its emoji
+        try:
+            _cover(film, hook.strip().upper(), min(1.0, lend[0] / 2),
+                   os.path.join(folder, "cover_hi.jpg" if hi else "cover.jpg"), work)
+        except Exception as ex:
+            log(f"  cover picture skipped ({str(ex)[:120]})")
     cur_film = film
     for bi in range(0, len(over), 24):
         batch = over[bi:bi + 24]
@@ -706,6 +717,20 @@ def _hook_img(text, path):
     img.save(path)
 
 
+def _cover(film, hook, at, out, work):
+    """Thumbnail: one frame of the opening shot with the big hook and its emoji (emojis live only here)."""
+    from PIL import Image
+    fr = os.path.join(work, "cover_frame.png")
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", film, "-frames:v", "1", fr],
+                   check=True, timeout=120)
+    hk = os.path.join(work, "cover_hook.png")
+    _hook_img(hook, hk)
+    im = Image.open(fr).convert("RGBA").resize((W, H))
+    im.alpha_composite(Image.open(hk).convert("RGBA"))
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
 def _video_dur(path):
     """Length of the PICTURE track (the file's own length also counts the sound, so it can hide a short picture)."""
     import re
@@ -727,6 +752,7 @@ def make(notify=None):
     slug = dt.datetime.now().strftime("%m%d-") + "".join(ch for ch in t["topic"].lower() if ch.isalnum() or ch == " ") \
         .strip().replace(" ", "-")[:40]
     folder = os.path.join(OUT, slug)
+    shutil.rmtree(folder, ignore_errors=True)  # a remake on the same day never mixes in the old pictures
     os.makedirs(folder, exist_ok=True)
     rec = {"topic": t["topic"], "status": "making", "made": time.strftime("%Y-%m-%d %H:%M")}
     idx["videos"][slug] = rec
@@ -765,7 +791,7 @@ def make(notify=None):
                 p = _ai_still(wallet, who, line, folder, i)
                 src.append({"kind": "ai_still", "path": p})
                 log(f"  shot {i}: no real clip of the {t['animal']} - AI photo still")
-        if len(src) > 2 and src[0]["kind"] == "real" and src[-1]["kind"] == "real":
+        if len(src) > 2 and not src[0]["kind"].startswith("xray"):
             src[-1] = dict(src[0], loop=True)  # the last shot is the opening clip again: the replay joins smoothly
         total = _render(cfg, plan, src, folder)
         tags = [w.strip("#") for w in plan["caption"].split() if w.startswith("#")]
@@ -783,7 +809,8 @@ def make(notify=None):
                     idx["videos"][hslug] = {"topic": t["topic"] + " (Hindi)", "channel": "hi", "status": "review",
                                             "made": rec["made"], "title": hi["title"], "duration_s": round(hi_total, 1),
                                             "folder": slug, "file": "video_hi.mp4", "spent_usd": 0.0,
-                                            "plan": {"caption": hi["caption"], "lines": hi["lines"], "roman": hi["roman"]},
+                                            "plan": {"caption": hi["caption"], "lines": hi["lines"], "roman": hi["roman"],
+                                                     "labels": hi["labels"], "hook_text": hi.get("hook_text", "")},
                                             "tags": [w.strip("#") for w in hi["caption"].split() if w.startswith("#")]}
                     log(f"  Hindi version made: {hi['title']} ({hi_total:.0f}s)")
             except Exception as e:
@@ -839,8 +866,8 @@ def rehindi(slug, hook):
         else:
             name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png"}[k]
             src.append({**sh, "path": os.path.join(folder, name)})
-    hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"], "labels": en["plan"]["labels"],
-          "hook_text": hook.upper()}
+    hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"],
+          "labels": hrec["plan"].get("labels") or [""] * len(hrec["plan"]["lines"]), "hook_text": hook.upper()}
     total = _render(cfg, en["plan"], src, folder, hi=hi)
     hrec.update({"status": "review", "duration_s": round(total, 1), "hook_text": hook.upper(),
                  "redone": time.strftime("%Y-%m-%d %H:%M")})
@@ -881,15 +908,16 @@ def recut(slug, hi_hook=None, wiki=None):
             p = _ai_still(wallet, animal, line, folder, i)
             src.append({"kind": "ai_still", "path": p})
             log(f"  shot {i}: no real clip shows it - AI photo")
-    if len(src) > 2 and src[0]["kind"] == "real" and src[-1]["kind"] == "real":
+    if len(src) > 2 and not src[0]["kind"].startswith("xray"):
         src[-1] = dict(src[0], loop=True)
     total = _render(cfg, plan, src, folder)
     en.update({"status": "review", "duration_s": round(total, 1), "redone": time.strftime("%Y-%m-%d %H:%M"),
                "shots": [{k: v for k, v in x.items() if k != "path"} for x in src]})
     _push(idx, f"Re-cut with matching clips: {en.get('title', slug)}")
     if hrec:
-        hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"], "labels": plan["labels"],
-              "hook_text": (hi_hook or hrec.get("hook_text") or "").upper()}
+        hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"],
+              "labels": hrec["plan"].get("labels") or [""] * len(hrec["plan"]["lines"]),
+              "hook_text": (hi_hook or hrec.get("hook_text") or hrec["plan"].get("hook_text") or "").upper()}
         ht = _render(cfg, plan, src, folder, hi=hi)
         hrec.update({"status": "review", "duration_s": round(ht, 1), "hook_text": hi["hook_text"],
                      "redone": time.strftime("%Y-%m-%d %H:%M")})
