@@ -261,18 +261,24 @@ def _search(q):
 def _fal_vision(prompt, urls, wallet=None):
     """Picks the clip by LOOKING at it (Dec 15: Gemini's free tier ran out of quota, so this goes through fal.ai -
     Gemini Flash via OpenRouter, about $0.001 a shot). Returns the parsed JSON answer or None."""
-    try:
-        res = _fal("openrouter/router/vision", {"prompt": prompt, "model": "google/gemini-3.8-flash", "image_urls": urls,
-                                                "temperature": 0.1, "max_tokens": 300}, timeout=300)
-        cost = float((res.get("usage") or {}).get("cost") or 0.0)
-        if wallet is not None:
-            wallet.rec["spent_usd"] = round(wallet.rec.get("spent_usd", 0.0) + cost, 4)
-        txt = str(res.get("output", ""))
-        i, j = txt.find("{"), txt.rfind("}")
-        return json.loads(txt[i:j + 1]) if i >= 0 < j else None
-    except Exception as e:
-        log(f"  fal vision failed: {str(e)[:160]}")
-        return None
+    # Dec 15: gemini-3.8-flash on this endpoint insists on "reasoning" - try 2.5 Flash first, then 3.8 with reasoning on
+    for model, reason in (("google/gemini-2.5-flash", False), ("google/gemini-3.8-flash", True)):
+        try:
+            res = _fal("openrouter/router/vision", {"prompt": prompt + "\nAnswer with the JSON only.", "model": model,
+                                                    "image_urls": urls, "temperature": 0.1, "max_tokens": 1200,
+                                                    "reasoning": reason}, timeout=300)
+            cost = float((res.get("usage") or {}).get("cost") or 0.0)
+            if wallet is not None:
+                wallet.rec["spent_usd"] = round(wallet.rec.get("spent_usd", 0.0) + cost, 4)
+            txt = str(res.get("output", ""))
+            j = txt.rfind("}")
+            i = txt.rfind("{", 0, j)
+            if 0 <= i < j:
+                return json.loads(txt[i:j + 1])
+            log(f"  fal vision ({model}) gave no JSON: {txt[:120]}")
+        except Exception as e:
+            log(f"  fal vision ({model}) failed: {str(e)[:160]}")
+    return None
 
 
 def _pick_real(cfg, animal, line, queries, used, wallet=None):
@@ -531,7 +537,7 @@ def _render(cfg, plan, src, folder, hi=None):
         batch = over[bi:bi + 24]
         args = ["-i", cur_film]
         for p, a, b in batch:
-            args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{max(0.2, b - a):.2f}", "-i", p]
+            args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{max(0.05, b - a):.3f}", "-i", p]
         fc, cur = [], "[0:v]"
         for n, (p, a, b) in enumerate(batch, 1):
             fade = (["fade=t=in:st=0:d=0.25:alpha=1", f"fade=t=out:st={max(0.0, b - a - 0.25):.2f}:d=0.25:alpha=1"]
@@ -685,6 +691,46 @@ def make(notify=None):
         except Exception:
             pass
         raise
+
+
+def _clip_url(cid):
+    """Download link of a stock clip we used before, from its id (pb123 = Pixabay, px123 = Pexels)."""
+    if cid.startswith("pb"):
+        key = os.environ.get("PIXABAY_API_KEY", "").strip()
+        h = requests.get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": key, "id": cid[2:]}),
+                         timeout=30).json()["hits"][0]["videos"]
+        return (h.get("medium") or h.get("large"))["url"]
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    v = requests.get(f"https://api.pexels.com/videos/videos/{cid[2:]}", headers={"Authorization": key}, timeout=30).json()
+    files = [f for f in v.get("video_files", []) if f.get("link") and (f.get("height") or 0) >= 720]
+    return min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))["link"]
+
+
+def rehindi(slug, hook):
+    """Cuts the Hindi version again with a new on-screen hook (same pictures, same Hindi lines). Free."""
+    cfg = load_config()
+    idx = _pull()
+    en, hrec = idx["videos"][slug], idx["videos"].get(slug + "-hi")
+    if not hrec:
+        raise SystemExit(f"{slug} has no Hindi version")
+    folder = os.path.join(OUT, slug)
+    src, tmp = [], tempfile.mkdtemp(prefix="rehi_")
+    for i, sh in enumerate(en["shots"]):
+        k = sh["kind"]
+        if k == "real":
+            p = _get(_clip_url(sh["id"]), os.path.join(tmp, f"{sh['id']}.mp4"))
+            src.append({**sh, "path": p})
+        else:
+            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png"}[k]
+            src.append({**sh, "path": os.path.join(folder, name)})
+    hi = {"lines": hrec["plan"]["lines"], "roman": hrec["plan"]["roman"], "labels": en["plan"]["labels"],
+          "hook_text": hook.upper()}
+    total = _render(cfg, en["plan"], src, folder, hi=hi)
+    hrec.update({"status": "review", "duration_s": round(total, 1), "hook_text": hook.upper(),
+                 "redone": time.strftime("%Y-%m-%d %H:%M")})
+    shutil.rmtree(tmp, ignore_errors=True)
+    _push(idx, f"Hindi version cut again with the hook '{hook}'")
+    log(f"Hindi version re-cut ({total:.0f}s) with hook: {hook}")
 
 
 def decide(slug, ok, note=""):
