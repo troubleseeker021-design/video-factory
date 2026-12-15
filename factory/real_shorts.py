@@ -38,8 +38,11 @@ TOPIC: {topic}
 Use ONLY facts stated in these Wikipedia articles (they are the fact-check source - anything else is cut):
 {src}
 
-Style: realistic nature documentary, a little scary and gripping, for adults (NOT for kids, no jokes about cute
-animals). Short punchy sentences. What works best on Shorts/Reels (Dec 2026 research) - follow it exactly:
+Style: realistic nature documentary that is gripping AND fun, like a funny friend telling an amazing story - adults
+watch it, but a 12-year-old must understand every word. SIMPLE everyday words only: NO medical or science words
+(no "vertebrae", "arteries", "carotid", "vascular", "anastomosis", "cervical"...) - say "neck bones", "blood pipes",
+"the pipes that feed the brain" instead. Never invent numbers. Never use "largest / only / most of any animal"
+unless the source says exactly that. Short punchy sentences. What works best on Shorts/Reels (Dec 2026 research) - follow it exactly:
 - Line 1 starts MID-ACTION with the single most shocking fact, 5-12 words. No "Did you know", no greeting, no intro.
 - Line 2 opens a question in the viewer's head that is answered only near the end (an open loop) - never answer it early.
 - ONE story arc (problem -> hidden secret -> reveal -> consequence), NOT a list of separate facts.
@@ -47,8 +50,9 @@ animals). Short punchy sentences. What works best on Shorts/Reels (Dec 2026 rese
 - The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
   story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
 - The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
-- Gripping AND fun: like the best nature-documentary narrator with a sense of humour - 1 or 2 witty, playful
-  comparisons (e.g. "a built-in seatbelt for its brain"), never silly or babyish.
+- FUN in every video: at least 3 witty, playful everyday comparisons (e.g. "a built-in seatbelt for its brain",
+  "like a garden hose that never kinks") and talk TO the viewer ("try it - your neck stops at about a quarter turn"),
+  never silly or babyish.
 
 Return JSON:
 {{"title": "max 70 characters, curiosity title, no hashtags",
@@ -60,8 +64,8 @@ Return JSON:
               contain the animal's common name AND the exact action the line describes, e.g. for 'males fight
               with their necks' -> \\"giraffes fighting necks\\", \\"giraffe necking\\", \\"giraffes fighting\\""]}}
             or, for AT MOST 2 lines that show anatomy INSIDE the body no camera can film:
-            {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
-              long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}
+            {{"type": "xray", "subject": "what the X-ray shows, naming the animal, e.g. side view of a woodpecker's
+              skull with its long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}
             or, for a line about a NAMED thing no camera can film today - an extinct ancestor or fossil (e.g.
             Samotherium), a scientist, a famous discovery or place:
             {{"type": "wiki", "title": "the exact English Wikipedia article title, e.g. Samotherium"}}],
@@ -73,7 +77,10 @@ Return JSON:
   "wiki": ["the exact Wikipedia article titles you used"],
   "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
 Every line needs a picture that PROVES what the voice says at that moment (the fight when it talks about fighting,
-eating from tall trees when it talks about eating, the ancestor's fossil when it names the ancestor).
+eating from tall trees when it talks about eating, a sharp head turn when it talks about sharp turns, the ancestor's
+fossil when it names the ancestor). If a line talks about PEOPLE or ANOTHER animal (a comparison), show THAT, not the
+main animal: {{"type": "wiki", "title": "Cervical vertebrae"}} for the human neck, or {{"type": "real", "animal":
+"the other animal or person", "search": [...]}}. An X-ray shows ONLY the main animal's own body.
 Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
 
 VISION_PROMPT = """These are stills from {n} stock videos, labelled #0..#{last} (some videos have 2-3 stills).
@@ -170,7 +177,7 @@ class Wallet:
 # ------------------------------------------------------------------ 1. topic + script (fact-checked)
 def _next_topic(idx):
     topics = read_json(TOPICS, [])
-    done = {v.get("topic") for v in idx["videos"].values() if v.get("status") not in ("failed", "making")}
+    done = {v.get("topic") for v in idx["videos"].values() if v.get("status") not in ("failed", "making", "redo")}
     for t in topics:
         if t["topic"] not in done:
             return t
@@ -346,13 +353,28 @@ XNEG = ("cartoon, cute, smile, text, letters, numbers, watermark, logo, extra he
         "morphing, body changing shape, extra animals, blur")
 
 
-def _xray(wallet, subject, motion, folder, i):
+def _xray(wallet, subject, motion, folder, i, animal=""):
     ep = "fal-ai/nano-banana-pro"
-    wallet.pay(ep, f"X-ray picture {i}")
-    res = _fal(ep, {"prompt": f"{subject}. {XSTYLE}",
-                    "aspect_ratio": "9:16", "num_images": 1, "output_format": "png", "resolution": "1K"})
-    wallet.charged(ep, f"X-ray picture {i}")
-    img = res["images"][0]["url"]
+    body = (f" Show ONLY the {animal}'s own body with its true shape and skeleton (a bird has a beak, wings, a bird "
+            f"skeleton and a feathered body outline) - NO human body parts, no human shoulders, collarbones, ribcage "
+            f"or torso.") if animal else ""
+    img = None
+    for attempt in range(2):  # Dec 15: an owl X-ray came out with human shoulders and ribcage - checked now
+        wallet.pay(ep, f"X-ray picture {i}")
+        res = _fal(ep, {"prompt": f"{subject}.{body} {XSTYLE}",
+                        "aspect_ratio": "9:16", "num_images": 1, "output_format": "png", "resolution": "1K"})
+        wallet.charged(ep, f"X-ray picture {i}")
+        img = res["images"][0]["url"]
+        if not animal:
+            break
+        ans = _fal_vision(f"Is this an X-ray picture of a {animal}'s body ONLY, with no human body parts (no human "
+                          f"shoulders, collarbones, ribcage, human skull or torso)? Return JSON: "
+                          f"{{\"ok\": true or false, \"why\": \"few words\"}}", [img], wallet)
+        if not ans or ans.get("ok") is not False:
+            break
+        log(f"  X-ray {i} rejected by the check ({str(ans.get('why'))[:60]}) - drawing it again")
+        if attempt == 1 or not wallet.can(ep):
+            raise RuntimeError("X-ray picture still wrong after 2 tries")
     png = _get(img, os.path.join(folder, f"x{i}.png"))
     ep = "fal-ai/kling-video/v3/pro/image-to-video"
     if not wallet.can(ep):
@@ -403,8 +425,9 @@ def _ai_still(wallet, animal, line, folder, i):
 # ------------------------------------------------------------------ 3b. Hindi version (free: same pictures)
 HI_PROMPT = """Translate this wildlife Short line by line for the Hindi YouTube channel "Kya Sach Hai?".
 Natural, exciting everyday spoken Hindi (no heavy Sanskrit words; common English words like "scientists" are fine),
-a gripping storyteller, a little scary but fun - playful desi comparisons are welcome ("yeh toh nature ka jugaad
-hai!") - keep EVERY fact and number exactly, add nothing new.
+a gripping storyteller who is FUN - playful desi comparisons are welcome ("yeh toh nature ka jugaad hai!").
+SIMPLE words a 12-year-old understands: no medical or science words (say "gardan ki haddiyan", "khoon ki nasein",
+not difficult terms). Keep EVERY fact and number exactly, add nothing new.
 EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
 Return ONLY JSON:
 {{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
@@ -716,7 +739,7 @@ def make(notify=None):
             if shot.get("type") == "xray":
                 try:
                     p = _xray(wallet, shot.get("subject", line), shot.get("motion", "the inner part glows and moves gently"),
-                              folder, i)
+                              folder, i, t["animal"])
                     src.append({"kind": "xray_mp4" if p.endswith(".mp4") else "xray_png", "path": p})
                     continue
                 except Exception as e:
@@ -727,7 +750,8 @@ def make(notify=None):
                 if p:
                     src.append({"kind": "photo", "path": p, "title": shot["title"]})
                     continue
-            c = _pick_real(cfg, t["animal"], line, [*shot.get("search", []), t["animal"]], used, wallet)
+            who = str(shot.get("animal") or t["animal"])  # a comparison line shows the other animal / people
+            c = _pick_real(cfg, who, line, [*shot.get("search", []), who], used, wallet)
             if c:
                 used.add(c["id"])
                 path = _get(c["url"], os.path.join(tempfile.gettempdir(), f"real_{slug}_{i}.mp4"))
@@ -738,7 +762,7 @@ def make(notify=None):
                 src.append({"kind": "real", "path": path, "fx": c["fx"], "start": start, "id": c["id"], "why": c["why"]})
                 log(f"  shot {i}: {c['id']} ({c['why']}), crop at {c['fx']:.2f}")
             else:
-                p = _ai_still(wallet, t["animal"], line, folder, i)
+                p = _ai_still(wallet, who, line, folder, i)
                 src.append({"kind": "ai_still", "path": p})
                 log(f"  shot {i}: no real clip of the {t['animal']} - AI photo still")
         if len(src) > 2 and src[0]["kind"] == "real" and src[-1]["kind"] == "real":
@@ -872,6 +896,22 @@ def recut(slug, hi_hook=None, wiki=None):
         _push(idx, f"Hindi re-cut too: {hrec.get('title', slug)}")
     shutil.rmtree(tmp, ignore_errors=True)
     log(f"Re-cut done: {slug} (${en.get('spent_usd', 0):.2f} in total)")
+
+
+def redo(slug):
+    """The owner wants this Short made again with the newest rules: both versions are set aside, then made fresh."""
+    idx = _pull()
+    if slug not in idx["videos"]:
+        raise SystemExit(f"no realistic Short called {slug}")
+    for k in (slug, slug + "-hi"):
+        if k in idx["videos"] and idx["videos"][k].get("status") != "posted":
+            idx["videos"][k]["status"] = "redo"
+    _push(idx, f"Set aside to remake: {slug}")
+    topics = read_json(TOPICS, [])
+    t = idx["videos"][slug].get("topic")
+    if t in [x["topic"] for x in topics]:  # make that topic first
+        write_json(TOPICS, [x for x in topics if x["topic"] == t] + [x for x in topics if x["topic"] != t])
+    return make()
 
 
 def decide(slug, ok, note=""):
