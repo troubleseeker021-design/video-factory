@@ -274,9 +274,9 @@
       "topic": "Giraffe heart and blood pressure in its long neck",
       "status": "review",
       "made": "2026-12-15 18:58",
-      "spent_usd": 1.4598,
+      "spent_usd": 1.7275,
       "title": "The Extreme Engineering Inside a Giraffe's Neck",
-      "duration_s": 57.3,
+      "duration_s": 58.0,
       "plan": {
         "title": "The Extreme Engineering Inside a Giraffe's Neck",
         "hook_text": "19 FOOT LIVING CRANE",
@@ -414,70 +414,54 @@
       },
       "shots": [
         {
-          "kind": "real",
-          "fx": 0.5,
-          "start": 0.0,
-          "id": "pb81661",
-          "why": "tags name the animal (vision unavailable)"
+          "kind": "ai_still"
         },
         {
           "kind": "real",
-          "fx": 0.5,
+          "fx": 0.6,
           "start": 0.0,
           "id": "pb81466",
-          "why": "tags name the animal (vision unavailable)"
-        },
-        {
-          "kind": "real",
-          "fx": 0.5,
-          "start": 0.0,
-          "id": "pb307557",
-          "why": "tags name the animal (vision unavailable)"
-        },
-        {
-          "kind": "real",
-          "fx": 0.5,
-          "start": 3.2,
-          "id": "pb85687",
-          "why": "tags name the animal (vision unavailable)"
-        },
-        {
-          "kind": "real",
-          "fx": 0.5,
-          "start": 0.0,
-          "id": "pb218644",
-          "why": "tags name the animal (vision unavailable)"
+          "why": "Clear, beautiful full-body shot of a wild giraffe showcasing its anatomy"
         },
         {
           "kind": "ai_still"
         },
         {
-          "kind": "xray_mp4"
-        },
-        {
-          "kind": "xray_mp4"
-        },
-        {
           "kind": "real",
-          "fx": 0.5,
-          "start": 3.2,
-          "id": "pb180687",
-          "why": "tags name the animal (vision unavailable)"
-        },
-        {
-          "kind": "real",
-          "fx": 0.5,
-          "start": 4.6,
-          "id": "pb82399",
-          "why": "tags name the animal (vision unavailable)"
-        },
-        {
-          "kind": "real",
-          "fx": 0.5,
+          "fx": 0.42,
           "start": 0.0,
-          "id": "pb81661",
-          "why": "tags name the animal (vision unavailable)",
-          "loop": true
+          "id": "pb227950",
+          "why": "majestic full-body shot highlighting towering height against a vast landscape"
+        },
+        {
+          "kind": "real",
+          "fx": 0.2,
+          "start": 0.0,
+          "id": "pb218644",
+          "why": "multiple giraffes in a dry savannah landscape"
+        },
+        {
+          "kind": "photo",
+          "title": "Samotherium"
+        },
+        {
+          "kind": "xray_mp4"
+        },
+        {
+          "kind": "xray_mp4"
+        },
+        {
+          "kind": "real",
+          "fx": 0.52,
+          "start": 0.0,
+          "id": "pb249458",
+          "why": "Full body shot showing the giraffe's immense skeletal structure and weight-beari"
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still"
         }
       ],
       "tags": [
@@ -487,7 +471,8 @@
         "savannah",
         "animals",
         "evolution"
-      ]
+      ],
+      "redone": "2026-12-15 20:25"
     },
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
