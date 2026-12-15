@@ -38,47 +38,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "5ca7803ef5": {
-      "vid": "20261215-011754-why-saturn-has-a-giant-hexagon-storm-hi",
-      "post": {
-        "title": "Saturn Ka Giant Hexagon Toofan",
-        "created": "2026-12-15T01:21:19",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "space",
-        "hook": "Gol toofan toh sabne dekhe hain lekin Saturn par 6 konon wala hexagon toofan ghoom raha hai.",
-        "series": "Antariksh Ke Raaz #10",
-        "question": "Kya aap is toofan mein drone bhejoge yes ya no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Saturn Ka Giant Hexagon Toofan | Antariksh Ke Raaz #10 #shorts",
-          "description": "Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #saturn #solarsystem #nasa #shorts #shorts\n\nImage credits:\nVideo: Pixabay",
-          "tags": [
-            "space",
-            "sciencefacts",
-            "saturn",
-            "solarsystem",
-            "nasa",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐 #space #sciencefacts #saturn #solarsystem #nasa #shorts #fyp #facts",
-        "instagram": "Saturn Ka Giant Hexagon Toofan\n\nSaturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #facts",
-        "facebook": "Antariksh Ke Raaz #10 🔎 Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #saturn #solarsystem #nasa #shorts",
-        "script": "Gol toofan toh sabne dekhe hain lekin Saturn par 6 konon wala hexagon toofan ghoom raha hai. Saturn ke north pole par ek aisa vortex ghoomta hai jiski har side kareeb 9,000 miles lambi hai. Yahan superfast jet stream behti hai lekin asli twist toh kuch aur hi hai. 200 miles per hour ki raftaar wali hawayen milkar yeh perfect 6 konon wala pattern banati hain. Aur is poore system ke bilkul center mein ek bahut bada toofani vortex ghoom raha hai. Hairani ki baat yeh hai ki 1981 mein discover hone ke baad se yeh shape bilkul waisi hi hai. Kya aap is toofan mein drone udane ki himmat karoge yes ya no comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAID4msgllg5oRGyoLFbruiTchVXVSamAAJzCQACLugAAUWKsRjo5ei0tj0E",
-      "channel": "hi",
-      "message_id": 994,
-      "created": "2026-12-15T01:22:33.219226",
-      "scheduled": true
-    },
     "f75ecc26d0": {
       "vid": "20261215-102314-do-peacocks-actually-fight-cobras-hi",
       "post": {
@@ -5775,7 +5734,7 @@
   "comments_day": "2026-12-14",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-15 18:00",
+  "last_hi_slot": "2026-12-15 21:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11164,6 +11123,37 @@
         ]
       },
       "instagram": "Zombie Snail Ka Disco Parasite\n\nYeh parasite snail ko zinda bait bana deta hai! Dekho nature ka mind-control game.\n\n👇 Kya aap is zombie snail ko touch karoge, yes ya no?\n\n#sciencefacts #shorts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Saturn Ka Giant Hexagon Toofan",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/jvg8MkdcuXo",
+        "Facebook": "https://www.facebook.com/reel/1645908300056745",
+        "Instagram": "https://www.instagram.com/reel/Dg-W5-0oPCu/"
+      },
+      "created": "2026-12-15T01:21:19",
+      "theme": "space",
+      "hook": "Gol toofan toh sabne dekhe hain lekin Saturn par 6 konon wala hexagon toofan ghoom raha hai.",
+      "series": "Antariksh Ke Raaz #10",
+      "hook_style": "never_seen",
+      "file_id": "BAACAgEAAxkDAAID4msgllg5oRGyoLFbruiTchVXVSamAAJzCQACLugAAUWKsRjo5ei0tj0E",
+      "youtube": {
+        "title": "Saturn Ka Giant Hexagon Toofan | Antariksh Ke Raaz #10 #shorts",
+        "description": "Saturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #saturn #solarsystem #nasa #shorts #shorts\n\nImage credits:\nVideo: Pixabay",
+        "tags": [
+          "space",
+          "sciencefacts",
+          "saturn",
+          "solarsystem",
+          "nasa",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Saturn Ka Giant Hexagon Toofan\n\nSaturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #facts",
       "channel": "hi"
     }
   ],
