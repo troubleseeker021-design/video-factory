@@ -1,0 +1,221 @@
+{
+  "topic": "Woodpecker tongue that wraps around its skull",
+  "status": "review",
+  "made": "2026-12-15 12:05",
+  "spent_usd": 1.42,
+  "title": "The Terrifying Secret Inside a Woodpecker's Skull",
+  "duration_s": 53.0,
+  "plan": {
+    "title": "The Terrifying Secret Inside a Woodpecker's Skull",
+    "hook_text": "1000 G FORCE IMPACT",
+    "lines": [
+      "Woodpeckers slam their heads into solid trees at one thousand Gs.",
+      "That brutal force should instantly destroy its brain, yet it has special features that protect it.",
+      "Hammering deep into tree trunks generates massive mechanical stress and intense head heat.",
+      "The bird must pause between rapid bursts of pecking to let its skull cool down.",
+      "A millisecond before impact, a protective membrane shuts over the eye to save the retina.",
+      "Meanwhile, special feathers cover its slit-like nostrils to block out flying debris.",
+      "But its ultimate survival weapon is an extraordinary secret tucked inside the bird's head.",
+      "The elongated hyoid tongue bone actually subdivides and wraps completely around the brain case.",
+      "Ending in its right nostril cavity, this structure acts like a built-in safety-belt.",
+      "It cushions the brain while the barbed, sticky tongue extracts prey from tree holes.",
+      "That incredible anatomical harness is the secret reason why..."
+    ],
+    "labels": [
+      "1,000 G-FORCE",
+      "NO BRAIN DAMAGE",
+      "MECHANICAL STRESS",
+      "SKULL OVERHEATING",
+      "EYE PROTECTION",
+      "FEATHERED NOSTRILS",
+      "HIDDEN ANATOMY",
+      "WRAPPED TONGUE BONE",
+      "BUILT-IN SAFETY BELT",
+      "BARBED TONGUE",
+      ""
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "woodpecker pecking tree trunk",
+          "woodpecker drumming",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker head close up",
+          "woodpecker tree trunk",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker drilling wood",
+          "woodpecker high speed pecking",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker resting on tree trunk",
+          "woodpecker forest",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker eye close up",
+          "woodpecker face close up",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker beak feathers close up",
+          "woodpecker head profile",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker perched on bark",
+          "woodpecker profile view",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "side view of woodpecker skull showing hyoid tongue bone wrapping around the back of the skull",
+        "motion": "hyoid bone highlighting as it wraps around the brain case"
+      },
+      {
+        "type": "xray",
+        "subject": "woodpecker skull cross section showing hyoid bone ending inside the right nostril cavity",
+        "motion": "hyoid bone flexing slightly to cushion the brain case"
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker extending tongue into tree hole",
+          "woodpecker catching insect in wood",
+          "woodpecker"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker pecking tree trunk fast",
+          "woodpecker drumming tree trunk",
+          "woodpecker"
+        ]
+      }
+    ],
+    "caption": "A woodpecker's elongated hyoid tongue bone wraps completely around its brain case and ends in its right nostril to cushion its skull during heavy pecking. Do you think human safety gear will ever copy this natural helmet design? Send this to someone who loves wild nature facts! #woodpecker #wildlife #naturefacts #documentary #birdfacts #hiddenfacts",
+    "wiki": [
+      "Woodpecker"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "woodpecker drumming tree",
+      "",
+      "woodpecker hammering wood",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "forest insects buzzing",
+      "woodpecker pecking sound"
+    ],
+    "ambience": "quiet forest birds ambience"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.0,
+      "id": "pb3285",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 3.5,
+      "id": "pb43757",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 1.0,
+      "id": "pb4974",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 2.1,
+      "id": "pb246671",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 2.2,
+      "id": "pb6574",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb306602",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.0,
+      "id": "pb150713",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 3.8,
+      "id": "pb391",
+      "why": "top search result (Gemini vision busy)"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.0,
+      "id": "pb3285",
+      "why": "top search result (Gemini vision busy)",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "woodpecker",
+    "wildlife",
+    "naturefacts",
+    "documentary",
+    "birdfacts",
+    "hiddenfacts"
+  ]
+}
