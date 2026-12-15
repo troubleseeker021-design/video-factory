@@ -584,16 +584,38 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
         ev += [(f_tap, close, 0.7)] if close in SFX.BANK else [(f_on, "pop", 0.45), (f_tap, "click", 0.8), (f_tap + 0.05, "bell", 0.5)]
     sfx_path = SFX.build_track(ev, duration, os.path.join(workdir, "sfx.wav"))
 
+    # ---- real nature sound under nature topics (owner, Dec 15): forest / reef / savanna bed from Freesound ----
+    nat = None
+    if cfg.get("nature_sound", True):
+        try:
+            from . import ambience
+            q = ambience.bed_for(" ".join(str(script.get(k, "")) for k in ("title", "hook")))
+            if q:
+                nat = ambience.track(duration, q, [], os.path.join(workdir, "nature.wav"), bed_gain=0.16)
+        except Exception as e:
+            log(f"  nature sound skipped ({str(e)[:120]})")
+
     # ---- encoder ----
     ff = ffmpeg_exe()
     args = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     mv = float(cfg.get("music_volume", 0.16))
     fade = f"afade=t=out:st={max(0, duration - 0.5):.2f}:d=0.5"  # short fade keeps the loop seamless
     if voice_wav:
-        args += ["-i", voice_wav, "-i", music_path, "-i", sfx_path, "-filter_complex",
-                 f"[1:a]asplit=2[v][vk];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
-                 f"[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
-                 f"[3:a]volume=0.9[s];[v][m][s]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+        if nat:
+            args += ["-i", voice_wav, "-i", music_path, "-i", sfx_path, "-i", nat, "-filter_complex",
+                     f"[1:a]asplit=3[v][vk][vk2];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
+                     f"[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
+                     f"[4:a]{fade}[n0];[n0][vk2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=500[n];"
+                     f"[3:a]volume=0.9[s];[v][m][s][n]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+        else:
+            args += ["-i", voice_wav, "-i", music_path, "-i", sfx_path, "-filter_complex",
+                     f"[1:a]asplit=2[v][vk];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
+                     f"[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
+                     f"[3:a]volume=0.9[s];[v][m][s]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+    elif nat:
+        args += ["-i", music_path, "-i", sfx_path, "-i", nat, "-filter_complex",
+                 f"[1:a]volume=0.7,{fade}[m];[2:a]volume=0.9[s];[3:a]{fade}[n];"
+                 f"[m][s][n]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
     else:
         args += ["-i", music_path, "-i", sfx_path, "-filter_complex",
                  f"[1:a]volume=0.7,{fade}[m];[2:a]volume=0.9[s];[m][s]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]"]

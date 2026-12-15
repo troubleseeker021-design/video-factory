@@ -47,6 +47,8 @@ animals). Short punchy sentences. What works best on Shorts/Reels (Dec 2026 rese
 - The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
   story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
 - The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
+- Gripping AND fun: like the best nature-documentary narrator with a sense of humour - 1 or 2 witty, playful
+  comparisons (e.g. "a built-in seatbelt for its brain"), never silly or babyish.
 
 Return JSON:
 {{"title": "max 70 characters, curiosity title, no hashtags",
@@ -59,6 +61,10 @@ Return JSON:
             or, for AT MOST 2 lines that show anatomy INSIDE the body no camera can film:
             {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
               long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}],
+  "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
+              drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 5 lines with a sound"],
+  "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
+               \"underwater ambience\", \"savanna ambience\"",
   "wiki": ["the exact Wikipedia article titles you used"],
   "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
 Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
@@ -175,6 +181,9 @@ def _script(cfg, t):
         # the factory's independent fact-check (corrects or cuts any line Wikipedia does not support)
         s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": p["title"],
              "wiki": list(dict.fromkeys([*t["wiki"], *(p.get("wiki") or [])]))[:3], "labels": labels, "visuals": shots}
+        snd = p.get("sounds")
+        if isinstance(snd, list) and len(snd) == len(lines):
+            s["art"] = [str(x or "") for x in snd]  # 'art' = a per-line list the fact-check trims together with its line
         if not _fact_check(cfg, s):
             log("  fact-check rejected this script - asking again")
             continue
@@ -183,7 +192,8 @@ def _script(cfg, t):
             continue
         return {"title": s["title"], "hook_text": str(p.get("hook_text") or "").upper()[:40],
                 "lines": lines, "labels": s["labels"], "shots": s["visuals"],
-                "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked"))}
+                "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked")),
+                "sounds": s.get("art") or [""] * len(lines), "ambience": str(p.get("ambience") or "")[:40]}
     raise RuntimeError("could not get a fact-checked script in 3 tries")
 
 
@@ -314,7 +324,8 @@ def _ai_still(wallet, animal, line, folder, i):
 # ------------------------------------------------------------------ 3b. Hindi version (free: same pictures)
 HI_PROMPT = """Translate this wildlife Short line by line for the Hindi YouTube channel "Kya Sach Hai?".
 Natural, exciting everyday spoken Hindi (no heavy Sanskrit words; common English words like "scientists" are fine),
-a gripping storyteller, a little scary - keep EVERY fact and number exactly, add nothing new.
+a gripping storyteller, a little scary but fun - playful desi comparisons are welcome ("yeh toh nature ka jugaad
+hai!") - keep EVERY fact and number exactly, add nothing new.
 EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
 Return ONLY JSON:
 {{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
@@ -467,6 +478,16 @@ def _render(cfg, plan, src, folder, hi=None):
             ev += [(lstart[xi[0]] - 0.9, "riser", 0.5)]
     ev += [(total - 1.2, "soft_shimmer", 0.6)]
     fx = sfx.build_track(ev, total, os.path.join(work, "sfx.wav"))
+    # real wildlife sound: a quiet habitat bed + the animal's own sounds on the lines that talk about them
+    nat = None
+    try:
+        from . import ambience
+        snd = plan.get("sounds") or []
+        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines)]) if q][:5]
+        bed = plan.get("ambience") or ambience.bed_for(plan.get("title", ""))
+        nat = ambience.track(total, bed, cues, os.path.join(work, "nature.wav"))
+    except Exception as e:
+        log(f"  wildlife sound skipped ({str(e)[:120]})")
     mus = music.pick_music(total, random.randint(1, 99), work)
     cur_film = film
     for bi in range(0, len(over), 24):
@@ -486,13 +507,17 @@ def _render(cfg, plan, src, folder, hi=None):
                         "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
                         "-r", str(FPS), nf], check=True, timeout=1800)
         cur_film = nf
-    fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=2[vo][key]",
+    fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=3[vo][key][key2]",
           f"[2:a]volume=0.10,afade=t=out:st={total - 2:.2f}:d=2[mu]",
-          "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]",
-          "[vo][mud][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+          "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]"]
+    if nat:  # nature sound dips a little under the voice so every word stays clear
+        fc += ["[4:a]volume=1.0[na]", "[na][key2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=500[nad]",
+               "[vo][mud][3:a][nad]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+    else:
+        fc += ["[key2]anullsink", "[vo][mud][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
     out = os.path.join(folder, "video_hi.mp4" if hi else "video.mp4")
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", cur_film, "-i", wav, "-i", mus, "-i", fx,
-                    "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
+                    *(["-i", nat] if nat else []), "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, timeout=1800)
     got = _video_dur(out)
