@@ -39,11 +39,19 @@ Use ONLY facts stated in these Wikipedia articles (they are the fact-check sourc
 {src}
 
 Style: realistic nature documentary, a little scary and gripping, for adults (NOT for kids, no jokes about cute
-animals). Short punchy sentences. Line 1 is a shocking hook that makes people stay. Build curiosity, reveal the
-hidden body part or behaviour in the middle, end with a question viewers answer in the comments.
+animals). Short punchy sentences. What works best on Shorts/Reels (Dec 2026 research) - follow it exactly:
+- Line 1 starts MID-ACTION with the single most shocking fact, 5-12 words. No "Did you know", no greeting, no intro.
+- Line 2 opens a question in the viewer's head that is answered only near the end (an open loop) - never answer it early.
+- ONE story arc (problem -> hidden secret -> reveal -> consequence), NOT a list of separate facts.
+- The big reveal (the hidden body part / behaviour) comes in the second half, close to the end.
+- The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
+  story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
+- The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
 
 Return JSON:
 {{"title": "max 70 characters, curiosity title, no hashtags",
+  "hook_text": "3-6 word on-screen text for the first 2 seconds (most people start with the sound OFF), UPPERCASE,
+                e.g. \"20 HEADBUTTS A SECOND\"",
   "lines": ["10 or 11 narration lines, 135-150 words in total, each line 6-20 words"],
   "labels": ["one 1-4 word UPPERCASE label per line (a number, a fact, a body part), or \\"\\" for none"],
   "shots": [one per line: {{"type": "real", "search": ["3 stock-footage searches, most specific first, each must
@@ -52,7 +60,7 @@ Return JSON:
             {{"type": "xray", "subject": "what the X-ray shows, e.g. side view of a woodpecker's skull with its
               long tongue wrapping around the back of the skull", "motion": "one gentle movement of that inner part"}}],
   "wiki": ["the exact Wikipedia article titles you used"],
-  "caption": "2-sentence caption with the key fact and the question, then 6 hashtags"}}
+  "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
 Rules: lines, labels and shots have the SAME length. The first and last shots are "real". Never invent numbers."""
 
 VISION_PROMPT = """These are stills from {n} stock videos, labelled #0..#{last} (some videos have 2-3 stills).
@@ -173,7 +181,8 @@ def _script(cfg, t):
         lines = [s["hook"], *s["body"], s["cta"]]
         if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":
             continue
-        return {"title": s["title"], "lines": lines, "labels": s["labels"], "shots": s["visuals"],
+        return {"title": s["title"], "hook_text": str(p.get("hook_text") or "").upper()[:40],
+                "lines": lines, "labels": s["labels"], "shots": s["visuals"],
                 "caption": p.get("caption", ""), "wiki": s["wiki"], "fact_checked": bool(s.get("fact_checked"))}
     raise RuntimeError("could not get a fact-checked script in 3 tries")
 
@@ -312,8 +321,10 @@ Return ONLY JSON:
   "caption": "2 sentences in Hinglish (Roman letters) with the key fact and a question, then 6 hashtags",
   "lines": ["{n} Hindi lines in Devanagari"],
   "roman": ["the same {n} lines written in Roman letters (Hinglish), for on-screen captions"],
-  "labels": ["{n} labels: 1-4 words in Roman letters/numbers, UPPERCASE, or \"\" where the English label is empty"]}}
+  "labels": ["{n} labels: 1-4 words in Roman letters/numbers, UPPERCASE, or \"\" where the English label is empty"],
+  "hook_text": "the on-screen hook in Hinglish Roman letters, 3-6 words, UPPERCASE"}}
 TITLE: {title}
+ON-SCREEN HOOK: {hook}
 LINES:
 {lines}
 LABELS: {labels}"""
@@ -324,6 +335,7 @@ def _hindi(cfg, plan):
     n = len(plan["lines"])
     for attempt in range(3):
         t = gemini_json(cfg, HI_PROMPT.format(n=n, title=plan["title"], labels=json.dumps(plan["labels"]),
+                                              hook=plan.get("hook_text", ""),
                                               lines="\n".join(f"{i + 1}. {x}" for i, x in enumerate(plan["lines"]))),
                         temperature=0.5)
         try:
@@ -363,7 +375,7 @@ def _render(cfg, plan, src, folder, hi=None):
             dd = (vdur - 0.1) * (len(w) + 1) / tot
             words.append({"word": w, "start": t, "end": t + dd})
             t += dd
-    lead, room = 0.6, 58.0 - 0.6 - 1.8
+    lead, room = 0.6, 58.0 - 0.6 - 1.0
     if vdur > room:
         f = vdur / room
         if f > 1.12:
@@ -372,7 +384,7 @@ def _render(cfg, plan, src, folder, hi=None):
         subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", wav, "-af", f"atempo={f:.4f}", fast], check=True)
         wav, vdur = fast, vdur / f
         words = [{**w, "start": w["start"] / f, "end": w["end"] / f} for w in words]
-    total = lead + vdur + 1.8
+    total = lead + vdur + 1.0  # short tail: the video loops straight back into the hook
     lstart, k = [], 0
     for c in counts:
         lstart.append(0.0 if not k else lead + words[k]["start"] - 0.05)
@@ -425,8 +437,13 @@ def _render(cfg, plan, src, folder, hi=None):
             k += c
     else:
         cwords, ccounts = words, counts
+    hook = (hi.get("hook_text") if hi else plan.get("hook_text")) or ""
+    if hook.strip():  # big on-screen hook for the first 2 s (most viewers start with the sound off)
+        p = os.path.join(work, "chip_hook.png")
+        _hook_img(hook.strip().upper(), p)
+        over.append((p, 0.0, min(2.3, lend[0])))
     for i, lab in enumerate(hi["labels"] if hi else plan["labels"]):
-        if lab and lab.strip():
+        if lab and lab.strip() and not (i == 0 and hook.strip()):  # line 1 already has the big hook text
             p = os.path.join(work, f"chip{i}.png")
             _chip(lab.strip().upper()[:26], COLORS[i % len(COLORS)], p)
             over.append((p, lstart[i] + 0.35, lstart[i] + min(lend[i] - lstart[i], 3.6) - 0.1))
@@ -448,7 +465,7 @@ def _render(cfg, plan, src, folder, hi=None):
         ev += [(lstart[xi[0]] + 0.1, "impact", 0.7)]
         if xi[0] > 0:
             ev += [(lstart[xi[0]] - 0.9, "riser", 0.5)]
-    ev += [(total - 1.5, "soft_shimmer", 0.7)]
+    ev += [(total - 1.2, "soft_shimmer", 0.6)]
     fx = sfx.build_track(ev, total, os.path.join(work, "sfx.wav"))
     mus = music.pick_music(total, random.randint(1, 99), work)
     cur_film = film
@@ -483,6 +500,32 @@ def _render(cfg, plan, src, folder, hi=None):
         raise RuntimeError(f"the cut came out {got:.1f}s instead of {total:.1f}s - not saved")
     shutil.rmtree(work, ignore_errors=True)
     return total
+
+
+def _hook_img(text, path):
+    """2-line hook text in the middle of the frame: white Anton with a thick black outline, last word yellow."""
+    from PIL import Image, ImageDraw, ImageFont
+    from .common import FONTS
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    words = text.split()
+    half = max(1, (len(words) + 1) // 2)
+    rows = [" ".join(words[:half]), " ".join(words[half:])] if len(words) > 2 else [text]
+    size = 132
+    f = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), size)
+    while max(d.textlength(r, font=f) for r in rows) > W - 120 and size > 70:
+        size -= 6
+        f = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), size)
+    y = int(H * 0.36) - (len(rows) * size) // 2
+    for ri, r in enumerate(rows):
+        x = (W - d.textlength(r, font=f)) / 2
+        for wi, w in enumerate(r.split()):
+            last = ri == len(rows) - 1 and wi == len(r.split()) - 1
+            d.text((x, y), w, font=f, fill=(255, 214, 0, 255) if last else (255, 255, 255, 255),
+                   stroke_width=12, stroke_fill=(0, 0, 0, 255))
+            x += d.textlength(w + " ", font=f)
+        y += int(size * 1.12)
+    img.save(path)
 
 
 def _video_dur(path):
@@ -538,6 +581,8 @@ def make(notify=None):
                 p = _ai_still(wallet, t["animal"], line, folder, i)
                 src.append({"kind": "ai_still", "path": p})
                 log(f"  shot {i}: no real clip of the {t['animal']} - AI photo still")
+        if len(src) > 2 and src[0]["kind"] == "real" and src[-1]["kind"] == "real":
+            src[-1] = dict(src[0], loop=True)  # the last shot is the opening clip again: the replay joins smoothly
         total = _render(cfg, plan, src, folder)
         tags = [w.strip("#") for w in plan["caption"].split() if w.startswith("#")]
         rec.update({"status": "review", "title": plan["title"], "duration_s": round(total, 1), "plan": plan,
