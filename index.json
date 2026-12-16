@@ -486,7 +486,7 @@
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
       "channel": "hi",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-15 21:40",
       "title": "Giraffe Ki Gardan Itni Lambi Kaise Hui?",
       "duration_s": 58.0,
@@ -545,7 +545,13 @@
         "JungleLife"
       ],
       "redone": "2026-12-16 06:12",
-      "checked": "2026-12-16 06:40"
+      "checked": "2026-12-16 06:40",
+      "posted": "2026-12-16 13:34",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/UcBwIeB8SwE",
+        "Facebook": "https://www.facebook.com/reel/1523503006353417",
+        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+      }
     },
     "1215-how-owls-turn-their-heads-so-far": {
       "topic": "How owls turn their heads so far",
