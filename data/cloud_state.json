@@ -38,47 +38,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "635c9773ed": {
-      "vid": "20261215-171713-the-flowers-that-paint-mountains-purple-every-12-y-hi",
-      "post": {
-        "title": "12 Saal Mein Khilne Wala Anokha Phool",
-        "created": "2026-12-15T17:22:59",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "nature",
-        "hook": "Bharat ke Neelakurinji phool har 12 saal mein poore pahadon ko purple kar dete hain.",
-        "series": "Kudrat Ke Raaz #26",
-        "question": "Kya aap yeh nazara dekhne 12 saal wait karenge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "you_body",
-        "youtube": {
-          "title": "12 Saal Mein Khilne Wala Anokha Phool | Kudrat Ke Raaz #26 #shorts",
-          "description": "Dakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻\n\n👇 Kya aap yeh nazara dekhne 12 saal wait karenge?\n\n#neelakurinji #facts #nature #shorts #india #wonders #shorts\n\nImage credits:\nPhoto: Coleen M. · Unsplash\nPhoto: Diego Mattevi · Unsplash\nPhoto: Melissa Brown · Unsplash\nPhoto: Rahul · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "neelakurinji",
-            "facts",
-            "nature",
-            "shorts",
-            "india",
-            "wonders",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Dakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻 #neelakurinji #facts #nature #shorts #india #wonders #fyp #facts",
-        "instagram": "12 Saal Mein Khilne Wala Anokha Phool\n\nDakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻\n\n👇 Kya aap yeh nazara dekhne 12 saal wait karenge?\n\n#neelakurinji #nature #facts",
-        "facebook": "Kudrat Ke Raaz #26 🔎 Dakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻\n\n👇 Kya aap yeh nazara dekhne 12 saal wait karenge?\n\n#neelakurinji #facts #nature #shorts #india #wonders",
-        "script": "Bharat ke Neelakurinji phool har 12 saal mein poore pahadon ko purple kar dete hain. Western Ghats mein lakhon plants bilkul ek 12 saal ki clock follow karte hain. Achanak poora pahad purple carpet ban jaata hai lekin asli twist toh aage hai. Ek baar phool khilne ke baad yeh plants seeds banate hain aur mar jaate hain. Peeche chhoot jaate hain seeds jo apna 12 saal ka alarm phir se set kar lete hain. Matlab agar aapse yeh mauka chhoota toh seedha 2030 tak wait karna padega. Kya aap yeh nazara dekhne 12 saal wait karenge haan ya naa comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAID8Gshd7qZorhLXi5o3ESw_4_RlJLZAAJqDAACLugIRYfNQPIEioCcPQQ",
-      "channel": "hi",
-      "message_id": 1008,
-      "created": "2026-12-15T17:24:11.808969",
-      "scheduled": true
-    },
     "6a8f0a212f": {
       "vid": "20261215-221631-the-flying-snake-that-swims-through-air-hi",
       "post": {
@@ -5879,7 +5838,7 @@
   "comments_day": "2026-12-15",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-16 08:00",
+  "last_hi_slot": "2026-12-16 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11330,6 +11289,37 @@
         ]
       },
       "instagram": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai?\n\nPeacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "12 Saal Mein Khilne Wala Anokha Phool",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/DYXnMHIm0VA",
+        "Facebook": "https://www.facebook.com/reel/1527684705913331",
+        "Instagram": "https://www.instagram.com/reel/DhAEpQKsn6q/"
+      },
+      "created": "2026-12-15T17:22:59",
+      "theme": "nature",
+      "hook": "Bharat ke Neelakurinji phool har 12 saal mein poore pahadon ko purple kar dete hain.",
+      "series": "Kudrat Ke Raaz #26",
+      "hook_style": "you_body",
+      "file_id": "BAACAgEAAxkDAAID8Gshd7qZorhLXi5o3ESw_4_RlJLZAAJqDAACLugIRYfNQPIEioCcPQQ",
+      "youtube": {
+        "title": "12 Saal Mein Khilne Wala Anokha Phool | Kudrat Ke Raaz #26 #shorts",
+        "description": "Dakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻\n\n👇 Kya aap yeh nazara dekhne 12 saal wait karenge?\n\n#neelakurinji #facts #nature #shorts #india #wonders #shorts\n\nImage credits:\nPhoto: Coleen M. · Unsplash\nPhoto: Diego Mattevi · Unsplash\nPhoto: Melissa Brown · Unsplash\nPhoto: Rahul · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "neelakurinji",
+          "facts",
+          "nature",
+          "shorts",
+          "india",
+          "wonders",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "12 Saal Mein Khilne Wala Anokha Phool\n\nDakshin Bharat ke Neelakurinji phool har 12 saal mein sirf ek baar aise khilte hain 🪻\n\n👇 Kya aap yeh nazara dekhne 12 saal wait karenge?\n\n#neelakurinji #nature #facts",
       "channel": "hi"
     }
   ],
