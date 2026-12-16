@@ -63,9 +63,18 @@ def make():
     for _ in range(count):
         vid = None
         for attempt in range(2):  # one automatic second try with a different topic
+            make_videos.media.PICTURE_WAIT = False
             vid = make_videos.make_one(cfg)
-            if vid:
+            if vid or make_videos.media.PICTURE_WAIT:
                 break
+        if not vid and make_videos.media.PICTURE_WAIT:  # Dec 16 (owner): wait rather than use off-topic pictures
+            s2 = _state()
+            s2["make_after"] = (dt.datetime.utcnow() + dt.timedelta(hours=2)).isoformat(timespec="minutes")
+            write_json(STATE_PATH, s2)
+            log("No on-topic pictures right now - this video will be made again in 2 hours.")
+            tg.send_message(CHAT, "⏳ The free AI pictures are used up for now and no checked real footage fits, so "
+                                  "this video waits (tries again in 2 hours) instead of using off-topic pictures.")
+            continue
         if not vid:
             tg.send_message(CHAT, "⚠️ A video failed to render. Check the GitHub Actions log.")
             continue
@@ -611,6 +620,9 @@ def tick():
     st = _state()
     slot = _due_slot(cfg, st)
     asked = st.pop("make_now", False)
+    if not slot and not asked and st.get("make_after") and dt.datetime.utcnow().isoformat() >= st["make_after"]:
+        st.pop("make_after")  # a video that waited for on-topic pictures (Dec 16)
+        asked = True
     hslot = None if (slot or asked or not hindi.enabled()) else \
         _due_slot(cfg, st, times=cfg.get("hindi_only_times", []), last="last_hi_only_slot")
     if hslot:  # Dec 10: an extra Kya Sach Hai? video (the Hindi channel gets 3x the views per Short)

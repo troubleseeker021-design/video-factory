@@ -250,7 +250,14 @@ def _proof_insets(script, scenes, cfg):
         log(f"  proof photos: {len(insets)} real photo inset(s) added")
 
 
-def _real_clips(script, scenes, cfg):
+PICTURE_WAIT = False  # set when a video had to wait for on-topic pictures (cloud.make reschedules it)
+
+
+class PictureWait(RuntimeError):
+    pass
+
+
+def _real_clips(script, scenes, cfg, only_missing=False):
     """Dec 16 test (owner's yes): REAL footage of the creature for every shot instead of AI pictures - the real-clip eel
     Short got 912 views, the AI-picture one on the same eel 7. Free stock clips (Pexels/Pixabay), each one picked by
     LOOKING at it (fal.ai vision, about $0.001 a shot = about 1 cent a Short; Dec 16: the free Gemini vision was busy
@@ -265,6 +272,8 @@ def _real_clips(script, scenes, cfg):
     tmp, used, found = tempfile.mkdtemp(prefix="realclip_"), set(), {}
     for k, sc in enumerate(scenes):
         i = sc.get("i", k)
+        if only_missing and sc.get("media"):  # an AI picture is already there
+            continue
         if i in found:  # a long line split into 2 scenes: the same clip, later in it
             sc["media"] = dict(found[i], start=found[i].get("start", 0) + 3.0)
             continue
@@ -286,6 +295,8 @@ def _real_clips(script, scenes, cfg):
         sc["media"] = found[i] = {"type": "clip", "path": path, "credit": "", "id": c["id"]}
         log(f"  shot {k}: real clip {c['id']} ({c.get('why', '')})")
     have = sum(1 for sc in scenes if sc.get("media"))
+    if only_missing:
+        return have > 0
     if have * 4 < len(scenes) * 3:
         log(f"  real clips: only {have}/{len(scenes)} shots found - using AI pictures instead")
         for sc in scenes:
@@ -327,81 +338,24 @@ def plan(script, scenes, cfg, seed):
     if not targets:
         log(f"  media: all {n} shots are AI 3D art")
         return scenes
-
-    if own:
-        for k in targets:
-            scenes[k]["media"] = {"type": "clip", "path": rng.choice(own), "credit": ""}
-        return scenes
-
-    pics = []
-    if cfg.get("use_wikipedia_images", True):
-        for title in script.get("wiki", [])[:3]:
-            pics += wiki_images(title, limit=8)
-        seen, uniq = set(), []
-        for p in pics:
-            if p["url"] not in seen:
-                seen.add(p["url"])
-                uniq.append(p)
-        pics = uniq
-    # Unsplash: stunning portrait photos for every topic (real places keep Wikipedia's exact photos first)
-    unsplash = []
-    for q in (script.get("keywords") or [])[:3]:
-        unsplash += unsplash_photos(q)
-    pics = pics + unsplash if script.get("theme") == "places" else unsplash + pics
-
-    pixabay_key = (os.environ.get("PIXABAY_API_KEY") or cfg.get("pixabay_api_key", "")).strip()
-    space = script.get("theme") == "space"
-    used = set()
-    queries = [*script.get("wiki", []), *keywords]
-
-    def clip_for(k):
-        i = scenes[k]["i"]
-        q = visuals[i] if i < len(visuals) and visuals[i] else keywords[k % len(keywords)]
-        order = []
-        if space:
-            order.append(lambda: nasa_video(queries[k % len(queries)], used))
-        if pixabay_key:
-            order.append(lambda: pixabay_video(q, pixabay_key, used))
-        if key:
-            order.append(lambda: ({"type": "clip", "path": c, "credit": ""} if (c := pexels_video(q, key)) else None))
-        for fn in order:
-            try:
-                m = fn()
-            except Exception as e:
-                log(f"  clip search failed: {e}")
-                m = None
-            if m:
-                return m
-        return None
-
-    def photo_for():
-        while pics:
-            pic = pics.pop(0)
-            try:
-                path = _download(pic["url"], ".jpg")
-                if pic.get("track"):  # Unsplash's rules: report each photo we use
-                    try:
-                        _get_json(pic["track"], pic["hdr"])
-                    except Exception:
-                        pass
-                return {"type": "photo", "path": path, "credit": pic["credit"]}
-            except Exception as e:
-                log(f"  image download failed: {e}")
-        return None
-
-    for n_t, k in enumerate(targets):
-        # alternate moving clips and real photos; each falls back to the other
-        first, second = (clip_for, photo_for) if n_t % 2 == 0 else (photo_for, clip_for)
-        m = first(k) if first is clip_for else first()
-        if not m:
-            m = second(k) if second is clip_for else second()
-        scenes[k]["media"] = m
-    # not enough different visuals? reuse the ones we found (shown with a different move/crop)
+    # Dec 16 (owner): NEVER off-topic pictures. The old fallback (unchecked stock photos/clips found by keyword, e.g.
+    # snowy mountains in a cave Short) is gone. Shots the AI art could not make get real footage of the animal that a
+    # vision check confirmed; otherwise on-topic shots are shown again (another move/crop); otherwise the video WAITS.
+    global PICTURE_WAIT
+    if script.get("animal") or script.get("theme") in ("animals", "ocean"):
+        try:
+            _real_clips(script, scenes, cfg, only_missing=True)
+        except Exception as e:
+            log(f"  checked real footage failed: {str(e)[:120]}")
     pool = [sc["media"] for sc in scenes if sc["media"]]
-    if pool:
-        for k, sc in enumerate(scenes):
-            if not sc["media"]:
-                sc["media"] = dict(pool[k % len(pool)])
-    found = sum(1 for sc in scenes if sc["media"])
-    log(f"  media: {found}/{n} scenes with real photos/footage, the rest use 3D graphics")
+    missing = [k for k in range(n) if not scenes[k]["media"]]
+    if missing and len(pool) * 2 >= n:  # at least half the shots are on-topic: re-use them
+        for j, k in enumerate(missing):
+            scenes[k]["media"] = dict(pool[j % len(pool)], start=float(pool[j % len(pool)].get("start", 0)) + 2.0)
+        missing = []
+    if missing:
+        PICTURE_WAIT = True
+        raise PictureWait(f"only {len(pool)} of {n} shots have on-topic pictures (free AI pictures used up, "
+                          f"no checked footage) - waiting instead of using off-topic pictures")
+    log(f"  media: {n - len(targets)} AI pictures + {len(targets)} shots filled with checked footage or re-used on-topic shots")
     return scenes
