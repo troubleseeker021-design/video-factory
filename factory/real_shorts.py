@@ -1117,10 +1117,17 @@ def fix(slug, more=True):
     shots_plan = [dict(x) for x in plan["shots"]]
     s = {"hook": lines[0], "body": lines[1:-1], "cta": lines[-1], "title": en.get("title") or plan["title"],
          "wiki": plan.get("wiki") or [], "labels": list(plan["labels"]), "visuals": shots_plan,
-         "art": list(plan.get("sounds") or [""] * len(lines)), "facts": list(range(len(lines))),
-         "extra": [re.sub(EMOJI_RE, "", hook_raw).strip(), fact1]}
+         "art": list(plan.get("sounds") or [""] * len(lines)), "facts": list(range(len(lines)))}
+    # Dec 16: texts Claude checked by hand are final - the automatic checker answers differently each run and once
+    # threw out "SLAMMING 7.9 FOOT LONG NECKS" (Wikipedia: necks up to 7.9 ft) and with it the whole re-cut
+    hook_clean = re.sub(EMOJI_RE, "", hook_raw).strip()
+    check_hook, check_cap = not man.get("hook_text"), not man.get("caption")
+    s["extra"] = [x for x, c in ((hook_clean, check_hook), (fact1, check_cap)) if c]
     if not _fact_check(cfg, s, paid_backup=True, src_limit=20000) or not s.get("fact_checked"):
         raise SystemExit("the stricter fact-check could not save this video - remake it instead")
+    ex = list(s["extra"])
+    hook_new = ex.pop(0) if check_hook else hook_clean
+    fact_new = ex.pop(0) if check_cap else fact1
     keep = s["facts"]  # which of the old lines (and so which pictures) survived
     new_lines = [s["hook"], *s["body"], s["cta"]]
     emo = re.findall(EMOJI_RE, hook_raw)
@@ -1130,8 +1137,8 @@ def fix(slug, more=True):
     if man.get("ambience"):
         plan["ambience"] = man["ambience"]
     plan.update({"lines": new_lines, "labels": s["labels"], "sounds": s["art"], "shots": s["visuals"],
-                 "hook_text": (s["extra"][0] + (" " + emo[0] if emo else "")).upper(),
-                 "caption": cap.replace(fact1, s["extra"][1], 1) if fact1 else cap, "fact_checked": True})
+                 "hook_text": (hook_new + (" " + emo[0] if emo else "")).upper(),
+                 "caption": cap.replace(fact1, fact_new, 1) if fact1 else cap, "fact_checked": True})
     en["title"] = plan["title"] = s["title"]
     tmp = tempfile.mkdtemp(prefix="fix_")
     old = en["shots"]
