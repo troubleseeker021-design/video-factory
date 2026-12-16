@@ -1163,5 +1163,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a snake fly between high trees.",
     "date": "2026-12-15"
+  },
+  {
+    "id": "this-mountain-hides-a-giant-crystal-cave",
+    "title": "This Mountain Hides a Giant Crystal Cave",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Naica Mountain hides giant crystal beams nearly forty feet long.",
+    "date": "2026-12-16"
   }
 ]
