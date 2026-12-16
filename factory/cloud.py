@@ -1168,8 +1168,9 @@ def clip_sample():
     from . import make_videos, writer
     cfg = dict(load_config(), real_clips_chance=1.0)
     used_before = read_json(writer.USED, [])
+    writer.TOPIC_QUEUE = os.path.join(DATA, "_no_queue.json")  # the sample picks its own topic (queued ones are rare)
     vid = None
-    for attempt in range(3):  # topics without stock footage fall back to AI pictures - try another topic
+    for attempt in range(4):  # topics without stock footage fall back to AI pictures - try another topic
         vid = make_videos.make_one(cfg)
         if vid and read_json(os.path.join(REVIEW, vid, "post.json"), {}).get("visual_mode") == "real":
             break
@@ -1179,7 +1180,7 @@ def clip_sample():
         vid = None
     write_json(writer.USED, used_before)  # a sample does not use up a topic
     if not vid:
-        log("clip sample: no topic with enough real footage in 3 tries (see above)")
+        log("clip sample: no topic with enough real footage in 4 tries (see above)")
         return
     src, out = os.path.join(REVIEW, vid), tempfile.mkdtemp(prefix="clipsample_")
     for f in ("video.mp4", "cover.jpg", "plan.json", "post.json"):

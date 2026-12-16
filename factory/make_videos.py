@@ -67,9 +67,10 @@ def _has_footage(script):
     animal = str(script.get("animal") or (script.get("keywords") or [""])[0]).strip().lower()
     if not animal:
         return False
-    word = animal.split()[-1]
-    try:
-        n = sum(1 for c in real_shorts._search(animal) if word in c.get("text", "") or word.rstrip("s") in c.get("text", ""))
+    words = [w.rstrip("s") for w in animal.replace("-", " ").split() if len(w) > 2]
+    word = " ".join(words)
+    try:  # Dec 16: EVERY word of the name must be in the clip's tags ("bobbit worm" matched 15 plain earthworm clips)
+        n = sum(1 for c in real_shorts._search(animal) if all(w in c.get("text", "") for w in words))
     except Exception:
         n = 0
     log(f"  real footage check: {n} stock clips tagged '{word}'" + ("" if n >= 4 else " - too few, AI pictures"))
