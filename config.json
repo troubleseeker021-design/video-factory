@@ -2,7 +2,7 @@
   "_help": "Settings for your Faceless Video Factory. Edit with Notepad. Keep the quotes and commas.",
 
   "channel_name": "@HiddenFactsHQ",
-  "niche": "mind-blowing facts about science, space, history, animals and the human body",
+  "niche": "creepy, dangerous and bizarre real animals and sea creatures (parasites, predators, venom, deep-sea monsters)",
   "videos_per_run": 1,
   "auto_post": true,
   "auto_post_help": "true = post every video automatically (no Approve tap). false = wait for your Approve in Telegram.",
