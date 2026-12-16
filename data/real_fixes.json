@@ -6,7 +6,14 @@
   },
   "caption": "Scientists think giraffes grew long necks to reach high acacia leaves and to win neck fights for the ladies. Would you survive a necking battle? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
   "shots": {
-   "1": "use_alt"
+   "1": {
+    "search": [
+     "giraffe low angle",
+     "giraffe from below walking",
+     "giraffe walking towards camera"
+    ],
+    "hint": "seen from below, low angle, the giraffe moving, clear and close"
+   }
   }
  }
 }
