@@ -803,7 +803,7 @@ def _render(cfg, plan, src, folder, hi=None):
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", cur_film, "-i", wav, "-i", mus, "-i", fx,
                     *(["-i", nat] if nat else []), "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, timeout=1800)
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True, timeout=1800)
     got = _video_dur(out)
     if got < total - 1.0:
         raise RuntimeError(f"the cut came out {got:.1f}s instead of {total:.1f}s - not saved")

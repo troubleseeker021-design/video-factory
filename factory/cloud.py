@@ -341,6 +341,25 @@ def publish(item, local_path=None):
         return _publish(item, local_path)
 
 
+def _ig_safe_audio(path):
+    """Instagram refuses audio above 48 kHz with 'ProcessingFailedError' (Dec 16: the realistic giraffe Short had
+    96 kHz sound). Re-packs only the sound at 48 kHz - the picture is copied as it is."""
+    import re
+    import subprocess
+    from .common import ffmpeg_exe
+    try:
+        p = subprocess.run([ffmpeg_exe(), "-hide_banner", "-i", path], capture_output=True, text=True, timeout=60)
+        m = re.search(r"Audio:.*?(\d+) Hz", p.stderr)
+        if m and int(m.group(1)) > 48000:
+            tmp = path + ".48k.mp4"
+            subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", path, "-c:v", "copy", "-c:a", "aac",
+                            "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", tmp], check=True, timeout=600)
+            os.replace(tmp, path)
+            log(f"  sound was {m.group(1)} Hz - changed to 48 kHz for Instagram")
+    except Exception as e:
+        log(f"  (sound check skipped: {str(e)[:120]})")
+
+
 def _publish(item, local_path=None):
     from . import meta_upload
     path = os.path.join(REVIEW, "approved.mp4")
@@ -348,6 +367,7 @@ def _publish(item, local_path=None):
         shutil.copy(local_path, path)  # use the original file (no 20 MB Telegram download limit)
     else:
         tg.download(item["file_id"], path)
+    _ig_safe_audio(path)
     post, results = item["post"], {}
     meta_upload.WANT_TRIAL = bool(post.get("ig_trial"))  # extra Hindi videos test on non-followers first
     if meta_upload.WANT_TRIAL:
