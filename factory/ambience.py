@@ -32,7 +32,10 @@ BANNED = ("starship", "spaceship", "space ship", "sci-fi", "scifi", "laser", "ro
           "monster", "alien", "music", "song", "voice", "speech", "talking", "traffic", "city", "machine", "electronic",
           # Dec 16: "Metal gate opening and closing" came back for "heavy thud impact" - no man-made objects at all
           "metal", "gate", "door", "glass", "plastic", "kitchen", "truck", "train", "keys", "furniture", "hammer",
-          "box", "office", "chair", "table", "bottle", "cup", "drawer", "lock", "shop", "factory", "vehicle")
+          "box", "office", "chair", "table", "bottle", "cup", "drawer", "lock", "shop", "factory", "vehicle",
+          # Dec 16: "FloorBang" and "Chip Eating" (a person eating crisps) were picked for a giraffe fight / browsing
+          "floor", "chip", "crisp", "snack", "popcorn", "apple", "carrot", "human", "person", "man ", "woman", "girl",
+          "boy", "kid", "foley", "studio", "indoor", "house", "room", "bang", "punch", "slap", "fist", "body hit")
 
 
 def bed_for(text):
@@ -105,9 +108,11 @@ def _judge(query, context, cands):
             "You choose a REAL sound effect for a wildlife documentary Short.\n"
             f"What is on screen / said at that moment: \"{context}\"\nWe searched for: \"{query}\"\n"
             f"Candidates (from Freesound):\n{rows}\n"
-            "Pick the ONE whose actual sound matches what the viewer sees in nature at that moment (e.g. a real animal "
-            "call, hooves, a thud of bodies, chewing leaves, wind in grass). Reject anything man-made (metal, doors, "
-            "vehicles, tools), cartoon, sci-fi, music, human voices, or a sound of a different animal than shown. "
+            "Pick the ONE that was RECORDED OUTDOORS from real animals or nature and sounds like what the viewer sees at "
+            "that moment (a real animal call, hooves on ground, wind in grass, leaves rustling, birds). Reject anything "
+            "recorded indoors or made by people: foley, studio hits, floors, objects, food or snacks being eaten, man-made "
+            "things (metal, doors, vehicles, tools), cartoon, sci-fi, music, human voices, or a different animal than "
+            "shown. When in doubt answer -1 - silence is better than a wrong sound. "
             'If none truly fits, answer -1. Reply JSON only: {"pick": number, "why": "few words"}'),
             temperature=0.1, paid_backup=True)
         k = int(ans["pick"])

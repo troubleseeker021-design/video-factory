@@ -1078,6 +1078,11 @@ def fix(slug, more=True):
     keep = s["facts"]  # which of the old lines (and so which pictures) survived
     new_lines = [s["hook"], *s["body"], s["cta"]]
     emo = re.findall(EMOJI_RE, hook_raw)
+    for k, v in (man.get("sounds") or {}).items():  # hand-chosen nature sounds per line ("" = silence)
+        if 0 <= int(k) < len(s["art"]):
+            s["art"][int(k)] = v
+    if man.get("ambience"):
+        plan["ambience"] = man["ambience"]
     plan.update({"lines": new_lines, "labels": s["labels"], "sounds": s["art"], "shots": s["visuals"],
                  "hook_text": (s["extra"][0] + (" " + emo[0] if emo else "")).upper(),
                  "caption": cap.replace(fact1, s["extra"][1], 1) if fact1 else cap, "fact_checked": True})
