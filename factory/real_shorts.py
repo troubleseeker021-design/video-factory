@@ -1138,6 +1138,12 @@ def fix(slug, more=True):
     fact_new = ex.pop(0) if check_cap else fact1
     keep = s["facts"]  # which of the old lines (and so which pictures) survived
     new_lines = [s["hook"], *s["body"], s["cta"]]
+    for k, v in (man.get("lines") or {}).items():  # Dec 16: lines Claude checked by hand are final - the automatic
+        if int(k) in keep:                          # checker had turned the loop line into a full sentence
+            j = keep.index(int(k))
+            if new_lines[j] != v:
+                log(f"  hand line {k} kept as written (the checker wanted: '{new_lines[j][:60]}')")
+                new_lines[j] = v
     emo = re.findall(EMOJI_RE, hook_raw)
     for k, v in (man.get("sounds") or {}).items():  # hand-chosen nature sounds per line ("" = silence)
         if 0 <= int(k) < len(s["art"]):
