@@ -1,0 +1,163 @@
+{
+  "script": {
+    "title": "The Parasite That Uses Mosquitoes as Shuttles",
+    "hook": "A botfly uses mosquitoes to plant larvae under your skin.",
+    "body": [
+      "The female botfly captures a mosquito and attaches eggs onto its body.",
+      "When that mosquito bites you, the eggs hatch while it feeds.",
+      "Now here's the crazy part: the larva wriggles into your skin to feed.",
+      "It develops inside the subcutaneous layers under your skin."
+    ],
+    "cta": "It breathes through a tiny skin hole until it matures eight weeks later.",
+    "caption": "The human botfly doesn't even bite you directly—it hijacks a mosquito to do its dirty work! 🪰",
+    "hashtags": [
+      "#animals",
+      "#science",
+      "#nature",
+      "#parasite",
+      "#biology",
+      "#botfly"
+    ],
+    "keywords": [
+      "botfly",
+      "mosquito",
+      "parasite"
+    ],
+    "theme": "animals",
+    "wiki": [
+      "Dermatobia hominis",
+      "Phoresis"
+    ],
+    "animal": "botfly",
+    "visuals": [
+      "botfly landing on skin extreme close up",
+      "mosquito flying macro speed",
+      "mosquito biting human arm close up",
+      "microscopic parasite entering pore",
+      "microscopic barbed parasite hooks",
+      "botfly larva breathing hole macro"
+    ],
+    "emojis": [
+      "🪰",
+      "🦟",
+      "🌡️",
+      "🐛",
+      "⚓",
+      "😮"
+    ],
+    "art": [
+      "macro 3D render of a dark hairy botfly with huge compound eyes lunging directly toward the camera, dramatic dark rim lighting",
+      "3D animation of a large female botfly grabbing a flying mosquito in mid-air and attaching tiny oval white eggs to its abdomen, extreme slow motion",
+      "cross-section 3D render of a mosquito proboscis piercing human skin as heat waves rise, causing tiny egg shells on its stomach to pop open",
+      "microscopic 3D view of a translucent botfly larva sliding headfirst down a hair follicle into the warm dermis layer of human skin",
+      "cutaway 3D animation inside skin tissue showing black barbs expanding sideways from the larva body like anchor hooks, gripping flesh tightly",
+      "3D camera panning over skin surface showing a tiny air pore bubbling as spiracles pop out to breathe, before the larva drops out"
+    ],
+    "facts": [
+      "Host: Mammals & humans",
+      "Eggs: ~30 per target",
+      "Trigger: Body heat 37°C",
+      "Entry time: under 10 min",
+      "Barbs: Rows of spines",
+      "Duration: 5-8 weeks"
+    ],
+    "labels": [
+      "HUMAN BOTFLY",
+      "PHORESIS STRATEGY",
+      "HEAT TRIGGER",
+      "SUBCUTANEOUS PENETRATION",
+      "ANCHOR MECHANISM",
+      "MATURATION CYCLE"
+    ],
+    "thumb": "WORM INSIDE SKIN?!",
+    "question": "Would you squeeze this parasite out yourself, yes or no?",
+    "confidence": "high",
+    "doubts": [],
+    "fact_checked": true,
+    "source": "gemini:gemini-3.6-flash",
+    "hook_style": "you_body",
+    "id": "the-parasite-that-uses-mosquitoes-as-shuttles",
+    "format": "standard",
+    "series": "Animal Secrets",
+    "series_tag": "Animal Secrets #35",
+    "outro": "Would you squeeze this parasite out yourself, yes or no?",
+    "needs_check": false,
+    "visual_mode": "ai",
+    "_credits": [
+      "Photo: David Clode · Unsplash",
+      "Photo: Katelyn G · Unsplash",
+      "Photo: National Cancer Institute · Unsplash",
+      "Photo: Tonmoy Iftekhar · Unsplash",
+      "Photo: Yogesh Pedamkar · Unsplash",
+      "Video: Pixabay"
+    ]
+  },
+  "media": [
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/02bac7667c812f8b.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/0e1c468932b84a85.jpg",
+      "credit": "Photo: Tonmoy Iftekhar · Unsplash"
+    },
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/df4c08fa898e08ac.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/c93faea0e0b07a90.jpg",
+      "credit": "Photo: Yogesh Pedamkar · Unsplash"
+    },
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/a31e72f265c93bd7.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/17af7426e470736f.jpg",
+      "credit": "Photo: David Clode · Unsplash"
+    },
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/25292ae2be8be9ec.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/ae5e49def7e20588.jpg",
+      "credit": "Photo: Katelyn G · Unsplash"
+    },
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/7a5649b4f7107163.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/949e5147e4945d9b.jpg",
+      "credit": "Photo: National Cancer Institute · Unsplash"
+    },
+    {
+      "type": "clip",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/07fc2454a2ce0b55.mp4",
+      "credit": "Video: Pixabay",
+      "fit": "card"
+    },
+    {
+      "type": "photo",
+      "path": "/home/runner/work/video-factory/video-factory/assets/footage/_cache/1b959358beeb77e1.jpg",
+      "credit": "Photo: Tonmoy Iftekhar · Unsplash"
+    }
+  ]
+}
