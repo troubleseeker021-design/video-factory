@@ -38,47 +38,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "f75ecc26d0": {
-      "vid": "20261215-102314-do-peacocks-actually-fight-cobras-hi",
-      "post": {
-        "title": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai?",
-        "created": "2026-12-15T10:35:21",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "animals",
-        "hook": "Humein lagta hai peacock bas ek sundar bird hai, lekin kya yeh sach mein ek zaharile cobra ko maar sakta hai?",
-        "series": "Anokhe Jaanwar #32",
-        "question": "Peacock ya Cobra, kaun jeetega?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "story",
-        "hook_style": "contradiction",
-        "youtube": {
-          "title": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai? | Anokhe Jaanwar #32 #shorts",
-          "description": "Peacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #cobra #peacock #shorts #facts #shorts\n\nImage credits:\nPhoto: Hans Veth · Unsplash\nPhoto: Ivan Botha · Unsplash\nPhoto: JENIL MISTRY · Unsplash\nPhoto: Kandukuru Nagarjun from Bangalore, India · CC BY 2.0 · Wikimedia Commons\nPhoto: Mauro Lima · Unsplash\nPhoto: Mohan Moolepetlu · Unsplash\nPhoto: Nivedh P · Unsplash\nPhoto: Praveen Kumar · Unsplash\nPhoto: Suvam Choudhury · Unsplash\nPhoto: mana5280 · Unsplash\nPhoto: ricardo frantz · Unsplash\nVideo: Pixabay",
-          "tags": [
-            "wildlife",
-            "nature",
-            "cobra",
-            "peacock",
-            "shorts",
-            "facts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Peacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚 #wildlife #nature #cobra #peacock #shorts #facts #fyp #facts",
-        "instagram": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai?\n\nPeacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #facts",
-        "facebook": "Anokhe Jaanwar #32 🔎 Peacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #cobra #peacock #shorts #facts",
-        "script": "Humein lagta hai peacock bas ek sundar bird hai, lekin kya yeh sach mein ek zaharile cobra ko maar sakta hai? Rajasthan ke jangal mein ek 5 foot ka cobra khana khate peacock ki taraf badhta hai. Iska zahar 15 minute mein asar dikha sakta hai, lekin dekho, abhi ek twist aayega. Cobra apna fann phailata hai, par yeh bird bhaagne se saaf mana kar deta hai. Bhaagne ki jagah yeh bindaas peacock snake ka saamna karne ke liye wahi dita rehta hai. Humein lagta hai iske sundar pankh sirf dikhawe ke liye hain, defense ke liye nahi. Aur phir sudden lightning ki tarah cobra attack karta hai. Lekin dekho, peacock ekdum upar jump karke attack ko dodge kar leta hai. Niche land hote hi yeh apni choonch se snake par ek ke baad ek attack karta hai. Par cobra bhi itni aasaani se haar nahi maanta. Peacock safety distance banaye rakhta hai aur apni sharp beak se use harata hai. Bharat ka national bird sirf sundar nahi hai, yeh saampon ka bhi shikaar karta hai. Peacock ya cobra, kis par daav lagaoge? Comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAID52shF-yuWgqno8GUBpfl0y-9uCh_AAI3DAACLugIRXlm6w1UmcHGPQQ",
-      "channel": "hi",
-      "message_id": 999,
-      "created": "2026-12-15T10:35:25.030418",
-      "scheduled": true
-    },
     "635c9773ed": {
       "vid": "20261215-171713-the-flowers-that-paint-mountains-purple-every-12-y-hi",
       "post": {
@@ -5920,7 +5879,7 @@
   "comments_day": "2026-12-15",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-15 21:00",
+  "last_hi_slot": "2026-12-16 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11340,6 +11299,37 @@
         ]
       },
       "instagram": "Saturn Ka Giant Hexagon Toofan\n\nSaturn ke north pole par ek aisa ajeeb toofan hai jo do Earth ko aaram se nigal sakta hai! 🪐\n\n👇 Kya aap is toofan mein drone bhejoge yes ya no?\n\n#space #sciencefacts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai?",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/RK26_gDFBfI",
+        "Facebook": "https://www.facebook.com/reel/2727166241079064",
+        "Instagram": "https://www.instagram.com/reel/Dg_ico7ihKk/"
+      },
+      "created": "2026-12-15T10:35:21",
+      "theme": "animals",
+      "hook": "Humein lagta hai peacock bas ek sundar bird hai, lekin kya yeh sach mein ek zaharile cobra ko maar sakta hai?",
+      "series": "Anokhe Jaanwar #32",
+      "hook_style": "contradiction",
+      "file_id": "BAACAgEAAxkDAAID52shF-yuWgqno8GUBpfl0y-9uCh_AAI3DAACLugIRXlm6w1UmcHGPQQ",
+      "youtube": {
+        "title": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai? | Anokhe Jaanwar #32 #shorts",
+        "description": "Peacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #cobra #peacock #shorts #facts #shorts\n\nImage credits:\nPhoto: Hans Veth · Unsplash\nPhoto: Ivan Botha · Unsplash\nPhoto: JENIL MISTRY · Unsplash\nPhoto: Kandukuru Nagarjun from Bangalore, India · CC BY 2.0 · Wikimedia Commons\nPhoto: Mauro Lima · Unsplash\nPhoto: Mohan Moolepetlu · Unsplash\nPhoto: Nivedh P · Unsplash\nPhoto: Praveen Kumar · Unsplash\nPhoto: Suvam Choudhury · Unsplash\nPhoto: mana5280 · Unsplash\nPhoto: ricardo frantz · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "wildlife",
+          "nature",
+          "cobra",
+          "peacock",
+          "shorts",
+          "facts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Kya Peacock Sach Mein Cobra Ko Maar Sakta Hai?\n\nPeacock sirf sundar nahi, cobra ka asli shikaari bhi hai! Dekho kaise India ka national bird zaharile snake se ladta hai. 🦚\n\n👇 Peacock ya Cobra, kaun jeetega?\n\n#wildlife #nature #facts",
       "channel": "hi"
     }
   ],
