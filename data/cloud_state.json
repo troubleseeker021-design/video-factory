@@ -38,48 +38,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "6a8f0a212f": {
-      "vid": "20261215-221631-the-flying-snake-that-swims-through-air-hi",
-      "post": {
-        "title": "Uchakte Udne Wale Saanp",
-        "created": "2026-12-15T22:20:23",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "animals",
-        "hook": "Aapne shayad hi kabhi kisi saanp ko pedon ke beech hawa mein udte dekha hoga.",
-        "series": "Anokhe Jaanwar #33",
-        "question": "Would you touch this flying snake, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "never_seen",
-        "youtube": {
-          "title": "Uchakte Udne Wale Saanp | Anokhe Jaanwar #33 #shorts",
-          "description": "Yeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #wildlife #reptiles #snakes #shorts #shorts",
-          "tags": [
-            "animals",
-            "nature",
-            "wildlife",
-            "reptiles",
-            "snakes",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍 #animals #nature #wildlife #reptiles #snakes #shorts #fyp #facts",
-        "instagram": "Uchakte Udne Wale Saanp\n\nYeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #facts",
-        "facebook": "Anokhe Jaanwar #33 🔎 Yeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #wildlife #reptiles #snakes #shorts",
-        "script": "Aapne shayad hi kabhi kisi saanp ko pedon ke beech hawa mein udte dekha hoga. Humein lagta hai saanp seedhe neeche girenge, lekin yeh apne ribs ko flat karke glider bana leta hai. Aur sabse darr wali baat tab hoti hai jab yeh hawa mein swimming karne lagta hai. Side se body hilakar yeh sky noodle aerodynamic lift banata hai aur rasta badalta hai. Ek hi jump mein yeh jungle ke upar tak kareeb 100 meters tak glide kar leta hai. Bhai yeh toh nature ka apna built-in parachute system hai. Sach-sach batana, ise haath lagaoge ya nahi? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAID82shvSof1oFTRr-0qsICnD22JXkGAAJICwACZxMIRerTP-4cRgYoPQQ",
-      "channel": "hi",
-      "message_id": 1011,
-      "created": "2026-12-15T22:20:27.338628",
-      "scheduled": true
-    },
     "3ae2bb22d6": {
       "vid": "20261216-011558-this-mountain-hides-a-giant-crystal-cave-hi",
       "post": {
@@ -5916,7 +5874,7 @@
   "comments_day": "2026-12-15",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-16 13:00",
+  "last_hi_slot": "2026-12-16 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11471,6 +11429,38 @@
         }
       },
       "stats_at": "2026-12-16T11:01:33"
+    },
+    {
+      "title": "Uchakte Udne Wale Saanp",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/JNBdOOcmJ48",
+        "Facebook": "https://www.facebook.com/reel/2242893793245504",
+        "Instagram": "https://www.instagram.com/reel/DhAnFTppAtd/"
+      },
+      "created": "2026-12-15T22:20:23",
+      "theme": "animals",
+      "hook": "Aapne shayad hi kabhi kisi saanp ko pedon ke beech hawa mein udte dekha hoga.",
+      "series": "Anokhe Jaanwar #33",
+      "hook_style": "never_seen",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAID82shvSof1oFTRr-0qsICnD22JXkGAAJICwACZxMIRerTP-4cRgYoPQQ",
+      "youtube": {
+        "title": "Uchakte Udne Wale Saanp | Anokhe Jaanwar #33 #shorts",
+        "description": "Yeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #wildlife #reptiles #snakes #shorts #shorts",
+        "tags": [
+          "animals",
+          "nature",
+          "wildlife",
+          "reptiles",
+          "snakes",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Uchakte Udne Wale Saanp\n\nYeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-16",
