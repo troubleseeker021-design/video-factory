@@ -554,6 +554,7 @@ def _render(cfg, plan, src, folder, hi=None):
     if wav is None:
         wav, vdur, words = voice.narrate(" ".join(lines), cfg, work,
                                          voices=["hi-IN-SwaraNeural", "hi-IN-MadhurNeural"] if hi else None)
+    wav, vdur = _trim_voice(wav, vdur, work)  # Dec 16: a "chirp" (TTS breath/click bursts) right after the last word
     counts = [len(l.split()) for l in lines]
     if len(words) != sum(counts):
         allw = [w for l in lines for w in l.split()]
@@ -821,6 +822,45 @@ def _action_queries(line, who):
     """Stock searches for the exact action the line talks about (Dec 15: fights and eating were missing)."""
     low = f" {line.lower()} "
     return [f"{who} {verb}" for keys, verb in ACTIONS if any(k in low for k in keys)][:2]
+
+
+def _trim_voice(wav, vdur, work):
+    """Cuts whatever the voice engine leaves after the last real word (Dec 16: 3 short loud breath/click bursts at
+    5-6 kHz came after "...in battle" and sounded like a chirp at the loop). The last stretch of speech that lasts
+    at least 0.2 s is kept, with a 40 ms fade; returns (wav, duration)."""
+    import numpy as np
+    try:
+        sr = 24000
+        p = subprocess.run([ffmpeg_exe(), "-v", "error", "-i", wav, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                           capture_output=True, timeout=120)
+        a = np.frombuffer(p.stdout, np.int16).astype(np.float32) / 32768.0
+        if len(a) < sr:
+            return wav, vdur
+        hop = int(0.01 * sr)
+        rms = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)])
+        loud = rms > max(0.003, float(np.percentile(rms, 90)) * 0.06)  # about -25 dB under the voice
+        end, i = None, len(loud) - 1
+        while i >= 0:  # walk back over the tail: skip blips shorter than 0.2 s
+            if loud[i]:
+                j = i
+                while j >= 0 and loud[j]:
+                    j -= 1
+                if (i - j) * 0.01 >= 0.2:
+                    end = i + 1
+                    break
+                i = j
+            i -= 1
+        if end is None or (len(loud) - end) * 0.01 < 0.03:
+            return wav, vdur
+        cut = min(len(a), end * hop + int(0.05 * sr)) / sr
+        out = os.path.join(work, "voice_trim.wav")
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", wav, "-t", f"{cut:.3f}", "-af",
+                        f"afade=t=out:st={max(0.0, cut - 0.04):.3f}:d=0.04", out], check=True, timeout=120)
+        log(f"  voice: cut {vdur - cut:.2f}s of noise after the last word")
+        return out, cut
+    except Exception as e:
+        log(f"  voice trim skipped ({str(e)[:80]})")
+        return wav, vdur
 
 
 def _cover(film, hook, at, out, work):
