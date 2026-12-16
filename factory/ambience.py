@@ -26,6 +26,12 @@ BEDS = [
 ]
 
 
+GENERIC = {"ambience", "ambient", "sound", "sounds", "sfx", "background", "atmosphere", "noise", "the", "a", "of", "and"}
+BANNED = ("starship", "spaceship", "space ship", "sci-fi", "scifi", "laser", "robot", "engine", "car ", "gun", "weapon",
+          "explosion", "explode", "crash", "game", "ui ", "glitch", "synth", "alarm", "siren", "horror", "scream", "zombie",
+          "monster", "alien", "music", "song", "voice", "speech", "talking", "traffic", "city", "machine", "electronic")
+
+
 def bed_for(text):
     t = f" {str(text).lower()} "
     for keys, q in BEDS:
@@ -43,15 +49,22 @@ def find(query, dmin=1, dmax=600, used=None):
     used = used if used is not None else set()
     qs = urllib.parse.urlencode({"query": str(query)[:60], "token": key, "page_size": 12, "sort": "rating_desc",
                                  "filter": f'license:"Creative Commons 0" duration:[{dmin} TO {dmax}]',
-                                 "fields": "id,name,previews,duration"})
+                                 "fields": "id,name,tags,previews,duration"})
     try:
         res = media._get_json(f"https://freesound.org/apiv2/search/text/?{qs}").get("results", [])
     except Exception as e:
         log(f"  freesound search failed for '{query}': {str(e)[:100]}")
         return None
-    for r in res[:6]:
+    want = [w for w in str(query).lower().split() if w not in GENERIC]
+    for r in res[:10]:
         url = (r.get("previews") or {}).get("preview-hq-mp3")
         if not url or r.get("id") in used:
+            continue
+        text = (str(r.get("name", "")) + " " + " ".join(r.get("tags") or [])).lower()
+        # Dec 15: "savanna ambience" returned a sound called "Crashing Starship" - the sound must be about what we asked
+        if any(b in text and b not in str(query).lower() for b in BANNED):
+            continue
+        if want and not any(w in text or w.rstrip("s") in text for w in want):
             continue
         try:
             path = media._download(url, ".mp3")
