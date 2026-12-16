@@ -79,6 +79,48 @@
       "message_id": 1021,
       "created": "2026-12-16T10:30:56.609820",
       "scheduled": true
+    },
+    "2abc20e87c": {
+      "vid": "20261216-172218-the-ocean-parasite-that-zombifies-crabs-hi",
+      "post": {
+        "title": "Kekde Ko Zombie Banane Wala Parasite",
+        "created": "2026-12-16T17:27:55",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "ocean",
+        "hook": "Humein lagta hai samundar ke barnacles normal hain lekin Sacculina kekde ko zombie bana deta hai.",
+        "series": "Samundar Ke Rahasya #21",
+        "question": "Kya aap aisa kekda pakdoge, haan ya naa?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "secret",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kekde Ko Zombie Banane Wala Parasite | Samundar Ke Rahasya #21 #shorts",
+          "description": "Yeh samundari parasite kekde ke brain ko control karke use apna slave bana leta hai 🦀\n\n👇 Kya aap aisa kekda pakdoge, haan ya naa?\n\n#ocean #sciencefacts #creepy #nature #shorts #hinglish #shorts\n\nImage credits:\nPhoto: Joel Filipe · Unsplash\nPhoto: John Ekow · Unsplash\nPhoto: Julia Joppien · Unsplash\nPhoto: KEVIN CLYDE BERBANO · Unsplash\nPhoto: Luan Fonseca · Unsplash\nVideo: Pixabay",
+          "tags": [
+            "ocean",
+            "sciencefacts",
+            "creepy",
+            "nature",
+            "shorts",
+            "hinglish",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh samundari parasite kekde ke brain ko control karke use apna slave bana leta hai 🦀 #ocean #sciencefacts #creepy #nature #shorts #hinglish #fyp #facts",
+        "instagram": "Kekde Ko Zombie Banane Wala Parasite\n\nYeh samundari parasite kekde ke brain ko control karke use apna slave bana leta hai 🦀\n\n👇 Kya aap aisa kekda pakdoge, haan ya naa?\n\n#ocean #sciencefacts #facts",
+        "facebook": "Samundar Ke Rahasya #21 🔎 Yeh samundari parasite kekde ke brain ko control karke use apna slave bana leta hai 🦀\n\n👇 Kya aap aisa kekda pakdoge, haan ya naa?\n\n#ocean #sciencefacts #creepy #nature #shorts #hinglish",
+        "script": "Humein lagta hai samundar ke barnacles normal hain lekin Sacculina kekde ko zombie bana deta hai. Dikhne mein barnacle sust chattan jaise lagte hain lekin Sacculina asal mein ek bhayanak parasite hai. Yeh kekde ke jodon mein cells ka ek chhota sa liquid inject karta hai. Aur yahin twist hai yeh andar roots phailakar kekde ke brain ko poori tarah control kar leta hai. Matlab yeh kekde ki reproduction rokkar use nature ka zombie babysitter bana deta hai. Yahan tak ki male kekde bhi chauda pet banakar parasite ke andon ki dekhbhal karte hain. Kya aap aise kekde ko hath lagaoge haan ya naa? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEBmsiymPrtUB7o-ZpxFlrOVCXKYqvAAK4CAACZxMQRTxRn-xgy0UhPQQ",
+      "channel": "hi",
+      "message_id": 1030,
+      "created": "2026-12-16T17:29:08.685114",
+      "scheduled": true
     }
   },
   "history": [
@@ -5819,9 +5861,41 @@
         }
       },
       "stats_at": "2026-12-16T11:00:43"
+    },
+    {
+      "title": "The Ocean Parasite That Zombifies Crabs",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ldG0iF17Tdo",
+        "Facebook": "https://www.facebook.com/reel/1842768006991454",
+        "Instagram": "https://www.instagram.com/reel/DhBI_jgoTgh/"
+      },
+      "created": "2026-12-16T17:24:06",
+      "theme": "ocean",
+      "hook": "You think barnacles are harmless, but Sacculina zombifies crabs.",
+      "series": "Ocean Secrets #21",
+      "hook_style": "secret",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEA2siyh6xL_5PPPQj4SXuQD3ATp21AAK3CAACZxMQRTvlNIoWXebcPQQ",
+      "youtube": {
+        "title": "The Ocean Parasite That Zombifies Crabs | Ocean Secrets #21 #shorts",
+        "description": "This underwater parasite completely rewires a crab's brain to serve its own offspring 🦀\n\n👇 Would you pick up a crab if you saw this, yes or no?\n\n#ocean #marinebiology #animals #nature #science #creepy #shorts\n\nImage credits:\nPhoto: Joel Filipe · Unsplash\nPhoto: John Ekow · Unsplash\nPhoto: Julia Joppien · Unsplash\nPhoto: KEVIN CLYDE BERBANO · Unsplash\nPhoto: Luan Fonseca · Unsplash\nVideo: Pixabay",
+        "tags": [
+          "ocean",
+          "marinebiology",
+          "animals",
+          "nature",
+          "science",
+          "creepy",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Ocean Parasite That Zombifies Crabs\n\nThis underwater parasite completely rewires a crab's brain to serve its own offspring 🦀\n\n👇 Would you pick up a crab if you saw this, yes or no?\n\n#ocean #marinebiology #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-15 19:15",
+  "last_slot": "2026-12-16 11:15",
   "stats_day": "2026-12-16",
   "stats_problems": {},
   "followers": {

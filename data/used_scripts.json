@@ -1181,5 +1181,14 @@
     "hook_style": "danger_warning",
     "hook": "Never trust this cute wild dog—can an Indian dhole pack defeat a leopard?",
     "date": "2026-12-16"
+  },
+  {
+    "id": "the-ocean-parasite-that-zombifies-crabs",
+    "title": "The Ocean Parasite That Zombifies Crabs",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "secret",
+    "hook": "You think barnacles are harmless, but Sacculina zombifies crabs.",
+    "date": "2026-12-16"
   }
 ]
