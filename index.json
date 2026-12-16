@@ -272,7 +272,7 @@
     },
     "1215-giraffe-heart-and-blood-pressure-in-its-": {
       "topic": "Giraffe heart and blood pressure in its long neck",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-15 21:40",
       "spent_usd": 2.1273,
       "title": "Why Giraffes Have Such Massive Necks",
@@ -481,7 +481,13 @@
         "animalbehavior"
       ],
       "redone": "2026-12-16 06:05",
-      "checked": "2026-12-16 06:38"
+      "checked": "2026-12-16 06:38",
+      "posted": "2026-12-16 22:02",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/XzeDoxJjRbU",
+        "Facebook": "https://www.facebook.com/reel/961751293558079",
+        "Instagram": "https://www.instagram.com/reel/DhBoTPsqrUH/"
+      }
     },
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
