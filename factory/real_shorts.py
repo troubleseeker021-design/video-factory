@@ -666,7 +666,8 @@ def _render(cfg, plan, src, folder, hi=None):
                 over.append((p, lead + w["start"], lead + max(end, w["start"] + 0.12)))
         k += c
     xi = [i for i in range(len(lines)) if src[i]["kind"].startswith("xray")]
-    ev = [(0.0, "brand", 0.8)] + [(a - 0.12, "whoosh", 0.4) for _, a, _, _ in shots[1:-1]]
+    # Dec 16 (owner): no sting at 0.0 - on a replay it sounded like a camera shutter at the loop point
+    ev = [(a - 0.12, "whoosh", 0.4) for _, a, _, _ in shots[1:-1]]
     if xi:
         ev += [(lstart[xi[0]] + 0.1, "impact", 0.7)]
         if xi[0] > 0:
@@ -710,14 +711,16 @@ def _render(cfg, plan, src, folder, hi=None):
                         "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p",
                         "-r", str(FPS), nf], check=True, timeout=1800)
         cur_film = nf
+    edge = f",afade=t=in:d=0.06,afade=t=out:st={total - 0.12:.3f}:d=0.12"  # no click where the loop joins
     fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=3[vo][key][key2]",
           f"[2:a]volume=0.10,afade=t=out:st={total - 0.25:.2f}:d=0.25[mu]",
           "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]"]
     if nat:  # nature sound dips a little under the voice so every word stays clear
-        fc += ["[4:a]volume=1.0[na]", "[na][key2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=500[nad]",
-               "[vo][mud][3:a][nad]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+        # Dec 16 (owner): the wild sound comes UP in every pause of the narrator and dips under the words
+        fc += ["[4:a]volume=1.7[na]", "[na][key2]sidechaincompress=threshold=0.02:ratio=6:attack=10:release=180[nad]",
+               "[vo][mud][3:a][nad]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.95" + edge + "[a]"]
     else:
-        fc += ["[key2]anullsink", "[vo][mud][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
+        fc += ["[key2]anullsink", "[vo][mud][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95" + edge + "[a]"]
     out = os.path.join(folder, "video_hi.mp4" if hi else "video.mp4")
     subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", cur_film, "-i", wav, "-i", mus, "-i", fx,
                     *(["-i", nat] if nat else []), "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
@@ -1112,6 +1115,13 @@ def fix(slug, more=True):
         if v == "use_alt" and 0 <= k < len(src) and src[k].get("alt"):
             src[k] = {x: y for x, y in src[k]["alt"].items()}
             log(f"  hand correction, shot {k}: only the second clip")
+        elif isinstance(v, dict) and v.get("search") and 0 < k < len(src) - 1:  # a new clip of a described view
+            w = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
+            taken = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
+            c = _pick_real(cfg, animal, f"{new_lines[k]} (the shot must be: {v.get('hint', '')})", v["search"], taken, w)
+            if c:
+                src[k] = _real_src(c, slug, k)
+                log(f"  hand correction, shot {k}: new clip {c['id']} ({c['why']})")
     if more:  # owner, Dec 15: more real clips - fights, eating - and real footage instead of AI pictures when it exists
         wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
         used = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
