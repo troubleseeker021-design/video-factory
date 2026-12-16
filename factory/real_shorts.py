@@ -357,7 +357,7 @@ def _fal_vision(prompt, urls, wallet=None):
     return None
 
 
-def _pick_real(cfg, animal, line, queries, used, wallet=None, free_first=False):
+def _pick_real(cfg, animal, line, queries, used, wallet=None, free_first=False, gemini_ok=True):
     cands, seen = [], set()
     for q in queries:
         for c in _search(q):
@@ -386,7 +386,7 @@ def _pick_real(cfg, animal, line, queries, used, wallet=None, free_first=False):
     if ans is None:
         ans = _fal_vision(VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
                           "\nThe images are given in order: the first is #0, the second #1, and so on.", urls, wallet)
-    if ans is None and not free_first:
+    if ans is None and not free_first and gemini_ok:
         imgs = [(f"#{i}", b) for i, c in enumerate(cands) for b in _thumbs(c)]
         ans = _vision(cfg, VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) \
             if imgs else None
@@ -1355,6 +1355,15 @@ def post_due(cfg, st, publish, notify=None):
     """Posts the oldest APPROVED realistic Short of each channel at its slot. Unchecked videos are never posted.
     English: Mon/Wed/Fri 4:30 PM Alberta. Hindi (Kya Sach Hai?): Mon/Wed/Fri 7:00 PM India time."""
     from zoneinfo import ZoneInfo
+    if not st.get("real_hist_backfill"):  # Dec 16: once - realistic posts made before this fix join the history too
+        st["real_hist_backfill"] = True
+        try:
+            for slug, rec in _pull()["videos"].items():
+                if rec.get("status") == "posted" and rec.get("results"):
+                    _to_history(st, rec)
+        except Exception as e:
+            log(f"  (realistic history backfill skipped: {str(e)[:120]})")
+        write_json(os.path.join(DATA, "cloud_state.json"), st)  # the caller re-reads the state file afterwards
     for ch, default in (("en", {"days": [0, 2, 4], "time": "16:30", "tz": cfg.get("timezone", "America/Edmonton")}),
                         ("hi", {"days": [0, 2, 4], "time": "19:00", "tz": "Asia/Kolkata"})):
         sch = cfg.get("real_post" if ch == "en" else "real_post_hi", default)
@@ -1366,12 +1375,27 @@ def post_due(cfg, st, publish, notify=None):
                 or key in st.get("real_posted_slots", []):
             continue
         st["real_posted_slots"] = [*st.get("real_posted_slots", [])[-20:], key]
-        if _post_one(ch, publish, notify):
+        if _post_one(ch, publish, notify, st):
             return True
     return False
 
 
-def _post_one(ch, publish, notify):
+def _to_history(st, rec):
+    """Dec 16: realistic posts go into the factory's history too, so a refused Instagram upload is retried
+    automatically (the Hindi giraffe got Meta's 'ProcessingFailedError') and the daily stats include them."""
+    key = "history_hi" if rec.get("channel") == "hi" else "history"
+    if any(h.get("title") == rec.get("title") and h.get("theme") == "realistic" for h in st.get(key, [])):
+        return
+    item = _post_item(rec)
+    st.setdefault(key, []).append({
+        "title": rec.get("title"), "status": "auto-posted", "links": rec.get("results") or {},
+        "created": (rec.get("posted") or time.strftime("%Y-%m-%d %H:%M")).replace(" ", "T") + ":00",
+        "theme": "realistic", "hook": rec.get("hook_text", ""), "series": "", "hook_style": "", "visual_mode": "real",
+        "file_id": None, "youtube": item["post"]["youtube"], "instagram": item["post"]["instagram"],
+        "channel": rec.get("channel", "en")})
+
+
+def _post_one(ch, publish, notify, st=None):
     idx = _pull()
     ready = sorted((s for s, v in idx["videos"].items() if v.get("status") == "approved" and v.get("channel", "en") == ch),
                    key=lambda s: idx["videos"][s].get("made", ""))
@@ -1383,6 +1407,8 @@ def _post_one(ch, publish, notify):
     results = publish(_post_item(rec), os.path.join(OUT, rec.get("folder", slug), rec.get("file", "video.mp4")))
     rec["status"], rec["posted"], rec["results"] = "posted", time.strftime("%Y-%m-%d %H:%M"), results
     _push(idx, f"Posted: {rec['title']}")
+    if st is not None:
+        _to_history(st, rec)
     if notify:
         notify(f"🚀 Realistic Short posted: {rec['title']}\n" + "\n".join(f"{k}: {v}" for k, v in results.items()))
     return True

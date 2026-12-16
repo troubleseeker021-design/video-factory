@@ -253,7 +253,8 @@ def _proof_insets(script, scenes, cfg):
 def _real_clips(script, scenes, cfg):
     """Dec 16 test (owner's yes): REAL footage of the creature for every shot instead of AI pictures - the real-clip eel
     Short got 912 views, the AI-picture one on the same eel 7. Free stock clips (Pexels/Pixabay), each one picked by
-    LOOKING at it (free Gemini vision; fal.ai ~$0.001 only when Gemini is busy) so it shows what the line says.
+    LOOKING at it (fal.ai vision, about $0.001 a shot = about 1 cent a Short; Dec 16: the free Gemini vision was busy
+    or out of quota for 20+ minutes and would also use up the free quota the scripts need) so it shows the line.
     Returns False (-> AI pictures as before) when fewer than 3 of 4 shots found a fitting clip."""
     import tempfile
     from . import real_shorts
@@ -270,7 +271,7 @@ def _real_clips(script, scenes, cfg):
         line = lines[i] if i < len(lines) else lines[-1]
         q = [x for x in [visuals[i] if i < len(visuals) else "", animal, f"{animal} close up"] if x]
         try:
-            c = real_shorts._pick_real(cfg, animal, line, q, used, free_first=True)
+            c = real_shorts._pick_real(cfg, animal, line, q, used, gemini_ok=False)
         except Exception as e:
             log(f"  real clip search failed: {str(e)[:120]}")
             c = None
