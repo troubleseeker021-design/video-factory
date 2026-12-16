@@ -1190,5 +1190,25 @@
     "hook_style": "secret",
     "hook": "You think barnacles are harmless, but Sacculina zombifies crabs.",
     "date": "2026-12-16"
+  },
+  {
+    "id": "when-india-s-beaches-glow-electric-blue",
+    "title": "When India's Beaches Glow Electric Blue",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Blue glowing waves on Indian beaches (Juhu, Goa, Kerala, Chennai): the sea glows electric blue at night because of tiny plankton called Noctiluca scintillans that light up when the water moves",
+    "hook_style": "bold_fact",
+    "hook": "Indian ocean waves glow electric blue at night.",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "the-world-s-only-floating-national-park",
+    "title": "The World's Only Floating National Park",
+    "theme": "places",
+    "format": "places",
+    "requested": "Loktak Lake, Manipur: islands that float (phumdis), and on them Keibul Lamjao - the world's only floating national park, home of the rare sangai deer",
+    "hook_style": "daily_habit",
+    "hook": "You walk on solid ground, but islands on Loktak Lake float.",
+    "date": "2026-12-16"
   }
 ]
