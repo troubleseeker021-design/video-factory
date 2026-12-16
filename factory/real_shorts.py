@@ -503,8 +503,9 @@ SIMPLE words a 12-year-old understands: no medical or science words (say "gardan
 not difficult terms). Keep EVERY fact and number exactly, add nothing new.
 EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
 PERFECT WORD LOOP: the English last line runs on into the English first line as one sentence when the video replays.
-Keep that in Hindi: the LAST Hindi line is the unfinished first half (ends with a comma, e.g. "Aur isi wajah se, jab do
-bade dushman milte hain,") and the FIRST Hindi line completes it as one natural Hindi sentence.
+Keep that in Hindi: the LAST Hindi line is the unfinished first half - ONLY the translation of the English last line,
+nothing added (it ends with "ki" or a comma) - and the FIRST Hindi line, ONLY the translation of English line 1,
+completes it as one natural Hindi sentence (so it does not start with "Toh" or "Aur").
 Return ONLY JSON:
 {{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
   "caption": "2 sentences in Hinglish (Roman letters) with the key fact and a question, then 6 hashtags",
@@ -1223,6 +1224,10 @@ def fix(slug, more=True):
     _push(idx, f"Checked again and re-cut: {plan['title']}")
     if hrec:
         hi = _hindi(cfg, plan)
+        for k, v in (man.get("hi_lines") or {}).items():  # Claude's hand-checked Hindi lines (Devanagari + Roman)
+            if hi and 0 <= int(k) < len(hi["lines"]) and v.get("dev") and v.get("roman"):
+                hi["lines"][int(k)], hi["roman"][int(k)] = v["dev"], v["roman"]
+                log(f"  hand Hindi line {k}: {v['roman'][:60]}")
         if hi:
             ht = _render(cfg, plan, src, folder, hi=hi)
             hrec.update({"status": "review", "title": hi["title"], "duration_s": round(ht, 1),
