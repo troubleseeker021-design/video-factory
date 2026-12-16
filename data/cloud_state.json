@@ -120,6 +120,48 @@
       "message_id": 1015,
       "created": "2026-12-16T01:20:37.278025",
       "scheduled": true
+    },
+    "99d11fc930": {
+      "vid": "20261216-102215-can-indian-wild-dogs-beat-a-leopard-hi",
+      "post": {
+        "title": "Kya Wild Dogs Leopard Ko Hara Sakte Hain?",
+        "created": "2026-12-16T10:30:53",
+        "source": "gemini:gemini-3.7-flash",
+        "theme": "animals",
+        "hook": "Is cute dikhne wale jungli kutte par bilkul mat jaana kyunki kya dhole ka pack ek leopard ko hara sakta hai?",
+        "series": "Anokhe Jaanwar #34",
+        "question": "Dhole pack ya akela leopard kaun jitega?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "danger_warning",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kya Wild Dogs Leopard Ko Hara Sakte Hain? | Anokhe Jaanwar #34 #shorts",
+          "description": "Cute dikhne wale Indian dholes milkar kisi bhi bade shikari ki haalat kharab kar sakte hain 🐕\n\n👇 Dhole pack ya akela leopard kaun jitega?\n\n#wildlifehindi #leopard #dhole #animals #nature #shorts #shorts",
+          "tags": [
+            "wildlifehindi",
+            "leopard",
+            "dhole",
+            "animals",
+            "nature",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Cute dikhne wale Indian dholes milkar kisi bhi bade shikari ki haalat kharab kar sakte hain 🐕 #wildlifehindi #leopard #dhole #animals #nature #shorts #fyp #facts",
+        "instagram": "Kya Wild Dogs Leopard Ko Hara Sakte Hain?\n\nCute dikhne wale Indian dholes milkar kisi bhi bade shikari ki haalat kharab kar sakte hain 🐕\n\n👇 Dhole pack ya akela leopard kaun jitega?\n\n#wildlifehindi #leopard #facts",
+        "facebook": "Anokhe Jaanwar #34 🔎 Cute dikhne wale Indian dholes milkar kisi bhi bade shikari ki haalat kharab kar sakte hain 🐕\n\n👇 Dhole pack ya akela leopard kaun jitega?\n\n#wildlifehindi #leopard #dhole #animals #nature #shorts",
+        "script": "Is cute dikhne wale jungli kutte par bilkul mat jaana kyunki kya dhole ka pack ek leopard ko hara sakta hai? South India ke ghane junglon mein ek leopard apne taaza shikaar ki rakhwali kar raha hai Aur asli darawna twist ab aata hai kyunki chupke se ek khatarnak hamla paas aa raha hai Ek akela dhole aage badhkar aawazein nikalta hai taaki us 60 kg ke shikari ko bhadka sake Leopard gusse mein jhapatta maarta hai lekin yeh phurteela kutta sahi time par chakma de deta hai Tabhi jhaadiyon se 10 aur dhole nikalkar us badi billi ko charon taraf se gher lete hain Ab shuru hota hai mind game jahan yeh peeche se hamla karke leopard ko pareshan kar dete hain Poori tarah thakkar leopard apna shikaar wahin chhodta hai aur seedhe ped par bhaag jaata hai Yeh seeti bajane wala gang daawat jeet leta hai aur us bade shikari ko bhaga deta hai Whistling dogs ke naam se mashhoor inka yeh special sound ghane jungle mein teamwork ka secret hai Indian junglon mein sirf taakat nahi balki kamaal ka teamwork hamesha jeet-ta hai Dhole pack ya akela leopard kiski jeet hogi? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAID_WsiaGCjnq17-XAAATNZ5yDJHsUXggACdggAAmcTEEXEvoGJXeL-DD0E",
+      "channel": "hi",
+      "message_id": 1021,
+      "created": "2026-12-16T10:30:56.609820",
+      "scheduled": true
     }
   },
   "history": [
@@ -11332,8 +11374,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-15",
-  "last_hi_only_slot": "2026-12-15 16:15",
+  "story_day": "2026-12-16",
+  "last_hi_only_slot": "2026-12-16 04:15",
   "hi_doc_due": "2026-W50",
   "hi_doc_done": "2026-W50",
   "last_real_make": "2026-12-15 13:15"

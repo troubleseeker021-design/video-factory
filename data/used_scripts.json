@@ -1172,5 +1172,14 @@
     "hook_style": "contradiction",
     "hook": "Naica Mountain hides giant crystal beams nearly forty feet long.",
     "date": "2026-12-16"
+  },
+  {
+    "id": "can-indian-wild-dogs-beat-a-leopard",
+    "title": "Can Indian Wild Dogs Beat a Leopard?",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "danger_warning",
+    "hook": "Never trust this cute wild dog—can an Indian dhole pack defeat a leopard?",
+    "date": "2026-12-16"
   }
 ]
