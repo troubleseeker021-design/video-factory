@@ -343,7 +343,12 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     done = {u.get("requested") for u in used if u.get("requested")}
     tq = [t for t in read_json(HI_TOPIC_QUEUE if cfg.get("_hindi_only") else TOPIC_QUEUE, []) if isinstance(t, dict) and t.get("topic") and t["topic"] not in done]
     _gemini.requested = None
-    if tq and not want_places and fmt != "story":
+    if cfg.get("_want_footage") and fmt != "story":  # Dec 16: a real-footage Short needs an animal stock sites have filmed
+        theme_rule += (' This video uses REAL wildlife footage, so pick a creepy creature that is COMMONLY FILMED and easy '
+                       'to find in stock video (e.g. shark, moray eel, octopus, jellyfish, snake, spider, scorpion, '
+                       'crocodile, piranha, praying mantis, wasp, leech, vulture, hyena, komodo dragon) - never a rare '
+                       'species, and give "animal" as its plain common name.')
+    if tq and not want_places and fmt != "story" and not cfg.get("_want_footage"):
         _gemini.requested = tq[0]["topic"]
         viewer = (f'\nTHIS VIDEO MUST BE ABOUT: {tq[0]["topic"]}. {tq[0].get("why", "")}\n')
         theme_rule = 'The "theme" MUST be whichever of "animals", "ocean", "nature" or "space" fits this topic best.'

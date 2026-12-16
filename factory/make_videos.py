@@ -78,8 +78,9 @@ def _has_footage(script):
 
 
 def make_one(cfg, no_voice=False):
-    script = writer.next_script(cfg)
-    if script.get("theme") in ("animals", "ocean") and random.random() < float(cfg.get("real_clips_chance", 0)):
+    want_real = random.random() < float(cfg.get("real_clips_chance", 0))
+    script = writer.next_script(dict(cfg, _want_footage=True) if want_real else cfg)
+    if want_real and script.get("theme") in ("animals", "ocean"):
         if _has_footage(script):  # Dec 16 test: real footage instead of AI pictures (see media._real_clips)
             script["visual_mode"] = "real"
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
