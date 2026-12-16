@@ -5885,6 +5885,36 @@
       },
       "instagram": "Purple Frog Ancestors Lived Alongside Dinosaurs\n\nScientists only formally discovered this purple animal in 2003, though local indigenous communities knew about it for generations. Its ancestors have been living in that very dirt since dinosaurs walked overhead. 🦖\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "Why Giraffes Have Such Massive Necks",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/XzeDoxJjRbU",
+        "Facebook": "https://www.facebook.com/reel/961751293558079",
+        "Instagram": "https://www.instagram.com/reel/DhBoTPsqrUH/"
+      },
+      "created": "2026-12-16T22:02:00",
+      "theme": "realistic",
+      "hook": "",
+      "series": "",
+      "hook_style": "",
+      "visual_mode": "real",
+      "file_id": null,
+      "youtube": {
+        "title": "Why Giraffes Have Such Massive Necks #shorts",
+        "description": "Scientists think giraffes grew long necks to reach high acacia leaves and to win neck fights for the ladies. Would you survive a necking battle? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior #shorts",
+        "tags": [
+          "giraffes",
+          "savannah",
+          "wildlife",
+          "naturefacts",
+          "evolution",
+          "animalbehavior"
+        ]
+      },
+      "instagram": "Scientists think giraffes grew long necks to reach high acacia leaves and to win neck fights for the ladies. Would you survive a necking battle? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-16 11:15",
@@ -11565,7 +11595,8 @@
   "hi_doc_done": "2026-W50",
   "last_real_make": "2026-12-15 13:15",
   "real_posted_slots": [
-    "hi 2026-12-16 19:00"
+    "hi 2026-12-16 19:00",
+    "en 2026-12-16 16:00"
   ],
   "real_hist_backfill": true
 }
