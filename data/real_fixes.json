@@ -18,6 +18,9 @@
    "9": "",
    "10": ""
   },
-  "ambience": "savanna wind birds"
+  "ambience": "savanna wind birds",
+  "shots": {
+   "1": "keep"
+  }
  }
 }
