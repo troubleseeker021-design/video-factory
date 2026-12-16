@@ -563,7 +563,10 @@ def _render(cfg, plan, src, folder, hi=None):
             dd = (vdur - 0.1) * (len(w) + 1) / tot
             words.append({"word": w, "start": t, "end": t + dd})
             t += dd
-    lead, room = 0.6, 58.0 - 0.6 - 1.0
+    # Dec 16 (owner): the last line runs straight on into the first line on replay, like one sentence - so only a
+    # short breath at each end (0.25 s + 0.3 s) instead of a 1.6 s gap
+    lead, tail = 0.25, 0.3
+    room = 58.0 - lead - tail
     if vdur > room:
         f = vdur / room
         if f > 1.12:
@@ -572,7 +575,7 @@ def _render(cfg, plan, src, folder, hi=None):
         subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", wav, "-af", f"atempo={f:.4f}", fast], check=True)
         wav, vdur = fast, vdur / f
         words = [{**w, "start": w["start"] / f, "end": w["end"] / f} for w in words]
-    total = lead + vdur + 1.0  # short tail: the video loops straight back into the hook
+    total = lead + vdur + tail  # short tail: the voice loops straight back into the hook line
     lstart, k = [], 0
     for c in counts:
         lstart.append(0.0 if not k else lead + words[k]["start"] - 0.05)
@@ -627,7 +630,7 @@ def _render(cfg, plan, src, folder, hi=None):
     lf = os.path.join(work, "loopframe.png")
     try:
         subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", film, "-frames:v", "1", lf], check=True, timeout=120)
-        over.append((lf, total - 0.5, total + 0.1))
+        over.append((lf, total - 0.4, total + 0.1))
     except Exception as ex:
         log(f"  loop frame skipped ({ex})")
     # captions: English = the spoken words; Hindi = the Roman Hinglish line spread over the time its Hindi line is spoken
@@ -702,7 +705,7 @@ def _render(cfg, plan, src, folder, hi=None):
         fc, cur = [], "[0:v]"
         for n, (p, a, b) in enumerate(batch, 1):
             fade = (["fade=t=in:st=0:d=0.25:alpha=1", f"fade=t=out:st={max(0.0, b - a - 0.25):.2f}:d=0.25:alpha=1"]
-                    if "chip" in p else ["fade=t=in:st=0:d=0.45:alpha=1"] if "loopframe" in p else [])
+                    if "chip" in p else ["fade=t=in:st=0:d=0.35:alpha=1"] if "loopframe" in p else [])
             fc.append(f"[{n}:v]" + ",".join(["format=rgba", *fade, f"setpts=PTS-STARTPTS+{a:.3f}/TB"]) + f"[o{n}]")
             fc.append(f"{cur}[o{n}]overlay=0:0:eof_action=pass[v{n}]")
             cur = f"[v{n}]"
@@ -712,7 +715,10 @@ def _render(cfg, plan, src, folder, hi=None):
                         "-r", str(FPS), nf], check=True, timeout=1800)
         cur_film = nf
     edge = f",afade=t=in:d=0.06,afade=t=out:st={total - 0.12:.3f}:d=0.12"  # no click where the loop joins
-    fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,asplit=3[vo][key][key2]",
+    # Dec 16: the voice ends ~1 s before the video, and a sidechain stops when its key stops - music + wild sound were
+    # chopped off mid-loudness there ("shudder" at the loop) and the last second was dead silent. apad = keep going.
+    fc = [f"[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},loudnorm=I=-14:TP=-1.5,apad=whole_dur={total + 0.5:.3f},"
+          "asplit=3[vo][key][key2]",
           f"[2:a]volume=0.10,afade=t=out:st={total - 0.25:.2f}:d=0.25[mu]",
           "[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[mud]"]
     if nat:  # nature sound dips a little under the voice so every word stays clear

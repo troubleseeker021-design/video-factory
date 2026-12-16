@@ -603,13 +603,13 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
     if voice_wav:
         if nat:
             args += ["-i", voice_wav, "-i", music_path, "-i", sfx_path, "-i", nat, "-filter_complex",
-                     f"[1:a]asplit=3[v][vk][vk2];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
+                     f"[1:a]apad=whole_dur={duration + 0.5:.3f},asplit=3[v][vk][vk2];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
                      f"[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
                      f"[4:a]{fade}[n0];[n0][vk2]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=500[n];"
                      f"[3:a]volume=0.9[s];[v][m][s][n]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
         else:
             args += ["-i", voice_wav, "-i", music_path, "-i", sfx_path, "-filter_complex",
-                     f"[1:a]asplit=2[v][vk];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
+                     f"[1:a]apad=whole_dur={duration + 0.5:.3f},asplit=2[v][vk];[2:a]volume={mv * 1.8:.3f},{fade}[m0];"
                      f"[m0][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[m];"
                      f"[3:a]volume=0.9[s];[v][m][s]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]"]
     elif nat:
