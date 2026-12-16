@@ -60,10 +60,27 @@ def build_post_pack(script, cfg):
     }
 
 
+def _has_footage(script):
+    """Free check before choosing real footage: do the stock sites have at least 4 clips tagged with this animal?
+    (Dec 16: the botfly sample found 0 of 12 - rare creepy creatures often have no stock footage at all.)"""
+    from . import real_shorts
+    animal = str(script.get("animal") or (script.get("keywords") or [""])[0]).strip().lower()
+    if not animal:
+        return False
+    word = animal.split()[-1]
+    try:
+        n = sum(1 for c in real_shorts._search(animal) if word in c.get("text", "") or word.rstrip("s") in c.get("text", ""))
+    except Exception:
+        n = 0
+    log(f"  real footage check: {n} stock clips tagged '{word}'" + ("" if n >= 4 else " - too few, AI pictures"))
+    return n >= 4
+
+
 def make_one(cfg, no_voice=False):
     script = writer.next_script(cfg)
     if script.get("theme") in ("animals", "ocean") and random.random() < float(cfg.get("real_clips_chance", 0)):
-        script["visual_mode"] = "real"  # Dec 16 test: real footage instead of AI pictures (see media._real_clips)
+        if _has_footage(script):  # Dec 16 test: real footage instead of AI pictures (see media._real_clips)
+            script["visual_mode"] = "real"
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     vid_id = f"{stamp}-{script['id']}"[:70]
     work = os.path.join(REVIEW, vid_id)

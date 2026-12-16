@@ -1136,10 +1136,18 @@ def clip_sample():
     from . import make_videos, writer
     cfg = dict(load_config(), real_clips_chance=1.0)
     used_before = read_json(writer.USED, [])
-    vid = make_videos.make_one(cfg)
+    vid = None
+    for attempt in range(3):  # topics without stock footage fall back to AI pictures - try another topic
+        vid = make_videos.make_one(cfg)
+        if vid and read_json(os.path.join(REVIEW, vid, "post.json"), {}).get("visual_mode") == "real":
+            break
+        log(f"clip sample: attempt {attempt + 1} had no real footage - trying another topic")
+        if vid:
+            shutil.rmtree(os.path.join(REVIEW, vid), ignore_errors=True)
+        vid = None
     write_json(writer.USED, used_before)  # a sample does not use up a topic
     if not vid:
-        log("clip sample: the Short could not be made (see above)")
+        log("clip sample: no topic with enough real footage in 3 tries (see above)")
         return
     src, out = os.path.join(REVIEW, vid), tempfile.mkdtemp(prefix="clipsample_")
     for f in ("video.mp4", "cover.jpg", "plan.json", "post.json"):
