@@ -850,12 +850,13 @@ def _trim_voice(wav, vdur, work):
                     break
                 i = j
             i -= 1
-        if end is None or (len(loud) - end) * 0.01 < 0.03:
+        if end is None or (len(loud) - end) * 0.01 < 0.015:
             return wav, vdur
-        cut = min(len(a), end * hop + int(0.05 * sr)) / sr
+        # cut right where the last word goes quiet (Dec 16: a 50 ms safety margin still let one 40 ms chirp through)
+        cut = min(len(a), end * hop + int(0.01 * sr)) / sr
         out = os.path.join(work, "voice_trim.wav")
         subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", wav, "-t", f"{cut:.3f}", "-af",
-                        f"afade=t=out:st={max(0.0, cut - 0.04):.3f}:d=0.04", out], check=True, timeout=120)
+                        f"afade=t=out:st={max(0.0, cut - 0.03):.3f}:d=0.03", out], check=True, timeout=120)
         log(f"  voice: cut {vdur - cut:.2f}s of noise after the last word")
         return out, cut
     except Exception as e:
