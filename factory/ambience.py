@@ -29,7 +29,10 @@ BEDS = [
 GENERIC = {"ambience", "ambient", "sound", "sounds", "sfx", "background", "atmosphere", "noise", "the", "a", "of", "and"}
 BANNED = ("starship", "spaceship", "space ship", "sci-fi", "scifi", "laser", "robot", "engine", "car ", "gun", "weapon",
           "explosion", "explode", "crash", "game", "ui ", "glitch", "synth", "alarm", "siren", "horror", "scream", "zombie",
-          "monster", "alien", "music", "song", "voice", "speech", "talking", "traffic", "city", "machine", "electronic")
+          "monster", "alien", "music", "song", "voice", "speech", "talking", "traffic", "city", "machine", "electronic",
+          # Dec 16: "Metal gate opening and closing" came back for "heavy thud impact" - no man-made objects at all
+          "metal", "gate", "door", "glass", "plastic", "kitchen", "truck", "train", "keys", "furniture", "hammer",
+          "box", "office", "chair", "table", "bottle", "cup", "drawer", "lock", "shop", "factory", "vehicle")
 
 
 def bed_for(text):
@@ -40,8 +43,9 @@ def bed_for(text):
     return None
 
 
-def find(query, dmin=1, dmax=600, used=None):
-    """A CC0 sound from Freesound; returns a local mp3 path or None."""
+def find(query, dmin=1, dmax=600, used=None, context=None):
+    """A CC0 sound from Freesound; returns a local mp3 path or None. With context (what the video shows at that
+    moment), an AI listener-by-description picks the sound that really fits, or none (owner, Dec 16)."""
     from . import media
     key = os.environ.get("FREESOUND_API_KEY", "").strip()
     if not key or not query:
@@ -49,14 +53,15 @@ def find(query, dmin=1, dmax=600, used=None):
     used = used if used is not None else set()
     qs = urllib.parse.urlencode({"query": str(query)[:60], "token": key, "page_size": 12, "sort": "rating_desc",
                                  "filter": f'license:"Creative Commons 0" duration:[{dmin} TO {dmax}]',
-                                 "fields": "id,name,tags,previews,duration"})
+                                 "fields": "id,name,tags,description,previews,duration"})
     try:
         res = media._get_json(f"https://freesound.org/apiv2/search/text/?{qs}").get("results", [])
     except Exception as e:
         log(f"  freesound search failed for '{query}': {str(e)[:100]}")
         return None
     want = [w for w in str(query).lower().split() if w not in GENERIC]
-    for r in res[:10]:
+    ok = []
+    for r in res[:12]:
         url = (r.get("previews") or {}).get("preview-hq-mp3")
         if not url or r.get("id") in used:
             continue
@@ -66,6 +71,18 @@ def find(query, dmin=1, dmax=600, used=None):
             continue
         if want and not any(w in text or w.rstrip("s") in text for w in want):
             continue
+        ok.append(r)
+    if context and ok:
+        k = _judge(query, context, ok)
+        if k is None:
+            ok = ok[:1]
+        elif k < 0:
+            log(f"  sound: nothing fits '{query}' for this moment - left silent")
+            return None
+        else:
+            ok = [ok[k]]
+    for r in ok:
+        url = (r.get("previews") or {}).get("preview-hq-mp3")
         try:
             path = media._download(url, ".mp3")
         except Exception:
@@ -76,6 +93,30 @@ def find(query, dmin=1, dmax=600, used=None):
     return None
 
 
+def _judge(query, context, cands):
+    """Reads the candidates' names, tags and descriptions and picks the one that sounds like what we SEE.
+    Returns an index, -1 for 'none fits', or None when the judge is unavailable (about $0.002 a call)."""
+    try:
+        from .common import load_config
+        from .writer import gemini_json
+        rows = "\n".join(f"{i}. {r.get('name', '')} | tags: {', '.join((r.get('tags') or [])[:12])} | "
+                         f"{str(r.get('description', ''))[:220]}" for i, r in enumerate(cands[:8]))
+        ans = gemini_json(load_config(), (
+            "You choose a REAL sound effect for a wildlife documentary Short.\n"
+            f"What is on screen / said at that moment: \"{context}\"\nWe searched for: \"{query}\"\n"
+            f"Candidates (from Freesound):\n{rows}\n"
+            "Pick the ONE whose actual sound matches what the viewer sees in nature at that moment (e.g. a real animal "
+            "call, hooves, a thud of bodies, chewing leaves, wind in grass). Reject anything man-made (metal, doors, "
+            "vehicles, tools), cartoon, sci-fi, music, human voices, or a sound of a different animal than shown. "
+            'If none truly fits, answer -1. Reply JSON only: {"pick": number, "why": "few words"}'),
+            temperature=0.1, paid_backup=True)
+        k = int(ans["pick"])
+        return k if -1 <= k < len(cands[:8]) else None
+    except Exception as e:
+        log(f"  sound judge unavailable ({str(e)[:80]}) - using the best-matching name")
+        return None
+
+
 def _load(path):
     import numpy as np
     p = subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "2", "-ar", str(SR), "-"],
@@ -83,7 +124,7 @@ def _load(path):
     return np.frombuffer(p.stdout, dtype=np.int16).reshape(-1, 2).astype(np.float32) / 32768.0
 
 
-def track(total, bed_query, cues, path, bed_gain=0.3, cue_gain=0.65, cue_max=4.0):
+def track(total, bed_query, cues, path, bed_gain=0.3, cue_gain=0.65, cue_max=4.0, bed_context=None):
     """bed_query: nature bed under everything (looped, faded in/out). cues: [(time_s, search words)] - real animal
     sounds placed on those moments (max 4 s each, faded). Writes a wav and returns it, or None when nothing found."""
     import numpy as np
@@ -95,7 +136,7 @@ def track(total, bed_query, cues, path, bed_gain=0.3, cue_gain=0.65, cue_max=4.0
         p = None
         for q in dict.fromkeys([bed_query, " ".join(str(bed_query).split()[:1]) + " ambience", "nature ambience",
                                 "wind birds ambience"]):  # Dec 15: "savanna ambience" found nothing - no bed at all
-            p = find(q, 15, 600, used)
+            p = find(q, 15, 600, used, context=bed_context)
             if p:
                 break
         if p:
@@ -109,8 +150,9 @@ def track(total, bed_query, cues, path, bed_gain=0.3, cue_gain=0.65, cue_max=4.0
                 peak = float(np.abs(a).max()) or 1.0
                 out += a / peak * bed_gain * f[:, None]
                 got += 1
-    for t, q in cues:
-        p = find(q, 0.5, 30, used)
+    for cue in cues:
+        t, q = cue[0], cue[1]
+        p = find(q, 0.5, 30, used, context=cue[2] if len(cue) > 2 else None)
         if not p:
             continue
         a = _load(p)[: int(cue_max * SR)]

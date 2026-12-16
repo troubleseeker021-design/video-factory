@@ -77,7 +77,8 @@ Return JSON:
             {{"type": "wiki", "title": "the exact English Wikipedia article title, e.g. Samotherium"}}],
   "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
               drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 7 lines with a sound (a real sound of what we SEE: fighting thuds, chewing, calls,
-              hooves, wings, splashes)"],
+              hooves, wings, splashes). Describe what it SOUNDS like in nature (\"giraffe necks thudding\", \"animal
+              chewing leaves\", \"hooves on dry ground\"), never a studio word like \"impact\" or \"SFX\""],
   "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
                \"underwater ambience\", \"savanna ambience\"",
   "wiki": ["the exact Wikipedia article titles you used"],
@@ -678,9 +679,10 @@ def _render(cfg, plan, src, folder, hi=None):
     try:
         from . import ambience
         snd = plan.get("sounds") or []
-        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines) - 1]) if q][:7]
+        cues = [(lstart[i] + 0.25, q, plan["lines"][i]) for i, q in enumerate(snd[:len(lines) - 1]) if q][:7]
         bed = plan.get("ambience") or ambience.bed_for(plan.get("title", ""))
-        nat = ambience.track(total, bed, cues, os.path.join(work, "nature.wav"))
+        nat = ambience.track(total, bed, cues, os.path.join(work, "nature.wav"),
+                             bed_context=f"quiet natural background for the whole video: {plan.get('title', '')}")
     except Exception as e:
         log(f"  wildlife sound skipped ({str(e)[:120]})")
     mus = music.pick_music(total, random.randint(1, 99), work)
@@ -1105,11 +1107,17 @@ def fix(slug, more=True):
                 if p:
                     src[j] = {"kind": "photo", "path": p, "title": m}
                     break
+    for k, v in (man.get("shots") or {}).items():  # hand choice: e.g. {"1": "use_alt"} = show only the better 2nd clip
+        k = int(k)
+        if v == "use_alt" and 0 <= k < len(src) and src[k].get("alt"):
+            src[k] = {x: y for x, y in src[k]["alt"].items()}
+            log(f"  hand correction, shot {k}: only the second clip")
     if more:  # owner, Dec 15: more real clips - fights, eating - and real footage instead of AI pictures when it exists
         wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
         used = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
         for j, (ln, sh) in enumerate(zip(new_lines, src)):
-            if not 0 < j < len(new_lines) - 1 or sh["kind"] not in ("real", "ai_still") or sh.get("alt"):
+            if not 0 < j < len(new_lines) - 1 or sh["kind"] not in ("real", "ai_still") or sh.get("alt") or \
+                    str(j) in (man.get("shots") or {}):
                 continue
             qs = list(dict.fromkeys([*_action_queries(ln, animal), *(plan["shots"][j].get("search") or []), animal]))
             if sh["kind"] == "ai_still":
