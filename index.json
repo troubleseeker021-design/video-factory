@@ -886,7 +886,7 @@
     "1216-how-owls-turn-their-heads-so-far-hi": {
       "topic": "How owls turn their heads so far (Hindi)",
       "channel": "hi",
-      "status": "review",
+      "status": "approved",
       "made": "2026-12-16 06:55",
       "title": "Ullu 270 Degree Gardan Kaise Ghumate Hain?",
       "duration_s": 58.0,
@@ -944,7 +944,8 @@
         "AnimalFacts",
         "ScienceShorts"
       ],
-      "redone": "2026-12-16 07:57"
+      "redone": "2026-12-16 07:57",
+      "checked": "2026-12-16 08:07"
     }
   }
 }
