@@ -38,47 +38,6 @@
       "doc_clip": true,
       "post_after": "2026-12-16T19:15:00"
     },
-    "3ae2bb22d6": {
-      "vid": "20261216-011558-this-mountain-hides-a-giant-crystal-cave-hi",
-      "post": {
-        "title": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal",
-        "created": "2026-12-16T01:19:18",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "nature",
-        "hook": "Naica pahaad ke andar chaalis feet lambe crystal chupe hain",
-        "series": "Kudrat Ke Raaz #27",
-        "question": "Would you enter this boiling crystal cave, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "contradiction",
-        "youtube": {
-          "title": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal | Kudrat Ke Raaz #27 #shorts",
-          "description": "Yeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎\n\n👇 Would you enter this boiling crystal cave, yes or no?\n\n#nature #science #caves #crystals #geology #shorts #shorts",
-          "tags": [
-            "nature",
-            "science",
-            "caves",
-            "crystals",
-            "geology",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎 #nature #science #caves #crystals #geology #shorts #fyp #facts",
-        "instagram": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal\n\nYeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎\n\n👇 Would you enter this boiling crystal cave, yes or no?\n\n#nature #science #facts",
-        "facebook": "Kudrat Ke Raaz #27 🔎 Yeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎\n\n👇 Would you enter this boiling crystal cave, yes or no?\n\n#nature #science #caves #crystals #geology #shorts",
-        "script": "Naica pahaad ke andar chaalis feet lambe crystal chupe hain Mines mein kaam karne walon ko zameen ke neeche ye gufa mili Andar mineral wala paani 60 degree par lakhon saal tak pakta raha Aur isi wajah se ye transparent pillar buson se bhi lambe ho gaye Par sabse darawani baat kya hai, yahan bina ice suit ke aadmi minton mein pighal jaye Prakriti ne andhere mein apna khud ka crystal mahal bana liya Ubalte crystal gufa mein jaoge ya nahi, comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAID92sh52TeUCy4aLgyqZtq1JnnetkLAAJpCwACZxMIRdO279o7UMcOPQQ",
-      "channel": "hi",
-      "message_id": 1015,
-      "created": "2026-12-16T01:20:37.278025",
-      "scheduled": true
-    },
     "99d11fc930": {
       "vid": "20261216-102215-can-indian-wild-dogs-beat-a-leopard-hi",
       "post": {
@@ -5874,7 +5833,7 @@
   "comments_day": "2026-12-15",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-16 18:00",
+  "last_hi_slot": "2026-12-16 21:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11460,6 +11419,38 @@
         ]
       },
       "instagram": "Uchakte Udne Wale Saanp\n\nYeh saanp apni ribcage ko flat karke poori body ko airborne glider bana leta hai 🐍\n\n👇 Would you touch this flying snake, yes or no?\n\n#animals #nature #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/uZsonNxkuho",
+        "Facebook": "https://www.facebook.com/reel/1161394306879331",
+        "Instagram": "https://www.instagram.com/reel/DhA7k2FgB0n/"
+      },
+      "created": "2026-12-16T01:19:18",
+      "theme": "nature",
+      "hook": "Naica pahaad ke andar chaalis feet lambe crystal chupe hain",
+      "series": "Kudrat Ke Raaz #27",
+      "hook_style": "contradiction",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAID92sh52TeUCy4aLgyqZtq1JnnetkLAAJpCwACZxMIRdO279o7UMcOPQQ",
+      "youtube": {
+        "title": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal | Kudrat Ke Raaz #27 #shorts",
+        "description": "Yeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎\n\n👇 Would you enter this boiling crystal cave, yes or no?\n\n#nature #science #caves #crystals #geology #shorts #shorts",
+        "tags": [
+          "nature",
+          "science",
+          "caves",
+          "crystals",
+          "geology",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Yeh Pahar Apne Andar Chhupa Kar Baitha Hai Ek Crystal Ka Mahal\n\nYeh hidden cave hold karti hai aise crystals jo do manzila ghar se bhi bade hain 💎\n\n👇 Would you enter this boiling crystal cave, yes or no?\n\n#nature #science #facts",
       "channel": "hi"
     }
   ],
