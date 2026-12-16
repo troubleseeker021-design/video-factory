@@ -145,6 +145,10 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
 - "art": for EACH spoken line, a vivid description of ONE 3D-animation shot that shows exactly what the
   line says (subject, action, camera angle, setting; e.g. "tweezers pulling an antenna off a moth and
   placing it on a green circuit board, macro close-up"). No text in the picture. Same order.
+  The FIRST shot (the hook) decides if people stop scrolling (Dec 16: 81% swipe away in the first seconds):
+  make it the most dramatic, scariest moment of the whole story - an extreme close-up of the creature IN ACTION
+  (jaws open, striking, latching on, eyes staring into the camera), never a calm wide or establishing shot.
+  "visuals"[0] likewise: the creature's most dramatic action, close-up.
 - "facts": for EACH spoken line, a tiny on-screen fact box with a concrete number or spec, max 5 words
   (e.g. "Core: about 1,277 °C", "Turret turns 110° each way", "Top speed: 3,500 km/h"), or "" when the
   line has no hard fact. Use it on about half of the lines. Same order.
@@ -313,11 +317,15 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     elif False:  # Nov 27 niche lock: What If / Survival / Food paused for the 90-day test
         theme_rule = ('The "theme" MUST be one of "whatif", "survival" or "food" (pick the most gripping topic, '
                       'and not "' + str(last_theme) + '").')
-    else:  # our proven winners: ONE amazing living thing or natural wonder (gold trees 70%, loneliest whale 58%)
-        theme_rule = ('The "theme" MUST be one of "nature", "animals", "ocean" or "space"'
-                      + (f', but not "{last_theme}"' if last_theme else '') + '. Pick ONE single living thing or natural '
-                      'wonder with one jaw-dropping, visual fact (like "Trees That Feed on Pure Gold" or "The Loneliest '
-                      'Whale in the World"). Never a list of several things.')
+    else:  # Dec 16 data (owner OK'd): creepy animals win (tongue parasite 932, submarine shark 393, invisible animal 265,
+        # face-pore mites 195), space/plants/places flop (Saturn 7, coldest place 4, singing dunes 4, storm 0)
+        theme_rule = ('The "theme" MUST be "animals" or "ocean"'
+                      + (f' (prefer the other one than "{last_theme}")' if last_theme in ("animals", "ocean") else '')
+                      + '. Pick ONE real creature that is CREEPY, DANGEROUS or GROSS in a fascinating way: a parasite, '
+                      'a predator\'s hunting trick, venom, a deep-sea monster, a bizarre body weapon, a creature living on '
+                      'or inside people (like "The Parasite That Replaced a Fish\'s Tongue", "The Tiny Shark That Bites '
+                      'Submarines", "The Mites Living in Your Face"). Never space, planets, weather, plants, rocks or '
+                      'places. Never a list of several things.')
     if fmt == "story":  # animal drama for the Hindi channel test (Dec 8)
         theme_rule = ('The "theme" MUST be "animals". Pick an animal story with real suspense that Indian viewers would '
                       'love (an Indian animal about 1 time in 2: tiger, leopard, king cobra, mongoose, monitor lizard, '
@@ -336,7 +344,7 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     if tq and not want_places and fmt != "story":
         _gemini.requested = tq[0]["topic"]
         viewer = (f'\nTHIS VIDEO MUST BE ABOUT: {tq[0]["topic"]}. {tq[0].get("why", "")}\n')
-        theme_rule = 'The "theme" MUST be whichever of "nature", "animals", "ocean" or "space" fits this topic best.'
+        theme_rule = 'The "theme" MUST be whichever of "animals", "ocean", "nature" or "space" fits this topic best.'
         log(f"  requested topic: {tq[0]['topic'][:80]}")
     last_style = next((u.get("hook_style") for u in reversed(used) if u.get("hook_style")), None)
     style = random.choice([k for k in HOOK_STYLES if k != last_style])
@@ -519,7 +527,8 @@ def next_script(cfg):
     if script is None:
         fresh = [s for s in bank if s["id"] not in used_ids and s.get("theme") != last_theme
                  and (s.get("theme") == "places") == want_places]
-        fresh = [s for s in fresh if s.get("theme") in ("nature", "animals", "ocean", "space")] or fresh  # niche lock
+        fresh = ([s for s in fresh if s.get("theme") in ("animals", "ocean")]  # Dec 16: creepy animals win
+                 or [s for s in fresh if s.get("theme") in ("nature", "animals", "ocean", "space")] or fresh)  # niche lock
         used_titles = [u.get("title", "") for u in used]
         fresh = [s for s in fresh if not _too_close(s.get("title", ""), used_titles)] or fresh  # no repeat of a Gemini topic
         seen = {t.strip().lower() for t in used_titles}  # Dec 2: "Rains Glass Sideways" was made twice on Nov 28
