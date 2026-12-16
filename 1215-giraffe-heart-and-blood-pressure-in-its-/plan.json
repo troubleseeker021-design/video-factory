@@ -2,21 +2,21 @@
   "topic": "Giraffe heart and blood pressure in its long neck",
   "status": "review",
   "made": "2026-12-15 21:40",
-  "spent_usd": 1.1399,
+  "spent_usd": 1.2719,
   "title": "Why Giraffes Have Such Massive Necks",
-  "duration_s": 55.8,
+  "duration_s": 54.2,
   "plan": {
     "title": "Why Giraffes Have Such Massive Necks",
     "hook_text": "SLAMMING NEARLY 8 FOOT NECKS 🤯",
     "lines": [
       "A giant male giraffe slams his massive neck into a rival.",
-      "How did these huge creatures evolve such crazy long bodies without falling over?",
+      "How did these huge creatures evolve such crazy long necks without falling over?",
       "Surviving on dry African savannahs, they needed to reach leaves high up in acacia trees.",
       "Try browsing at those heights, and you would need a firefighter's long ladder.",
-      "Millions of years ago, their ancient ancestors looked just like medium-sized antelopes.",
+      "Millions of years ago, their early relatives looked a lot like medium-sized antelopes.",
       "First, the neck bones closest to the head lengthened like an expanding telescope.",
       "An ancient fossil called Samotherium stood right in between an okapi and modern giraffes.",
-      "Later, an ancestor named Bohlinia brought those long necks straight into Africa.",
+      "Later, a close relative called Bohlinia already had a long neck and long legs, just like today's giraffes.",
       "Today, the boys are built different, using heavy necks like swinging wrecking balls.",
       "Winning these violent combat bouts gives dominant males access to the ladies.",
       "And whenever two big rivals collide in battle..."
@@ -113,7 +113,7 @@
         ]
       }
     ],
-    "caption": "Giraffes evolved long necks to reach high tree leaves and win powerful combat battles for mating rights. Did you know giraffes use their necks as weapons? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
+    "caption": "Scientists think giraffes grew long necks to reach high acacia leaves and to win neck fights for the ladies. Would you survive a necking battle? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
     "wiki": [
       "Giraffe",
       "Samotherium",
@@ -157,7 +157,14 @@
       "fx": 0.62,
       "start": 0.0,
       "id": "pb81466",
-      "why": "Full-body view of a wild giraffe showcasing its tall body"
+      "why": "Full-body view of a wild giraffe showcasing its tall body",
+      "alt": {
+        "kind": "real",
+        "fx": 0.52,
+        "start": 0.0,
+        "id": "pb249458",
+        "why": "clearly shows the full body, balance, and long neck of a real giraffe"
+      }
     },
     {
       "kind": "ai_still"
@@ -180,7 +187,14 @@
       "fx": 0.42,
       "start": 3.6,
       "id": "pb227950",
-      "why": "Majestic shot showcasing the giraffe's long neck against an expansive African la"
+      "why": "Majestic shot showcasing the giraffe's long neck against an expansive African la",
+      "alt": {
+        "kind": "real",
+        "fx": 0.6,
+        "start": 0.0,
+        "id": "pb267188",
+        "why": "Clearly displays the full body, long neck, and long legs of giraffes in their na"
+      }
     },
     {
       "kind": "ai_still"
@@ -201,5 +215,5 @@
     "evolution",
     "animalbehavior"
   ],
-  "redone": "2026-12-15 23:26"
+  "redone": "2026-12-16 00:21"
 }
