@@ -24,5 +24,17 @@
    "1": "keep"
   },
   "hook_text": "NECKS UP TO 7.9 FEET LONG 🤯"
+ },
+ "1216-how-owls-turn-their-heads-so-far": {
+  "hi_lines": {
+   "0": {
+    "dev": "यह उल्लू अपनी गर्दन को पूरे दो सौ सत्तर डिग्री तक घुमा सकता है!",
+    "roman": "Yeh ulloo apni gardan ko poore do sau sattar degree tak ghuma sakta hai!"
+   },
+   "10": {
+    "dev": "और यही कमाल की सेफ्टी प्लंबिंग असली वजह है कि",
+    "roman": "Aur yahi kamaal ki safety plumbing asli wajah hai ki"
+   }
+  }
  }
 }
