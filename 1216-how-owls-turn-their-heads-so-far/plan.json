@@ -1,0 +1,283 @@
+{
+  "topic": "How owls turn their heads so far",
+  "status": "review",
+  "made": "2026-12-16 06:55",
+  "spent_usd": 1.7543,
+  "title": "How Owls Turn Their Heads 270 Degrees",
+  "duration_s": 48.5,
+  "plan": {
+    "title": "How Owls Turn Their Heads 270 Degrees",
+    "hook_text": "270 DEGREE HEAD TWIST 🦉",
+    "lines": [
+      "An owl can twist its head two hundred and seventy degrees.",
+      "So why doesn't this feathered hunter pinch its blood pipes shut and pass out?",
+      "You see, an owl cannot move its eyes at all inside their sockets.",
+      "To look anywhere, it has to whip its whole face around like a spotlight.",
+      "First, this bird is built different with fourteen neck bones—double what you have.",
+      "That gives its neck way more joints to bend, like a flexible bendy straw.",
+      "But the real secret hides inside the bone holes where its blood pipes run.",
+      "Those tunnels are ten times wider than the pipes, giving them massive wiggle room.",
+      "The pipes enter higher up for extra slack, like a garden hose that never kinks.",
+      "Plus, its neck pipes unite in the largest cross-connection of any bird alive.",
+      "And that crazy safety plumbing is the exact reason why,"
+    ],
+    "labels": [
+      "270 DEGREES",
+      "THE MYSTERY",
+      "FIXED EYES",
+      "HEAD ROTATION",
+      "14 NECK BONES",
+      "EXTRA JOINTS",
+      "INSIDE THE BONE",
+      "10X WIDER TUNNELS",
+      "EXTRA SLACK",
+      "LARGEST JUNCTION",
+      "BUILT DIFFERENT"
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "owl turning head 270 degrees",
+          "owl rotating head",
+          "owl turning head completely"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl turning head",
+          "great horned owl head turn",
+          "barn owl head turn"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl eyes close up",
+          "owl face staring",
+          "barn owl eyes"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl head snap",
+          "owl looking backwards",
+          "owl turning head fast"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl stretching neck",
+          "owl preening neck",
+          "owl looking up"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "skeleton of an owl showing its 14 neck bones pivoting smoothly",
+        "motion": "neck vertebrae curving gently as the head turns"
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl turning head around",
+          "owl looking behind itself",
+          "owl perched head turned"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "cross section of an owl neck bone showing the wide tunnel with a slender blood vessel inside",
+        "motion": "blood vessel pulsing gently inside the spacious bone opening"
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl turning head slow motion",
+          "owl looking over shoulder",
+          "barn owl looking back"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl perched in tree",
+          "screech owl looking around",
+          "great horned owl perched"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "owl rotating head full turn",
+          "owl turning head 270",
+          "barred owl turning head"
+        ]
+      }
+    ],
+    "caption": "Owls can twist their heads 270 degrees thanks to 14 neck bones and extra-wide tunnels that keep blood flowing to their brain. Did you know their eyes are completely locked in place? Send this to someone who loves wild nature facts! #owl #wildlife #naturefacts #birdsofprey #animalanatomy #hiddenfactshq",
+    "wiki": [
+      "Owl"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "owl calling night",
+      "",
+      "",
+      "wind rustling feathers",
+      "",
+      "",
+      "",
+      "",
+      "owl hooting softly",
+      "twigs rustling softly",
+      "owl wings fluttering"
+    ],
+    "emojis": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ambience": "quiet nocturnal forest"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.6,
+      "start": 2.6,
+      "id": "pb134476",
+      "why": "owl has its head twisted around looking over its back"
+    },
+    {
+      "kind": "real",
+      "fx": 0.48,
+      "start": 0.0,
+      "id": "pb358929",
+      "why": "Clear, beautiful shot of a real owl in nature",
+      "alt": {
+        "kind": "real",
+        "fx": 0.48,
+        "start": 3.1,
+        "id": "pb116657",
+        "why": "Striking, clear close-up portrait of an owl."
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.55,
+      "start": 2.2,
+      "id": "pb80954",
+      "why": "Stunning close-up highlighting the owl's eye in sharp detail",
+      "alt": {
+        "kind": "real",
+        "fx": 0.42,
+        "start": 4.9,
+        "id": "pb146699",
+        "why": "Clear, striking close-up highlighting the owl's eye"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.49,
+      "start": 1.5,
+      "id": "pb95059",
+      "why": "Owl whips its head around backwards towards the viewer",
+      "alt": {
+        "kind": "real",
+        "fx": 0.5,
+        "start": 5.1,
+        "id": "pb81032",
+        "why": "shows owl turning head around"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.0,
+      "id": "pb161402",
+      "why": "Clear, beautiful shot of a real owl showing its head and neck",
+      "alt": {
+        "kind": "real",
+        "fx": 0.45,
+        "start": 5.7,
+        "id": "pb102626",
+        "why": "Clear beautiful shot of a real owl"
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.28,
+      "start": 0.0,
+      "id": "pb91186",
+      "why": "Clear, beautiful shot of a real owl with dramatic lighting and no text or letter",
+      "alt": {
+        "kind": "real",
+        "fx": 0.35,
+        "start": 5.1,
+        "id": "pb18244",
+        "why": "shows the back of the owl's neck where the cervical vertebrae and arteries are"
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.5,
+      "id": "pb154710",
+      "why": "Clear, beautiful shot of a real owl against a clean background",
+      "alt": {
+        "kind": "real",
+        "fx": 0.5,
+        "start": 4.9,
+        "id": "pb88067",
+        "why": "Cinematic shot of a real owl showing its head and neck"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.47,
+      "start": 5.6,
+      "id": "pb93235",
+      "why": "Clear, high-quality shot of a real owl",
+      "alt": {
+        "kind": "real",
+        "fx": 0.45,
+        "start": 5.7,
+        "id": "pb103330",
+        "why": "real owl showing extreme neck rotation"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.6,
+      "start": 2.6,
+      "id": "pb134476",
+      "why": "owl has its head twisted around looking over its back",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "owl",
+    "wildlife",
+    "naturefacts",
+    "birdsofprey",
+    "animalanatomy",
+    "hiddenfactshq"
+  ]
+}
