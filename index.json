@@ -274,12 +274,12 @@
       "topic": "Giraffe heart and blood pressure in its long neck",
       "status": "review",
       "made": "2026-12-15 21:40",
-      "spent_usd": 1.3617,
+      "spent_usd": 1.457,
       "title": "Why Giraffes Have Such Massive Necks",
-      "duration_s": 48.7,
+      "duration_s": 51.0,
       "plan": {
         "title": "Why Giraffes Have Such Massive Necks",
-        "hook_text": "SLAMMING NEARLY 8 FOOT NECKS 🤯",
+        "hook_text": "SLAMMING 7.9 FOOT NECKS 🤯",
         "lines": [
           "A giant male giraffe slams his massive neck into a rival.",
           "How did these huge creatures evolve such crazy long necks without falling over?",
@@ -426,17 +426,10 @@
         },
         {
           "kind": "real",
-          "fx": 0.62,
+          "fx": 0.52,
           "start": 0.0,
-          "id": "pb81466",
-          "why": "Full-body view of a wild giraffe showcasing its tall body",
-          "alt": {
-            "kind": "real",
-            "fx": 0.52,
-            "start": 0.0,
-            "id": "pb249458",
-            "why": "clearly shows the full body, balance, and long neck of a real giraffe"
-          }
+          "id": "pb249458",
+          "why": "clearly shows the full body, balance, and long neck of a real giraffe"
         },
         {
           "kind": "ai_still"
@@ -487,7 +480,7 @@
         "evolution",
         "animalbehavior"
       ],
-      "redone": "2026-12-16 00:52"
+      "redone": "2026-12-16 01:32"
     },
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
