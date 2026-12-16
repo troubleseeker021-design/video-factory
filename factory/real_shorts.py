@@ -48,8 +48,12 @@ unless the source says exactly that. Short punchy sentences. What works best on 
 - Line 2 opens a question in the viewer's head that is answered only near the end (an open loop) - never answer it early.
 - ONE story arc (problem -> hidden secret -> reveal -> consequence), NOT a list of separate facts.
 - The big reveal (the hidden body part / behaviour) comes in the second half, close to the end.
-- The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
-  story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
+- PERFECT WORD LOOP: the LAST line is the unfinished first half of a sentence whose second half is line 1, so on replay
+  the narration runs on as ONE grammatical sentence (owner, Dec 16). Test it: read the last line and then line 1 as
+  one sentence - it must make sense. The last line ends with a comma, never a full stop, "..." or a question.
+  E.g. last line "And that is exactly why, when two big rivals meet," -> replay -> line 1 "A giant male giraffe slams
+  his massive neck into a rival." / last "That is why, every single day," -> "This bird slams its head into wood...".
+  Never a new thought that starts over.
 - The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
 - EASY ENGLISH: every sentence is something you would say out loud to a friend - short everyday words, "you" and
   "your", no textbook phrases ("browse", "terrestrial", "evolutionary", "lineage" -> "eat", "on land", "over time",
@@ -498,6 +502,9 @@ jugaad hai!", "bhai ne gardan se hi talwar bana li", "full swag mein"). Say "maa
 SIMPLE words a 12-year-old understands: no medical or science words (say "gardan ki haddiyan", "khoon ki nasein",
 not difficult terms). Keep EVERY fact and number exactly, add nothing new.
 EXACTLY {n} lines, same order, each Hindi line means its English line (the pictures change line by line).
+PERFECT WORD LOOP: the English last line runs on into the English first line as one sentence when the video replays.
+Keep that in Hindi: the LAST Hindi line is the unfinished first half (ends with a comma, e.g. "Aur isi wajah se, jab do
+bade dushman milte hain,") and the FIRST Hindi line completes it as one natural Hindi sentence.
 Return ONLY JSON:
 {{"title": "catchy YouTube title in Hinglish (Hindi in Roman letters), under 70 characters",
   "caption": "2 sentences in Hinglish (Roman letters) with the key fact and a question, then 6 hashtags",
@@ -528,7 +535,7 @@ def _hindi(cfg, plan):
                     and re.search("[A-Z]{3}", a.upper())]
             hk = re.sub(EMOJI_RE, "", str(t.get("hook_text", ""))).strip().upper()
             assert hk and hk != re.sub(EMOJI_RE, "", plan.get("hook_text", "")).strip().upper(), "hook left in English"
-            t["lines"] = [x if x.strip()[-1:] in ".!?\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]
+            t["lines"] = [x if x.strip()[-1:] in ".!?,\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]  # "," = loop line
             return t
         except Exception as e:
             log(f"  Hindi translation attempt {attempt + 1} not usable ({type(e).__name__}) - asking again")
