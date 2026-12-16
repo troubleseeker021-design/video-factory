@@ -70,7 +70,7 @@ def _load(path):
     return np.frombuffer(p.stdout, dtype=np.int16).reshape(-1, 2).astype(np.float32) / 32768.0
 
 
-def track(total, bed_query, cues, path, bed_gain=0.22, cue_gain=0.6, cue_max=4.0):
+def track(total, bed_query, cues, path, bed_gain=0.3, cue_gain=0.65, cue_max=4.0):
     """bed_query: nature bed under everything (looped, faded in/out). cues: [(time_s, search words)] - real animal
     sounds placed on those moments (max 4 s each, faded). Writes a wav and returns it, or None when nothing found."""
     import numpy as np
@@ -79,7 +79,12 @@ def track(total, bed_query, cues, path, bed_gain=0.22, cue_gain=0.6, cue_max=4.0
     out = np.zeros((n, 2), dtype=np.float32)
     got, used = 0, set()
     if bed_query:
-        p = find(bed_query, 15, 600, used)
+        p = None
+        for q in dict.fromkeys([bed_query, " ".join(str(bed_query).split()[:1]) + " ambience", "nature ambience",
+                                "wind birds ambience"]):  # Dec 15: "savanna ambience" found nothing - no bed at all
+            p = find(q, 15, 600, used)
+            if p:
+                break
         if p:
             a = _load(p)
             if len(a) > SR:

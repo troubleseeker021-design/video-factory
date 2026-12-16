@@ -323,7 +323,7 @@ def _move_filter(kind, d):
     """Camera move on a 1080x1920 shot: slow zoom in / out / fast punch-in / sideways pan."""
     n = max(1, int(round(d * FPS)))
     z = {"in": f"1.0+0.12*on/{n}", "in_slow": f"1.0+0.07*on/{n}", "in_fast": f"1.0+0.22*min(on/{n}*2.5\\,1)",
-         "out": f"1.14-0.14*on/{n}", "hold": "1.03", "pan": "1.12", "still": "1.0"}.get(kind, "1.0")
+         "out": f"1.14-0.14*on/{n}", "punch": f"1.0+0.45*pow(on/{n}\\,2)", "hold": "1.03", "pan": "1.12", "still": "1.0"}.get(kind, "1.0")
     x = f"(iw-iw/zoom)*on/{n}" if kind == "pan" else "(iw-iw/zoom)/2"
     # zoom on a 1.5x-sized frame: smooth enough (no visible jitter) and about 2x faster than 2x (Dec 15)
     return (f"scale={W * 3 // 2}:{H * 3 // 2}:flags=bicubic,zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},"

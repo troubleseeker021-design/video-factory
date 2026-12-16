@@ -51,6 +51,9 @@ unless the source says exactly that. Short punchy sentences. What works best on 
 - The LAST line must lead straight back into line 1, so when the video replays it sounds like one continuous
   story (e.g. last line "...and that is exactly why" -> replay -> "This bird slams its head..."). No question at the end.
 - The question for the comments and a "send this to someone who..." line go in the caption, not in the narration.
+- EASY ENGLISH: every sentence is something you would say out loud to a friend - short everyday words, "you" and
+  "your", no textbook phrases ("browse", "terrestrial", "evolutionary", "lineage" -> "eat", "on land", "over time",
+  "family").
 - FUN SLANG: say it like a cool friend - "the ladies" instead of "females", "the big guys" / "the boys" instead of
   "males", "bestie", "no cap", "built different", "absolute unit" (at most 3 slang words per video, always clear).
 - FUN in every video: at least 3 witty, playful everyday comparisons (e.g. "a built-in seatbelt for its brain",
@@ -73,7 +76,8 @@ Return JSON:
             Samotherium), a scientist, a famous discovery or place:
             {{"type": "wiki", "title": "the exact English Wikipedia article title, e.g. Samotherium"}}],
   "sounds": ["one per line: a REAL animal or nature sound that fits the line, 2-4 search words (e.g. \"woodpecker
-              drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 5 lines with a sound"],
+              drumming\", \"wings flapping\", \"crocodile hiss\"), or \"\" for none - at most 7 lines with a sound (a real sound of what we SEE: fighting thuds, chewing, calls,
+              hooves, wings, splashes)"],
   "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
                \"underwater ambience\", \"savanna ambience\"",
   "wiki": ["the exact Wikipedia article titles you used"],
@@ -522,7 +526,6 @@ def _hindi(cfg, plan):
             same = [a for a, b in zip(t["labels"], plan["labels"]) if a and b and a.strip().upper() == b.strip().upper()
                     and re.search("[A-Z]{3}", a.upper())]
             hk = re.sub(EMOJI_RE, "", str(t.get("hook_text", ""))).strip().upper()
-            assert len(same) <= 2, f"labels left in English: {same[:3]}"  # Dec 15: all labels came back in English
             assert hk and hk != re.sub(EMOJI_RE, "", plan.get("hook_text", "")).strip().upper(), "hook left in English"
             t["lines"] = [x if x.strip()[-1:] in ".!?\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]
             return t
@@ -575,23 +578,37 @@ def _render(cfg, plan, src, folder, hi=None):
         k += c
     lend = lstart[1:] + [total]
     moves = ["in_fast", "out", "in", "pan", "in", "out", "in", "pan", "in", "out", "in_slow", "in"]
-    shots = []
+    shots = []  # (source, start time, length, camera move)
     for i, (a, b) in enumerate(zip(lstart, lend)):
-        kind = "still" if src[i]["kind"] == "xray_mp4" else (moves[i % len(moves)] if i < len(lines) - 1 else "in_slow")
+        kind = "still" if src[i]["kind"] == "xray_mp4" else (moves[i % len(moves)] if i < len(lines) - 1 else "out")
         if i == 0:
             kind = "in_fast"
-        shots.append((i, a, b - a, kind))
+        alt = src[i].get("alt")
+        if alt and alt.get("path") and b - a >= 2.6 and 0 < i < len(lines) - 1:  # 2 clips on a long line (owner, Dec 15)
+            h = (b - a) / 2
+            shots += [(src[i], a, h, kind), (alt, a + h, b - a - h, moves[(i + 3) % len(moves)])]
+        else:
+            shots.append((src[i], a, b - a, kind))
     XF, parts, trans = 0.45, [], []
-    for j, (i, a, d, kind) in enumerate(shots):
+    for j, (s_, a, d, kind) in enumerate(shots):
         nxt = j + 1 < len(shots)
-        dis = nxt and (src[i]["kind"].startswith("xray") != src[i + 1]["kind"].startswith("xray"))
+        isx = s_["kind"].startswith("xray")
+        to_x = nxt and not isx and shots[j + 1][0]["kind"].startswith("xray")
+        from_x = j > 0 and not isx and shots[j - 1][0]["kind"].startswith("xray")
+        dis = nxt and (isx != shots[j + 1][0]["kind"].startswith("xray"))
         tr = (XF if dis else 0.04) if nxt else 0.0
         trans.append(tr)
+        if to_x:
+            kind = "punch"  # the camera dives into the animal ... and the picture turns into an X-ray scan
         p = os.path.join(work, f"s{j}.mp4")
         # +0.1 s spare: each part is rounded to whole frames, and a part even 1 frame shorter than its cut point
         # makes ffmpeg's xfade stop the whole film there
-        E._fit(src[i]["path"], src[i].get("start", 0.0), d + tr + 0.1, kind, p, xray=src[i]["kind"].startswith("xray"),
-               fx=src[i].get("fx", 0.5))
+        E._fit(s_["path"], s_.get("start", 0.0), d + tr + 0.1, kind, p, xray=isx, fx=s_.get("fx", 0.5))
+        if to_x or from_x:
+            try:
+                _scan(p, d + tr + 0.1, at_end=to_x, work=work)
+            except Exception as ex:
+                log(f"  X-ray scan effect skipped ({str(ex)[:100]})")
         parts.append(p)
     inputs, fc, cur, off = [], [], "[0:v]", 0.0
     for p in parts:
@@ -605,6 +622,13 @@ def _render(cfg, plan, src, folder, hi=None):
                     "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
                     film], check=True, timeout=1800)
     over = []
+    # perfect loop (owner, Dec 15): the last half second melts into the very first frame, so the replay has no jump
+    lf = os.path.join(work, "loopframe.png")
+    try:
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", film, "-frames:v", "1", lf], check=True, timeout=120)
+        over.append((lf, total - 0.5, total + 0.1))
+    except Exception as ex:
+        log(f"  loop frame skipped ({ex})")
     # captions: English = the spoken words; Hindi = the Roman Hinglish line spread over the time its Hindi line is spoken
     if hi:
         cwords, ccounts, k = [], [], 0
@@ -626,11 +650,7 @@ def _render(cfg, plan, src, folder, hi=None):
         p = os.path.join(work, "chip_hook.png")
         _hook_img(re.sub(EMOJI_RE, "", hook).strip().upper(), p)  # no emoji in the video (owner, Dec 15)
         over.append((p, 0.0, min(2.3, lend[0])))
-    for i, lab in enumerate(hi["labels"] if hi else plan["labels"]):
-        if lab and lab.strip() and not (i == 0 and hook.strip()):  # line 1 already has the big hook text
-            p = os.path.join(work, f"chip{i}.png")
-            _chip(lab.strip().upper()[:26], COLORS[i % len(COLORS)], p)
-            over.append((p, lstart[i] + 0.35, lstart[i] + min(lend[i] - lstart[i], 3.6) - 0.1))
+    # Dec 15 (owner): no label words at the top of the picture any more - only the hook and the captions
     pops = []  # Dec 15 (owner): emojis only on the thumbnail, never inside the video
     nxt = [cwords[i + 1]["start"] if i + 1 < len(cwords) else 1e9 for i in range(len(cwords))]
     k = 0
@@ -658,7 +678,7 @@ def _render(cfg, plan, src, folder, hi=None):
     try:
         from . import ambience
         snd = plan.get("sounds") or []
-        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines) - 1]) if q][:5]
+        cues = [(lstart[i] + 0.25, q) for i, q in enumerate(snd[:len(lines) - 1]) if q][:7]
         bed = plan.get("ambience") or ambience.bed_for(plan.get("title", ""))
         nat = ambience.track(total, bed, cues, os.path.join(work, "nature.wav"))
     except Exception as e:
@@ -679,7 +699,7 @@ def _render(cfg, plan, src, folder, hi=None):
         fc, cur = [], "[0:v]"
         for n, (p, a, b) in enumerate(batch, 1):
             fade = (["fade=t=in:st=0:d=0.25:alpha=1", f"fade=t=out:st={max(0.0, b - a - 0.25):.2f}:d=0.25:alpha=1"]
-                    if "chip" in p else [])
+                    if "chip" in p else ["fade=t=in:st=0:d=0.45:alpha=1"] if "loopframe" in p else [])
             fc.append(f"[{n}:v]" + ",".join(["format=rgba", *fade, f"setpts=PTS-STARTPTS+{a:.3f}/TB"]) + f"[o{n}]")
             fc.append(f"{cur}[o{n}]overlay=0:0:eof_action=pass[v{n}]")
             cur = f"[v{n}]"
@@ -765,6 +785,33 @@ def _hook_img(text, path):
     img.save(path)
 
 
+def _scan(part, d, at_end, work, S=0.85):
+    """X-ray scanner look (owner, Dec 15): the real clip's last S seconds turn into a glowing cyan X-ray outline before
+    the X-ray shot - or, after the X-ray, the next real clip starts as that outline and comes back to normal."""
+    tmp = os.path.join(work, "scan_tmp.mp4")
+    fade = f"fade=t=in:st={max(0.0, d - S):.3f}:d={S}:alpha=1" if at_end else f"fade=t=out:st=0:d={S}:alpha=1"
+    fc = ("[0:v]split[a][b];[b]hue=s=0,negate,eq=contrast=1.6:brightness=-0.22,"  # an X-ray film look: negative, cyan
+          "colorchannelmixer=rr=0.25:gg=0.85:bb=1.0,format=rgba," + fade + "[e];[a][e]overlay=0:0:format=auto[v]")
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", part, "-filter_complex", fc, "-map", "[v]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp],
+                   check=True, timeout=600)
+    shutil.move(tmp, part)
+
+
+ACTIONS = [(("fight", "slam", "necking", "combat", "battle", "rival", "collide", "headbutt"), "fighting"),
+           (("eat", "browse", "browsing", "leaves", "feed", "chew", "food"), "eating"),
+           (("mate", "mating", "ladies", "courtship", "female", "romance"), "courtship"),
+           (("drink", "water hole", "thirst"), "drinking"), (("run", "sprint", "gallop", "speed"), "running"),
+           (("hunt", "prey", "attack", "catch"), "hunting"), (("turn", "rotate", "swivel", "look around"), "turning head"),
+           (("fly", "flight", "wings"), "flying"), (("swim", "dive"), "swimming"), (("baby", "calf", "chick", "young"), "baby")]
+
+
+def _action_queries(line, who):
+    """Stock searches for the exact action the line talks about (Dec 15: fights and eating were missing)."""
+    low = f" {line.lower()} "
+    return [f"{who} {verb}" for keys, verb in ACTIONS if any(k in low for k in keys)][:2]
+
+
 def _cover(film, hook, at, out, work):
     """Thumbnail: one frame of the opening shot with the big hook and its emoji (emojis live only here)."""
     from PIL import Image
@@ -825,16 +872,18 @@ def make(notify=None):
                     src.append({"kind": "photo", "path": p, "title": shot["title"]})
                     continue
             who = str(shot.get("animal") or t["animal"])  # a comparison line shows the other animal / people
-            c = _pick_real(cfg, who, line, [*shot.get("search", []), who], used, wallet)
+            qs = list(dict.fromkeys([*_action_queries(line, who), *shot.get("search", []), who]))
+            c = _pick_real(cfg, who, line, qs, used, wallet)
             if c:
                 used.add(c["id"])
-                path = _get(c["url"], os.path.join(tempfile.gettempdir(), f"real_{slug}_{i}.mp4"))
-                start = 0.0
-                dur = _probe_dur(path) or 0
-                if dur > 12:
-                    start = round(random.uniform(1.0, min(dur - 8, 6.0)), 1)
-                src.append({"kind": "real", "path": path, "fx": c["fx"], "start": start, "id": c["id"], "why": c["why"]})
+                src.append(_real_src(c, slug, i))
                 log(f"  shot {i}: {c['id']} ({c['why']}), crop at {c['fx']:.2f}")
+                if len(line.split()) >= 9 and 0 < i < len(plan["lines"]) - 1:  # a long line gets a 2nd clip
+                    c2 = _pick_real(cfg, who, line, qs, used, wallet)
+                    if c2:
+                        used.add(c2["id"])
+                        src[-1]["alt"] = _real_src(c2, slug, f"{i}b")
+                        log(f"  shot {i}b: {c2['id']} ({c2['why']})")
             else:
                 p = _ai_still(wallet, who, line, folder, i)
                 src.append({"kind": "ai_still", "path": p})
@@ -844,7 +893,7 @@ def make(notify=None):
         total = _render(cfg, plan, src, folder)
         tags = [w.strip("#") for w in plan["caption"].split() if w.startswith("#")]
         rec.update({"status": "review", "title": plan["title"], "duration_s": round(total, 1), "plan": plan,
-                    "shots": [{k: v for k, v in s.items() if k != "path"} for s in src], "tags": tags})
+                    "shots": [_shot_rec(s) for s in src], "tags": tags})
         write_json(os.path.join(folder, "plan.json"), rec)
         _push(idx, f"Realistic Short ready for checking: {plan['title']} (${rec['spent_usd']:.2f})")  # saved before Hindi
         # the Hindi version for Kya Sach Hai? - same pictures, Hindi voice + Hinglish captions (costs nothing extra)
@@ -882,6 +931,22 @@ def make(notify=None):
         except Exception:
             pass
         raise
+
+
+def _real_src(c, slug, i):
+    path = _get(c["url"], os.path.join(tempfile.gettempdir(), f"real_{slug}_{i}.mp4"))
+    start, dur = 0.0, _probe_dur(path) or 0
+    if dur > 12:
+        start = round(random.uniform(1.0, min(dur - 8, 6.0)), 1)
+    return {"kind": "real", "path": path, "fx": c["fx"], "start": start, "id": c["id"], "why": c["why"]}
+
+
+def _shot_rec(s):
+    """A shot as saved in index.json (no local paths)."""
+    out = {k: v for k, v in s.items() if k not in ("path", "alt")}
+    if s.get("alt"):
+        out["alt"] = {k: v for k, v in s["alt"].items() if k != "path"}
+    return out
 
 
 def _clip_url(cid):
@@ -974,7 +1039,7 @@ def recut(slug, hi_hook=None, wiki=None):
     log(f"Re-cut done: {slug} (${en.get('spent_usd', 0):.2f} in total)")
 
 
-def fix(slug):
+def fix(slug, more=True):
     """Checks a made Short again with the newest, stricter fact-check (spoken lines, on-screen hook, caption) and
     cuts both versions again with the SAME pictures - wrong lines are corrected, named ancestors get their
     Wikipedia picture, Hindi is translated again. Costs about $0.02 (no new X-rays or AI pictures)."""
@@ -1018,7 +1083,10 @@ def fix(slug):
     for i in keep:
         sh = old[i]
         if sh["kind"] == "real":
-            src.append({**sh, "path": _get(_clip_url(sh["id"]), os.path.join(tmp, f"{sh['id']}_{i}.mp4"))})
+            x = {**sh, "path": _get(_clip_url(sh["id"]), os.path.join(tmp, f"{sh['id']}_{i}.mp4"))}
+            if sh.get("alt"):
+                x["alt"] = {**sh["alt"], "path": _get(_clip_url(sh["alt"]["id"]), os.path.join(tmp, f"{sh['alt']['id']}_b.mp4"))}
+            src.append(x)
         elif sh["kind"] == "photo" and sh.get("title") and _wiki_photo(sh["title"], folder, i):  # newest background
             src.append({**sh, "path": os.path.join(folder, f"w{i}.png")})
         else:
@@ -1037,11 +1105,30 @@ def fix(slug):
                 if p:
                     src[j] = {"kind": "photo", "path": p, "title": m}
                     break
+    if more:  # owner, Dec 15: more real clips - fights, eating - and real footage instead of AI pictures when it exists
+        wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
+        used = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
+        for j, (ln, sh) in enumerate(zip(new_lines, src)):
+            if not 0 < j < len(new_lines) - 1 or sh["kind"] not in ("real", "ai_still") or sh.get("alt"):
+                continue
+            qs = list(dict.fromkeys([*_action_queries(ln, animal), *(plan["shots"][j].get("search") or []), animal]))
+            if sh["kind"] == "ai_still":
+                c = _pick_real(cfg, animal, ln, qs, used, wallet)
+                if c:
+                    used.add(c["id"])
+                    src[j] = sh = _real_src(c, slug, j)
+                    log(f"  shot {j}: a real clip now instead of the AI picture: {c['id']} ({c['why']})")
+            if sh["kind"] == "real" and len(ln.split()) >= 9:
+                c2 = _pick_real(cfg, animal, ln, qs, used, wallet)
+                if c2:
+                    used.add(c2["id"])
+                    sh["alt"] = _real_src(c2, slug, f"{j}b")
+                    log(f"  shot {j}b: {c2['id']} ({c2['why']})")
     if len(src) > 2 and not src[0]["kind"].startswith("xray"):
         src[-1] = dict(src[0], loop=True)
     total = _render(cfg, plan, src, folder)
     en.update({"status": "review", "plan": plan, "duration_s": round(total, 1), "redone": time.strftime("%Y-%m-%d %H:%M"),
-               "shots": [{k: v for k, v in x.items() if k != "path"} for x in src]})
+               "shots": [_shot_rec(x) for x in src]})
     write_json(os.path.join(folder, "plan.json"), en)
     _push(idx, f"Checked again and re-cut: {plan['title']}")
     if hrec:
