@@ -366,7 +366,14 @@ def _caption_img(chunk, hl, accent, style):
                 d.text((x, y), texts[i], font=font, fill=col, stroke_width=6, stroke_fill=(0, 0, 0))
             x += widths[i] + space
     shadow = shadow.filter(ImageFilter.GaussianBlur(7))
-    return Image.alpha_composite(shadow, img)
+    out = Image.alpha_composite(shadow, img)
+    widest = max(sum(widths[i] for i in idxs) + space * (len(idxs) - 1) for idxs in lines)
+    if widest > 900:  # Dec 16: one very long word (e.g. CROSS-CONNECTION) - shrink it so it never runs off the screen
+        f = 900 / widest
+        small = out.resize((int(W * f), int(out.height * f)), Image.LANCZOS)
+        out = Image.new("RGBA", (W, out.height), (0, 0, 0, 0))
+        out.paste(small, ((W - small.width) // 2, (out.height - small.height) // 2))
+    return out
 
 
 CAP_LAG = 0.12  # the voice file starts a hair after its word timings (mp3 padding)
