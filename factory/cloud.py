@@ -732,11 +732,13 @@ def _posted_by_hand():
     return set(read_json(os.path.join(os.path.dirname(__file__), "ig_posted_by_hand.json"), []))
 
 
-def retry_instagram(st):
-    """Instagram sometimes refuses an upload (error 2207076). Every 6 hours, try again with the copy
-    already on the Facebook Page, up to 3 times per video."""
+def retry_instagram(st, keys=("history", "history_hi")):
+    """Instagram sometimes refuses an upload (error 2207076). Once a day at the channel's watch time (English 4-8 PM
+    Alberta, Hindi 7-10 PM India), try again with the copy already on the Facebook Page, up to 3 times per video."""
     from . import meta_upload
     for key, ch in (("history", "en"), ("history_hi", "hi")):
+        if key not in keys:
+            continue
         for h in st.get(key, [])[-12:]:
             links = h.get("links") or {}
             if not str(links.get("Instagram", "")).startswith("FAILED") or not str(links.get("Facebook", "")).startswith("http"):
@@ -1080,14 +1082,23 @@ def _growth_jobs(cfg):
         jobs.append(("stats_day", today, lambda: growth.collect_stats(st)))
         if hindi.enabled():
             jobs.append(("stats_day_hi", today, lambda: _in_hi(lambda: growth.collect_stats(st, key="history_hi"))))
-    block = f"{today}-{now.hour // 6}"
-    if st.get("repost_block") != block and any(str((h.get("links") or {}).get("YouTube", "")).startswith("FAILED")
+    # Dec 16 (owner): a failed upload is tried again ONLY at the channel's watch time, never at a random hour -
+    # English: 4-8 PM Alberta (our English post time, US evening); Hindi: 7-10 PM India time. Once a day each.
+    en_watch = 16 <= now.hour < 20
+    block = today
+    if en_watch and st.get("repost_block") != block and any(str((h.get("links") or {}).get("YouTube", "")).startswith("FAILED")
                                                and h.get("file_id") for h in st.get("history", [])[-30:]):
         jobs.append(("repost_block", block, lambda: repost(st)))  # e.g. YouTube's daily upload limit
-    if st.get("ig_retry_block") != block and any(
+    if en_watch and st.get("ig_retry_block") != block and any(
             str((h.get("links") or {}).get("Instagram", "")).startswith("FAILED") and h.get("ig_tries", 0) < 3
-            for k in ("history", "history_hi") for h in st.get(k, [])[-12:]):
-        jobs.append(("ig_retry_block", block, lambda: retry_instagram(st)))
+            for h in st.get("history", [])[-12:]):
+        jobs.append(("ig_retry_block", block, lambda: retry_instagram(st, keys=("history",))))
+    from zoneinfo import ZoneInfo
+    ist = dt.datetime.now(ZoneInfo("Asia/Kolkata"))  # Dec 16 (owner): Hindi Instagram retries at India's evening watch time
+    if 19 <= ist.hour < 22 and st.get("ig_retry_block_hi") != ist.strftime("%Y-%m-%d") and any(
+            str((h.get("links") or {}).get("Instagram", "")).startswith("FAILED") and h.get("ig_tries", 0) < 3
+            for h in st.get("history_hi", [])[-12:]):
+        jobs.append(("ig_retry_block_hi", ist.strftime("%Y-%m-%d"), lambda: retry_instagram(st, keys=("history_hi",))))
     if st.get("comments_day") != today and now.hour >= 17:
         jobs.append(("comments_day", today, lambda: growth.comment_digest(st, CHAT)))
     # early Sunday (after 1 AM): the free AI-picture allowance is still fresh for the documentary
