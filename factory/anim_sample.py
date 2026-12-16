@@ -145,10 +145,15 @@ def _caption(words, hi, path):
     from PIL import Image, ImageDraw
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = _font("Anton-Regular.ttf", 92)
     txt = [w.upper() for w in words]
-    space = d.textlength(" ", font=f)
-    widths = [d.textlength(w, font=f) for w in txt]
+    size = 92
+    while True:  # Dec 16: a long word (e.g. CROSS-CONNECTION) shrinks the line so it never runs off the screen
+        f = _font("Anton-Regular.ttf", size)
+        space = d.textlength(" ", font=f)
+        widths = [d.textlength(w, font=f) for w in txt]
+        if sum(widths) + space * (len(txt) - 1) <= W - 90 or size <= 50:
+            break
+        size -= 4
     x = (W - (sum(widths) + space * (len(txt) - 1))) / 2
     y = int(H * 0.70)
     for i, (w, wd) in enumerate(zip(txt, widths)):
