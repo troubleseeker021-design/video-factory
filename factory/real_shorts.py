@@ -537,10 +537,68 @@ def _hindi(cfg, plan):
             hk = re.sub(EMOJI_RE, "", str(t.get("hook_text", ""))).strip().upper()
             assert hk and hk != re.sub(EMOJI_RE, "", plan.get("hook_text", "")).strip().upper(), "hook left in English"
             t["lines"] = [x if x.strip()[-1:] in ".!?,\u0964" else x.strip() + "\u0964" for x in map(str, t["lines"])]  # "," = loop line
+            t = _hindi_check(cfg, plan, t)  # Dec 16 (owner): no paid re-cuts for a wrong Hindi line - check before the cut
             return t
         except Exception as e:
             log(f"  Hindi translation attempt {attempt + 1} not usable ({type(e).__name__}) - asking again")
     return None
+
+
+HI_CHECK = """You check a Hindi translation of a YouTube Short before it is voiced. Mistakes cost money, so be strict.
+English lines (the truth):
+{en}
+Hindi lines (Devanagari | Roman):
+{hi}
+Rules:
+1. Each Hindi line says what ITS English line says - nothing missing, nothing added, nothing taken from another line or
+   from another animal/topic. Numbers and facts exactly as in English.
+2. The video loops: the LAST Hindi line is the unfinished first half of a sentence and the FIRST Hindi line finishes it.
+   Read "<last Hindi line> <first Hindi line>" aloud - it must be ONE natural Hindi sentence that means
+   "<last English line> <first English line>". The last line ends with "ki"/"कि" or a comma; the first line does not
+   start with "Toh" or "Aur".
+3. Natural, simple spoken Hindi (Hinglish words are fine); Roman = the same words as the Devanagari.
+Return ONLY JSON: {{"ok": true/false, "problems": "short list, empty if ok",
+ "fixes": [{{"i": line number starting at 0, "dev": "corrected Devanagari", "roman": "corrected Roman"}}]}}
+Give a fix for EVERY line that breaks a rule (only those lines)."""
+
+
+def _hi_loop_ok(t):
+    last, first = t["roman"][-1].strip().lower(), t["roman"][0].strip().lower()
+    return (last.endswith(",") or last.rstrip(" ,").endswith(" ki")) and not re.match(r"^(toh|to|aur)\b", first)
+
+
+def _hindi_check(cfg, plan, t):
+    """A second, strict look at the Hindi lines (a text call - about a tenth of a cent) BEFORE anything is voiced or cut.
+    Wrong lines are corrected in place; if it still is not right, _hindi asks for a new translation."""
+    from .writer import gemini_json
+    n = len(t["lines"])
+    for _ in range(2):
+        try:
+            r = gemini_json(cfg, HI_CHECK.format(
+                en="\n".join(f"{i}. {x}" for i, x in enumerate(plan["lines"])),
+                hi="\n".join(f"{i}. {a} | {b}" for i, (a, b) in enumerate(zip(t["lines"], t["roman"])))),
+                temperature=0.1, paid_backup=True)
+        except Exception as e:
+            log(f"  Hindi check could not run ({type(e).__name__}) - asking again")
+            continue
+        fixed = 0
+        for f in r.get("fixes") or []:
+            try:
+                i = int(f["i"])
+                if 0 <= i < n and str(f.get("dev", "")).strip() and str(f.get("roman", "")).strip():
+                    t["lines"][i], t["roman"][i] = str(f["dev"]).strip(), str(f["roman"]).strip()
+                    fixed += 1
+            except Exception:
+                pass
+        if fixed:
+            log(f"  Hindi check fixed {fixed} line(s): {str(r.get('problems', ''))[:200]}")
+        if r.get("ok") is True and not fixed and _hi_loop_ok(t):
+            log("  Hindi check: all lines match, loop sentence OK")
+            return t
+    if not _hi_loop_ok(t):
+        raise ValueError("Hindi loop line still wrong after the check")
+    log("  Hindi check: corrections applied")
+    return t
 
 
 # ------------------------------------------------------------------ 4. the cut (free)
