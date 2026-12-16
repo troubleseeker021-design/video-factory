@@ -250,6 +250,55 @@ def _proof_insets(script, scenes, cfg):
         log(f"  proof photos: {len(insets)} real photo inset(s) added")
 
 
+def _real_clips(script, scenes, cfg):
+    """Dec 16 test (owner's yes): REAL footage of the creature for every shot instead of AI pictures - the real-clip eel
+    Short got 912 views, the AI-picture one on the same eel 7. Free stock clips (Pexels/Pixabay), each one picked by
+    LOOKING at it (free Gemini vision; fal.ai ~$0.001 only when Gemini is busy) so it shows what the line says.
+    Returns False (-> AI pictures as before) when fewer than 3 of 4 shots found a fitting clip."""
+    import tempfile
+    from . import real_shorts
+    lines = [script.get("hook", ""), *(script.get("body") or []), script.get("cta", ""),
+             *([script["outro"]] if script.get("outro") else [])]
+    visuals = script.get("visuals") or []
+    animal = str(script.get("animal") or (script.get("keywords") or [script.get("theme", "animal")])[0]).strip()
+    tmp, used, found = tempfile.mkdtemp(prefix="realclip_"), set(), {}
+    for k, sc in enumerate(scenes):
+        i = sc.get("i", k)
+        if i in found:  # a long line split into 2 scenes: the same clip, later in it
+            sc["media"] = dict(found[i], start=found[i].get("start", 0) + 3.0)
+            continue
+        line = lines[i] if i < len(lines) else lines[-1]
+        q = [x for x in [visuals[i] if i < len(visuals) else "", animal, f"{animal} close up"] if x]
+        try:
+            c = real_shorts._pick_real(cfg, animal, line, q, used, free_first=True)
+        except Exception as e:
+            log(f"  real clip search failed: {str(e)[:120]}")
+            c = None
+        if not c:
+            continue
+        try:
+            path = real_shorts._get(c["url"], os.path.join(tmp, f"{c['id']}.mp4"))
+        except Exception as e:
+            log(f"  real clip download failed: {str(e)[:120]}")
+            continue
+        used.add(c["id"])
+        sc["media"] = found[i] = {"type": "clip", "path": path, "credit": "", "id": c["id"]}
+        log(f"  shot {k}: real clip {c['id']} ({c.get('why', '')})")
+    have = sum(1 for sc in scenes if sc.get("media"))
+    if have * 4 < len(scenes) * 3:
+        log(f"  real clips: only {have}/{len(scenes)} shots found - using AI pictures instead")
+        for sc in scenes:
+            sc["media"] = None
+        script["visual_mode"] = "ai"
+        return False
+    pool = [sc["media"] for sc in scenes if sc.get("media")]
+    for k, sc in enumerate(scenes):
+        if not sc.get("media"):
+            sc["media"] = dict(pool[k % len(pool)], start=2.0)
+    log(f"  media: {have}/{len(scenes)} shots are real footage of the {animal}")
+    return True
+
+
 def plan(script, scenes, cfg, seed):
     """Attach real visuals to scenes (sets scene["media"]). Hook gets the strongest image."""
     rng = random.Random(seed)
@@ -260,6 +309,9 @@ def plan(script, scenes, cfg, seed):
     key = cfg.get("pexels_api_key", "").strip()
     visuals = script.get("visuals") or []
     keywords = script.get("keywords") or [script.get("theme", "nature")]
+    if script.get("visual_mode") == "real" and _real_clips(script, scenes, cfg):
+        _proof_insets(script, scenes, cfg)
+        return scenes
     # 3D-explainer look: an AI-generated 3D-render picture for every shot; real photos/footage
     # only fill the shots where the AI art failed
     if cfg.get("ai_visuals", True):

@@ -322,7 +322,7 @@ def _record(item, status, results):
     return {"title": p.get("title"), "status": status, "links": results,
             "created": p.get("created") or dt.datetime.utcnow().isoformat(timespec="seconds"),
             "theme": p.get("theme", ""), "hook": p.get("hook", ""), "series": p.get("series", ""),
-            "hook_style": p.get("hook_style", ""),
+            "hook_style": p.get("hook_style", ""), "visual_mode": p.get("visual_mode", ""),
             "file_id": item.get("file_id"), "youtube": p.get("youtube"), "instagram": p.get("instagram"),
             "channel": item.get("channel", "en")}
 
@@ -1128,6 +1128,39 @@ def hindi_doc_redo():
     write_json(STATE_PATH, st)
 
 
+def clip_sample():
+    """Run workflow > task: clip_sample - ONE regular Short made with real footage (the Dec 16 test), NEVER posted:
+    video, cover and plan go to the 'clip-sample' branch for MOE to check first."""
+    import subprocess
+    import tempfile
+    from . import make_videos, writer
+    cfg = dict(load_config(), real_clips_chance=1.0)
+    used_before = read_json(writer.USED, [])
+    vid = make_videos.make_one(cfg)
+    write_json(writer.USED, used_before)  # a sample does not use up a topic
+    if not vid:
+        log("clip sample: the Short could not be made (see above)")
+        return
+    src, out = os.path.join(REVIEW, vid), tempfile.mkdtemp(prefix="clipsample_")
+    for f in ("video.mp4", "cover.jpg", "plan.json", "post.json"):
+        if os.path.exists(os.path.join(src, f)):
+            shutil.copy(os.path.join(src, f), out)
+    hdr = subprocess.run(["git", "config", "--get", "http.https://github.com/.extraheader"],
+                         capture_output=True, text=True).stdout.strip()
+    url = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+    g = ["git", "-C", out]
+    subprocess.run(g + ["init", "-q", "-b", "clip-sample"], check=True)
+    subprocess.run(g + ["config", "user.name", "video-factory-bot"], check=True)
+    subprocess.run(g + ["config", "user.email", "factory-bot@users.noreply.github.com"], check=True)
+    if hdr:
+        subprocess.run(g + ["config", "http.https://github.com/.extraheader", hdr], check=True)
+    subprocess.run(g + ["add", "-A"], check=True)
+    subprocess.run(g + ["commit", "-q", "-m", "Real-clip sample Short (not posted)"], check=True)
+    subprocess.run(g + ["push", "-q", "-f", url, "clip-sample:clip-sample"], check=True, timeout=300)
+    shutil.rmtree(src, ignore_errors=True)
+    log("clip sample pushed to the 'clip-sample' branch (not posted)")
+
+
 def anim(task):
     """Animated-explainer sample (owner, Dec 13): anim_sample | anim_redo_3_4 | anim_revid_2 | anim_reassemble.
     Never posts: the result goes to the 'anim-sample' branch for checking first."""
@@ -1166,6 +1199,6 @@ if __name__ == "__main__":
         __import__("factory.eel_real", fromlist=["x"]).run(sys.argv[1])
         sys.exit(0)
     _reserve_ai_for_doc()
-    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only, "hindi_doc_redo": hindi_doc_redo,
+    {"make": make, "poll": poll, "tick": tick, "repost": repost, "clear": clear_pending, "hindi_test": hindi_test, "voices": voices, "hindi_voices": hindi_voices, "english_voices": english_voices, "check": check, "kids_sample": kids_sample, "doc_preview": doc_preview, "hindi_make": make_hindi_only, "hindi_doc_redo": hindi_doc_redo, "clip_sample": clip_sample,
      "comments": lambda: __import__("factory.growth", fromlist=["x"]).comment_digest(_state(), CHAT), "stats": lambda: _growth_now("stats"), "playlists": playlists,
      "weekly": lambda: _growth_now("weekly"), "report": lambda: _growth_now("report")}[sys.argv[1]]()

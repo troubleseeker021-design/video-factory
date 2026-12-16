@@ -357,7 +357,7 @@ def _fal_vision(prompt, urls, wallet=None):
     return None
 
 
-def _pick_real(cfg, animal, line, queries, used, wallet=None):
+def _pick_real(cfg, animal, line, queries, used, wallet=None, free_first=False):
     cands, seen = [], set()
     for q in queries:
         for c in _search(q):
@@ -379,9 +379,14 @@ def _pick_real(cfg, animal, line, queries, used, wallet=None):
     VP = VISION_PROMPT  # a comparison line about people may show people
     if animal.lower() in ("person", "people", "human", "man", "woman", "humans"):
         VP = VISION_PROMPT.replace(", no people", "").replace("not another animal", "not an animal")
-    ans = _fal_vision(VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
-                      "\nThe images are given in order: the first is #0, the second #1, and so on.", urls, wallet)
+    ans = None
+    if free_first:  # regular Shorts (Dec 16): the free Gemini vision first, fal.ai (~$0.001) only if it is busy
+        imgs = [(f"#{i}", b) for i, c in enumerate(cands) for b in _thumbs(c)]
+        ans = _vision(cfg, VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) if imgs else None
     if ans is None:
+        ans = _fal_vision(VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal) +
+                          "\nThe images are given in order: the first is #0, the second #1, and so on.", urls, wallet)
+    if ans is None and not free_first:
         imgs = [(f"#{i}", b) for i, c in enumerate(cands) for b in _thumbs(c)]
         ans = _vision(cfg, VP.format(n=len(cands), last=len(cands) - 1, line=line, animal=animal), imgs) \
             if imgs else None

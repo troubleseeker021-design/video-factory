@@ -45,6 +45,7 @@ def build_post_pack(script, cfg):
         "doubts": script.get("doubts") or [],
         "format": script.get("format", ""),
         "hook_style": script.get("hook_style", ""),
+        "visual_mode": script.get("visual_mode", "ai"),
         "youtube": {
             "title": (yt_title[:90] + " #shorts"),
             "description": f"{script['caption']}{ask}\n\n{tags} #shorts" + credits,
@@ -61,6 +62,8 @@ def build_post_pack(script, cfg):
 
 def make_one(cfg, no_voice=False):
     script = writer.next_script(cfg)
+    if script.get("theme") in ("animals", "ocean") and random.random() < float(cfg.get("real_clips_chance", 0)):
+        script["visual_mode"] = "real"  # Dec 16 test: real footage instead of AI pictures (see media._real_clips)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     vid_id = f"{stamp}-{script['id']}"[:70]
     work = os.path.join(REVIEW, vid_id)

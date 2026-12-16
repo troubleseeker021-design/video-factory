@@ -140,6 +140,8 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
   (only well-established safety facts);
   "food" = how everyday foods are really made, food origins and food-industry secrets).
 - "wiki": 2 or 3 exact English Wikipedia article titles about the subject(s) (used to find real photos).
+- "animal": the creature's plain common English name, 1-2 words, as stock-footage sites tag it (e.g. "moray eel",
+  "jellyfish", "isopod"); "" if the subject is not an animal.
 - "visuals": one short stock-footage search phrase for EACH spoken line (hook, each body sentence, cta), same order.
 - "emojis": one fitting emoji for EACH spoken line, same order.
 - "art": for EACH spoken line, a vivid description of ONE 3D-animation shot that shows exactly what the
@@ -164,7 +166,7 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
 - "doubts": the facts you are not fully sure about (empty list if none).
 {viewer}{insights}
 Reply with JSON only:
-{{"title":"","hook":"","body":["",""],"cta":"","caption":"","hashtags":[],"keywords":[],"theme":"","wiki":[],"visuals":[],"emojis":[],"art":[],"facts":[],"labels":[],"thumb":"","question":"","confidence":"high","doubts":[]}}"""
+{{"title":"","hook":"","body":["",""],"cta":"","caption":"","hashtags":[],"keywords":[],"theme":"","wiki":[],"animal":"","visuals":[],"emojis":[],"art":[],"facts":[],"labels":[],"thumb":"","question":"","confidence":"high","doubts":[]}}"""
 
 
 def _slug(text):
