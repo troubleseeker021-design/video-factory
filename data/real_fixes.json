@@ -5,15 +5,19 @@
    "7": "Later, a close relative called Bohlinia already had a long neck and long legs, just like today's giraffes."
   },
   "caption": "Scientists think giraffes grew long necks to reach high acacia leaves and to win neck fights for the ladies. Would you survive a necking battle? Send this to someone who loves wild animals! #giraffes #savannah #wildlife #naturefacts #evolution #animalbehavior",
-  "shots": {
-   "1": {
-    "search": [
-     "giraffe low angle",
-     "giraffe from below walking",
-     "giraffe walking towards camera"
-    ],
-    "hint": "seen from below, low angle, the giraffe moving, clear and close"
-   }
-  }
+  "sounds": {
+   "0": "hooves stomping dirt",
+   "1": "",
+   "2": "leaves rustling branches",
+   "3": "",
+   "4": "",
+   "5": "",
+   "6": "",
+   "7": "",
+   "8": "hooves stomping dirt",
+   "9": "",
+   "10": ""
+  },
+  "ambience": "savanna wind birds"
  }
 }
