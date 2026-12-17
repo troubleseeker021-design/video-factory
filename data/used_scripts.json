@@ -1249,5 +1249,14 @@
     "hook_style": "bold_fact",
     "hook": "The amphipod Phronima turns salps into floating baby strollers.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "why-crickets-secretly-drown-themselves",
+    "title": "Why Crickets Secretly Drown Themselves",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "secret",
+    "hook": "Crickets don't drown accidentally; horsehair worms secretly pilot their brains.",
+    "date": "2026-12-17"
   }
 ]
