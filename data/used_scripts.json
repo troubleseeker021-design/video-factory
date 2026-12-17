@@ -1220,5 +1220,15 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a worm snap fish in half.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "the-fly-that-uses-mosquitoes-to-hijack-your-skin",
+    "title": "The Fly That Uses Mosquitoes to Hijack Your Skin",
+    "theme": "survival",
+    "format": "standard",
+    "requested": "The human botfly (Dermatobia hominis): it glues its eggs onto mosquitoes, and when the mosquito bites a person the larva drops off and burrows into their skin to grow",
+    "hook_style": "secret",
+    "hook": "Human botflies use mosquitoes to carry their eggs, which then enter your skin when the mosquito feeds.",
+    "date": "2026-12-17"
   }
 ]
