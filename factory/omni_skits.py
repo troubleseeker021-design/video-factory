@@ -260,26 +260,57 @@ def _clip(model, prompt, out, start_frame=None):
     return out
 
 
-EDITOR = """You are the toughest story editor of a funny talking-animal channel. Video money is only spent on
-scripts you pass. Check this script and FIX every problem by rewriting it:
+EDITOR = """Act as an elite short-form comedy scriptwriter, viral content strategist, behavioural psychology expert
+and cinematic AI video director (owner's framework, Dec 17). Do not just correct the script - actively improve the
+concept, comedic timing, visual storytelling, character personalities, retention and shareability, then return the
+strongest production-ready version. Video money is only spent on scripts you pass.
+
+THE SCRIPT:
 {script}
 
-Fail and fix if ANY of these is true:
-1. An animal does something its body could not practically do: holding with both front paws or standing on hind
-   legs is FINE if that animal could manage it and the object suits its size; NOT fine: fine human skills (typing,
-   cutting, cooking, writing, driving), one-paw grips on big objects, costumes, gliding without walking.
-2. An object moves, falls or appears without an animal visibly touching it; more than ONE object matters in a beat.
-3. Anything (animal, object, person, door, food, sound) appears in beat 2 or 3 that was not set up in beat 1.
-4. A beat does not happen BECAUSE of the beat before; the story cannot be retold simply by a child.
-5. An animal talks while carrying something in its mouth.
-6. It is not really funny: no strong hook in the first second, no escalation, no surprising payoff.
-7. Any line is longer than 14 words per beat, not natural Hinglish, or a voice names a region, community or
-   famous person; two characters have similar voices.
-8. Anything unsafe for an animal, a body/diet joke, a clear human face, a known film/cartoon character.
-9. ANY pig, piglet, hog, boar or guinea pig anywhere (character, background, food, toy, picture or word) - banned.
-Keep the same JSON format and keep the best ideas. Make the comedy EXTREME but believable: real pet chaos plus
-hilarious talking.
-Return JSON: {{"problems_found": ["..."], "script": {{...the full fixed script...}}}}"""
+MUST STAY TRUE: 30 seconds = three interconnected parts of 10 s; natural spontaneous Hinglish/Hindi in Roman letters;
+absurd, unpredictable, expressive, relatable, family-friendly; the same look, personality, voice, place and body
+proportions in all three parts; dialogue and actions must really fit inside each 10 s with room for reactions and
+comic pauses; no overlapping dialogue.
+
+IMPROVE:
+- Hook: the first second is an unexpected, dramatic or hilarious situation that is understandable WITHOUT sound.
+- Character contrast: opposite personalities, unexpected voice pitches, reversed strength/courage (a huge dog acting
+  like a scared baby, a tiny kitten acting like a fearless commander), exaggerated but believable faces, dramatic
+  reactions to ordinary household things; personalities people would recognise in future episodes.
+- Dialogue: short, punchy, memorable, never generic or predictable; sarcastic remarks, dramatic reactions, clever
+  comebacks; every line moves the story or strengthens the joke.
+- Retention: part 1 instant funny conflict; part 2 it gets unexpectedly worse with stronger physical comedy;
+  part 3 satisfying payoff plus a twist that flips expectations; a new comic development every 3-5 seconds
+  without feeling rushed. Unpredictable ending, a memorable final reaction, connect the end to the start for replays
+  only when it makes it funnier - never force a twist.
+- AI-video ready: for every part give positions and movements, expressions, camera angle/movement, environment,
+  sound effects, delivery/emotion, continuity and the second at which the key action happens.
+
+HARD RULES (fix any break):
+1. Bodies stay practical: holding with both front paws or standing on hind legs is fine if that animal could manage
+   it and the object suits its size; never fine human skills (typing, cutting, cooking, writing, driving), one-paw
+   grips on big objects, costumes, gliding without walking; always exactly two front paws and two back legs.
+2. Objects move only when visibly touched; at most ONE object matters in a part.
+3. Nothing in part 2 or 3 (animal, object, person, door, food, sound) that part 1 did not set up.
+4. Each part happens BECAUSE of the one before; a child can retell the story.
+5. No talking while carrying something in the mouth. At most 14 spoken words per part.
+6. Voices described only by age, gender, pitch, speed, neutral Indian accent and delivery - no region, community or
+   famous person; no two characters sound alike.
+7. Nothing unsafe for an animal, no body/diet jokes, no clear human face, no known film/cartoon character.
+8. ANY pig, piglet, hog, boar or guinea pig anywhere (character, background, food, toy, picture or word) - banned.
+
+SELF-CHECK: score honestly out of 10 (never inflate): concept_originality, first_second_hook, character_contrast,
+natural_dialogue, comic_timing, visual_storytelling, retention, unpredictability, ending_punchline, replay,
+shareability, ai_video_feasibility. If any is below 9, improve it without losing originality, real comedy or
+feasibility, then score again. A high score does not guarantee views - say what is still weak.
+
+Return JSON with the SAME script format plus extra fields per part:
+{{"problems_found": ["hard-rule breaks you fixed"], "improvements": ["what you made better"],
+  "scores": {{"concept_originality": 0, ...all 12}}, "weaknesses": ["honest remaining risks"],
+  "hook_captions": ["5 curiosity captions in Hinglish"],
+  "script": {{...the full improved script; each part may also have "camera": "...", "timing": "0-3 s ..., 3-7 s ...",
+             "expressions": "..."}}}}"""
 
 
 REVIEW = """You are the strict quality checker of a funny animal video channel. Watch AND listen to this 10-second
@@ -347,7 +378,9 @@ def _beat_prompt(sk, i):
             f"What just happened: {sk['beats'][i - 1]['action']} Now, because of that: "
             if i else "The very first second already shows the funny action happening. ")
     return (f"{cont}Photoreal vertical 9:16 phone video, 10 seconds, one continuous shot. Characters: {cast} "
-            f"Location: {sk['room']} Camera: {sk.get('camera', 'handheld phone at eye level')}. "
+            f"Location: {sk['room']} Camera: {b.get('camera') or sk.get('camera', 'handheld phone at eye level')}. "
+            + (f"Timing: {b['timing']} " if b.get("timing") else "")
+            + (f"Expressions: {b['expressions']} " if b.get("expressions") else "") +
             f"Action: {b['action']} The animals move like real animals with natural anatomy (exactly two front paws, "
             f"two back legs, one head, one tail); when holding something they use both front paws; real weight and "
             f"gravity; objects move only when touched. " + (f"Dialogue in natural Hinglish (Hindi-English mix) with Indian accents, clear lip-sync, in the voices "
@@ -375,23 +408,27 @@ def write_script(cfg, st):
                      temperature=1.0, paid_backup=True)
     if not sk or len(sk.get("beats") or []) < BEATS or not sk.get("cast"):
         raise RuntimeError(f"no usable script ({str(sk)[:150]})")
-    fixes = []
-    for rnd in range(2):  # the story editor checks and rewrites (twice at most)
-        ed = gemini_json(cfg2, EDITOR.format(script=json.dumps({k: v for k, v in sk.items() if k != "_model"},
+    fixes, review = [], {}
+    for rnd in range(2):  # the story editor improves, scores and rewrites (twice at most, under Rs 1 in all)
+        ed = gemini_json(cfg2, EDITOR.format(script=json.dumps({k: v for k, v in sk.items() if not k.startswith("_")},
                                                                ensure_ascii=False)),
-                         temperature=0.4, paid_backup=True) or {}
+                         temperature=0.5, paid_backup=True) or {}
         new, probs = ed.get("script") or {}, [str(x) for x in ed.get("problems_found") or []]
-        log(f"  story editor round {rnd + 1}: {len(probs)} problem(s) - {'; '.join(probs)[:400]}")
+        scores = {k: v for k, v in (ed.get("scores") or {}).items() if isinstance(v, (int, float))}
+        log(f"  story editor round {rnd + 1}: {len(probs)} rule fix(es) - {'; '.join(probs)[:300]} | scores "
+            f"{json.dumps(scores)[:400]}")
         if len(new.get("beats") or []) >= BEATS and new.get("cast"):
             sk = new
+            review = {k: ed.get(k) for k in ("scores", "improvements", "weaknesses", "hook_captions")}
         fixes += probs
-        if not probs:
+        if not probs and scores and min(scores.values()) >= 9:
             break
     for c in sk["cast"]:  # a returning star always gets its saved look and voice, word for word
         old = reg.get(c.get("name", "").strip().lower())
         if old:
             c.update(look=old["look"], voice=old["voice"], personality=old.get("personality", ""))
     sk["_editor_fixes"] = len(fixes)
+    sk["_review"] = review
     return sk
 
 
@@ -449,7 +486,22 @@ def script_text(sk):
         beats.append(f"PART {i} (10 s): {b['action']}" + (f"\n{said}" if said else ""))
     return (f"🎬 NEW SCRIPT: {sk.get('title')}\n({sk.get('format')}; {sk.get('story_source') or 'original'})\n"
             f"📍 {sk.get('room')}\n\n{cast}\n\n" + "\n\n".join(beats) +
-            f"\n\n✍️ Story editor fixed {sk.get('_editor_fixes', 0)} problem(s) before you saw it.")
+            f"\n\n✍️ Story editor fixed {sk.get('_editor_fixes', 0)} rule problem(s) before you saw it." + _review_text(sk))
+
+
+def _review_text(sk):
+    rv = sk.get("_review") or {}
+    sc = {k: v for k, v in (rv.get("scores") or {}).items() if isinstance(v, (int, float))}
+    out = ""
+    if sc:
+        avg = sum(sc.values()) / len(sc)
+        low = [f"{k.replace('_', ' ')} {v}" for k, v in sc.items() if v < 9]
+        out += f"\n📊 Editor's honest score: {avg:.1f}/10" + (f" (below 9: {', '.join(low)})" if low else "")
+    if rv.get("weaknesses"):
+        out += "\n⚠️ Still weak: " + "; ".join(str(x) for x in rv["weaknesses"][:3])
+    if rv.get("hook_captions"):
+        out += "\n\n💬 Caption ideas:\n" + "\n".join(f"• {c}" for c in rv["hook_captions"][:5])
+    return out
 
 
 def _dispatch(task):
