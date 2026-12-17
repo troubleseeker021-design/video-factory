@@ -12651,7 +12651,7 @@
       "t1": {
         "name": "Cardio Uncle",
         "capability": "single-character lip-sync",
-        "status": "running",
+        "status": "done",
         "settings": {
           "model": "gemini-omni-1.2-flash",
           "aspect_ratio": "9:16",
@@ -12667,9 +12667,110 @@
         "est_inr": 95,
         "billed_inr": null,
         "date": "2026-12-17T06:44Z",
-        "source": "live"
+        "source": "live",
+        "paid": true,
+        "usage": {
+          "total_tokens": 59517,
+          "total_input_tokens": 302,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 302
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 57920,
+          "output_tokens_by_modality": [
+            {
+              "modality": "video",
+              "tokens": 57920
+            }
+          ],
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 1295,
+          "initial_input_tokens": 302
+        },
+        "duration_s": 10.0,
+        "has_sound": true,
+        "check": {
+          "transcript": "Doctor bola cardio karo remote dabata hoon roz Aur kya chahiye",
+          "technical": {
+            "no_duplication": {
+              "pass": true,
+              "note": "No duplicated characters or limbs."
+            },
+            "anatomy": {
+              "pass": true,
+              "note": "Dog anatomy is stable and consistent."
+            },
+            "characters_match": {
+              "pass": true,
+              "note": "Beagle matches described visual attributes."
+            },
+            "props_consistent": {
+              "pass": true,
+              "note": "Remote and sofa remain consistent."
+            },
+            "lip_sync": {
+              "pass": false,
+              "note": "Mouth remains shut and does not move with speech."
+            },
+            "dialogue_accuracy": {
+              "pass": true,
+              "note": "Spoken line matches prompt accurately."
+            },
+            "action_as_described": {
+              "pass": false,
+              "note": "Speech animation is absent; dog stays stationary."
+            },
+            "no_text_or_watermark": {
+              "pass": true,
+              "note": "No text or watermarks visible."
+            },
+            "audio_present": {
+              "pass": true,
+              "note": "Dialogue and ambient room audio present."
+            }
+          },
+          "creative": {
+            "verdict": "partial",
+            "note": "Voiceover delivery fits character tone, but complete lack of mouth movement weakens the comedic effect."
+          },
+          "failure_reasons": [
+            "No mouth movement or lip sync during dialogue"
+          ],
+          "_checker": "gemini-flash-latest"
+        },
+        "technical_verdict": "FAIL",
+        "failed_criteria": [
+          "lip_sync",
+          "action_as_described"
+        ],
+        "creative": {
+          "verdict": "partial",
+          "note": "Voiceover delivery fits character tone, but complete lack of mouth movement weakens the comedic effect."
+        },
+        "transcript": "Doctor bola cardio karo remote dabata hoon roz Aur kya chahiye",
+        "failure_reasons": [
+          "No mouth movement or lip sync during dialogue"
+        ],
+        "claude_review": null,
+        "branch_files": [
+          "t1_Cardio_Uncle.mp4",
+          "t1_frames.jpg",
+          "t1_every_0.5s.jpg"
+        ]
       }
     },
-    "capabilities": {}
+    "capabilities": {
+      "single-character lip-sync": {
+        "trials": 1,
+        "passes": 0,
+        "notes": [
+          "t1 2026-12-17: FAIL; lip_sync; action_as_described"
+        ],
+        "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
+      }
+    }
   }
 }
