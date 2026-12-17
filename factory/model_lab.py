@@ -48,6 +48,16 @@ STYLE = ("Photoreal vertical 9:16 phone video, 10 seconds, ONE continuous shot, 
 # models. Google Omni is paid from the Google prepay (Rs 475 cap above); Seedance and Kling from the fal.ai balance
 # (cap = the Rs 180 MOE approved for those two). Everything except the model must stay identical.
 FAL_BUDGET_INR = 180
+# Owner's decisions from the results so far (Dec 17) - written into the database on every lab run
+DECISIONS = {
+    "talking-animal comedy": "PROVISIONAL preferred model: Seedance 1.5 Pro (fal.ai) - clear jaw movement tied to speech "
+                             "(c1s), ~Rs 55 per 10 s. Still to prove: two speakers, Hinglish pronunciation by ear.",
+    "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 "
+                      "trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with "
+                      "other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, "
+                      "props and consistency were good in both).",
+    "Kling 2.6 Pro": "not tested yet",
+}
 UPRIGHT = (
     "Character: Chintu Uncle, a senior beagle with a grey muzzle, droopy brown eyes and long soft ears, sitting "
     "upright on the seat of a beige fabric sofa, chest up, head held up and facing the camera, his jaw and mouth "
@@ -75,6 +85,25 @@ TESTS = {
                 settings={"model": "kling-2.6-pro (fal.ai)", "aspect_ratio": "9:16", "length_s": 10,
                           "generate_audio": True, "input": "text only (no start frame)"},
                 prompt=UPRIGHT.format(line=f'"{LINE}"')),
+    "c2s": dict(name="Husky Ka Darr - Seedance 1.5 Pro", provider="fal", est_inr=55,
+                capability="two-character Hinglish dialogue (speaker attribution, both lip-synced)",
+                expected_lines=["Toofan: Baarish mein bahar nahi jaunga!", "Pari: Tu husky hai ya tissue paper?"],
+                speakers=2, props=["coir doormat", "closed wooden front door"],
+                endpoint="fal-ai/bytedance/seedance/v1.5/pro/text-to-video",
+                settings={"model": "bytedance/seedance-1.5-pro (fal.ai)", "aspect_ratio": "9:16", "resolution": "720p",
+                          "length_s": 10, "camera_fixed": True, "generate_audio": True,
+                          "input": "text only (no start frame)"},
+                prompt=(
+                    "Characters: Toofan, a huge fluffy grey-and-white Siberian husky with pale blue eyes, and Pari, a "
+                    "tiny brown tabby kitten with green eyes, sitting side by side on a coir doormat in front of a closed "
+                    "wooden front door, both facing the camera and both fully visible the whole time. Heavy rain is "
+                    "heard outside the door. First Toofan, wide-eyed and dramatic, speaks in a high, squeaky, panicky "
+                    "young male voice with a neutral Indian accent, his jaw and lips clearly moving with every syllable, "
+                    "while Pari stays still with her mouth closed: \"Baarish mein bahar nahi jaunga!\" Then Pari turns her "
+                    "head only slightly towards him, her face and mouth still clearly visible to the camera, and speaks in a deep, calm, bored adult female voice with a "
+                    "neutral Indian accent, her mouth clearly moving with every syllable, while Toofan stays still with "
+                    "his mouth closed: \"Tu husky hai ya tissue paper?\" Toofan blinks, then slowly lowers his head "
+                    "onto his front paws with a long sigh. Sounds: steady rain outside, the sigh.")),
     "t1": {
         "name": "Cardio Uncle", "capability": "single-character lip-sync",
         "expected_lines": ["Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"],
@@ -151,6 +180,8 @@ Judge ONLY what is really in the footage. Return JSON:
     "props_consistent": {{"pass": true/false, "note": "props present from frame 1, nothing appears/disappears?"}},
     "lip_sync": {{"pass": true/false/null, "note": "mouth movement matches speech for the right speaker; null if no speech"}},
     "dialogue_accuracy": {{"pass": true/false/null, "note": "expected words spoken by the right character in order?"}},
+    "speaker_attribution": {{"pass": true/false/null, "note": "with 2+ speakers: each line comes from the right animal's mouth, the silent one keeps its mouth closed; null if one or no speaker"}},
+    "voices_distinct": {{"pass": true/false/null, "note": "with 2+ speakers: clearly different voices matching the descriptions; null otherwise"}},
     "action_as_described": {{"pass": true/false, "note": "the described actions happen, in order?"}},
     "no_text_or_watermark": {{"pass": true/false, "note": ""}},
     "audio_present": {{"pass": true/false, "note": "sound effects / speech audible as described?"}}}},
@@ -179,9 +210,17 @@ def _check(path, test):
     return {}
 
 
+CRITICAL = ("no_duplication", "anatomy", "characters_match", "lip_sync", "dialogue_accuracy", "speaker_attribution",
+            "voices_distinct", "audio_present", "no_text_or_watermark", "props_consistent")
+
+
 def _verdict(chk, sound, test=None):
     """Explicit pass/fail. Duplication or major morphing = automatic FAIL. Not-applicable criteria are N/A."""
     tech = chk.get("technical") or {}
+    if test is not None and test.get("speakers", 1) < 2:  # one or no speaker: attribution does not apply
+        for k in ("speaker_attribution", "voices_distinct"):
+            if k in tech:
+                tech[k] = {"pass": None, "note": "N/A - fewer than two speakers"}
     if test is not None and not test["expected_lines"]:  # silent test: speech criteria do not apply
         for k in ("lip_sync", "dialogue_accuracy"):
             if k in tech:
@@ -193,7 +232,11 @@ def _verdict(chk, sound, test=None):
         fails.append("audio_present (no sound in the file)")
     if any(k in ("no_duplication", "anatomy") for k in fails):
         return "FAIL (automatic: duplication/morphing)", fails
-    return ("PASS" if not fails else "FAIL"), fails
+    # owner, Dec 17: an imperfect blink or small action miss must not sink an otherwise usable clip
+    critical = [f for f in fails if f.split(" ")[0] in CRITICAL]
+    if critical:
+        return "FAIL (critical: " + ", ".join(critical) + ")", fails
+    return ("PASS" if not fails else "PASS with minor issues"), fails
 
 
 def _frame_grid(path, out):
@@ -249,8 +292,10 @@ def _push(files):
 
 
 def _lab(st):
-    return st.setdefault("model_lab", {"budget_inr": BUDGET_INR, "settings": SETTINGS, "tests": {},
-                                       "capabilities": {}})
+    lab = st.setdefault("model_lab", {"budget_inr": BUDGET_INR, "settings": SETTINGS, "tests": {},
+                                      "capabilities": {}})
+    lab["decisions"] = DECISIONS
+    return lab
 
 
 def _spent(lab, provider="google"):
@@ -393,7 +438,7 @@ def run(task):
                    claude_review=None)
         cap = lab["capabilities"].setdefault(test["capability"], {"trials": 0, "passes": 0, "notes": []})
         cap["trials"] += 1
-        cap["passes"] += verdict == "PASS"
+        cap["passes"] += verdict.startswith("PASS")
         cap["notes"].append(f"{tid} {rec['date'][:10]}: {verdict}; " + "; ".join(fails)[:200])
         cap["confidence"] = (f"provisional - {cap['passes']}/{cap['trials']} passes; small samples are never "
                              "conclusive, re-test whenever settings or models change")
