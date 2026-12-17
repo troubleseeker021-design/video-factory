@@ -1258,5 +1258,34 @@
     "hook_style": "secret",
     "hook": "Crickets don't drown accidentally; horsehair worms secretly pilot their brains.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "when-a-monitor-lizard-hunts-a-cobra",
+    "title": "When a Monitor Lizard Hunts a Cobra",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "Cobras don't run from lizards, but can this monitor lizard defeat one of India's Big Four venomous snakes?",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "the-hanging-pillar-of-lepakshi",
+    "title": "The Hanging Pillar of Lepakshi",
+    "theme": "places",
+    "format": "places",
+    "requested": "Lepakshi temple, Andhra Pradesh: the 'hanging pillar' that barely touches the floor - visitors slide a cloth under it",
+    "hook_style": "secret",
+    "hook": "Visitors slide cloths under this sixteenth-century stone pillar.",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "why-this-crocodile-grows-an-underwater-kazoo",
+    "title": "Why This Crocodile Grows an Underwater Kazoo",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "The gharial of the Chambal river: adult males grow a pot-shaped bump ('ghara') on the snout to make buzzing sounds and bubbles that attract females",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a crocodile with an earthen pot on its snout.",
+    "date": "2026-12-17"
   }
 ]
