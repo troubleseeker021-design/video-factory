@@ -36,8 +36,8 @@ WARN_LEFT_INR = 500
 BEATS, CLIP_S = 3, 10
 
 SCRIPT_PROMPT = """You are the head writer of a hugely popular short-video comedy channel about ANIMALS - mostly pets
-of every kind, age and size (dogs, cats, puppies, kittens, senior pets, hamsters, guinea pigs, rabbits, parrots,
-budgies, goldfish, tortoises, ferrets, goats, pigs, ducks, chickens, horses, donkeys, cows, alpacas... and sometimes
+of every kind, age and size (dogs, cats, puppies, kittens, senior pets, hamsters, rabbits, parrots,
+budgies, goldfish, tortoises, ferrets, goats, ducks, chickens, horses, donkeys, cows, alpacas... and sometimes
 a wild animal). The audience is everyone from kids to grandparents: simple enough for a child to follow, clever
 enough to make adults laugh out loud. Write ONE original 30-second video that is EXTREMELY funny and very interesting:
 big physical comedy, ridiculous moves, perfect comic timing, expressive faces, and an ending people replay and send
@@ -138,7 +138,8 @@ Return JSON:
                         crunch, splash, zipper, squeak), the reactions (gasp, yelp, purr, bark) and comic hits",
              "lines": [{{"who": "Biscuit or Narrator", "text": "..."}}]}}, ...3 beats],
   "caption": "one funny Hinglish line for the post", "hashtags": ["#funnyanimals", "..."]}}"""
-SAFE = ("Family-friendly for kids and adults. Original characters only - never a known cartoon, film, brand, song or celebrity. "
+SAFE = ("NEVER pigs, piglets, hogs, boars or guinea pigs - not as characters, background, food, toys, pictures or words "
+        "(owner's rule). Family-friendly for kids and adults. Original characters only - never a known cartoon, film, brand, song or celebrity. "
         "No weapons, smoking, alcohol, gore, real danger to animals or bullying. No text, logos or watermarks.")
 # what kind of video each run makes - comedy most of the time, with stories for variety (owner, Dec 17)
 MODES = [
@@ -150,7 +151,7 @@ MODES = [
          "today's real world, a modern funny twist and its lesson shown, not preached. Rotate between: INDIAN - "
          "Panchatantra, Jataka tales, Hitopadesha, Akbar-Birbal, Tenali Raman, Vikram-Betal, Sheikh Chilli, folk tales "
          "from every Indian state; ENGLISH - Aesop's fables, Mother Goose, Kipling's Just So Stories and Jungle Book, "
-         "Alice in Wonderland, Robin Hood, the Three Little Pigs; WORLD - Grimm and Andersen fairy tales, Arabian "
+         "Alice in Wonderland, Robin Hood, Goldilocks and the Three Bears; WORLD - Grimm and Andersen fairy tales, Arabian "
          "Nights, Anansi and other African tales, Chinese, Japanese, Persian and Greek fables. Many famous films and "
          "cartoons are based on these tales: use the OLD story only - never a studio's character names, character "
          "designs, costumes, songs, catchphrases or scenes invented for a film. Never gods, saints or religious "
@@ -275,6 +276,7 @@ Fail and fix if ANY of these is true:
 7. Any line is longer than 14 words per beat, not natural Hinglish, or a voice names a region, community or
    famous person; two characters have similar voices.
 8. Anything unsafe for an animal, a body/diet joke, a clear human face, a known film/cartoon character.
+9. ANY pig, piglet, hog, boar or guinea pig anywhere (character, background, food, toy, picture or word) - banned.
 Keep the same JSON format and keep the best ideas. Make the comedy EXTREME but believable: real pet chaos plus
 hilarious talking.
 Return JSON: {{"problems_found": ["..."], "script": {{...the full fixed script...}}}}"""
