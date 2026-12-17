@@ -1,0 +1,133 @@
+[
+ {
+  "style": "doc",
+  "file": "doc.mp4",
+  "cost_usd": 0.016,
+  "title": "When Goat Drama Gets Out Of Hand",
+  "animal": "goat",
+  "caption": "Barnaby takes fence lines very seriously. Who is the most dramatic pet you own? #natureparody #funnyanimals #goatlife #comedy #wildlife",
+  "lines": [
+   {
+    "speaker": "narrator",
+    "voice": "narrator",
+    "text": "Goats possess rectangular pupils, granting a wide vision to detect approaching pasture drama.",
+    "search": "goat looking close up"
+   },
+   {
+    "speaker": "Barnaby",
+    "voice": "posh",
+    "text": "Kevin! Did you just take a step toward my side of the wooden fence?",
+    "search": "goat chewing grass outdoors"
+   },
+   {
+    "speaker": "narrator",
+    "voice": "narrator",
+    "text": "To establish dominance, these herbivores engage in forceful forehead-to-forehead combat.",
+    "search": "two goats headbutting field"
+   },
+   {
+    "speaker": "Kevin",
+    "voice": "sassy",
+    "text": "It is called walking, Barnaby! Check your wide vision, the lawn is communal!",
+    "search": "goat screaming mouth open"
+   },
+   {
+    "speaker": "narrator",
+    "voice": "narrator",
+    "text": "With four stomach chambers, goats spend hours re-chewing partially digested plant matter.",
+    "search": "goat chewing slow motion"
+   },
+   {
+    "speaker": "Barnaby",
+    "voice": "posh",
+    "text": "I am chewing my cud in pure fury right now, Kevin! Pure fury!",
+    "search": "goat mouth moving funny"
+   },
+   {
+    "speaker": "narrator",
+    "voice": "narrator",
+    "text": "When alarmed, a goat emits a high-pitched bleat sounding remarkably like a human scream.",
+    "search": "goat bleating on fence"
+   },
+   {
+    "speaker": "Barnaby",
+    "voice": "posh",
+    "text": "Prepare yourself, Kevin, because I am about to check the horizon for more disrespect!",
+    "search": "goat standing high rocks"
+   }
+  ],
+  "_model": "gemini-3.6-flash"
+ },
+ {
+  "style": "pets",
+  "file": "pets1.mp4",
+  "cost_usd": 0.221,
+  "title": "Artisanal Taste",
+  "animal": "Goat",
+  "video": "A photoreal, continuous handheld vertical smartphone shot of a fluffy pygmy goat barista standing behind a rustic wooden coffee bar. The goat wears a miniature green linen apron and a tiny knitted beanie. The camera stays focused as the goat looks directly into the lens, its mouth moving naturally as if speaking. In the background, soft morning window light illuminates coffee equipment. Detailed fur texture, photorealistic, no text, no logos, no watermark.",
+  "voice": "posh",
+  "lines": [
+   {
+    "speaker": "animal",
+    "text": "Here is your artisanal oat milk espresso with extra foam."
+   },
+   {
+    "speaker": "cameraman",
+    "text": "Did you just eat my cup?"
+   },
+   {
+    "speaker": "animal",
+    "text": "The fiber content is exquisite."
+   }
+  ],
+  "caption": "Best coffee service in town! #GoatBarista #CoffeeTime #FunnyPets #CuteAnimals"
+ },
+ {
+  "style": "pets",
+  "file": "pets2.mp4",
+  "cost_usd": 0.221,
+  "title": "Pool Patrol",
+  "animal": "Hamster",
+  "video": "A photoreal, continuous handheld vertical video of a chubby golden hamster lifeguard sitting inside a poolside drink holder beside a sunny swimming pool. The hamster wears tiny red trunks and a miniature red whistle necklace. The camera holds steady while the hamster faces the lens, its mouth moving realistically as if speaking. Bright natural sunlight, soft water reflections, realistic fur, no text, no logos, no watermark.",
+  "voice": "aussie",
+  "lines": [
+   {
+    "speaker": "animal",
+    "text": "No running! And absolutely no cannonballs!"
+   },
+   {
+    "speaker": "cameraman",
+    "text": "You're in a cup holder."
+   },
+   {
+    "speaker": "animal",
+    "text": "It’s an elevated rescue station, mate!"
+   }
+  ],
+  "caption": "Safety first at the pool! #HamsterLife #Lifeguard #FunnyPets #SummerVibes"
+ },
+ {
+  "style": "pets",
+  "file": "pets3.mp4",
+  "cost_usd": 0.221,
+  "title": "Strict Door Policy",
+  "animal": "Pigeon",
+  "video": "A photoreal, handheld vertical smartphone shot of an urban pigeon wearing a tiny black suit jacket and a clip-on earpiece, standing beside a red velvet rope outside an apartment building door. The camera holds a close vertical frame as the pigeon faces the lens, its beak moving naturally as if speaking. Soft natural daylight, photorealistic iridescent feathers, no text, no logos, no watermark.",
+  "voice": "sassy",
+  "lines": [
+   {
+    "speaker": "animal",
+    "text": "Hold on, chief. You're not on the guest list."
+   },
+   {
+    "speaker": "cameraman",
+    "text": "I live here!"
+   },
+   {
+    "speaker": "animal",
+    "text": "Password is three french fries. Step aside."
+   }
+  ],
+  "caption": "Toughest door policy in the city! #PigeonBouncer #CityLife #PetHumor #FunnyVideo"
+ }
+]
