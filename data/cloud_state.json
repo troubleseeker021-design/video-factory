@@ -11816,6 +11816,138 @@
       },
       "status": "waiting",
       "date": "2026-12-17"
+    },
+    "5cf8437": {
+      "sk": {
+        "title": "Chhoti Don Aur Darpok Sultan",
+        "format": "tiny pet acting like a huge boss / huge pet acting like a scared baby",
+        "story_source": "original",
+        "animals": [
+          "dog",
+          "cat"
+        ],
+        "cast": [
+          {
+            "name": "Sultan",
+            "look": "Adult giant Great Dane, brindle coat, floppy ears, enormous paws, droopy sad jowls",
+            "personality": "Huge coward, gentle baby",
+            "voice": "Adult male, deep bass pitch, slow speed, neutral Indian accent, trembling whiny delivery"
+          },
+          {
+            "name": "Mimi",
+            "look": "3-month-old calico kitten, tiny fluffy body, pointed ears, fearless swaggering walk",
+            "personality": "Bossy, fearless protector",
+            "voice": "Young female, squeaky high pitch, rapid speed, neutral Indian accent, bossy drill-sergeant delivery"
+          }
+        ],
+        "room": "Bright sunny apartment living room with slick white marble tiles, a low beige sofa, a wooden coffee table, and a small patterned woven floor rug",
+        "camera": "Floor-level tracking shot at 15-degree low angle emphasizing extreme size difference",
+        "ambience": "Quiet indoor room ambience, distant ceiling fan hum, muffled street ambience through window",
+        "setup": "Sultan cowering behind the sofa corner, Mimi standing mid-room, and an owner's smartphone lying flat on the rug vibrating with an incoming call",
+        "beats": [
+          {
+            "because": "The smartphone suddenly rattles violently on the rug, terrifying massive Sultan while tiny Mimi steps up to lead the defense.",
+            "timing": "0-2s: Sultan shivering in fear behind sofa, phone rattling; 2-6s: Mimi slow tactical walk past Sultan's snout; 6-10s: Dialogue exchange as Mimi locks eyes with phone.",
+            "action": "Giant 70kg Sultan lies flattened against slick marble, shaking visibly with both front paws clamped over his eyes. Tiny 300g Mimi struts past his massive quivering nose toward the vibrating smartphone with military precision.",
+            "camera": "Floor-level wide shot pushing slowly forward, framing Sultan's gigantic shaking rump in extreme foreground and Mimi in sharp focus midground.",
+            "expressions": "Sultan has wide panicked white-rimmed eyes peeking between paws; Mimi displays cold, unflinching feline tactical focus.",
+            "background": "White marble floor reflecting bright sunlight, edge of beige sofa, small woven rug holding the buzzing phone.",
+            "sounds": "Intense mechanical phone vibration buzz on rug, subterranean trembling dog whine, rhythmic tiny kitten claw clicks.",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Yeh kaala dabba phatne wala hai!"
+              },
+              {
+                "who": "Mimi",
+                "text": "Side hat, darpok pahaad!"
+              }
+            ]
+          },
+          {
+            "because": "Mimi attacks the vibrating phone to neutralize it, accidentally sliding it into Sultan and triggering a cartoonish panic scramble.",
+            "timing": "10-13s: Mimi leaps and swats phone; 13-16s: Phone spins across tiles into Sultan's front paw; 16-20s: Sultan scrambles backwards, wedging under coffee table.",
+            "action": "Mimi rears up on both hind legs and delivers a sharp double-paw swat to the phone, sending it sliding spinning across the marble straight into Sultan's paw. Sultan squeals, all four paws scrabbling frantically on the slick floor as he retreats backward under the wooden coffee table.",
+            "camera": "Dynamic low whip-pan following the skidding phone to Sultan's paws, quickly dollying back to reveal Sultan wedging his giant frame under the low table.",
+            "expressions": "Mimi looks proud and aggressive; Sultan shows jaw-dropped, tongue-lolling sheer terror.",
+            "background": "Slick marble floor, low wooden coffee table with legs shuddering as Sultan bumps them.",
+            "sounds": "Plastic phone sliding zip on tiles, sharp dog claw skittering on marble, muffled wooden thud as dog hits table.",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Arey baap re, bomb mere paas!"
+              },
+              {
+                "who": "Mimi",
+                "text": "Ghabra mat, bomb defuse ho gaya!"
+              }
+            ]
+          },
+          {
+            "because": "Mimi claims victory over the silenced device, but an involuntary kitten sneeze re-ignites Sultan's hysterical fear.",
+            "timing": "20-23s: Mimi sits atop silent phone, Sultan peeks out; 23-26s: Sultan praises Mimi; 26-28s: Mimi's nose twitches, tiny sneeze; 28-30s: Sultan yelps and ducks back.",
+            "action": "Mimi sits squarely on top of the silenced phone like a mini conqueror. Sultan cautiously pokes his massive droopy snout out from under the coffee table in reverence. Mimi's nose suddenly twitches and she lets out a tiny, high-pitched sneeze. Sultan instantly yelps and violently yanks his head back under the table, re-covering his eyes.",
+            "camera": "Low medium two-shot framed beneath coffee table apron, capturing Sultan's massive head juxtaposed directly against tiny Mimi sitting on the phone.",
+            "expressions": "Sultan shifts from tearful adoration to pure hysterical shock; Mimi shifts from regal pride to deadpan, annoyed exhaustion.",
+            "background": "Dim shadow under coffee table, sunny marble floor patch, silent black phone.",
+            "sounds": "Deep relieved dog sigh, micro squeaky kitten sneeze ('Achoo!'), sudden claw scrape on floor, final whiny dog whimper.",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Tu meri devta hai, Mimi!"
+              },
+              {
+                "who": "Mimi",
+                "text": "Bas ek chhink hi toh thi!"
+              }
+            ]
+          }
+        ],
+        "caption": "Body 70 kg, jigar zero! Tag your personal bodyguard.",
+        "hashtags": [
+          "#GreatDaneHumor",
+          "#KittenBoss",
+          "#DesiComedy",
+          "#HinglishMemes",
+          "#PetReels",
+          "#CuteChaos"
+        ],
+        "_editor_fixes": 7,
+        "_review": {
+          "scores": {
+            "concept_originality": 9.2,
+            "first_second_hook": 9.6,
+            "character_contrast": 9.8,
+            "natural_dialogue": 9.3,
+            "comic_timing": 9.5,
+            "visual_storytelling": 9.7,
+            "retention": 9.4,
+            "unpredictability": 9.1,
+            "ending_punchline": 9.3,
+            "replay": 9.2,
+            "shareability": 9.6,
+            "ai_video_feasibility": 9.5
+          },
+          "improvements": [
+            "Heightened immediate visual contrast in 0-1s: Sultan's massive 70kg frame literally vibrates with comedic fear while 3-month-old Mimi maintains absolute drill-sergeant swagger.",
+            "Tightened Hinglish word economy to under 12 words per 10-second beat, giving breathing space for foley and physical comedic beats.",
+            "Choreographed exact AI camera marks and second-by-second physical beats to guarantee flawless quadruped physical continuity and zero morphing issues."
+          ],
+          "weaknesses": [
+            "AI generators can occasionally struggle with kitten-to-phone contact physics without showing foot sliding; precise keyframe prompting required for the paw swat in Beat 2.",
+            "High-pitched kitten sneezes can sound like generic audio glitch if foley EQ is not cleanly balanced against the deep dog whimper."
+          ],
+          "hook_captions": [
+            "70 kg body, 2 gram courage... Mimi to the rescue!",
+            "Jab chhota bhai family ka asli gangster ho!",
+            "Never underestimate a 300-gram calico kitten.",
+            "Sultan vs buzzing phone: Pure chaos!",
+            "Tag that giant friend who screams at houseflies!"
+          ]
+        }
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
     }
   }
 }
