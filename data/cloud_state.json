@@ -12984,7 +12984,7 @@
       "c2s": {
         "name": "Husky Ka Darr - Seedance 1.5 Pro",
         "capability": "two-character Hinglish dialogue (speaker attribution, both lip-synced)",
-        "status": "running",
+        "status": "done",
         "settings": {
           "model": "bytedance/seedance-1.5-pro (fal.ai)",
           "aspect_ratio": "9:16",
@@ -13003,7 +13003,98 @@
         "est_inr": 55,
         "billed_inr": null,
         "date": "2026-12-17T07:13Z",
-        "source": "live"
+        "source": "live",
+        "request_body": {
+          "aspect_ratio": "9:16",
+          "duration": "10",
+          "generate_audio": true,
+          "resolution": "720p",
+          "camera_fixed": true
+        },
+        "paid": true,
+        "usage": {
+          "fal_seed": 385165465,
+          "fal_file_size": 12814677
+        },
+        "resolution_actual": "768x1344",
+        "duration_s": 10.1,
+        "has_sound": true,
+        "check": {
+          "transcript": "Baarish mein bahar nahi jaunga! Tu husky hai ya tissue paper?",
+          "technical": {
+            "no_duplication": {
+              "pass": true,
+              "note": "No duplicate characters present."
+            },
+            "anatomy": {
+              "pass": true,
+              "note": "Anatomy remains consistent throughout."
+            },
+            "characters_match": {
+              "pass": true,
+              "note": "Characters match prompt descriptions."
+            },
+            "props_consistent": {
+              "pass": true,
+              "note": "Background door and mat remain consistent."
+            },
+            "lip_sync": {
+              "pass": false,
+              "note": "Kitten's mouth does not move during its dialogue line."
+            },
+            "dialogue_accuracy": {
+              "pass": true,
+              "note": "All prompt dialogue lines spoken accurately in sequence."
+            },
+            "speaker_attribution": {
+              "pass": false,
+              "note": "Kitten mouth remains closed while female dialogue plays."
+            },
+            "voices_distinct": {
+              "pass": true,
+              "note": "Voices are clearly distinct and match assigned roles."
+            },
+            "action_as_described": {
+              "pass": true,
+              "note": "Actions occur in described sequence including the final sigh."
+            },
+            "no_text_or_watermark": {
+              "pass": true,
+              "note": "No text or watermarks visible."
+            },
+            "audio_present": {
+              "pass": true,
+              "note": "Rain ambience, voices, and sigh sound effect present."
+            }
+          },
+          "creative": {
+            "verdict": "partial",
+            "note": "Expressions and timing work well, but lack of kitten lip sync weakens the comedic delivery."
+          },
+          "failure_reasons": [
+            "Kitten mouth did not move to match the spoken dialogue"
+          ],
+          "_checker": "gemini-flash-latest"
+        },
+        "technical_verdict": "FAIL (critical: lip_sync, speaker_attribution)",
+        "failed_criteria": [
+          "lip_sync",
+          "speaker_attribution"
+        ],
+        "creative": {
+          "verdict": "partial",
+          "note": "Expressions and timing work well, but lack of kitten lip sync weakens the comedic delivery."
+        },
+        "transcript": "Baarish mein bahar nahi jaunga! Tu husky hai ya tissue paper?",
+        "failure_reasons": [
+          "Kitten mouth did not move to match the spoken dialogue"
+        ],
+        "claude_review": null,
+        "branch_files": [
+          "c2s_Seedance_15_Pro.mp4",
+          "c2s_frames.jpg",
+          "c2s_every_0.5s.jpg"
+        ]
       }
     },
     "capabilities": {
@@ -13023,6 +13114,14 @@
           "c1o 2026-12-17: FAIL; lip_sync; action_as_described"
         ],
         "confidence": "provisional - 0/2 passes; small samples are never conclusive, re-test whenever settings or models change"
+      },
+      "two-character Hinglish dialogue (speaker attribution, both lip-synced)": {
+        "trials": 1,
+        "passes": 0,
+        "notes": [
+          "c2s 2026-12-17: FAIL (critical: lip_sync, speaker_attribution); lip_sync; speaker_attribution"
+        ],
+        "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
       }
     },
     "decisions": {
