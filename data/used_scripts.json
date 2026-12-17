@@ -1296,5 +1296,14 @@
     "hook_style": "bold_fact",
     "hook": "Hagfish choke attacking predators with instant expanding slime.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "why-this-bug-wears-dead-corpses-as-armor",
+    "title": "Why This Bug Wears Dead Corpses as Armor",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "never_seen",
+    "hook": "You've never seen an assassin bug wear dead corpses as armor.",
+    "date": "2026-12-17"
   }
 ]

@@ -1,6 +1,49 @@
 {
   "offset": 41248593,
-  "pending": {},
+  "pending": {
+    "3d8d7341dc": {
+      "vid": "20261217-172536-why-this-bug-wears-dead-corpses-as-armor-hi",
+      "post": {
+        "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach",
+        "created": "2026-12-17T17:31:06",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Aapne aisa khatarnak shikari keeda kabhi nahi dekha hoga jo lashe pehenta hai",
+        "series": "Anokhe Jaanwar #40",
+        "question": "Is this corpse armor genius or gross?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "never_seen",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach | Anokhe Jaanwar #40 #shorts",
+          "description": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug #shorts",
+          "tags": [
+            "animals",
+            "nature",
+            "bugs",
+            "creepy",
+            "insects",
+            "assassinbug",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜 #animals #nature #bugs #creepy #insects #assassinbug #fyp #facts",
+        "instagram": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach\n\nThe assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #facts",
+        "facebook": "Anokhe Jaanwar #40 🔎 The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug",
+        "script": "Aapne aisa khatarnak shikari keeda kabhi nahi dekha hoga jo lashe pehenta hai Hamein lagta hai keede sirf normal camouflage se chhupte hain Lekin yeh predator ek alag hi level ki trick chalaata hai Yeh ants mein venom daal kar unhe andar se khali kar deta hai Aur yahin twist hai ki yeh unke khali skeletons ko apni peeth par chipka leta hai Spiders asli keede ki jagah is fake armor ko kaat ti hain aur yeh uska desi jugaad hai Yeh apni safety ke liye victims ki dead body pehenta hai Sach-sach batana, yeh dead body armor genius hai ya gross? Comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIELWskHJ_RzYSLBzH-OXarDDGS8M-VAAJFCQACNOkhRT593d9dpZRXPQQ",
+      "channel": "hi",
+      "message_id": 1069,
+      "created": "2026-12-17T17:32:16.779441",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -5916,9 +5959,41 @@
       },
       "instagram": "How Hagfish Choke Predators With Instant Slime\n\nWhen predators bite a hagfish, ninety glands deploy an expanding gel that chokes gills in milliseconds. 🦈\n\n👇 Would you touch a hagfish for a thousand dollars, yes or no?\n\n#ocean #animals #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why This Bug Wears Dead Corpses as Armor",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/TPFg7lgv4o8",
+        "Facebook": "https://www.facebook.com/reel/1442861357708961",
+        "Instagram": "https://www.instagram.com/reel/DhDuJhRMolV/"
+      },
+      "created": "2026-12-17T17:26:58",
+      "theme": "animals",
+      "hook": "You've never seen an assassin bug wear dead corpses as armor.",
+      "series": "Animal Secrets #40",
+      "hook_style": "never_seen",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEKmskHFwBuMpJoLLtnZRzVYp-8eOTAAJECQACNOkhRWoPQ9aYK4VzPQQ",
+      "youtube": {
+        "title": "Why This Bug Wears Dead Corpses as Armor | Animal Secrets #40 #shorts",
+        "description": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug #shorts",
+        "tags": [
+          "animals",
+          "nature",
+          "bugs",
+          "creepy",
+          "insects",
+          "assassinbug",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why This Bug Wears Dead Corpses as Armor\n\nThe assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-16 19:15",
+  "last_slot": "2026-12-17 11:15",
   "stats_day": "2026-12-17",
   "stats_problems": {},
   "followers": {
