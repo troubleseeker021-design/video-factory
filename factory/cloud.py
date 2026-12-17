@@ -526,6 +526,12 @@ def poll(inline_make=False):
                 if chat != CHAT:
                     continue
                 action, _, short = cb.get("data", "").partition(":")
+                if action in ("sa", "sn", "sx"):  # Dec 17: animal-skit scripts waiting for MOE's OK
+                    tg.clear_buttons(CHAT, cb["message"]["message_id"])
+                    tg.answer_callback(cb["id"], "OK")
+                    from . import omni_skits
+                    omni_skits.on_button(st, action, short, CHAT)
+                    continue
                 item = st["pending"].pop(short, None)
                 tg.clear_buttons(CHAT, cb["message"]["message_id"])
                 if not item:

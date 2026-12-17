@@ -363,7 +363,7 @@ def _push(branch=BRANCH):
 
 
 def run(task="comedy_sample"):
-    if task == "comedy_omni":  # Dec 17: fully automatic talking-kitten skits (Google Omni Flash)
+    if task.startswith("comedy_omni"):  # Dec 17: talking-animal skits (Google Omni Flash), script approved first
         from . import omni_skits
         return omni_skits.run(task)
     cfg = load_config()

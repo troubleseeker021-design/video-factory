@@ -1,17 +1,16 @@
-"""Funny talking-animal skits (mostly pets, every kind) made fully automatically with Google's Gemini Omni Flash video model (owner, Dec 17).
+"""Funny talking-animal skits (mostly pets, every kind) in Hinglish, made with Google's Gemini Omni Flash video model.
 
-MOE paid Rs 3,000 of Gemini API prepay credit (India, INR, auto-reload OFF) and saved its key as VEO_API_KEY.
-Veo 3.1 Lite was shut down on the Gemini API (Oct 22, 2026), so this uses Omni Flash, which makes 3-10 s clips
-with sound and lip-synced dialogue.
-
-One skit = a funny script (3 beats) -> 3 clips of 10 s, 9:16, 720p. Beat 2 and 3 start from the last frame of the
-previous clip so the same animals stay on screen -> joined (even loudness) -> sent to MOE on Telegram.
-NOTHING is posted anywhere. All money is shown in rupees.
-
-Safety: at most 1 skit per run, stops before a skit that would cost more than Rs 300, keeps a running total of the
-credit used and warns on Telegram when the estimate of what is left drops below Rs 500.
-
-Run workflow > task: comedy_omni"""
+Owner, Dec 17: MOE paid Rs 3,000 of Gemini API prepay credit (India, INR, auto-reload OFF), key = VEO_API_KEY.
+The first test (a cat-and-pug "heist") broke: a third paw, floating objects, things appearing from nowhere and no
+story. So now:
+  1. task comedy_omni        -> writes a script, a second AI "story editor" checks it for logic, real animal
+                                behaviour and fun and rewrites it (under Rs 1), then sends it to MOE on Telegram
+                                with [Make video] [New script] [Stop] buttons. NO video money is spent here.
+  2. MOE taps Make video     -> the Telegram poll starts task comedy_omni_make:<id> (about Rs 285, 3 clips of 10 s,
+                                9:16, 720p; parts 2-3 start from the last frame of the part before).
+     MOE taps New script     -> a new script is written (free), Stop -> nothing happens.
+The finished skit goes to Telegram only - nothing is posted anywhere. A faulty clip is reported, never re-made.
+All money is shown in rupees; stops below Rs 300 of credit left; warns under Rs 500."""
 import base64
 import datetime as _dt
 import json
@@ -20,7 +19,10 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.request
+
+import requests
 
 from . import telegram as tg
 from .common import DATA, ffmpeg_exe, load_config, log, read_json, write_json
@@ -53,15 +55,29 @@ showing off, love, friendship, rivalry, embarrassment, stubbornness, sneaky plan
 a happy reunion. Explore every kind of relationship: a pet and its owner, two very different animals (dog and
 parrot, cat and goldfish, goat and duck), animal family (parent and baby, grandparent, siblings), best friends,
 rivals, neighbours, strangers who meet.
-They GRAB and USE real objects in a funny way: a phone, a frying pan, a remote, sunglasses, a shopping trolley, an
-umbrella, a toothbrush, a laptop, a skateboard, a garden hose, a vacuum cleaner, a map, a birthday cake...
+REAL ANIMAL BEHAVIOUR - the most important rule. The ONLY magic is that the animals TALK (and think out loud).
+Everything they DO is exactly what a real animal of that kind can do and is often filmed doing: walk, run, jump,
+climb, sit, lie down, roll over, stretch, sniff, lick, paw at things, push or knock things off a table, carry a
+small thing in the mouth (never while speaking), chew, dig, hide, peek, get stuck in a box or basket, chase, pounce,
+zoomies, tail wag, head tilt, slow blink, dramatic flop, side-eye, guilty face, freeze, sneeze, yawn.
+They MAY also hold or hug an object with BOTH front paws, stand or sit up on their hind legs, lean, reach, balance
+or push from any angle - as long as it is physically practical for that animal's body and the object is a size and
+weight it could really manage (a remote, a ball, a slipper, a toy, a biscuit, a small phone). Always exactly two
+front paws and two back legs, no extra limbs. Never fine human skills: typing, cutting, cooking, writing, driving,
+buttoning clothes. No costumes, no gliding without moving legs. Objects only move when an animal visibly touches
+them, and they fall and roll with real gravity. At most ONE object matters in each beat.
+They interact with real everyday things the way real pets do: a cardboard box, a laundry basket, a cushion, a
+cucumber, a glass of water on a table, a ball of wool, a slipper, a phone buzzing on the sofa, a vacuum cleaner
+switched on by an off-screen person, a mirror, a fish tank, a pile of leaves, a puddle, a garden hose already spraying.
 Set it in a REAL-WORLD place - outdoors or indoors - and vary it every time: kitchen, bathroom, living room, car,
 supermarket, park, beach, farm, garden, snowy street, café, vet clinic, school, train station, playground,
 swimming pool, market, campsite, rooftop...
 
-Formats (pick ONE, rotate, don't repeat the recent ones) and make it your own:
+Formats (pick ONE, rotate, don't repeat the recent ones) and make it your own - the format comes from the TALKING
+(their voices, a narrator, the framing), while the bodies always behave like real animals:
 security-camera "caught in the act" | deadpan nature-documentary narrator watching a pet at home | a pet doing a
-human job (receptionist, chef, mechanic, lifeguard, taxi driver, teacher, dentist) | live news report from the
+human job, told only through talk while it behaves like a real pet (a "receptionist" cat guarding the door, a
+"lifeguard" dog watching a paddling pool) | live news report from the
 backyard | cooking show gone wrong | sports commentary of a silly pet contest | selfie vlog | courtroom or detective
 interrogation | job interview | therapy session | heist plan | gym coach | talent show | customer-service phone call |
 tiny pet acting like a huge boss / huge pet acting like a scared baby | two very different animals forced to team up |
@@ -70,6 +86,12 @@ Recent skits to avoid repeating (titles, animals, formats): {recent}
 Recurring stars viewers already know - you MAY bring ONE or two back (about 1 video in 3), otherwise invent a new
 cast. A returning star keeps EXACTLY its name, look, personality and voice (copy them word for word):
 {stars}
+
+STORY CHAIN - nothing may appear from nowhere:
+- Everything that matters later (every animal, object, person's legs, door, food) is ALREADY VISIBLE or clearly
+  heard in beat 1. No new characters, objects or events can arrive in beats 2-3 unless beat 1 set them up.
+- Every beat happens BECAUSE of the beat before (cause -> effect). Write that cause in "because".
+- One location, one continuous little story with a beginning, middle and end that a child can retell.
 
 Comedy rules (from what works best in short-form video):
 - Beat 1 (10 s) HOOK: the very first second already shows something absurd happening mid-action - no slow setup.
@@ -108,7 +130,9 @@ Return JSON:
                       delivery - clearly different from every other character"}}],
   "room": "the one location, same in all beats", "camera": "how it is filmed, same in all beats",
   "ambience": "the background sound of this place, all beats (e.g. busy supermarket murmur and trolley wheels)",
-  "beats": [{{"action": "what happens in this 10 s shot: the moves, expressions, which objects they grab and use",
+  "setup": "everything visible in beat 1 that the story uses later",
+  "beats": [{{"because": "why this beat happens (beat 1: the starting situation)",
+             "action": "what happens in this 10 s shot: real animal moves and expressions, the ONE object involved",
              "background": "what is visible behind them that fits the place (shelves, waves, traffic, other animals)",
              "sounds": "every sound in this shot: paws/footsteps, each object's own sound (pan clang, phone buzz,
                         crunch, splash, zipper, squeak), the reactions (gasp, yelp, purr, bark) and comic hits",
@@ -235,6 +259,27 @@ def _clip(model, prompt, out, start_frame=None):
     return out
 
 
+EDITOR = """You are the toughest story editor of a funny talking-animal channel. Video money is only spent on
+scripts you pass. Check this script and FIX every problem by rewriting it:
+{script}
+
+Fail and fix if ANY of these is true:
+1. An animal does something its body could not practically do: holding with both front paws or standing on hind
+   legs is FINE if that animal could manage it and the object suits its size; NOT fine: fine human skills (typing,
+   cutting, cooking, writing, driving), one-paw grips on big objects, costumes, gliding without walking.
+2. An object moves, falls or appears without an animal visibly touching it; more than ONE object matters in a beat.
+3. Anything (animal, object, person, door, food, sound) appears in beat 2 or 3 that was not set up in beat 1.
+4. A beat does not happen BECAUSE of the beat before; the story cannot be retold simply by a child.
+5. An animal talks while carrying something in its mouth.
+6. It is not really funny: no strong hook in the first second, no escalation, no surprising payoff.
+7. Any line is longer than 14 words per beat, not natural Hinglish, or a voice names a region, community or
+   famous person; two characters have similar voices.
+8. Anything unsafe for an animal, a body/diet joke, a clear human face, a known film/cartoon character.
+Keep the same JSON format and keep the best ideas. Make the comedy EXTREME but believable: real pet chaos plus
+hilarious talking.
+Return JSON: {{"problems_found": ["..."], "script": {{...the full fixed script...}}}}"""
+
+
 REVIEW = """You are the strict quality checker of a funny animal video channel. Watch AND listen to this 10-second
 vertical clip. It was made from this description:
 {prompt}
@@ -244,8 +289,9 @@ place; any written text, subtitles, logos or watermarks on screen; the dialogue 
 mouth movement; sound effects match the actions and objects; no silence where something should be heard;
 nothing scary or unsafe for kids; and is it actually funny/interesting.
 Return JSON: {{"score": 1-10, "fatal": true/false, "problems": ["short..."]}}
-fatal = true ONLY for a fault that ruins the clip: wrong or missing animal, badly deformed body, text/logo/
-watermark on screen, no sound at all, or unsafe content."""
+fatal = true for a fault that ruins the clip: wrong or missing animal; an extra or missing leg, paw, head or tail;
+a melted or deformed body; an object floating or moving with nothing touching it; something appearing out of
+nowhere; an animal gliding without moving its legs; text/logo/watermark on screen; no sound; unsafe content."""
 
 
 def _review(path, prompt):
@@ -295,11 +341,14 @@ def _beat_prompt(sk, i):
         cast += " " + NARRATOR + "."
     # no quotation marks around the lines - they make some video models draw subtitles
     said = " ".join(f'{ln["who"]} says: {ln["text"].strip(chr(34))}' for ln in b.get("lines", [])[:2])
-    cont = ("This shot continues directly from the given first frame: same animals, same place, same light. "
+    cont = (f"This shot continues directly from the given first frame: same animals, same place, same light. "
+            f"What just happened: {sk['beats'][i - 1]['action']} Now, because of that: "
             if i else "The very first second already shows the funny action happening. ")
     return (f"{cont}Photoreal vertical 9:16 phone video, 10 seconds, one continuous shot. Characters: {cast} "
             f"Location: {sk['room']} Camera: {sk.get('camera', 'handheld phone at eye level')}. "
-            f"Action: {b['action']} " + (f"Dialogue in natural Hinglish (Hindi-English mix) with Indian accents, clear lip-sync, in the voices "
+            f"Action: {b['action']} The animals move like real animals with natural anatomy (exactly two front paws, "
+            f"two back legs, one head, one tail); when holding something they use both front paws; real weight and "
+            f"gravity; objects move only when touched. " + (f"Dialogue in natural Hinglish (Hindi-English mix) with Indian accents, clear lip-sync, in the voices "
                f"described: {said} " if said else "")
             + f"Sound design: background sound of the place: {sk.get('ambience', 'natural room tone')}; "
             f"sounds in this shot: {b.get('sounds', 'natural sound effects that match every action and object')}. "
@@ -308,14 +357,8 @@ def _beat_prompt(sk, i):
             "No text, no subtitles, no captions, no logos, no watermark. Family-friendly.")
 
 
-def make_skit(cfg, spent):
+def write_script(cfg, st):
     from .writer import gemini_json
-    est = BEATS * CLIP_S * INR_PER_S
-    if est > MAX_SKIT_INR:
-        raise RuntimeError(f"a skit would cost about Rs {est:.0f}, above the Rs {MAX_SKIT_INR} limit")
-    if spent + est > CREDIT_INR:
-        raise RuntimeError(f"not enough credit left (used about Rs {spent:.0f} of Rs {CREDIT_INR})")
-    st = read_json(STATE_PATH, {})
     done = st.get("omni_skits", [])[-15:]
     recent = [f'{s.get("title")} ({s.get("format")}; {s.get("story_source") or "original"}; '
               f'{", ".join(s.get("animals") or [])})' for s in done]
@@ -325,14 +368,37 @@ def make_skit(cfg, spent):
     cfg2 = dict(cfg, gemini_api_key=_key())  # the paid key: script writing never waits for the free quota
     import random
     mode = random.choices([m for _, m in MODES], weights=[w for w, _ in MODES])[0]
-    sk = gemini_json(cfg2, SCRIPT_PROMPT.format(mode=mode, recent=recent or "none", stars="\n".join(stars) or "none yet", safe=SAFE), temperature=1.0,
-                     paid_backup=True)
+    sk = gemini_json(cfg2, SCRIPT_PROMPT.format(mode=mode, recent=recent or "none",
+                                                stars="\n".join(stars) or "none yet", safe=SAFE),
+                     temperature=1.0, paid_backup=True)
     if not sk or len(sk.get("beats") or []) < BEATS or not sk.get("cast"):
         raise RuntimeError(f"no usable script ({str(sk)[:150]})")
+    fixes = []
+    for rnd in range(2):  # the story editor checks and rewrites (twice at most)
+        ed = gemini_json(cfg2, EDITOR.format(script=json.dumps({k: v for k, v in sk.items() if k != "_model"},
+                                                               ensure_ascii=False)),
+                         temperature=0.4, paid_backup=True) or {}
+        new, probs = ed.get("script") or {}, [str(x) for x in ed.get("problems_found") or []]
+        log(f"  story editor round {rnd + 1}: {len(probs)} problem(s) - {'; '.join(probs)[:400]}")
+        if len(new.get("beats") or []) >= BEATS and new.get("cast"):
+            sk = new
+        fixes += probs
+        if not probs:
+            break
     for c in sk["cast"]:  # a returning star always gets its saved look and voice, word for word
         old = reg.get(c.get("name", "").strip().lower())
         if old:
             c.update(look=old["look"], voice=old["voice"], personality=old.get("personality", ""))
+    sk["_editor_fixes"] = len(fixes)
+    return sk
+
+
+def make_video(sk, spent):
+    est = BEATS * CLIP_S * INR_PER_S
+    if est > MAX_SKIT_INR:
+        raise RuntimeError(f"a skit would cost about Rs {est:.0f}, above the Rs {MAX_SKIT_INR} limit")
+    if spent + est > CREDIT_INR:
+        raise RuntimeError(f"not enough credit left (used about Rs {spent:.0f} of Rs {CREDIT_INR})")
     log(f"Omni skit: {sk.get('title')} - cast: " + "; ".join(f'{c["name"]} ({c.get("voice", "")[:60]})'
                                                             for c in sk["cast"]))
     model = _video_model()
@@ -353,8 +419,8 @@ def make_skit(cfg, spent):
                 rv["fatal"], rv["problems"] = True, ["no sound at all"] + rv["problems"]
             log(f"  beat {i + 1}: {d:.1f}s, check {rv['score']}/10 {'FAULT ' if rv['fatal'] else ''}"
                 f"{'; '.join(rv['problems'])[:200]}")
-            notes.append(f"part {i + 1}: {rv['score']}/10" + (f" ({'; '.join(rv['problems'])[:120]})"
-                                                               if rv["problems"] else ""))
+            notes.append(f"part {i + 1}: {rv['score']}/10" + (" ⚠️" if rv["fatal"] else "") +
+                         (f" ({'; '.join(rv['problems'])[:120]})" if rv["problems"] else ""))
             from .skits import _norm
             n = os.path.join(work, f"n{i}.mp4")
             _norm(p, n)
@@ -367,29 +433,108 @@ def make_skit(cfg, spent):
         sk["_notes"] = notes
         keep = os.path.join(tempfile.gettempdir(), "omni_skit.mp4")
         shutil.copy(out, keep)
-        return sk, keep, total, cost, model
+        return keep, total, cost, model
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def script_text(sk):
+    cast = "\n".join(f'• {c["name"]} - {c["look"]}\n   {c.get("personality", "")} | voice: {c["voice"]}'
+                     for c in sk["cast"])
+    beats = []
+    for i, b in enumerate(sk["beats"][:BEATS], 1):
+        said = "\n".join(f'   🗣 {ln["who"]}: {ln["text"]}' for ln in b.get("lines", []))
+        beats.append(f"PART {i} (10 s): {b['action']}" + (f"\n{said}" if said else ""))
+    return (f"🎬 NEW SCRIPT: {sk.get('title')}\n({sk.get('format')}; {sk.get('story_source') or 'original'})\n"
+            f"📍 {sk.get('room')}\n\n{cast}\n\n" + "\n\n".join(beats) +
+            f"\n\n✍️ Story editor fixed {sk.get('_editor_fixes', 0)} problem(s) before you saw it.")
+
+
+def _dispatch(task):
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    r = requests.post(f"https://api.github.com/repos/{repo}/actions/workflows/factory.yml/dispatches",
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                      json={"ref": os.environ.get("GITHUB_REF_NAME", "main"), "inputs": {"task": task}}, timeout=30)
+    return r.status_code in (200, 204)
+
+
+def on_button(st, action, sid, chat):
+    """Called by the Telegram poll for the script buttons (sa = make video, sn = new script, sx = stop)."""
+    box = st.setdefault("omni_scripts", {}).get(sid)
+    if not box or box.get("status") != "waiting":
+        tg.send_message(chat, "That script was already handled.")
+        return
+    if action == "sa":
+        box["status"] = "approved"
+        ok = _dispatch(f"comedy_omni_make:{sid}")
+        tg.send_message(chat, f"🎥 Making '{box['sk'].get('title')}' (about ₹{round(BEATS * CLIP_S * INR_PER_S)}). "
+                              "It arrives here in about 5 minutes." if ok else
+                        "⚠️ Couldn't start the video maker - try again in a minute.")
+    elif action == "sn":
+        box["status"] = "replaced"
+        ok = _dispatch("comedy_omni")
+        tg.send_message(chat, "✍️ Writing a new script (free)..." if ok else "⚠️ Couldn't start - try again later.")
+    else:
+        box["status"] = "stopped"
+        tg.send_message(chat, "🛑 OK, no video. Nothing was spent.")
 
 
 def run(task="comedy_omni"):
     cfg = load_config()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     st = read_json(STATE_PATH, {})
+    if task == "comedy_omni":  # step 1: a checked script for MOE to approve - no video money
+        try:
+            sk = write_script(cfg, st)
+        except Exception as e:
+            log(f"Omni script failed: {str(e)[:500]}")
+            if chat:
+                tg.send_message(chat, f"⚠️ Couldn't write a skit script this time: {str(e)[:200]}")
+            return
+        sid = format(int(time.time()) % 10 ** 8, "x")
+        st = read_json(STATE_PATH, {})
+        boxes = st.setdefault("omni_scripts", {})
+        boxes[sid] = {"sk": sk, "status": "waiting", "date": _dt.date.today().isoformat()}
+        for k in list(boxes)[:-10]:  # keep the last 10 scripts only
+            boxes.pop(k)
+        write_json(STATE_PATH, st)
+        if cfg.get("omni_auto_approve"):  # later, once MOE trusts the scripts: no approval step
+            boxes[sid]["status"] = "approved"
+            write_json(STATE_PATH, st)
+            log(f"Omni script {sid}: {sk.get('title')} - auto-approved, making the video")
+            return run(f"comedy_omni_make:{sid}")
+        log(f"Omni script {sid}: {sk.get('title')} - sent to Telegram for approval")
+        if chat:
+            tg.send_message(chat, script_text(sk), buttons=[
+                [{"text": f"✅ Make video (~₹{round(BEATS * CLIP_S * INR_PER_S)})", "callback_data": f"sa:{sid}"}],
+                [{"text": "🔄 New script (free)", "callback_data": f"sn:{sid}"},
+                 {"text": "🛑 Stop", "callback_data": f"sx:{sid}"}]])
+        return
+    # step 2: comedy_omni_make:<id> - only for a script MOE approved
+    sid = task.partition(":")[2]
+    box = st.get("omni_scripts", {}).get(sid)
+    if not box or box.get("status") != "approved":
+        log(f"Omni make: script {sid!r} not found or not approved - nothing made")
+        return
+    sk = box["sk"]
     spent = sum(s.get("cost_inr", 0) for s in st.get("omni_skits", []))
     try:
-        sk, path, total, cost, model = make_skit(cfg, spent)
+        path, total, cost, model = make_video(sk, spent)
     except Exception as e:
         log(f"Omni skit failed: {str(e)[:500]}")
         if "safety" in str(e) or "filtered" in str(e):
             e = RuntimeError("Google's safety filter blocked a clip, so no video was made. The factory did not "
                              "try again.")
+        st = read_json(STATE_PATH, {})
+        st.get("omni_scripts", {}).get(sid, {})["status"] = "failed"
+        write_json(STATE_PATH, st)
         if chat:
-            tg.send_message(chat, f"⚠️ The animal skit test didn't work: {str(e)[:300]}\nNo video was posted.")
+            tg.send_message(chat, f"⚠️ The animal skit didn't work: {str(e)[:300]}\nNo video was posted.")
         return
     spent += cost
     left = CREDIT_INR - spent
     st = read_json(STATE_PATH, {})  # read again: the tick may have saved meanwhile
+    st.get("omni_scripts", {}).get(sid, {})["status"] = "made"
     st.setdefault("omni_skits", []).append({"title": sk.get("title"), "format": sk.get("format"),
                                             "story_source": sk.get("story_source"), "animals": sk.get("animals"),
                                             "cast": sk.get("cast"), "cost_inr": cost, "model": model,
