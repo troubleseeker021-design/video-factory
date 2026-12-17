@@ -1224,6 +1224,9 @@ def anim(task):
 
 
 if __name__ == "__main__":
+    if sys.argv[1].startswith("comedy_"):  # comedy channel samples (owner, Dec 17) - never posted
+        __import__("factory.comedy", fromlist=["x"]).run(sys.argv[1])
+        sys.exit(0)
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
