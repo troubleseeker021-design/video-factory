@@ -12301,6 +12301,294 @@
       },
       "status": "stopped",
       "date": "2026-12-17"
+    },
+    "5cf8c23": {
+      "sk": {
+        "title": "Adalat-e-Badal: The Egg Carton Case",
+        "format": "courtroom interrogation",
+        "story_source": "original",
+        "animals": [
+          "parrot",
+          "dog"
+        ],
+        "cast": [
+          {
+            "name": "Totaram",
+            "look": "Adult male Indian Ringneck parrot, bright lime-green feathers, sleek rose-pink and black neck ring, sharp curved red beak",
+            "personality": "Pompous, fiery dramatic prosecutor",
+            "signature": "Rapid theatrical head-bobs while pacing left and right",
+            "voice": "Adult male, sharp high-pitched squawky tone, rapid-fire speed, neutral Indian accent, hyper-dramatic desi lawyer delivery"
+          },
+          {
+            "name": "Badal",
+            "look": "Adult male Golden Retriever, fluffy honey-gold coat, gigantic drooping floppy ears, massive soulful brown puppy eyes",
+            "personality": "Clumsy, guilt-ridden sweet drama king",
+            "signature": "Slow guilty side-eye while lifting one heavy front paw in mock innocence",
+            "voice": "Adult male, deep warm husky pitch, slow timid speed, neutral Indian accent, whining apologetic delivery"
+          }
+        ],
+        "room": "Well-lit living room dining area with polished teak table and chairs, off-white vitrified tile floor, and a blue woven floor mat",
+        "camera": "Eye-level static shot from across the low wooden dining chair, framing both the chair rail above and the tiled floor below",
+        "ambience": "Quiet apartment afternoon with a faint ceiling fan hum and distant street traffic",
+        "setup": "A shredded cardboard egg tray lies scattered on the blue mat between the wooden chair and an empty shiny stainless-steel dog bowl",
+        "beats": [
+          {
+            "because": "Totaram catches Badal sitting over the shredded cardboard evidence and initiates a dramatic trial",
+            "timing": "0-3s Totaram paces and bobs; 3-6s Totaram squawks accusation; 6-10s Badal freezes with guilty eyes and whimpers line",
+            "action": "Totaram paces briskly along the wooden chair back, dipping his red beak like a gavel. Badal sits motionless on his haunches with a jagged piece of grey cardboard stuck like a moustache across his black nose, giving a massive guilty side-eye.",
+            "expressions": "Totaram shows intense prosecutorial fury with dilated pupils; Badal exhibits extreme guilty puppy-dog eyes, staring sideways without turning his head.",
+            "background": "Wooden dining table legs, wall clock ticking silently, sunlight streaming across glossy tiles",
+            "sounds": "Claws clicking sharply on wood, faint paper flutter from Badal's nose, soft apologetic dog whimper",
+            "lines": [
+              {
+                "who": "Totaram",
+                "text": "Milord! Evidence saaf hai, carton tabah!"
+              },
+              {
+                "who": "Badal",
+                "text": "Mujhe frame kiya gaya hai, Vakil sahab!"
+              }
+            ]
+          },
+          {
+            "because": "Totaram dismisses the claim, prompting Badal to swear an awkward oath that physically goes wrong",
+            "timing": "0-3s Totaram flares wings; 3-6s Badal raises heavy paw to swear and nudges bowl; 6-10s bowl clatters loudly while Badal reacts",
+            "action": "Totaram flaps both wings in theatrical disbelief. Badal raises his right front paw to swear an oath, but clumsily clips the rim of the empty stainless-steel bowl, sending it loudly spinning across the tiles.",
+            "expressions": "Totaram glares with beak open in shock; Badal winces, shrinking his head into his shoulders in embarrassment.",
+            "background": "Same dining chair and table, spinning metallic bowl throwing curved glints on the white tiles",
+            "sounds": "Sharp wing flutter, metallic CLANG and prolonged wobbling spin of the steel bowl, nervous dog pant",
+            "lines": [
+              {
+                "who": "Totaram",
+                "text": "Objection! Mulzim katori gira kar dhamka raha!"
+              },
+              {
+                "who": "Badal",
+                "text": "Kasam kha raha tha, accident ho gaya!"
+              }
+            ]
+          },
+          {
+            "because": "The loud clatter and accusation panic Badal into an exaggerated belly surrender that exposes undeniable evidence",
+            "timing": "0-3s Badal slowly rolls onto back; 3-6s cardboard patches exposed as Totaram delivers sentence; 6-10s Badal pleads to ceiling",
+            "action": "Badal does a dramatic slow-motion flop flat onto his back with all four paws curled up in total surrender, revealing three huge cardboard chunks matted against his white chest fur. Totaram points his beak down in victory.",
+            "expressions": "Totaram displays smug, triumphant satisfaction; Badal stares soulfully upward with eyebrows knitted in dramatic despair.",
+            "background": "The stationary stainless-steel bowl resting near the edge of the blue mat, sunlight catching the torn cardboard",
+            "sounds": "Soft heavy thud of a golden retriever flopping on mat, victorious parrot squawk, Badal's deep dramatic sigh",
+            "lines": [
+              {
+                "who": "Totaram",
+                "text": "Dosh sabit! Saza: Shaam ka biscuit cancel!"
+              },
+              {
+                "who": "Badal",
+                "text": "Supreme Court jaunga... Mummy ke kamre mein!"
+              }
+            ]
+          }
+        ],
+        "caption": "Badal ki chori pakdi gayi! Ab faisla Mummy ki adalat mein hoga! ⚖️🐶😂",
+        "hashtags": [
+          "#petscomedy",
+          "#courtroomdrama",
+          "#goldenretrieverlife",
+          "#talkingparrot",
+          "#desicomedy",
+          "#funnyanimals"
+        ],
+        "_editor_fixes": 3,
+        "_review": {
+          "verdict": "approve",
+          "scores": {
+            "creative": {
+              "concept_originality": 8,
+              "first_second_hook": 9,
+              "character_contrast": 9,
+              "dialogue": 9,
+              "comic_timing": 9,
+              "unpredictability": 8,
+              "ending_punchline": 9,
+              "replay": 8,
+              "shareability": 9,
+              "funny_without_sound": 9
+            },
+            "compliance": {
+              "rule1": "pass",
+              "rule2": "pass",
+              "rule3": "pass",
+              "rule4": "pass",
+              "rule5": "pass",
+              "rule6": "pass",
+              "rule7": "pass",
+              "rule8": "pass"
+            },
+            "ai_feasibility": 9
+          },
+          "improvements": [
+            "Replaced the cliché 'Tareekh pe tareekh' ending with an authentic pet-psychology punchline about appealing to the real ultimate authority ('Mummy')",
+            "Turned the stuck cardboard into an accidental villain moustache, enhancing the instant visual hook without sound.",
+            "Streamlined spoken dialogue to 9-11 words per beat to guarantee natural pauses and comic timing in short-form video generation.",
+            "Clarified specific AI direction per beat (framing, camera motion, exact timing marks) for flawless video model generation."
+          ],
+          "alternatives": {
+            "hooks": [
+              "Badal sits frozen in guilt with a shredded cardboard cup wedged like a monocle over one eye as Totaram glares.",
+              "Totaram slams his beak directly on the chair rail like a judge's gavel before shouting.",
+              "Badal frantically pushes shredded carton under the woven mat with his nose while Totaram descends."
+            ],
+            "punchlines": [
+              "Supreme Court jaunga... Mummy ke kamre mein!",
+              "Appeal karunga mummy ke bench pe!",
+              "Bail de do, purani ball le lo!"
+            ],
+            "endings": [
+              "Badal accepts the verdict instantly upon hearing 'no walk' and fakes a medical emergency collapse.",
+              "Badal immediately appeals jurisdiction by turning toward the bedroom door to summon 'Mummy'.",
+              "Totaram sentences Badal to community service (giving parrot back-scratches), which Badal eagerly accepts."
+            ],
+            "chosen": "Hook 1 visual variation + Punchline 1 / Ending 2: Badal appealing directly to 'Mummy' fits natural desi household pet dynamics, providing high relatability, viral quoting potential, and a complete reversal of courtroom authority."
+          },
+          "expectation": {
+            "viewer_expects": "The dog will act guilty, get scolded with a typical Bollywood dialogue, and look sad.",
+            "ending_subverts": true,
+            "repeatable_joke": "Supreme Court jaunga... Mummy ke kamre mein!"
+          },
+          "weaknesses": [
+            "The metallic clatter and bowl wobble requires precise collision physics simulation in video generation.",
+            "A full belly-roll dog action requires clean prompt conditioning to maintain limb anatomy consistency."
+          ],
+          "continuity_errors": [],
+          "production_risks": [
+            "Bowl trajectory must be strictly limited to a minor wobble/slide to avoid leaving the frame."
+          ],
+          "originality_concerns": [
+            "Courtroom pet tropes exist, but subverting it through a desi household parrot-dog dynamic with mom-jurisdiction elevates it above generic memes."
+          ],
+          "hook_captions": [
+            "Jab ghar ka lawyer Totaram ban jaye... 😭⚖️",
+            "Badal ki chori pakdi gayi red-handed! 🥚🐶",
+            "Evidence dekh ke vakil sahab pagal ho gaye! 😂",
+            "Golden retriever drama level: 100/10 🐕",
+            "Yeh case ab seedha Mummy ki adalat mein jayega! ⚖️"
+          ]
+        },
+        "_sim": {
+          "checkpoints": [
+            {
+              "t": 0,
+              "understands": "A parrot on a dining chair stands over a shredded egg carton while a golden retriever sits guilty nearby.",
+              "expects": "A talking pet gag about who made the mess.",
+              "reason_to_stay": "The visual of a jagged cardboard moustache stuck to the dog's nose is instantly funny.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 1,
+              "understands": "The parrot is playing an aggressive desi courtroom prosecutor, pacing like a lawyer.",
+              "expects": "The parrot to grill the dog with courtroom lingo.",
+              "reason_to_stay": "Fast pacing and energetic parrot head-bobs set up clear comedic tension.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 3,
+              "understands": "Totaram screams 'Milord!' claiming the shredded carton is clear evidence.",
+              "expects": "Badal the dog to offer a ridiculous denial.",
+              "reason_to_stay": "Want to hear Badal's defense while wearing cardboard evidence on his face.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 5,
+              "understands": "Badal delivers a deep, mournful plea claiming he has been 'framed'.",
+              "expects": "Totaram to call his bluff or cross-examine him.",
+              "reason_to_stay": "The contrast between high-pitched screechy parrot lawyer and mournful husky dog voice is hilarious.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 10,
+              "understands": "The case is officially underway; Badal tries to swear an oath with a raised paw.",
+              "expects": "An escalating courtroom fight between the two pets.",
+              "reason_to_stay": "Physical slapstick setup with the steel bowl right in front of Badal's paw.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 15,
+              "understands": "Badal's oath goes wrong—he kicks the metal bowl, causing a loud spinning clatter.",
+              "expects": "Totaram to use this clumsy accident against him.",
+              "reason_to_stay": "Eager to see Totaram's hysterical over-reaction to accidental clatter.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 20,
+              "understands": "Totaram frames the bowl kick as witness intimidation ('Mulzim dhamka raha!').",
+              "expects": "Badal to break down and receive his sentence.",
+              "reason_to_stay": "Desi legal melodrama parody peaks; want to see Badal's final reaction.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 25,
+              "understands": "Badal flops on his back in complete surrender, exposing even more evidence stuck to his belly.",
+              "expects": "The ultimate punishment for destroying the carton.",
+              "reason_to_stay": "Totaram declares the dreaded sentence: evening biscuit canceled.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            },
+            {
+              "t": 30,
+              "understands": "Badal appeals the verdict to the highest authority in the house: Mummy's bedroom.",
+              "expects": "End of short; satisfaction achieved.",
+              "reason_to_stay": "Delivers a relatable and punchy desi family punchline that earns the like/share.",
+              "predictable": false,
+              "twist_revealed": false,
+              "entertaining_or_connecting": "entertaining",
+              "scroll_risk": "low"
+            }
+          ],
+          "checks": {
+            "surprise_protected": true,
+            "visual_conflict_at_start": true,
+            "matches_category": true,
+            "no_crowding": true,
+            "punchline_adds_value": true,
+            "genuinely_laugh_out_loud": true,
+            "timing_realistic": true
+          },
+          "creative_weaknesses": [
+            "The cardboard moustache gag in beat 1 could steal focus if not kept simple and naturalistic."
+          ],
+          "production_risks": [
+            "Spinning a stainless-steel dog bowl convincingly with a paw requires precise prop placement or clean foley integration.",
+            "Ensuring the Golden Retriever comfortably rolls into an exposed belly position on cue."
+          ],
+          "verdict": "approve",
+          "changes": [
+            "None needed. The script hits all genre tropes sharply (courtroom objections, accidental witness intimidation, appealing to Mummy as Supreme Court), words per beat are well within limits (14 max), pacing has breathing room for foley comedy, and scroll risk stays low across all timestamps."
+          ]
+        }
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
     }
   },
   "make_after": "2026-12-17T07:47"
