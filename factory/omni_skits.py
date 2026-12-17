@@ -323,13 +323,29 @@ ANTI-INFLATION QUALITY CONTROL (owner's protocol - do an independent, critical r
     unpredictability, ending_punchline, replay, shareability, funny_without_sound
   compliance: pass/fail for each hard rule 1-8
   ai_feasibility (1-10): how likely the video model renders it with no glitches
+AUDIENCE EXPECTATION AND COMEDY INTELLIGENCE (owner's protocol):
+- Predict what an average viewer expects to happen after the first five seconds, and decide whether the ending
+  merely confirms it. Write 3 alternative endings that intelligently subvert that expectation and keep the best -
+  but preserve a natural, coherent story; never force an unnecessary twist.
+- Every character must contribute meaningfully to the comedy - cut or rewrite any passenger.
+- Props, prizes and conflicts used in the payoff are clearly established before it.
+- Check spatial continuity, travel distance, elapsed time and physical causality between and inside parts.
+- Genuinely funny dialogue only - no advertising slogans, generic catchphrases or forced wordplay.
+- Would a viewer repeat the final joke to someone else? If not, it is not memorable enough.
+- Adapting a familiar fable, meme or story: do not just modernise the setting - reinvent its comic OUTCOME while
+  keeping enough familiarity to recognise it. The audience recognises the setup but is never certain of the payoff.
+- Describe, never praise: no exaggerated adjectives to justify your own ratings.
+- If the ending confirms the expected outcome, or a character does nothing funny, the verdict is "needs_work".
 - The goal is not a 9.5 rating but a script that truly deserves it. Most first drafts are 5-7. Never claim
   guaranteed virality. "approve" only if every creative score is honestly 8 or more and every rule passes.
 
 Return JSON with the SAME script format plus extra fields per part:
 {{"verdict": "approve" or "needs_work", "problems_found": ["hard-rule breaks you fixed"],
   "improvements": ["what you made better"],
-  "alternatives": {{"hooks": ["3 options"], "punchlines": ["3 options"], "chosen": "which and why"}},
+  "alternatives": {{"hooks": ["3 options"], "punchlines": ["3 options"], "endings": ["3 subverting endings"],
+                   "chosen": "which and why"}},
+  "expectation": {{"viewer_expects": "what people expect after 5 s", "ending_subverts": true/false,
+                  "repeatable_joke": "the one line/moment people would retell, or empty if none"}},
   "scores": {{"creative": {{"concept_originality": 0, ...all 10}}, "compliance": {{"rule1": "pass", ...}},
              "ai_feasibility": 0}},
   "weaknesses": ["creative weaknesses"], "continuity_errors": ["..."], "production_risks": ["..."],
@@ -452,7 +468,8 @@ def write_script(cfg, st):
             f"{json.dumps(scores)[:400]}")
         if len(new.get("beats") or []) >= BEATS and new.get("cast"):
             sk = new
-            review = {k: ed.get(k) for k in ("verdict", "scores", "improvements", "alternatives", "weaknesses",
+            review = {k: ed.get(k) for k in ("verdict", "scores", "improvements", "alternatives", "expectation",
+                                             "weaknesses",
                                              "continuity_errors", "production_risks", "originality_concerns",
                                              "hook_captions")}
         fixes += probs
@@ -540,6 +557,12 @@ def _review_text(sk):
     if isinstance(sc.get("ai_feasibility"), (int, float)):
         out += f"\n🤖 AI video feasibility: {sc['ai_feasibility']}/10"
     out += f"\n🧑‍⚖️ Editor verdict: {rv.get('verdict', '?')}"
+    ex = rv.get("expectation") or {}
+    if ex.get("viewer_expects"):
+        out += (f"\n🔮 Viewers expect: {str(ex['viewer_expects'])[:150]} → ending "
+                f"{'SURPRISES them' if ex.get('ending_subverts') else 'just confirms it'}")
+    if ex.get("repeatable_joke"):
+        out += f"\n🗣 Joke people would retell: {str(ex['repeatable_joke'])[:150]}"
     alt = rv.get("alternatives") or {}
     if alt.get("chosen"):
         out += f"\n🎯 Chosen hook/punchline: {str(alt['chosen'])[:200]}"
