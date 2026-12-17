@@ -11947,6 +11947,184 @@
       },
       "status": "waiting",
       "date": "2026-12-17"
+    },
+    "5cf877a": {
+      "sk": {
+        "title": "The Great Hallway Derby",
+        "format": "sports commentary of a silly pet contest",
+        "story_source": "Aesop's Fables: The Tortoise and the Hare",
+        "animals": [
+          "cockatiel",
+          "rabbit",
+          "tortoise"
+        ],
+        "cast": [
+          {
+            "name": "Mithoo",
+            "look": "Adult male yellow crested cockatiel, bright orange round cheek patches, sleek grey wing feathers",
+            "personality": "Loud hype-man sports commentator",
+            "signature": "Rapid head-bobbing and crest popping straight up during exciting moments",
+            "voice": "Young male, shrill scratchy pitch, super fast speed, neutral Indian accent, breathless cricket-commentary delivery"
+          },
+          {
+            "name": "Bunty",
+            "look": "Young pure white Holland Lop rabbit, floppy ears with grey tips, twitchy pink nose",
+            "personality": "Overconfident, dramatic show-off",
+            "signature": "Dramatic side flop and foot thumping when arrogant",
+            "voice": "Teen male, squeaky high pitch, quick bouncy speed, neutral Indian accent, cocky bragging delivery"
+          },
+          {
+            "name": "Ramesh",
+            "look": "Senior Indian star tortoise, yellow geometric star patterns across dark domed shell, wrinkled leathery neck",
+            "personality": "Zen, unstoppable, completely unflappable",
+            "signature": "Slow, unbothered head tilt and deliberate heavy blinks",
+            "voice": "Senior male, deep raspy pitch, ultra-slow tempo, neutral Indian accent, deadpan calm delivery"
+          }
+        ],
+        "room": "Long apartment hallway with glossy marble floor tiles leading toward the living room, natural morning sunlight streaming from a side balcony",
+        "camera": "Low-angle tracking shot along the hallway floor at pet eye level, staying consistent in direction and lighting",
+        "ambience": "Whir of a distant ceiling fan, faint street birds chirping outside balcony, gentle ticking wall clock",
+        "setup": "A long slippery tiled hallway with a small red doormat at the far end holding a single crunchy baby carrot; Mithoo perched high on the wooden sofa armrest overlooking the track; Bunty the rabbit and Ramesh the tortoise lined up at the starting threshold",
+        "beats": [
+          {
+            "because": "The race starts and Bunty wants to show off his superior speed instantly",
+            "action": "Bunty spins his back paws frantically on the glossy tile with zero traction for one hilarious second before rocketing halfway down the hall, skidding into a 180-degree drift; Ramesh advances exactly one calm centimeter; Mithoo's crest pops up straight as he head-bobs wildly on the sofa arm.",
+            "timing": "0-3s Bunty cartoonish paw burnout; 3-6s supersonic sprint and screeching drift; 6-10s Mithoo screams from above while Ramesh crawls 1cm.",
+            "camera": "Ground-level wide shot looking down the glossy corridor, catching Bunty's wheelspin and Ramesh's immobility in the foreground.",
+            "expressions": "Bunty: hyper-competitive wild eyes; Ramesh: half-lidded, utterly indifferent stare; Mithoo: beak wide, eyes bulging with hype.",
+            "background": "Potted money plant near starting threshold, glossy marble floor reflecting morning balcony sunlight, red mat visible in far distance.",
+            "sounds": "Rubber-tire squeak sound of rabbit claws slipping on tile, sudden whoosh of speed, rapid bird wing flutter.",
+            "lines": [
+              {
+                "who": "Mithoo",
+                "text": "Bunty rocket ban gaya, bhai!"
+              },
+              {
+                "who": "Bunty",
+                "text": "Trophy meri hai, Ramesh!"
+              }
+            ]
+          },
+          {
+            "because": "Bunty sees his massive lead and decides to mock Ramesh with a siesta",
+            "action": "Bunty cleans his face with both front paws, turns sideways, and collapses into a theatrical, dramatic side-flop on the hallway runner rug, eyes closed; Ramesh continues his steady microscopic march, his claws clicking past Bunty's twitching nose.",
+            "timing": "10-13s Bunty grooms paws arrogantly; 13-16s theatrical side-flop nap on rug; 16-20s Ramesh passes his nose like an unstoppable tank.",
+            "camera": "Tracking profile shot sliding smoothly past Bunty's resting body as Ramesh enters frame, pacing Bunty's head.",
+            "expressions": "Bunty: smug, relaxed sleeping grin with twitching whiskers; Ramesh: hyper-focused, unblinking determination.",
+            "background": "Hallway runner rug texture, skirting boards, sunlight gleam on marble, Mithoo leaning down watchfully from sofa perch.",
+            "sounds": "Soft dull thud of rabbit flop, rhythmic steady 'tick... tick... tick' of tortoise nails on hard marble.",
+            "lines": [
+              {
+                "who": "Bunty",
+                "text": "Bore ho gaya, power-nap time."
+              },
+              {
+                "who": "Ramesh",
+                "text": "Shaanti beta. GPS on hai."
+              }
+            ]
+          },
+          {
+            "because": "Ramesh reaches the carrot first while Bunty is caught sleeping",
+            "action": "Ramesh firmly plants one scaly front foot on the baby carrot on the red mat; Bunty's ears violently shoot up, he scrambles on all fours slipping frantically on the tiles; Ramesh speaks calm and clear, then bites the carrot with a resounding loud crunch as Mithoo flaps his wings.",
+            "timing": "20-23s Ramesh plants foot on carrot; 23-26s Bunty wakes up, ears erect, scrambling wildly in place; 26-28s Ramesh speaks his line; 28-30s loud carrot crunch as screen freezes.",
+            "camera": "Low close-up focusing on the red doormat and baby carrot, framing Bunty panic-sliding in the blurred background.",
+            "expressions": "Bunty: horrified open-mouthed despair; Ramesh: smug, cold master of fate; Mithoo: wing-spread celebration.",
+            "background": "Red doormat with baby carrot, slick marble reflection of Bunty scrambling, sofa armrest in far back.",
+            "sounds": "Frantic claw-scramble scrabble on tile, cockatiel squawk, crisp reverberating carrot snap.",
+            "lines": [
+              {
+                "who": "Bunty",
+                "text": "Nahi! Mera breakfast!"
+              },
+              {
+                "who": "Ramesh",
+                "text": "Slow delivery, fresh swaad."
+              }
+            ]
+          }
+        ],
+        "caption": "Ramesh bhai doesn't do speed, he does precision 🐢🥕 Bunty ka overconfidence khatam!",
+        "hashtags": [
+          "#TortoiseAndHare",
+          "#PetComedy",
+          "#DesiHumour",
+          "#BunnyZoomies",
+          "#RameshTheBoss",
+          "#HinglishJokes"
+        ],
+        "_editor_fixes": 3,
+        "_review": {
+          "verdict": "approve",
+          "scores": {
+            "creative": {
+              "concept_originality": 8.5,
+              "first_second_hook": 9.2,
+              "character_contrast": 9.5,
+              "dialogue": 9.0,
+              "comic_timing": 9.2,
+              "unpredictability": 8.5,
+              "ending_punchline": 9.1,
+              "replay": 8.8,
+              "shareability": 9.0,
+              "funny_without_sound": 9.4
+            },
+            "compliance": {
+              "rule1": "pass",
+              "rule2": "pass",
+              "rule3": "pass",
+              "rule4": "pass",
+              "rule5": "pass",
+              "rule6": "pass",
+              "rule7": "pass",
+              "rule8": "pass"
+            },
+            "ai_feasibility": 8.9
+          },
+          "improvements": [
+            "Amplified the kinetic contrast: Bunty's frantic slipping-sliding zoomies against Ramesh's monolithic, tectonic calm.",
+            "Tightened word counts to under 12 words per part (well below the 14-word ceiling) allowing full 3-second comic pauses and expressive reaction beats.",
+            "Replaced the predictable Aesop line with an unexpectedly cold, modern delivery-app burn from Ramesh ('Slow delivery, fresh swaad').",
+            "Enhanced camera choreo to match cinematic pet-eye level tracking with consistent lighting from the balcony."
+          ],
+          "alternatives": {
+            "hooks": [
+              "Bunty's paws furiously spin in place on slippery marble like a cartoon car on ice while Ramesh hasn't even blinked.",
+              "Extreme low-angle pet faceoff: Bunty aggressively thumping his back leg in a sprint crouch while Ramesh's head slowly emerges one millimeter from his shell.",
+              "High-speed rabbit ears zoom sideways past camera leaving a drift skid mark, immediately cutting to Ramesh advancing 5 millimeters."
+            ],
+            "punchlines": [
+              "Ramesh: 'Slow delivery, fresh swaad.'",
+              "Ramesh: 'Speed thrills, par gajar kills.'",
+              "Ramesh: 'Agli race... pension ke baad?'"
+            ],
+            "chosen": "Ramesh: 'Slow delivery, fresh swaad.' It delivers a razor-sharp modern consumer joke delivered deadpan by an ancient reptile, maximizing shareability and relatable humor."
+          },
+          "weaknesses": [
+            "Cockatiel head-bobbing and wing flutter requires high-fidelity prompt prompting to avoid wing mesh warping.",
+            "Marble floor reflections must maintain consistent reflection ray-tracing across all 3 cuts."
+          ],
+          "continuity_errors": [
+            "None. The runner rug, sofa armrest, single baby carrot on the red doormat, and sunlight angle are strictly consistent across all three shots."
+          ],
+          "production_risks": [
+            "AI video models can struggle with multi-paw slipping physics; specify clear floor contact without morphing digits.",
+            "Tortoise shell pattern must stay stable across cuts."
+          ],
+          "originality_concerns": [
+            "The Tortoise and Hare is ancient, but framing it as hyper-speed Indian domestic apartment chaos with modern food delivery quips makes it fresh and sticky."
+          ],
+          "hook_captions": [
+            "Bunty ka confidence vs Ramesh ka GPS 😭🏁",
+            "When overconfidence meets pure Zen 🥕🐢",
+            "Rabbit zoomies went totally wrong 😂",
+            "Ramesh bhai doesn't run, he conquers 💀",
+            "Top 10 anime betrayals: Hallway edition 🏃‍♂️💨"
+          ]
+        }
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
     }
   },
   "make_after": "2026-12-17T07:47"
