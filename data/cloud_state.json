@@ -12764,7 +12764,7 @@
       "c1s": {
         "name": "Cardio Uncle upright - Seedance 1.5 Pro",
         "capability": "single-character lip-sync (upright, free jaw)",
-        "status": "running",
+        "status": "done",
         "settings": {
           "model": "bytedance/seedance-1.5-pro (fal.ai)",
           "aspect_ratio": "9:16",
@@ -12782,7 +12782,89 @@
         "est_inr": 50,
         "billed_inr": null,
         "date": "2026-12-17T06:57Z",
-        "source": "live"
+        "source": "live",
+        "request_body": {
+          "aspect_ratio": "9:16",
+          "duration": "10",
+          "generate_audio": true,
+          "resolution": "720p",
+          "camera_fixed": true
+        },
+        "paid": true,
+        "usage": {
+          "fal_seed": 1318216291,
+          "fal_file_size": 8370309
+        },
+        "resolution_actual": "768x1344",
+        "duration_s": 10.1,
+        "has_sound": true,
+        "check": {
+          "transcript": "Doctor bola cardio karo remote dabata hoon roz aur kya chahiye",
+          "technical": {
+            "no_duplication": {
+              "pass": true,
+              "note": "Single dog throughout."
+            },
+            "anatomy": {
+              "pass": true,
+              "note": "Stable canine anatomy."
+            },
+            "characters_match": {
+              "pass": true,
+              "note": "Senior beagle matches description."
+            },
+            "props_consistent": {
+              "pass": true,
+              "note": "Remote stays in position."
+            },
+            "lip_sync": {
+              "pass": true,
+              "note": "Mouth articulates with the spoken dialogue."
+            },
+            "dialogue_accuracy": {
+              "pass": true,
+              "note": "Dialogue matches prompt."
+            },
+            "action_as_described": {
+              "pass": false,
+              "note": "Missing the slow blink after dialogue."
+            },
+            "no_text_or_watermark": {
+              "pass": true,
+              "note": "No text overlays."
+            },
+            "audio_present": {
+              "pass": true,
+              "note": "Speech and ambient audio present."
+            }
+          },
+          "creative": {
+            "verdict": "partial",
+            "note": "Deadpan delivery is good, but the closing comedic blink is omitted."
+          },
+          "failure_reasons": [
+            "Dog does not perform the slow blink at the end"
+          ],
+          "_checker": "gemini-flash-latest"
+        },
+        "technical_verdict": "FAIL",
+        "failed_criteria": [
+          "action_as_described"
+        ],
+        "creative": {
+          "verdict": "partial",
+          "note": "Deadpan delivery is good, but the closing comedic blink is omitted."
+        },
+        "transcript": "Doctor bola cardio karo remote dabata hoon roz aur kya chahiye",
+        "failure_reasons": [
+          "Dog does not perform the slow blink at the end"
+        ],
+        "claude_review": null,
+        "branch_files": [
+          "c1s_Seedance_15_Pro.mp4",
+          "c1s_frames.jpg",
+          "c1s_every_0.5s.jpg"
+        ]
       }
     },
     "capabilities": {
@@ -12791,6 +12873,14 @@
         "passes": 0,
         "notes": [
           "t1 2026-12-17: FAIL; lip_sync; action_as_described"
+        ],
+        "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
+      },
+      "single-character lip-sync (upright, free jaw)": {
+        "trials": 1,
+        "passes": 0,
+        "notes": [
+          "c1s 2026-12-17: FAIL; action_as_described"
         ],
         "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
       }
