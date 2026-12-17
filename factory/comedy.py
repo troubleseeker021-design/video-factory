@@ -6,7 +6,7 @@
   pets  AI talking-pet one-shot skits: Seedance 1.0 Pro Fast on fal.ai, vertical 9:16, 720p, about $0.22 a 10 s clip,
         a free cartoon voice on top. Hard cap: 3 clips per run.
 
-Run workflow > task: comedy_sample (both) | comedy_doc | comedy_pets"""
+Run workflow > task: comedy_sample (both) | comedy_doc | comedy_pets | comedy_friends (true friendship story)"""
 import json
 import os
 import shutil
@@ -231,7 +231,119 @@ def make_pets(cfg, n=3):
     return done
 
 
-def _push():
+FRIENDS_PROMPT = """Write a 20-30 second emotional TRUE animal-friendship mini-story for vertical video (like a
+tiny wildlife documentary): problem -> a small helper arrives -> warm happy ending.
+Pick ONE well-documented real partnership that is COMMONLY FILMED, e.g. cleaner shrimp cleaning a moray eel's mouth,
+oxpeckers eating ticks off a buffalo or rhino, cleaner wrasse at a reef cleaning station, cattle egrets with cattle,
+remoras riding a shark, fish cleaning a hippo or turtle. Not: clownfish (owner's rule), or anything unproven.
+Not these recent ones: {recent}
+- 4 or 5 lines, each 6-14 words, gentle and simple, spoken by one warm narrator. Line 1 = the problem, in the first second.
+- EVERY fact must be true and in the Wikipedia articles you name (no invented feelings presented as fact - say
+  "seems", "almost like"); no anthropomorphic lies like a bird curing blindness.
+- For each line: "animal" = the creature on screen (plain stock-footage name, e.g. "moray eel", "cleaner shrimp")
+  and "search" = a 2-5 word stock search showing exactly that moment.
+- {safe}
+Return ONLY JSON: {{"title": "emotional title under 60 chars", "wiki": ["exact Wikipedia titles", "..."],
+ "caption": "1 warm sentence + a question + 5 hashtags",
+ "lines": [{{"text": "...", "animal": "...", "search": "..."}}]}}"""
+
+
+def _cine(src, d, start, out, k):
+    """Gentle cinematic shot: slow push-in, warm grade, soft dip from black (the emotional-reel look)."""
+    cdur = _probe_dur(src) or 5.0
+    st = start if start + 1.0 < cdur else 0.0
+    zoom = f"zoompan=z='min(1.0+0.0009*on,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}"
+    vf = (f"scale={W * 1.1:.0f}:{H * 1.1:.0f}:force_original_aspect_ratio=increase,crop={W * 1.1:.0f}:{H * 1.1:.0f},"
+          f"fps={FPS},tpad=stop_mode=clone:stop_duration={max(0.0, d - (cdur - st)) + 0.5:.2f},"
+          f"trim=duration={d:.3f},setpts=PTS-STARTPTS,{zoom},eq=saturation=1.12:contrast=1.05:gamma=1.02,"
+          f"colorbalance=rs=0.04:gs=0.01:bs=-0.04,fade=t=in:st=0:d={0.6 if k == 0 else 0.25}")
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", f"{st:.2f}", "-i", src, "-an", "-vf", vf,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out],
+                   check=True, timeout=900)
+
+
+def make_friends(cfg, recent=()):
+    """A TRUE animal-friendship story in the style of the owner's favourite emotional reel - fact-checked against
+    Wikipedia, real footage only (each clip looked at), one warm narrator, soft music, slow cinematic push-ins."""
+    from . import real_shorts
+    from . import voice as V
+    from .writer import _fact_check, gemini_json
+    s = gemini_json(cfg, FRIENDS_PROMPT.format(recent=", ".join(recent) or "none", safe=SAFE), temperature=0.8,
+                    paid_backup=True)
+    if not s or len(s.get("lines") or []) < 3:
+        raise RuntimeError("no friendship script")
+    rows = s["lines"][:5]
+    chk = {"hook": rows[0]["text"], "body": [r["text"] for r in rows[1:-1]], "cta": rows[-1]["text"],
+           "title": s.get("title", ""), "wiki": s.get("wiki") or []}
+    if not _fact_check(cfg, chk, paid_backup=True):
+        raise RuntimeError(f"fact-check failed for '{s.get('title')}'")
+    texts = [chk["hook"], *chk["body"], chk["cta"]]
+    if len(texts) != len(rows):  # a line was cut by the checker: keep the clip searches of the lines that are left
+        left = [r for r in rows if any(r["text"][:20] == x[:20] for x in texts)] or rows
+        rows = (left + rows)[:len(texts)]
+    s["title"] = chk.get("title") or s.get("title")
+    log(f"Friendship story: {s['title']} ({len(texts)} lines, fact-checked)")
+    work, used = tempfile.mkdtemp(prefix="cfr_"), set()
+    try:  # the warm Gemini voice (free), else the Microsoft one
+        wav, vdur, words = V.gemini_narrate(texts, cfg, work, cfg.get("english_gemini_voice", "Charon"),
+                                            lang="English", tempo=0.95)
+    except Exception as e:
+        log(f"  Gemini voice failed ({str(e)[:100]}) - Microsoft voice")
+        wav, vdur, words = V.narrate(" ".join(texts), {}, work, voices=["en-US-AndrewMultilingualNeural"],
+                                     rate="-8%", pitch="-2Hz")
+    if len(words) != sum(len(t.split()) for t in texts):
+        allw = [w for t in texts for w in t.split()]
+        tot, t0, words = sum(len(w) + 1 for w in allw), 0.05, []
+        for w in allw:
+            d = (vdur - 0.1) * (len(w) + 1) / tot
+            words.append({"word": w, "start": t0, "end": t0 + d})
+            t0 += d
+    lead = 0.6
+    starts, k = [], 0
+    for t in texts:
+        starts.append(lead + words[k]["start"] if k else 0.0)
+        k += len(t.split())
+    total = lead + vdur + 1.8
+    clips = {}
+    for i, (t, r) in enumerate(zip(texts, rows)):
+        an = str(r.get("animal") or rows[0].get("animal") or "animal")
+        c = real_shorts._pick_real(cfg, an, t, [r.get("search") or an, an], used, gemini_ok=False)
+        if c:
+            used.add(c["id"])
+            try:
+                clips[i] = real_shorts._get(c["url"], os.path.join(work, f"{c['id']}.mp4"))
+                log(f"  line {i}: {an} clip {c['id']} ({c.get('why', '')})")
+            except Exception as e:
+                log(f"  line {i}: download failed {str(e)[:80]}")
+    if len(clips) < len(texts) - 1:  # at most one shot may re-use a checked clip - never an off-topic picture
+        raise RuntimeError(f"only {len(clips)} of {len(texts)} lines found real footage for '{s['title']}'")
+    parts, prev = [], clips[min(clips)]
+    for i in range(len(texts)):
+        a, b = starts[i], (starts[i + 1] if i + 1 < len(texts) else total)
+        src = clips.get(i, prev)
+        prev = src
+        out = os.path.join(work, f"p{i}.mp4")
+        _cine(src, b - a, 0.0 if i in clips else 2.5, out, i)
+        parts.append(out)
+    lst, film = os.path.join(work, "list.txt"), os.path.join(work, "film.mp4")
+    with open(lst, "w") as f:
+        f.writelines(f"file '{p}'\n" for p in parts)
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
+                    film], check=True)
+    over, k = [], 0
+    for i, t in enumerate(texts):  # captions never run from one sentence into the next
+        n = len(t.split())
+        _captions(words[k:k + n], lead, work, f"f{i}", over, (starts[i + 1] if i + 1 < len(texts) else total))
+        k += n
+    os.makedirs(OUT, exist_ok=True)
+    out = os.path.join(OUT, "friends.mp4")
+    _finish(film, [(wav, lead)], over, total, out, work, music_gain=0.22)  # music carries the emotion here
+    shutil.rmtree(work, ignore_errors=True)
+    return {"style": "friends", "file": "friends.mp4", "cost_usd": round(0.002 * len(texts) + 0.01, 3),
+            **s, "lines": texts}
+
+
+def _push(branch=BRANCH):
     hdr = subprocess.run(["git", "config", "--get", "http.https://github.com/.extraheader"],
                          capture_output=True, text=True).stdout.strip()
     url = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
@@ -239,15 +351,15 @@ def _push():
     for f in os.listdir(OUT):
         shutil.copy(os.path.join(OUT, f), tmp)
     g = ["git", "-C", tmp]
-    subprocess.run(g + ["init", "-q", "-b", BRANCH], check=True)
+    subprocess.run(g + ["init", "-q", "-b", branch], check=True)
     subprocess.run(g + ["config", "user.name", "video-factory-bot"], check=True)
     subprocess.run(g + ["config", "user.email", "factory-bot@users.noreply.github.com"], check=True)
     if hdr:
         subprocess.run(g + ["config", "http.https://github.com/.extraheader", hdr], check=True)
     subprocess.run(g + ["add", "-A"], check=True)
     subprocess.run(g + ["commit", "-q", "-m", "Comedy channel samples (not posted)"], check=True)
-    subprocess.run(g + ["push", "-q", "-f", url, f"{BRANCH}:{BRANCH}"], check=True, timeout=300)
-    log(f"comedy samples pushed to the '{BRANCH}' branch (not posted)")
+    subprocess.run(g + ["push", "-q", "-f", url, f"{branch}:{branch}"], check=True, timeout=300)
+    log(f"comedy samples pushed to the '{branch}' branch (not posted)")
 
 
 def run(task="comedy_sample"):
@@ -264,6 +376,15 @@ def run(task="comedy_sample"):
             except Exception as e:
                 log(f"comedy doc attempt {attempt + 1} failed: {str(e)[:200]}")
                 recent.append(str(e).rsplit("the ", 1)[-1][:30])
+    if task == "comedy_friends":  # its own branch, so it never replaces the other samples
+        recent = []
+        for attempt in range(3):
+            try:
+                made.append(make_friends(cfg, recent))
+                break
+            except Exception as e:
+                log(f"friendship story attempt {attempt + 1} failed: {str(e)[:200]}")
+                recent.append(str(e)[-60:])
     if task in ("comedy_sample", "comedy_pets"):
         try:
             made += make_pets(cfg)
@@ -272,4 +393,4 @@ def run(task="comedy_sample"):
     with open(os.path.join(OUT, "samples.json"), "w") as f:
         json.dump(made, f, indent=1, ensure_ascii=False)
     if made:
-        _push()
+        _push("comedy-friends" if task == "comedy_friends" else BRANCH)
