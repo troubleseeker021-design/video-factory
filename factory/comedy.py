@@ -363,6 +363,9 @@ def _push(branch=BRANCH):
 
 
 def run(task="comedy_sample"):
+    if task.startswith("comedy_lab"):  # Dec 17: controlled model-capability tests, one approved clip at a time
+        from . import model_lab
+        return model_lab.run(task)
     if task.startswith("comedy_omni"):  # Dec 17: talking-animal skits (Google Omni Flash), script approved first
         from . import omni_skits
         return omni_skits.run(task)
