@@ -5,6 +5,8 @@ uses the SAME settings, runs ONCE only (no automatic retries), and only when Cla
 explicitly approved that test. The budget cap (Rs 475 for the whole phase) is checked BEFORE every paid request.
 
 Run workflow > task: comedy_lab:t1 ... comedy_lab:t5        (one paid clip, about Rs 95)
+                     comedy_lab:c1s / c1o / c1k              (Dec 17 lip-sync comparison: Seedance / Omni / Kling,
+                                                              same upright Cardio Uncle; each needs MOE's approval)
                      comedy_lab_billed:t1:92                 (records the rupees AI Studio actually billed)
 
 Per test it records: model, settings, the full prompt, Google's token usage, estimated and billed cost, an automatic
@@ -42,7 +44,37 @@ STYLE = ("Photoreal vertical 9:16 phone video, 10 seconds, ONE continuous shot, 
          "Only one character moves or speaks at a time. No background music. No text, subtitles, captions, logos "
          "or watermarks. Family-friendly.")
 
+# Cross-model lip-sync comparison (owner, Dec 17): the SAME Cardio Uncle, sitting upright with a free jaw, on three
+# models. Google Omni is paid from the Google prepay (Rs 475 cap above); Seedance and Kling from the fal.ai balance
+# (cap = the Rs 180 MOE approved for those two). Everything except the model must stay identical.
+FAL_BUDGET_INR = 180
+UPRIGHT = (
+    "Character: Chintu Uncle, a senior beagle with a grey muzzle, droopy brown eyes and long soft ears, sitting "
+    "upright on the seat of a beige fabric sofa, chest up, head held up and facing the camera, his jaw and mouth "
+    "completely free and clearly visible - nothing touches his chin. A black TV remote lies on the sofa seat beside his "
+    "front paws; he does not touch it. Living room, soft afternoon light, a plant in the corner. He looks straight into "
+    "the camera, deadpan, and speaks slowly in a tired, deep, gravelly old man's voice with a neutral Indian accent, his "
+    "jaw and lips clearly moving with every syllable, in natural Hinglish (Hindi-English mix): {line} After the last "
+    "word he does one slow, unimpressed blink with both eyes. Sounds: quiet room tone, a faint ceiling fan.")
+LINE = "Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"
+CMP = {"capability": "single-character lip-sync (upright, free jaw)", "expected_lines": [LINE], "speakers": 1,
+       "props": ["TV remote"]}
+
 TESTS = {
+    "c1s": dict(CMP, name="Cardio Uncle upright - Seedance 1.5 Pro", provider="fal", est_inr=50,
+                endpoint="fal-ai/bytedance/seedance/v1.5/pro/text-to-video",
+                settings={"model": "bytedance/seedance-1.5-pro (fal.ai)", "aspect_ratio": "9:16", "resolution": "720p",
+                          "length_s": 10, "camera_fixed": True, "generate_audio": True,
+                          "input": "text only (no start frame)"},
+                # Seedance's own guide: put spoken words in quotes
+                prompt=UPRIGHT.format(line=f'"{LINE}"')),
+    "c1o": dict(CMP, name="Cardio Uncle upright - Omni 1.2 Flash", provider="google", est_inr=95,
+                settings=SETTINGS, prompt=UPRIGHT.format(line=LINE)),  # no quotes: Omni drew none last time
+    "c1k": dict(CMP, name="Cardio Uncle upright - Kling 2.6 Pro", provider="fal", est_inr=130,
+                endpoint="fal-ai/kling-video/v2.6/pro/text-to-video",  # endpoint + price re-checked before approval
+                settings={"model": "kling-2.6-pro (fal.ai)", "aspect_ratio": "9:16", "length_s": 10,
+                          "generate_audio": True, "input": "text only (no start frame)"},
+                prompt=UPRIGHT.format(line=f'"{LINE}"')),
     "t1": {
         "name": "Cardio Uncle", "capability": "single-character lip-sync",
         "expected_lines": ["Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"],
@@ -221,11 +253,13 @@ def _lab(st):
                                        "capabilities": {}})
 
 
-def _spent(lab):
+def _spent(lab, provider="google"):
     """Money committed so far: the billed amount once confirmed from AI Studio, otherwise estimate + 10%.
     A test that is still 'running' or whose billing is unknown counts in full, so late billing can't slip past."""
     total = 0.0
     for r in lab["tests"].values():
+        if r.get("provider", "google") != provider:
+            continue
         if r.get("billed_inr") is not None:
             total += r["billed_inr"]
         elif r.get("status") in ("running", "done", "failed"):  # even a blocked clip counts until billing says 0
@@ -276,21 +310,28 @@ def run(task):
         # ("aborted" = stopped before paying, so it may be started again)
         log(f"Model lab: {tid} already ran ({rec.get('status')}) - no retries without new authorisation")
         return
-    spent = _spent(lab)
-    if spent + EST_INR * SAFETY > BUDGET_INR:  # budget guard BEFORE any paid request (with the 10% margin)
-        log(f"Model lab: budget stop - Rs {spent:.0f} used, next test ~Rs {EST_INR}, cap Rs {BUDGET_INR}")
+    provider, est = test.get("provider", "google"), test.get("est_inr", EST_INR)
+    cap_inr = BUDGET_INR if provider == "google" else FAL_BUDGET_INR
+    spent = _spent(lab, provider)
+    if spent + est * SAFETY > cap_inr:  # budget guard BEFORE any paid request (with the 10% margin)
+        log(f"Model lab: {provider} budget stop - Rs {spent:.0f} used, next test ~Rs {est}, cap Rs {cap_inr}")
         if chat:
-            tg.send_message(chat, f"🛑 Test budget reached (₹{spent:.0f} of ₹{BUDGET_INR}). Nothing was generated.")
+            tg.send_message(chat, f"🛑 Test budget reached ({provider}: ₹{spent:.0f} of ₹{cap_inr}). Nothing was generated.")
         return
     # the exact model must exist - all five tests use the same settings
-    models = [m.get("name", "").split("/")[-1] for m in _req("models?pageSize=200", timeout=60).get("models", [])]
+    models = ([m.get("name", "").split("/")[-1] for m in _req("models?pageSize=200", timeout=60).get("models", [])]
+              if provider == "google" else [SETTINGS["model"]])
+    if not os.environ.get("FAL_KEY", "").strip() and provider == "fal":
+        log("Model lab: FAL_KEY missing - stopped, nothing spent")
+        return
     if SETTINGS["model"] not in models:
         log(f"Model lab: {SETTINGS['model']} not available (have: {[m for m in models if 'omni' in m]}) - stopped, "
             "nothing spent")
         return
     rec = lab["tests"][tid] = {"name": test["name"], "capability": test["capability"], "status": "running",
-                               "settings": SETTINGS, "prompt": STYLE + " " + test["prompt"],
-                               "expected_lines": test["expected_lines"], "est_inr": EST_INR, "billed_inr": None,
+                               "settings": test.get("settings", SETTINGS), "prompt": STYLE + " " + test["prompt"],
+                               "provider": provider,
+                               "expected_lines": test["expected_lines"], "est_inr": est, "billed_inr": None,
                                "date": _dt.datetime.utcnow().isoformat(timespec="minutes") + "Z",
                                "source": "live" if LIVE else "simulation"}
     if not _persist_lock(st, tid):  # saved to GitHub BEFORE paying, so nothing can ever cause a second paid attempt
@@ -298,14 +339,29 @@ def run(task):
         write_json(STATE_PATH, st)
         log(f"Model lab {tid}: lock could not be saved - stopped before any paid request")
         return
-    log(f"Model lab {tid} ({test['capability']}): sending one paid request (~Rs {EST_INR}); "
-        f"phase so far Rs {spent:.0f} of Rs {BUDGET_INR}")
+    log(f"Model lab {tid} ({test['capability']}): sending one paid request to {provider} (~Rs {est}); "
+        f"{provider} so far Rs {spent:.0f} of Rs {cap_inr}")
     work = tempfile.mkdtemp(prefix=f"lab_{tid}_")
     try:
         try:
-            res = _req("interactions", {"model": SETTINGS["model"], "input": rec["prompt"],
-                                        "response_format": {"type": "video", "aspect_ratio": SETTINGS["aspect_ratio"],
-                                                            "resolution": SETTINGS["resolution"]}})
+            if provider == "fal":
+                from .anim_sample import _fal
+                st_ = test["settings"]
+                body = {"prompt": rec["prompt"], "aspect_ratio": st_["aspect_ratio"], "duration": str(st_["length_s"]),
+                        "generate_audio": True}
+                if "resolution" in st_:
+                    body["resolution"] = st_["resolution"]
+                if st_.get("camera_fixed"):
+                    body["camera_fixed"] = True
+                rec["request_body"] = {k: v for k, v in body.items() if k != "prompt"}
+                fres = _fal(test["endpoint"], body)
+                url = ((fres or {}).get("video") or {}).get("url")
+                res = {"usage": {"fal_seed": fres.get("seed"), "fal_file_size": (fres.get("video") or {}).get("file_size")},
+                       "x": [{"mime_type": "video/mp4", "uri": url}]} if url else {"fal": fres}
+            else:
+                res = _req("interactions", {"model": SETTINGS["model"], "input": rec["prompt"],
+                                            "response_format": {"type": "video", "aspect_ratio": SETTINGS["aspect_ratio"],
+                                                                "resolution": SETTINGS["resolution"]}})
         except Exception as e:
             blocked = "safety" in str(e) or "filtered" in str(e)
             rec.update(status="failed", paid=not blocked and "HTTP 4" not in str(e),
@@ -314,12 +370,20 @@ def run(task):
         rec["paid"] = True
         rec["usage"] = res.get("usage") or res.get("usageMetadata") or {}
         vid = _find_video(res)
-        if not vid or not vid.get("data"):
+        if not vid or not (vid.get("data") or vid.get("uri")):
             rec.update(status="failed", failure_reasons=[f"no video in answer: {json.dumps(_shape(res))[:300]}"])
-            raise RuntimeError("no video in Google's answer")
-        clip = os.path.join(work, f"{tid}_{test['name'].replace(' ', '_')}.mp4")
-        with open(clip, "wb") as f:
-            f.write(base64.b64decode(vid["data"]))
+            raise RuntimeError("no video in the answer")
+        clip = os.path.join(work, f"{tid}_{test['name'].split(' - ')[-1].replace(' ', '_').replace('.', '')}.mp4")
+        if vid.get("data"):
+            with open(clip, "wb") as f:
+                f.write(base64.b64decode(vid["data"]))
+        else:
+            from .anim_sample import _get
+            _get(vid["uri"], clip)
+        probe = subprocess.run([ffmpeg_exe(), "-hide_banner", "-i", clip], capture_output=True, text=True).stderr
+        import re as _re
+        m = _re.search(r"Video: .*?(\d{3,4})x(\d{3,4})", probe)
+        rec["resolution_actual"] = f"{m.group(1)}x{m.group(2)}" if m else "?"
         dur, sound = _dur(clip), _has_sound(clip)
         chk = _check(clip, test)
         verdict, fails = _verdict(chk, sound, test)
@@ -353,11 +417,11 @@ def run(task):
                               for k, v in tech.items() if isinstance(v, dict))
             cr = chk.get("creative") or {}
             tg.send_video(chat, clip, (
-                f"🧪 TEST {tid[1]}/5 - {test['name']} ({test['capability']})\n"
+                f"🧪 TEST {tid} - {test['name']} ({test['capability']})\n"
                 f"Technical: {verdict}\n{lines}\n\n🗣 Heard: {rec['transcript'][:150] or '(no speech)'}\n"
                 f"🎭 Creative: {cr.get('verdict', '?')} - {str(cr.get('note', ''))[:150]}\n\n"
-                f"💰 ~₹{EST_INR} (counted as ₹{EST_INR * SAFETY:.0f} until AI Studio's bill is confirmed) | phase ₹{_spent(lab):.0f} of "
-                f"₹{BUDGET_INR}\nOne test is not conclusive. Not posted anywhere.")[:1000])
+                f"💰 ~₹{est} (counted as ₹{est * SAFETY:.0f} until the bill is confirmed) | {provider} ₹{_spent(lab, provider):.0f} of "
+                f"₹{cap_inr}\nOne test is not conclusive. Not posted anywhere.")[:1000])
     except Exception as e:
         log(f"Model lab {tid} failed: {str(e)[:400]}")
         if chat:
