@@ -11630,7 +11630,9 @@
           "comments": 0
         }
       },
-      "stats_at": "2026-12-17T11:01:14"
+      "stats_at": "2026-12-17T11:01:14",
+      "ig_tries": 1,
+      "ig_fix": true
     },
     {
       "title": "Kya Wild Dogs Leopard Ko Hara Sakte Hain?",
@@ -13319,5 +13321,6 @@
       "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, props and consistency were good in both).",
       "Kling 2.6 Pro": "not tested yet"
     }
-  }
+  },
+  "ig_retry_block_hi": "2026-12-17"
 }
