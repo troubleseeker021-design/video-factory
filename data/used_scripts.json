@@ -1230,5 +1230,15 @@
     "hook_style": "secret",
     "hook": "Human botflies use mosquitoes to carry their eggs, which then enter your skin when the mosquito feeds.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "don-t-touch-india-s-deadliest-scorpion",
+    "title": "Don't touch India's deadliest scorpion",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "The Indian red scorpion (Hottentotta tamulus): found across India, it is considered one of the most dangerous scorpions in the world, yet its sting is now treated with a cheap blood-pressure medicine (prazosin)",
+    "hook_style": "never_seen",
+    "hook": "You might not know about a scorpion that can cause fatal envenomation.",
+    "date": "2026-12-17"
   }
 ]

@@ -11589,7 +11589,6 @@
     "en 2026-12-16 16:00"
   ],
   "real_hist_backfill": true,
-  "make_after": "2026-12-17T05:33",
   "omni_skits": [
     {
       "title": "Mission Roti-Roll: The Heist",
@@ -11949,5 +11948,6 @@
       "status": "waiting",
       "date": "2026-12-17"
     }
-  }
+  },
+  "make_after": "2026-12-17T07:47"
 }
