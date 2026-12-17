@@ -83,12 +83,15 @@ Comedy rules (from what works best in short-form video):
   speed and accent), so viewers can tell who is talking with their eyes closed. Each voice fits that character's
   PERSONALITY (a bossy cat sounds bossy, a shy puppy sounds shy, a lazy tortoise sounds slow and sleepy).
 - Voices make it funnier when they clash with the look (a huge dog with a tiny squeaky voice, a hamster with a deep
-  filmy villain voice). Give every speaker a clear Indian voice description (age, pitch, accent, e.g. "deep
-  Bollywood-hero style male voice", "fast-talking Mumbai auntie voice", "sleepy Bihari uncle voice" - never a real
-  actor's voice) and a delivery (deadpan, panicked, smug, whispery, overdramatic). Accent jokes stay friendly, never
-  mocking any region.
-- 1-3 animals at most, always described the SAME way, and they are the stars. A human (an ordinary invented owner,
-  child or shopkeeper - never a real or famous person) may appear when the story needs one.
+  dramatic villain voice). Describe every voice ONLY by age, gender, pitch, speed, a neutral Indian English/Hindi
+  accent and a delivery (deadpan, panicked, smug, whispery, overdramatic) - e.g. "high squeaky little-girl voice,
+  very fast, excited". Never name a region, caste, religion or community, a state accent, or any real actor,
+  singer or famous person (Google's video model blocks those).
+- 1-3 animals at most, always described the SAME way, and they are the stars. When the story needs an owner or
+  other person, show them only from behind, as hands, feet or out of focus - never a clear human face.
+- Keep every action gentle and safe: no animal is hurt, scared, trapped, starving, in danger, eating something
+  harmful (chocolate, onions, grapes, alcohol, medicine), or near fire, knives, cars on a road or deep water.
+  Slapstick is silly, never painful. No diets/body shaming, no adult jokes.
 - Real-looking animals and places (photoreal, like a phone video), natural light, one location per video.
 - Nothing that asks people to like, follow, subscribe or watch more - the skit itself must make them want more.
 - SOUND AND PICTURE, TOP TO BOTTOM: every object makes its own real sound when touched; every movement has its
@@ -334,6 +337,7 @@ def make_skit(cfg, spent):
                                                             for c in sk["cast"]))
     model = _video_model()
     log(f"  video model: {model}")
+    log(f"  prompt for part 1: {_beat_prompt(sk, 0)[:1500]}")
     work = tempfile.mkdtemp(prefix="omni_")
     try:
         parts, frame, clips, notes = [], None, 0, []
@@ -377,6 +381,9 @@ def run(task="comedy_omni"):
         sk, path, total, cost, model = make_skit(cfg, spent)
     except Exception as e:
         log(f"Omni skit failed: {str(e)[:500]}")
+        if "safety" in str(e) or "filtered" in str(e):
+            e = RuntimeError("Google's safety filter blocked a clip, so no video was made. The factory did not "
+                             "try again.")
         if chat:
             tg.send_message(chat, f"⚠️ The animal skit test didn't work: {str(e)[:300]}\nNo video was posted.")
         return
