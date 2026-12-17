@@ -83,6 +83,8 @@ interrogation | job interview | therapy session | heist plan | gym coach | talen
 tiny pet acting like a huge boss / huge pet acting like a scared baby | two very different animals forced to team up |
 a day out (shopping, beach trip, road trip, picnic) | a big family moment (birthday, new baby, first day at school).
 Recent skits to avoid repeating (titles, animals, formats): {recent}
+Recent scripts (made or not): {previous}
+Never reuse the same main animal pair, the same famous tale or the same format as any of the last 5 scripts.
 Recurring stars viewers already know - you MAY bring ONE or two back (about 1 video in 3), otherwise invent a new
 cast. A returning star keeps EXACTLY its name, look, personality and voice (copy them word for word):
 {stars}
@@ -354,6 +356,47 @@ Return JSON with the SAME script format plus extra fields per part:
              "expressions": "..."}}}}"""
 
 
+SIMULATOR = """Audience Simulation and Surprise Protection Protocol (owner's, Dec 17).
+Act as a skeptical, impatient short-form video viewer - NOT the script's creator. You have no emotional attachment
+to this script and no obligation to approve it. Earlier editors approving it means nothing to you.
+
+ASSIGNED CATEGORY: {mode}
+THE SCRIPT:
+{script}
+
+Simulate watching it at 0, 1, 3, 5, 10, 15, 20, 25 and 30 seconds. At EVERY checkpoint state: what the viewer
+understands; what they expect next; their reason to keep watching; whether the comedy has become predictable;
+whether the final twist was revealed too early; whether this moment is entertaining or merely connects two scenes;
+and the scroll-away risk (low / medium / high - qualitative, never invented statistics).
+
+Mandatory checks:
+1. The final surprise is protected until its intended reveal.
+2. The opening shows the conflict visually and immediately.
+3. The script really matches its assigned category.
+4. No unnecessary physical actions crowding a 10-second part.
+5. The final punchline adds NEW comic value instead of explaining a joke already visible.
+6. Clever storytelling is not the same as laugh-out-loud comedy - judge the laughs.
+7. Realistic timing for dialogue, action, reaction and pauses.
+8. Creative weaknesses kept separate from technical production risks.
+If you find a significant weakness (any high scroll-away risk, an early reveal, a punchline that only explains, a
+crowded part, wrong category), REVISE the relevant part(s) yourself, keeping every hard rule of the script (real
+animal behaviour, nothing from nowhere, max 14 words per part, Hinglish, no pigs or guinea pigs) and the same JSON
+format.
+The goal is not to impress another AI editor - it is to entertain a real human who can scroll away at any second.
+
+Return JSON (complete - all 9 checkpoints, never truncated):
+{{"checkpoints": [{{"t": 0, "understands": "...", "expects": "...", "reason_to_stay": "...", "predictable": false,
+                   "twist_revealed": false, "entertaining_or_connecting": "entertaining", "scroll_risk": "low"}},
+                  ... t = 1, 3, 5, 10, 15, 20, 25, 30],
+  "checks": {{"surprise_protected": true, "visual_conflict_at_start": true, "matches_category": true,
+             "no_crowding": true, "punchline_adds_value": true, "genuinely_laugh_out_loud": true,
+             "timing_realistic": true}},
+  "creative_weaknesses": ["..."], "production_risks": ["..."],
+  "verdict": "approve" or "revised" or "reject",
+  "changes": ["what you changed and why"],
+  "script": {{...the final script, revised or unchanged...}}}}"""
+
+
 REVIEW = """You are the strict quality checker of a funny animal video channel. Watch AND listen to this 10-second
 vertical clip. It was made from this description:
 {prompt}
@@ -448,7 +491,7 @@ def write_script(cfg, st):
     cfg2 = dict(cfg, gemini_api_key=_key())  # the paid key: script writing never waits for the free quota
     import random
     mode = random.choices([m for _, m in MODES], weights=[w for w, _ in MODES])[0]
-    sk = gemini_json(cfg2, SCRIPT_PROMPT.format(mode=mode, recent=recent or "none",
+    sk = gemini_json(cfg2, SCRIPT_PROMPT.format(mode=mode, recent=recent or "none", previous=previous or "none",
                                                 stars="\n".join(stars) or "none yet", safe=SAFE),
                      temperature=1.0, paid_backup=True)
     if not sk or len(sk.get("beats") or []) < BEATS or not sk.get("cast"):
@@ -475,6 +518,23 @@ def write_script(cfg, st):
         fixes += probs
         if str(ed.get("verdict")).lower() == "approve" and not failed and creative and min(creative.values()) >= 8:
             break
+    sim = {}
+    for rnd in range(3):  # the impatient-viewer simulation (owner's protocol); a truncated report is re-run
+        res = gemini_json(cfg2, SIMULATOR.format(mode=mode, script=json.dumps(
+            {k: v for k, v in sk.items() if not k.startswith("_")}, ensure_ascii=False)),
+            temperature=0.4, paid_backup=True) or {}
+        cps = res.get("checkpoints") or []
+        if len(cps) < 9 or not res.get("checks"):
+            log(f"  viewer simulation {rnd + 1}: incomplete report ({len(cps)} checkpoints) - running it again")
+            continue
+        sim = res
+        new = res.get("script") or {}
+        log(f"  viewer simulation {rnd + 1}: {res.get('verdict')} | risks "
+            f"{' '.join(str(c.get('scroll_risk', '?'))[:1] for c in cps)} | {'; '.join(res.get('changes') or [])[:300]}")
+        if res.get("verdict") == "revised" and len(new.get("beats") or []) >= BEATS and new.get("cast"):
+            sk = new
+            continue  # simulate the revised version once more
+        break
     for c in sk["cast"]:  # a returning star always gets its saved look and voice, word for word
         old = reg.get(c.get("name", "").strip().lower())
         if old:
@@ -482,6 +542,8 @@ def write_script(cfg, st):
                      signature=old.get("signature", c.get("signature", "")))
     sk["_editor_fixes"] = len(fixes)
     sk["_review"] = review
+    sk["_sim"] = {k: sim.get(k) for k in ("checkpoints", "checks", "creative_weaknesses", "production_risks",
+                                          "verdict", "changes")} if sim else {}
     return sk
 
 
@@ -570,6 +632,17 @@ def _review_text(sk):
                        ("production_risks", "Production risks"), ("originality_concerns", "Originality")):
         if rv.get(key):
             out += f"\n⚠️ {label}: " + "; ".join(str(x) for x in rv[key][:2])[:250]
+    sim = sk.get("_sim") or {}
+    if sim.get("checkpoints"):
+        icon = {"l": "🟢", "m": "🟡", "h": "🔴"}
+        out += "\n\n👀 Impatient-viewer test (scroll-away risk): " + " ".join(
+            f"{c.get('t')}s{icon.get(str(c.get('scroll_risk', '?'))[:1].lower(), '⚪')}" for c in sim["checkpoints"][:9])
+        bad = [k.replace("_", " ") for k, v in (sim.get("checks") or {}).items() if v is False]
+        out += f"\n   verdict: {sim.get('verdict')}" + (f" | failed: {', '.join(bad)}" if bad else " | all checks passed")
+        if sim.get("changes"):
+            out += "\n   changed: " + "; ".join(str(x) for x in sim["changes"][:2])[:200]
+        if sim.get("creative_weaknesses"):
+            out += "\n   viewer's complaint: " + "; ".join(str(x) for x in sim["creative_weaknesses"][:2])[:200]
     if rv.get("hook_captions"):
         out += "\n\n💬 Caption ideas:\n" + "\n".join(f"• {c}" for c in rv["hook_captions"][:5])
     return out
