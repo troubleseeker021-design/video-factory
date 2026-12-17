@@ -5917,7 +5917,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-16 11:15",
+  "last_slot": "2026-12-16 19:15",
   "stats_day": "2026-12-16",
   "stats_problems": {},
   "followers": {
@@ -11598,5 +11598,6 @@
     "hi 2026-12-16 19:00",
     "en 2026-12-16 16:00"
   ],
-  "real_hist_backfill": true
+  "real_hist_backfill": true,
+  "make_after": "2026-12-17T03:16"
 }

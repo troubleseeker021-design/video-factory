@@ -1210,5 +1210,15 @@
     "hook_style": "daily_habit",
     "hook": "You walk on solid ground, but islands on Loktak Lake float.",
     "date": "2026-12-16"
+  },
+  {
+    "id": "the-nearly-three-meter-death-worm-hiding-under-you",
+    "title": "The Nearly Three-Meter Death Worm Hiding Under Your Feet",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "The bobbit worm (Eunice aphroditois): an ambush worm that hides buried in the sea floor and can grow up to about 3 metres long, snapping its jaws shut on passing fish so fast it can cut them in half",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a worm snap fish in half.",
+    "date": "2026-12-17"
   }
 ]
