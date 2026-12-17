@@ -12760,6 +12760,29 @@
           "t1_frames.jpg",
           "t1_every_0.5s.jpg"
         ]
+      },
+      "c1s": {
+        "name": "Cardio Uncle upright - Seedance 1.5 Pro",
+        "capability": "single-character lip-sync (upright, free jaw)",
+        "status": "running",
+        "settings": {
+          "model": "bytedance/seedance-1.5-pro (fal.ai)",
+          "aspect_ratio": "9:16",
+          "resolution": "720p",
+          "length_s": 10,
+          "camera_fixed": true,
+          "generate_audio": true,
+          "input": "text only (no start frame)"
+        },
+        "prompt": "Photoreal vertical 9:16 phone video, 10 seconds, ONE continuous shot, fixed camera on a tripod at the animals' eye level, natural daylight. Every character and prop described below is visible from the very first frame; nothing else appears. Real animals with natural anatomy: exactly one head, two front paws, two back legs and one tail each, never duplicated, never morphing. Only small, natural movements: head turns, blinks, ear and tail movements, slow paw movements. No rolling, flopping, jumping or tumbling. Only one character moves or speaks at a time. No background music. No text, subtitles, captions, logos or watermarks. Family-friendly. Character: Chintu Uncle, a senior beagle with a grey muzzle, droopy brown eyes and long soft ears, sitting upright on the seat of a beige fabric sofa, chest up, head held up and facing the camera, his jaw and mouth completely free and clearly visible - nothing touches his chin. A black TV remote lies on the sofa seat beside his front paws; he does not touch it. Living room, soft afternoon light, a plant in the corner. He looks straight into the camera, deadpan, and speaks slowly in a tired, deep, gravelly old man's voice with a neutral Indian accent, his jaw and lips clearly moving with every syllable, in natural Hinglish (Hindi-English mix): \"Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?\" After the last word he does one slow, unimpressed blink with both eyes. Sounds: quiet room tone, a faint ceiling fan.",
+        "provider": "fal",
+        "expected_lines": [
+          "Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"
+        ],
+        "est_inr": 50,
+        "billed_inr": null,
+        "date": "2026-12-17T06:57Z",
+        "source": "live"
       }
     },
     "capabilities": {
