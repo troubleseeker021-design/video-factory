@@ -1240,5 +1240,14 @@
     "hook_style": "never_seen",
     "hook": "You might not know about a scorpion that can cause fatal envenomation.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "the-ocean-bug-that-builds-strollers-out-of-victims",
+    "title": "The Ocean Bug That Builds Strollers Out of Victims",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "The amphipod Phronima turns salps into floating baby strollers.",
+    "date": "2026-12-17"
   }
 ]

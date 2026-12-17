@@ -12625,7 +12625,6 @@
       "date": "2026-12-17"
     }
   },
-  "make_after": "2026-12-17T07:47",
   "model_lab": {
     "budget_inr": 475,
     "settings": {
@@ -13118,5 +13117,6 @@
       "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, props and consistency were good in both).",
       "Kling 2.6 Pro": "not tested yet"
     }
-  }
+  },
+  "make_after": "2026-12-17T09:53"
 }
