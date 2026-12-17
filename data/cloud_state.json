@@ -12125,6 +12125,182 @@
       },
       "status": "waiting",
       "date": "2026-12-17"
+    },
+    "5cf89ac": {
+      "sk": {
+        "title": "The Great Carpet Derby",
+        "format": "sports commentary of a silly pet contest",
+        "story_source": "Aesop's Fable: The Tortoise and the Hare (Subverted)",
+        "animals": [
+          "rabbit",
+          "tortoise"
+        ],
+        "cast": [
+          {
+            "name": "Cheeku",
+            "look": "Young white-and-brown lop-eared rabbit, fluffy chubby cheeks, twitching pink nose, one floppy ear resting flat against his head",
+            "personality": "Overconfident, hyperactive show-off",
+            "signature": "Aggressive paw thumping before doing a dramatic sideways binky hop",
+            "voice": "Young male, high squeaky energetic pitch, lightning-fast speed, neutral Indian accent, boastful radio-jockey delivery"
+          },
+          {
+            "name": "Gajraj",
+            "look": "Senior Hermann's tortoise, smooth patterned dome shell, wrinkled leathery neck, tiny wise squinting eyes",
+            "personality": "Ultra-chill, unbothered philosopher",
+            "signature": "Slow, deliberate head-bobbing pause before taking a single step",
+            "voice": "Elderly male, deep raspy rumbling pitch, molasses-slow speed, neutral Indian accent, deadpan relaxed delivery"
+          }
+        ],
+        "room": "Sunlit apartment hallway with polished parquet floor, a long red runner rug leading straight down the middle",
+        "camera": "Low-angle tracking shot at pet knee-height, fixed perspective looking down the corridor toward the finish line",
+        "ambience": "Rhythmic ticking of an antique wall clock, gentle hum of a ceiling fan, distant city sparrow chirps outside",
+        "setup": "A blue masking tape start line on the floor, a red runner rug leading ten feet ahead, a plush yellow velvet cushion sitting halfway in a sunny patch beside the runner, and a shiny stainless-steel bowl filled with a crisp baby carrot at the far end",
+        "beats": [
+          {
+            "because": "The vegetable sprint is flagged off and Cheeku wants to humiliate his opponent instantly",
+            "timing": "0-3s Cheeku thumps hind paws and executes a wild sideways binky; 3-6s Cheeku sprints 5 feet and crashes onto the yellow cushion; 6-10s Cheeku taunts while Gajraj takes one tiny head-bobbing step",
+            "camera": "Low-angle wide shot looking down the red runner from behind the start line, slow push-in as Cheeku flops",
+            "expressions": "Cheeku smirking smugly with half-closed eyes on the pillow; Gajraj deadpan, squinting calmly with unblinking eyes",
+            "action": "Cheeku aggressively thumps his back feet twice on the wood, leaps into a chaotic sideways binky, sprints five feet down the runner in a blur, and belly-flops onto the plush yellow velvet cushion in the sunbeam. Gajraj slowly extends his wrinkled neck, bobs his head once, and takes a single glacial step forward.",
+            "background": "Cream-coloured hallway walls with picture frames, a bright rectangular sunbeam cutting across the yellow cushion",
+            "sounds": "Double loud thud-thud of rabbit hind paws, cartoonish sprint whoosh, soft velvet squish of landing, faint dry click of tortoise claw on wood",
+            "lines": [
+              {
+                "who": "Cheeku",
+                "text": "Paanch second power-nap, trophy meri hai!"
+              },
+              {
+                "who": "Gajraj",
+                "text": "Daudne se BP badhta hai, beta."
+              }
+            ]
+          },
+          {
+            "because": "Cheeku falls into deep sleep in the warm sunbeam and rolls off the cushion, giving Gajraj an unexpected opportunity",
+            "timing": "0-4s Cheeku twitches in dream zoomies and rolls off cushion to bare floor; 4-8s Gajraj steadily veers off runner toward cushion; 8-10s Gajraj climbs onto cushion and stretches neck in sun",
+            "camera": "Mid-low side angle focusing on the yellow cushion and the sleeping rabbit on the floor beside it",
+            "expressions": "Cheeku completely slack-jawed, limp-eared, and drooling in deep sleep; Gajraj showing blissful satisfaction as warmth hits his shell",
+            "action": "Cheeku twitches his back legs in a dream sprint, rolls completely off the yellow velvet cushion, and collapses dead-asleep onto the cold parquet floor. Gajraj plods past, completely ignores the red runner leading to the carrot, turns right into the sunbeam, and laboriously climbs with all four stumpy legs onto the plush yellow cushion, settling his shell comfortably into the velvet.",
+            "background": "Golden dust motes floating in the window beam, the distant stainless-steel bowl sitting untouched at the runner's end",
+            "sounds": "Gentle wheezy rabbit snoring, gentle scritch-scratch of tortoise feet gripping velvet, heavy satisfying soft plop as shell settles",
+            "lines": [
+              {
+                "who": "Cheeku",
+                "text": "Zzz... world record... zzz..."
+              },
+              {
+                "who": "Gajraj",
+                "text": "Aah, luxury velvet gaddi."
+              }
+            ]
+          },
+          {
+            "because": "Cheeku shivers awake on the cold floor and dashes to claim the prize, only to realize Gajraj won what truly mattered",
+            "timing": "0-3s Cheeku jolts awake on cold tiles, sees Gajraj missing from runner, and sprints to bowl; 3-6s Cheeku grabs carrot and gloats back; 6-10s Gajraj delivers deadpan line from the warm cushion as Cheeku freezes",
+            "camera": "Reverse low-angle from behind the stainless-steel bowl looking back down the hallway at Gajraj basking on the cushion",
+            "expressions": "Cheeku transitions from frantic scramble to hollow, shivering shock; Gajraj squinting serenely in royal comfort",
+            "action": "Cheeku shivers on the chilly floor, gasps awake with both ears standing upright, scrambles frantically on the slick parquet with zero grip, and dashes to the stainless-steel bowl, planting both front paws on it. He turns around waving the carrot boastfully, but stops cold: Gajraj is nestled deeply in the warm yellow cushion in the bright sunbeam, eyes half-closed like an emperor, never having intended to run.",
+            "background": "The red runner rug empty between them, sunlight completely enveloping Gajraj while Cheeku stands in cold hallway shadow",
+            "sounds": "Frantic squeaking paw-skid on polished parquet, loud metallic clatter of the bowl, triumphant silence followed by antique wall clock ticking",
+            "lines": [
+              {
+                "who": "Cheeku",
+                "text": "Arey! Carrot toh mera hai!"
+              },
+              {
+                "who": "Gajraj",
+                "text": "Gajar tu chaba... dhoop-wali seat meri."
+              }
+            ]
+          }
+        ],
+        "caption": "Cheeku won the carrot, but Gajraj won the entire apartment! 🐢☀️👑",
+        "hashtags": [
+          "#TortoiseMindset",
+          "#AesopSubverted",
+          "#DesiPetComedy",
+          "#BunnyZoomies",
+          "#WorkSmarter"
+        ],
+        "_editor_fixes": 3,
+        "_review": {
+          "verdict": "approve",
+          "scores": {
+            "creative": {
+              "concept_originality": 9,
+              "first_second_hook": 9,
+              "character_contrast": 9,
+              "dialogue": 9,
+              "comic_timing": 9,
+              "unpredictability": 9,
+              "ending_punchline": 9,
+              "replay": 9,
+              "shareability": 9,
+              "funny_without_sound": 9
+            },
+            "compliance": {
+              "rule1": "pass",
+              "rule2": "pass",
+              "rule3": "pass",
+              "rule4": "pass",
+              "rule5": "pass",
+              "rule6": "pass",
+              "rule7": "pass",
+              "rule8": "pass"
+            },
+            "ai_feasibility": 9
+          },
+          "improvements": [
+            "Reinvented the Fable Outcome: Instead of competing for the carrot, Gajraj uses Cheeku's overconfidence to steal the prime real estate—the warm, sunlit velvet cushion—leaving Cheeku shivering with a cold carrot on bare tiles.",
+            "Biological Comedy: Grounded the humor in real reptile behavior (cold-blooded tortoise craving the sunny basking spot), creating stronger visual storytelling without sound.",
+            "Sharp Punchline: Replaced the generic moralizing line ('Khargosh babu, overconfidence kills') with a punchy status-flip comeback ('Gajar tu chaba... dhoop-wali gaddi meri').",
+            "Precise Audio-Visual Directing: Paced each 10-second beat with exact second-by-second action beats, micro-expressions, camera movement, and physical causation."
+          ],
+          "alternatives": {
+            "hooks": [
+              "Low-angle macro shot of Cheeku aggressively kick-thumping his hind feet like a boxer before launching into a chaotic airborne binky twist.",
+              "Cheeku revving his back paws in place on slick parquet with cartoon screech sounds while Gajraj blinks in glacial deadpan at the tape.",
+              "Cheeku skidding face-first into the camera lens with twitching pink cheeks, then bouncing backwards into a runner sprint."
+            ],
+            "punchlines": [
+              "Gajar tu chaba... dhoop-wali gaddi meri.",
+              "Trophy tu rakh, penthouse suite humara.",
+              "Khargosh babu, race carrot ki nahi, comfort ki thi."
+            ],
+            "endings": [
+              "The Comfort Heist: Gajraj ignores the finish bowl, climbs into the sunny velvet cushion Cheeku rolled off of, winning the house's best nap spot while Cheeku shivers at the finish line.",
+              "The Delivery Fee: Gajraj bumps the metal bowl, sliding it all the way back to sleeping Cheeku, deadpanning: 'Room delivery charge pachaas rupaye.'",
+              "The Refusal: Gajraj reaches the bowl, sniffs the carrot with disdain, turns around, and reveals he was just heading toward the sunny cushion all along."
+            ],
+            "chosen": "The Comfort Heist (Ending 1 with Punchline 1) chosen because it completely breaks the predictable Aesop cliché, leverages real animal instincts, avoids recycling previous scripts, and produces pure silent visual irony."
+          },
+          "expectation": {
+            "viewer_expects": "The rabbit sleeps, the slow tortoise plods to the bowl, eats the carrot, and the rabbit wakes up crying over losing the race.",
+            "ending_subverts": true,
+            "repeatable_joke": "Gajar tu chaba... dhoop-wali gaddi meri."
+          },
+          "weaknesses": [
+            "Tortoise climbing onto the plush velvet cushion requires precise collision physics to ensure the shell does not clip through the cushion mesh.",
+            "Rabbit rolling off the cushion must feel like an organic sleepy dream twitch rather than a stiff ragdoll animation."
+          ],
+          "continuity_errors": [],
+          "production_risks": [
+            "Parquet floor reflections and sunbeam volumetric light must maintain identical angles and intensity across all three 10-second segments."
+          ],
+          "originality_concerns": [
+            "Setup begins like the classic Tortoise and Hare fable, but the mid-point diversion and sunbeam takeover thoroughly differentiate it from past scripts."
+          ],
+          "hook_captions": [
+            "Cheeku ne overconfidence mein game gawa diya! 🐰🤦‍♂️",
+            "Jab dadi-nani wala tortoise smart nikle... 🐢☀️",
+            "Rabbit zoomies vs Tortoise brain 😭",
+            "Is race ka winner koi expect nahi karega! 🥕🏁",
+            "Carrot jeeta ya penthouse seat? Watch till end! 😂"
+          ]
+        }
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
     }
   },
   "make_after": "2026-12-17T07:47"
