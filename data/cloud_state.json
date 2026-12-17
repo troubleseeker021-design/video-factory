@@ -11634,5 +11634,98 @@
       "personality": "Eager, clumsy nervous sidekick",
       "first": "2026-12-17"
     }
+  },
+  "omni_scripts": {
+    "5cf80e0": {
+      "sk": {
+        "title": "Desi Gym Trainer Sultan",
+        "format": "gym coach",
+        "story_source": "original",
+        "animals": [
+          "guinea pig",
+          "dog"
+        ],
+        "cast": [
+          {
+            "name": "Sultan",
+            "look": "Adult tricolour guinea pig, round chunky body, white rosette cowlick on his forehead",
+            "personality": "Fiery, relentless drill sergeant",
+            "voice": "Adult male, high raspy squeaky pitch, rapid-fire speed, neutral Indian accent, aggressive drill-sergeant delivery"
+          },
+          {
+            "name": "Bheema",
+            "look": "Adult Golden Retriever, massive shaggy golden coat, floppy ears, droopy puppy eyes",
+            "personality": "Lazy gentle giant, easily tempted",
+            "voice": "Adult male, deep sleepy pitch, slow speed, neutral Indian accent, whiny breathless delivery"
+          }
+        ],
+        "room": "Sunny apartment living room with polished wooden floors and a purple rubber yoga mat laid out flat",
+        "camera": "Low floor-level wide shot looking down the length of the purple rubber yoga mat, handheld phone camera style",
+        "ambience": "Quiet indoor room tone with ceiling fan hum, dog panting and soft whines, guinea pig squeaks, and paw scuffling on rubber mat",
+        "setup": "A purple rubber yoga mat on polished wooden floor; a single bone-shaped dog biscuit rests on the mat edge; Bheema lies in an awkward low stretch while Sultan scampers opposite him",
+        "beats": [
+          {
+            "because": "Sultan forces Bheema to hold an agonizing core stretch by keeping the biscuit just out of reach",
+            "action": "Bheema shivers with his chin hovering two inches above the purple rubber yoga mat, whining while Sultan scampers in circles beside the dog biscuit.",
+            "background": "Sunny living room with polished wooden floor, purple rubber yoga mat, and sofa base in view",
+            "sounds": "Dog panting and soft whines, guinea pig squeaks, paw scuffling on rubber mat, ceiling fan hum",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Pet andar kheench Bheema! Biscuit pe focus rakh!"
+              },
+              {
+                "who": "Bheema",
+                "text": "Bhai, gravitational force meri aatma kheench raha hai!"
+              }
+            ]
+          },
+          {
+            "because": "Bheema groans about gravity, so Sultan moves the biscuit to force a desperate crawl",
+            "action": "Sultan nudges the dog biscuit two inches back with his nose; Bheema desperately scrabbles his front paws forward on the purple rubber yoga mat.",
+            "background": "Sunny living room with polished wooden floor, purple rubber yoga mat, and sofa base in view",
+            "sounds": "Dog panting and soft whines, guinea pig squeaks, paw scuffling on rubber mat, ceiling fan hum",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Aalsi pahad! Do inch aage ghisat!"
+              },
+              {
+                "who": "Bheema",
+                "text": "Mera steering lock ho gaya, breakdown ho gaya!"
+              }
+            ]
+          },
+          {
+            "because": "Bheema's exhausted paws give way under the crawling strain",
+            "action": "Bheema collapses flat like a rug on the purple rubber yoga mat with a heavy sigh, while Sultan spins around in frustration beside the dog biscuit.",
+            "background": "Sunny living room with polished wooden floor, purple rubber yoga mat, and sofa base in view",
+            "sounds": "Dog panting and soft whines, guinea pig squeaks, paw scuffling on rubber mat, ceiling fan hum",
+            "lines": [
+              {
+                "who": "Bheema",
+                "text": "Workout khatam. Main ab carpet ban chuka hoon."
+              },
+              {
+                "who": "Sultan",
+                "text": "Zero stamina! Tu sher nahi, bori hai aate ki!"
+              }
+            ]
+          }
+        ],
+        "caption": "Personal trainer Sultan gives up on client Bheema 😭💪",
+        "hashtags": [
+          "#funnyanimals",
+          "#doggym",
+          "#guineapig",
+          "#goldenretriever",
+          "#hinglishcomedy",
+          "#nopainnogain"
+        ],
+        "_editor_fixes": 5
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
+    }
   }
 }
