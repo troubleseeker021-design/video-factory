@@ -501,6 +501,9 @@ def poll(inline_make=False):
                     continue
                 if chat != CHAT:
                     continue  # ignore strangers
+                from . import skits  # Dec 17: clips MOE made in YouTube Create for the comedy test
+                if skits.intake(st, u["message"], CHAT):
+                    continue
                 if text.startswith("/make"):
                     if inline_make:  # called from tick: make it in this same run
                         st["make_now"] = True
@@ -563,6 +566,12 @@ def poll(inline_make=False):
                 st["history_hi"] = st["history_hi"][-300:]
         finally:
             write_json(STATE_PATH, st)
+    try:  # join the YouTube Create clips once all of a skit's clips are in (3 min after the last one)
+        from . import skits
+        if CHAT and skits.process(st, CHAT):
+            pass
+    except Exception:
+        log(f"Skits failed:\n{traceback.format_exc()}")
     write_json(STATE_PATH, st)
     if updates:
         diary.flush()
