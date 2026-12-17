@@ -11589,5 +11589,50 @@
     "en 2026-12-16 16:00"
   ],
   "real_hist_backfill": true,
-  "make_after": "2026-12-17T05:33"
+  "make_after": "2026-12-17T05:33",
+  "omni_skits": [
+    {
+      "title": "Mission Roti-Roll: The Heist",
+      "format": "heist plan",
+      "story_source": "original",
+      "animals": [
+        "cat",
+        "dog"
+      ],
+      "cast": [
+        {
+          "name": "Major Meow",
+          "look": "Adult sleek black-and-white tuxedo cat with green eyes and a tiny clip-on red bowtie",
+          "personality": "Bossy, dramatic secret mastermind",
+          "voice": "Adult male, deep whispery dramatic pitch, medium speed, neutral Indian accent, deadpan spy-thriller delivery"
+        },
+        {
+          "name": "Rocky",
+          "look": "Young fawn pug, chubby build, wrinkly forehead, big bulging eyes, wearing tiny toy sunglasses pushed up on his head",
+          "personality": "Eager, clumsy nervous sidekick",
+          "voice": "Young male, high squeaky wheezy pitch, very fast speed, neutral Indian accent, panicked and breathy delivery"
+        }
+      ],
+      "cost_inr": 285,
+      "model": "gemini-omni-1.2-flash",
+      "secs": 30.0,
+      "date": "2026-12-17"
+    }
+  ],
+  "omni_stars": {
+    "major meow": {
+      "name": "Major Meow",
+      "look": "Adult sleek black-and-white tuxedo cat with green eyes and a tiny clip-on red bowtie",
+      "voice": "Adult male, deep whispery dramatic pitch, medium speed, neutral Indian accent, deadpan spy-thriller delivery",
+      "personality": "Bossy, dramatic secret mastermind",
+      "first": "2026-12-17"
+    },
+    "rocky": {
+      "name": "Rocky",
+      "look": "Young fawn pug, chubby build, wrinkly forehead, big bulging eyes, wearing tiny toy sunglasses pushed up on his head",
+      "voice": "Young male, high squeaky wheezy pitch, very fast speed, neutral Indian accent, panicked and breathy delivery",
+      "personality": "Eager, clumsy nervous sidekick",
+      "first": "2026-12-17"
+    }
+  }
 }
