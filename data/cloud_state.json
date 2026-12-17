@@ -12980,6 +12980,30 @@
           "c1o_frames.jpg",
           "c1o_every_0.5s.jpg"
         ]
+      },
+      "c2s": {
+        "name": "Husky Ka Darr - Seedance 1.5 Pro",
+        "capability": "two-character Hinglish dialogue (speaker attribution, both lip-synced)",
+        "status": "running",
+        "settings": {
+          "model": "bytedance/seedance-1.5-pro (fal.ai)",
+          "aspect_ratio": "9:16",
+          "resolution": "720p",
+          "length_s": 10,
+          "camera_fixed": true,
+          "generate_audio": true,
+          "input": "text only (no start frame)"
+        },
+        "prompt": "Photoreal vertical 9:16 phone video, 10 seconds, ONE continuous shot, fixed camera on a tripod at the animals' eye level, natural daylight. Every character and prop described below is visible from the very first frame; nothing else appears. Real animals with natural anatomy: exactly one head, two front paws, two back legs and one tail each, never duplicated, never morphing. Only small, natural movements: head turns, blinks, ear and tail movements, slow paw movements. No rolling, flopping, jumping or tumbling. Only one character moves or speaks at a time. No background music. No text, subtitles, captions, logos or watermarks. Family-friendly. Characters: Toofan, a huge fluffy grey-and-white Siberian husky with pale blue eyes, and Pari, a tiny brown tabby kitten with green eyes, sitting side by side on a coir doormat in front of a closed wooden front door, both facing the camera and both fully visible the whole time. Heavy rain is heard outside the door. First Toofan, wide-eyed and dramatic, speaks in a high, squeaky, panicky young male voice with a neutral Indian accent, his jaw and lips clearly moving with every syllable, while Pari stays still with her mouth closed: \"Baarish mein bahar nahi jaunga!\" Then Pari turns her head only slightly towards him, her face and mouth still clearly visible to the camera, and speaks in a deep, calm, bored adult female voice with a neutral Indian accent, her mouth clearly moving with every syllable, while Toofan stays still with his mouth closed: \"Tu husky hai ya tissue paper?\" Toofan blinks, then slowly lowers his head onto his front paws with a long sigh. Sounds: steady rain outside, the sigh.",
+        "provider": "fal",
+        "expected_lines": [
+          "Toofan: Baarish mein bahar nahi jaunga!",
+          "Pari: Tu husky hai ya tissue paper?"
+        ],
+        "est_inr": 55,
+        "billed_inr": null,
+        "date": "2026-12-17T07:13Z",
+        "source": "live"
       }
     },
     "capabilities": {
@@ -13000,6 +13024,11 @@
         ],
         "confidence": "provisional - 0/2 passes; small samples are never conclusive, re-test whenever settings or models change"
       }
+    },
+    "decisions": {
+      "talking-animal comedy": "PROVISIONAL preferred model: Seedance 1.5 Pro (fal.ai) - clear jaw movement tied to speech (c1s), ~Rs 55 per 10 s. Still to prove: two speakers, Hinglish pronunciation by ear.",
+      "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, props and consistency were good in both).",
+      "Kling 2.6 Pro": "not tested yet"
     }
   }
 }
