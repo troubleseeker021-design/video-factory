@@ -11726,6 +11726,96 @@
       },
       "status": "waiting",
       "date": "2026-12-17"
+    },
+    "5cf81fd": {
+      "sk": {
+        "title": "Sultan Ka Bodyguard",
+        "format": "tiny pet acting like a huge boss / huge pet acting like a scared baby",
+        "story_source": "original",
+        "animals": [
+          "dog",
+          "cat"
+        ],
+        "cast": [
+          {
+            "name": "Sultan",
+            "look": "Adult fawn Great Dane, massive muscular frame, drooping jowls, floppy black-tipped ears, wearing a simple red collar",
+            "personality": "Gentle, scared baby",
+            "voice": "Adult male, high squeaky childish pitch, slow trembling speed, neutral Indian accent, panicked and whiny delivery"
+          },
+          {
+            "name": "Mirchi",
+            "look": "Three-month-old ginger tabby kitten, tiny fluffy body, huge green eyes, white chest patch and a straight upright tail",
+            "personality": "Bossy, fearless protector",
+            "voice": "Adult female, deep husky authoritative pitch, brisk speed, neutral Indian accent, deadpan military-sergeant delivery"
+          }
+        ],
+        "room": "Sunlit Indian living room with smooth vitrified floor tiles, a floral woollen rug, and a low grey fabric sofa",
+        "camera": "Eye-level phone-style wide shot looking from the rug toward the sofa, locked off throughout",
+        "ambience": "Quiet indoor room tone, ceiling fan whirring softly, faint afternoon street birds outside the window",
+        "setup": "Sultan crouched behind the low grey fabric sofa with only his trembling snout showing; Mirchi standing on the floral woollen rug over the vitrified floor tiles; a black smartphone face-up on the rug buzzing in bursts",
+        "beats": [
+          {
+            "because": "The vibrating smartphone terrifies the giant Great Dane, so tiny Mirchi steps up to defend him",
+            "action": "Sultan cowers behind the low grey fabric sofa cushion, while tiny Mirchi marches across the floral woollen rug toward the buzzing smartphone with her back arched",
+            "background": "Low grey fabric sofa, floral woollen rug, smooth vitrified floor tiles",
+            "sounds": "Smartphone vibration buzz, Sultan's high trembling whimper, Mirchi's low kitten growl, sofa fabric rustle",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Mirchi bacha! Woh kaala bhoot phir se kaanp raha hai!"
+              },
+              {
+                "who": "Mirchi",
+                "text": "Peechhe reh, Sultan! Teri commando dushman ko abhi dekhti hai."
+              }
+            ]
+          },
+          {
+            "because": "Mirchi smacks the smartphone to intimidate it, but the swat spins it onto the bare tiles where it rattles even louder",
+            "action": "Mirchi delivers a front-paw swat to the smartphone, spinning it onto the smooth vitrified floor tiles where it buzzes louder, making Sultan pull his ears flat",
+            "background": "Low grey fabric sofa, floral woollen rug, smooth vitrified floor tiles",
+            "sounds": "Smartphone vibration buzz, Sultan's high trembling whimper, Mirchi's low kitten growl, sofa fabric rustle",
+            "lines": [
+              {
+                "who": "Sultan",
+                "text": "Mummy re! Maarne se bhoot aur gussa ho gaya!"
+              },
+              {
+                "who": "Mirchi",
+                "text": "Shaant! Commando ka aakhri vaar abhi baaki hai."
+              }
+            ]
+          },
+          {
+            "because": "The phone keeps buzzing, so Mirchi pounces with both front paws onto the glowing screen, swiping the incoming call away to silence it",
+            "action": "Mirchi pounces both front paws onto the smartphone screen, tapping the call off and cutting the buzz instantly, standing proud while Sultan pokes his snout out",
+            "background": "Low grey fabric sofa, floral woollen rug, smooth vitrified floor tiles",
+            "sounds": "Sultan's high trembling whimper, Mirchi's low kitten growl, sofa fabric rustle",
+            "lines": [
+              {
+                "who": "Mirchi",
+                "text": "Dushman dher! Bol Sultan, kaun hai yahan ka don?"
+              },
+              {
+                "who": "Sultan",
+                "text": "Tu hi don hai Mirchi, bas mujhe godi le le!"
+              }
+            ]
+          }
+        ],
+        "caption": "Pachaas kilo ka kutta aur paanch sau gram ki don! Tag your drama queen friend.",
+        "hashtags": [
+          "#GreatDaneLove",
+          "#KittenBoss",
+          "#CutePets",
+          "#HinglishComedy",
+          "#PetFriendship"
+        ],
+        "_editor_fixes": 9
+      },
+      "status": "waiting",
+      "date": "2026-12-17"
     }
   }
 }
