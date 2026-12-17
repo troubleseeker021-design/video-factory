@@ -1,0 +1,283 @@
+{
+  "topic": "Woodpecker tongue that wraps around its skull",
+  "status": "review",
+  "made": "2026-12-16 23:57",
+  "spent_usd": 1.8925,
+  "title": "The Secret Hidden Inside a Woodpecker's Skull",
+  "duration_s": 42.7,
+  "plan": {
+    "title": "The Secret Hidden Inside a Woodpecker's Skull",
+    "hook_text": "1,000G HEAD IMPACTS 🤯",
+    "lines": [
+      "A woodpecker slams its face into trees at one thousand times gravity.",
+      "But how does its brain survive hits that would crush a human head?",
+      "Any normal creature would get instant brain damage from hammering solid wood.",
+      "Its head even heats up from pecking, forcing brief breaks to cool off.",
+      "Extra feathers shield its nostrils, and an eye screen shuts right before impact.",
+      "But the ultimate trick to protect its brain is hidden deep inside.",
+      "Its super long tongue bone actually winds right around its skull.",
+      "It acts like a built-in safety belt that cushions its brain against heavy shocks.",
+      "Then the end of that wild tongue anchors right inside its nostril cavity.",
+      "Armed with this bizarre helmet, it extracts deep tree bugs without hurting itself.",
+      "And that is why, every single time it goes to work,"
+    ],
+    "labels": [
+      "1,000G FORCE",
+      "BRAIN PROTECTION",
+      "HIGH IMPACT",
+      "OVERHEATING",
+      "EYE SHIELD",
+      "HIDDEN SECRET",
+      "WRAPPED TONGUE",
+      "SAFETY BELT",
+      "NOSTRIL ANCHOR",
+      "BUG HUNTER",
+      "THE REASON"
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "woodpecker pecking tree fast",
+          "woodpecker hammering bark",
+          "woodpecker tree trunk"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker pecking wood close up",
+          "woodpecker head motion",
+          "woodpecker on tree"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker drilling wood trunk",
+          "woodpecker tree pecking",
+          "woodpecker foraging bark"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker pausing on tree",
+          "woodpecker stopping pecking",
+          "woodpecker resting trunk"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker head extreme close up",
+          "woodpecker eye closing",
+          "woodpecker beak close up"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker side profile head",
+          "woodpecker perching tree",
+          "woodpecker portrait"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "side view of a woodpecker skull showing the long tongue bone wrapping around the back of the skull",
+        "motion": "the tongue bone sliding around the brain case"
+      },
+      {
+        "type": "xray",
+        "subject": "close up of woodpecker skull showing tongue bone cushioning the brain case",
+        "motion": "tongue bone flexing during impact"
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker tongue extending",
+          "woodpecker catching insect",
+          "woodpecker feeding trunk"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker eating larva from tree",
+          "woodpecker pulling insect bark",
+          "woodpecker feeding hole"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "woodpecker about to peck tree",
+          "woodpecker perched on wood",
+          "woodpecker tree trunk"
+        ]
+      }
+    ],
+    "caption": "A woodpecker's long tongue bone wraps completely around its skull to act like a built-in safety belt against brutal impacts! Would you ever guess a bird's tongue could save its brain? Send this to someone who loves mind-blowing nature facts! #woodpecker #naturefacts #birds #wildlife #hiddenfactshq #animals",
+    "wiki": [
+      "Woodpecker"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "woodpecker rapid hammering",
+      "",
+      "woodpecker drilling sound",
+      "",
+      "",
+      "forest birds chirping",
+      "",
+      "woodpecker pecking thud",
+      "woodpecker calling",
+      "woodpecker pecking bark",
+      ""
+    ],
+    "emojis": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ambience": "forest birds ambience"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.52,
+      "start": 1.3,
+      "id": "pb391",
+      "why": "Woodpecker hammering its beak into the tree bark"
+    },
+    {
+      "kind": "real",
+      "fx": 0.55,
+      "start": 1.1,
+      "id": "pb348676",
+      "why": "Woodpecker pecking directly against the tree trunk, perfectly matching the line ",
+      "alt": {
+        "kind": "real",
+        "fx": 0.5,
+        "start": 4.8,
+        "id": "pb284629",
+        "why": "Clear, beautiful close-up of the woodpecker's head"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.48,
+      "start": 1.1,
+      "id": "pb21964",
+      "why": "woodpecker hammering into solid wood with head in motion",
+      "alt": {
+        "kind": "real",
+        "fx": 0.54,
+        "start": 1.6,
+        "id": "pb392",
+        "why": "woodpecker hammering into solid wood log"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.48,
+      "start": 0.0,
+      "id": "pb306602",
+      "why": "Clear, beautiful shot of a woodpecker resting calmly on a branch",
+      "alt": {
+        "kind": "real",
+        "fx": 0.38,
+        "start": 4.7,
+        "id": "pb43758",
+        "why": "Woodpecker perched atop stump taking a pause"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.35,
+      "start": 5.5,
+      "id": "pb3285",
+      "why": "Clear, beautiful close profile view of the woodpecker's head, beak, and eye.",
+      "alt": {
+        "kind": "real",
+        "fx": 0.55,
+        "start": 4.9,
+        "id": "pb284701",
+        "why": "Clear close-up showing the woodpecker's head, eye, and nostril feathers."
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.43,
+      "start": 1.9,
+      "id": "pb43757",
+      "why": "Clear, beautiful shot of a woodpecker with its head clearly visible",
+      "alt": {
+        "kind": "real",
+        "fx": 0.42,
+        "start": 2.2,
+        "id": "pb341429",
+        "why": "Clear shot of a woodpecker on a tree trunk, perfect for vertical framing."
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.46,
+      "start": 4.2,
+      "id": "pb319734",
+      "why": "Clear and beautiful shot of a woodpecker, perfectly suited for vertical cropping",
+      "alt": {
+        "kind": "real",
+        "fx": 0.48,
+        "start": 4.1,
+        "id": "pb150713",
+        "why": "close-up of woodpecker head and beak"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 2.3,
+      "id": "pb216713",
+      "why": "Close-up showing the woodpecker's head and beak probing into the wood",
+      "alt": {
+        "kind": "real",
+        "fx": 0.6,
+        "start": 2.5,
+        "id": "pb4108",
+        "why": "The woodpecker has its beak in a tree crevice, actively extracting bugs from the"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.52,
+      "start": 1.3,
+      "id": "pb391",
+      "why": "Woodpecker hammering its beak into the tree bark",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "woodpecker",
+    "naturefacts",
+    "birds",
+    "wildlife",
+    "hiddenfactshq",
+    "animals"
+  ]
+}
