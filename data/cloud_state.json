@@ -1,6 +1,49 @@
 {
   "offset": 41248593,
-  "pending": {},
+  "pending": {
+    "af26e822b7": {
+      "vid": "20261217-122324-how-hagfish-choke-predators-with-instant-slime-hi",
+      "post": {
+        "title": "Hagfish Ka Instant Slime Trap",
+        "created": "2026-12-17T12:27:04",
+        "source": "gemini:gemini-3.7-flash",
+        "theme": "ocean",
+        "hook": "Hagfish apne predator ka gala instant slime bomb se ghot deti hai",
+        "series": "Samundar Ke Rahasya #23",
+        "question": "Kya 1 lakh rupaye ke liye is hagfish ko chhuoge, haan ya naa?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "bold_fact",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Hagfish Ka Instant Slime Trap | Samundar Ke Rahasya #23 #shorts",
+          "description": "Jab koi shark Hagfish ko bite karti hai, toh 90 glands se nikalta slime unka gala ghont deta hai! 🦈\n\n👇 Kya 1 lakh rupaye ke liye is hagfish ko chhuoge, haan ya naa?\n\n#hagfish #sciencefacts #marinebiology #ajabgajab #wildlifehindi #shorts #shorts",
+          "tags": [
+            "hagfish",
+            "sciencefacts",
+            "marinebiology",
+            "ajabgajab",
+            "wildlifehindi",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Jab koi shark Hagfish ko bite karti hai, toh 90 glands se nikalta slime unka gala ghont deta hai! 🦈 #hagfish #sciencefacts #marinebiology #ajabgajab #wildlifehindi #shorts #fyp #facts",
+        "instagram": "Hagfish Ka Instant Slime Trap\n\nJab koi shark Hagfish ko bite karti hai, toh 90 glands se nikalta slime unka gala ghont deta hai! 🦈\n\n👇 Kya 1 lakh rupaye ke liye is hagfish ko chhuoge, haan ya naa?\n\n#hagfish #sciencefacts #facts",
+        "facebook": "Samundar Ke Rahasya #23 🔎 Jab koi shark Hagfish ko bite karti hai, toh 90 glands se nikalta slime unka gala ghont deta hai! 🦈\n\n👇 Kya 1 lakh rupaye ke liye is hagfish ko chhuoge, haan ya naa?\n\n#hagfish #sciencefacts #marinebiology #ajabgajab #wildlifehindi #shorts",
+        "script": "Hagfish apne predator ka gala instant slime bomb se ghot deti hai Jaise hi predator bite karta hai iske glands paani mein micro fibers chhodte hain Yeh slime sirf 400 milliseconds mein phailti hai lekin crazy baat toh ab aayegi Sirf 1 chammach slime 10,000 guna phailkar dum ghotne wala keechad ban jaati hai Ab khud na phasne ke liye yeh zinda noodle body mein gaanth baandh leti hai Phir usi knot ko slide karke saara slime ponchhti hai aur aaraam se nikal jaati hai Kya 1 lakh rupaye ke liye is chipchipi hagfish ko chhuoge? Comment mein haan ya naa batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEJ2sj1YttbVjUm2I9l9KamLnz5im2AAIXCQACNOkhRaMP9FbeafQCPQQ",
+      "channel": "hi",
+      "message_id": 1063,
+      "created": "2026-12-17T12:29:00.372187",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -5884,6 +5927,38 @@
         }
       },
       "stats_at": "2026-12-17T11:00:39"
+    },
+    {
+      "title": "How Hagfish Choke Predators With Instant Slime",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/dOHdpy4Qm80",
+        "Facebook": "https://www.facebook.com/reel/1148183778033648",
+        "Instagram": "https://www.instagram.com/reel/DhDLcb6TdXz/"
+      },
+      "created": "2026-12-17T12:25:46",
+      "theme": "ocean",
+      "hook": "Hagfish choke attacking predators with instant expanding slime.",
+      "series": "Ocean Secrets #23",
+      "hook_style": "bold_fact",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEJGsj1RseQfi_UFxk_QSf_7VEs65SAAIWCQACNOkhRYunlntLXldCPQQ",
+      "youtube": {
+        "title": "How Hagfish Choke Predators With Instant Slime | Ocean Secrets #23 #shorts",
+        "description": "When predators bite a hagfish, ninety glands deploy an expanding gel that chokes gills in milliseconds. 🦈\n\n👇 Would you touch a hagfish for a thousand dollars, yes or no?\n\n#ocean #animals #nature #marinebiology #deepsea #hagfish #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "nature",
+          "marinebiology",
+          "deepsea",
+          "hagfish",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "How Hagfish Choke Predators With Instant Slime\n\nWhen predators bite a hagfish, ninety glands deploy an expanding gel that chokes gills in milliseconds. 🦈\n\n👇 Would you touch a hagfish for a thousand dollars, yes or no?\n\n#ocean #animals #facts",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-16 19:15",
@@ -13255,6 +13330,5 @@
       "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, props and consistency were good in both).",
       "Kling 2.6 Pro": "not tested yet"
     }
-  },
-  "make_after": "2026-12-17T12:05"
+  }
 }

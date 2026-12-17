@@ -1287,5 +1287,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a crocodile with an earthen pot on its snout.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "how-hagfish-choke-predators-with-instant-slime",
+    "title": "How Hagfish Choke Predators With Instant Slime",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Hagfish choke attacking predators with instant expanding slime.",
+    "date": "2026-12-17"
   }
 ]
