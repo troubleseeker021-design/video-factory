@@ -11616,6 +11616,35 @@
       "model": "gemini-omni-1.2-flash",
       "secs": 30.0,
       "date": "2026-12-17"
+    },
+    {
+      "title": "Adalat-e-Badal: The Egg Carton Case",
+      "format": "courtroom interrogation",
+      "story_source": "original",
+      "animals": [
+        "parrot",
+        "dog"
+      ],
+      "cast": [
+        {
+          "name": "Totaram",
+          "look": "Adult male Indian Ringneck parrot, bright lime-green feathers, sleek rose-pink and black neck ring, sharp curved red beak",
+          "personality": "Pompous, fiery dramatic prosecutor",
+          "signature": "Rapid theatrical head-bobs while pacing left and right",
+          "voice": "Adult male, sharp high-pitched squawky tone, rapid-fire speed, neutral Indian accent, hyper-dramatic desi lawyer delivery"
+        },
+        {
+          "name": "Badal",
+          "look": "Adult male Golden Retriever, fluffy honey-gold coat, gigantic drooping floppy ears, massive soulful brown puppy eyes",
+          "personality": "Clumsy, guilt-ridden sweet drama king",
+          "signature": "Slow guilty side-eye while lifting one heavy front paw in mock innocence",
+          "voice": "Adult male, deep warm husky pitch, slow timid speed, neutral Indian accent, whining apologetic delivery"
+        }
+      ],
+      "cost_inr": 285,
+      "model": "gemini-omni-1.2-flash",
+      "secs": 30.0,
+      "date": "2026-12-17"
     }
   ],
   "omni_stars": {
@@ -11631,6 +11660,22 @@
       "look": "Young fawn pug, chubby build, wrinkly forehead, big bulging eyes, wearing tiny toy sunglasses pushed up on his head",
       "voice": "Young male, high squeaky wheezy pitch, very fast speed, neutral Indian accent, panicked and breathy delivery",
       "personality": "Eager, clumsy nervous sidekick",
+      "first": "2026-12-17"
+    },
+    "totaram": {
+      "name": "Totaram",
+      "look": "Adult male Indian Ringneck parrot, bright lime-green feathers, sleek rose-pink and black neck ring, sharp curved red beak",
+      "voice": "Adult male, sharp high-pitched squawky tone, rapid-fire speed, neutral Indian accent, hyper-dramatic desi lawyer delivery",
+      "personality": "Pompous, fiery dramatic prosecutor",
+      "signature": "Rapid theatrical head-bobs while pacing left and right",
+      "first": "2026-12-17"
+    },
+    "badal": {
+      "name": "Badal",
+      "look": "Adult male Golden Retriever, fluffy honey-gold coat, gigantic drooping floppy ears, massive soulful brown puppy eyes",
+      "voice": "Adult male, deep warm husky pitch, slow timid speed, neutral Indian accent, whining apologetic delivery",
+      "personality": "Clumsy, guilt-ridden sweet drama king",
+      "signature": "Slow guilty side-eye while lifting one heavy front paw in mock innocence",
       "first": "2026-12-17"
     }
   },
@@ -12587,7 +12632,7 @@
           ]
         }
       },
-      "status": "approved",
+      "status": "made",
       "date": "2026-12-17"
     }
   },
