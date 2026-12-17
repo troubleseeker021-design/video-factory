@@ -12869,7 +12869,7 @@
       "c1o": {
         "name": "Cardio Uncle upright - Omni 1.2 Flash",
         "capability": "single-character lip-sync (upright, free jaw)",
-        "status": "running",
+        "status": "done",
         "settings": {
           "model": "gemini-omni-1.2-flash",
           "aspect_ratio": "9:16",
@@ -12886,7 +12886,100 @@
         "est_inr": 95,
         "billed_inr": null,
         "date": "2026-12-17T07:05Z",
-        "source": "live"
+        "source": "live",
+        "paid": true,
+        "usage": {
+          "total_tokens": 59313,
+          "total_input_tokens": 331,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 331
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 57920,
+          "output_tokens_by_modality": [
+            {
+              "modality": "video",
+              "tokens": 57920
+            }
+          ],
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 1062,
+          "initial_input_tokens": 331
+        },
+        "resolution_actual": "720x1280",
+        "duration_s": 10.0,
+        "has_sound": true,
+        "check": {
+          "transcript": "Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?",
+          "technical": {
+            "no_duplication": {
+              "pass": true,
+              "note": "Single character shown consistently."
+            },
+            "anatomy": {
+              "pass": true,
+              "note": "Anatomy remains stable and normal."
+            },
+            "characters_match": {
+              "pass": true,
+              "note": "Senior beagle matches prompt description."
+            },
+            "props_consistent": {
+              "pass": true,
+              "note": "Remote control and sofa remain intact."
+            },
+            "lip_sync": {
+              "pass": false,
+              "note": "Mouth does not open or move during speech."
+            },
+            "dialogue_accuracy": {
+              "pass": true,
+              "note": "Dialogue spoken cleanly in prompt order."
+            },
+            "action_as_described": {
+              "pass": false,
+              "note": "Character fails to move jaw or lips while talking."
+            },
+            "no_text_or_watermark": {
+              "pass": true,
+              "note": "No text or watermarks present."
+            },
+            "audio_present": {
+              "pass": true,
+              "note": "Dialogue audio is clearly audible."
+            }
+          },
+          "creative": {
+            "verdict": "partial",
+            "note": "Deadpan expression lands well, but lack of facial animation detracts from delivery."
+          },
+          "failure_reasons": [
+            "No lip sync or jaw movement during spoken lines."
+          ],
+          "_checker": "gemini-flash-latest"
+        },
+        "technical_verdict": "FAIL",
+        "failed_criteria": [
+          "lip_sync",
+          "action_as_described"
+        ],
+        "creative": {
+          "verdict": "partial",
+          "note": "Deadpan expression lands well, but lack of facial animation detracts from delivery."
+        },
+        "transcript": "Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?",
+        "failure_reasons": [
+          "No lip sync or jaw movement during spoken lines."
+        ],
+        "claude_review": null,
+        "branch_files": [
+          "c1o_Omni_12_Flash.mp4",
+          "c1o_frames.jpg",
+          "c1o_every_0.5s.jpg"
+        ]
       }
     },
     "capabilities": {
@@ -12899,12 +12992,13 @@
         "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
       },
       "single-character lip-sync (upright, free jaw)": {
-        "trials": 1,
+        "trials": 2,
         "passes": 0,
         "notes": [
-          "c1s 2026-12-17: FAIL; action_as_described"
+          "c1s 2026-12-17: FAIL; action_as_described",
+          "c1o 2026-12-17: FAIL; lip_sync; action_as_described"
         ],
-        "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
+        "confidence": "provisional - 0/2 passes; small samples are never conclusive, re-test whenever settings or models change"
       }
     }
   }
