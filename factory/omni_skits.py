@@ -126,6 +126,7 @@ Return JSON:
   "animals": ["dog", ...],
   "cast": [{{"name": "Biscuit", "look": "exact appearance: species, breed, size, age, colours, one special detail",
             "personality": "2-4 words, e.g. bossy, dramatic show-off",
+            "signature": "one signature behaviour or catchphrase habit viewers will remember",
             "voice": "full voice description that fits the personality: age, gender, pitch, speed, Indian accent,
                       delivery - clearly different from every other character"}}],
   "room": "the one location, same in all beats", "camera": "how it is filmed, same in all beats",
@@ -268,6 +269,13 @@ strongest production-ready version. Video money is only spent on scripts you pas
 THE SCRIPT:
 {script}
 
+CHARACTER BIBLE (permanent - a returning character keeps EXACTLY these attributes; never give a new character a
+name that is already in the bible):
+{bible}
+
+PREVIOUS SCRIPTS (do not recycle their conflicts, jokes, lines, character dynamics or endings):
+{previous}
+
 MUST STAY TRUE: 30 seconds = three interconnected parts of 10 s; natural spontaneous Hinglish/Hindi in Roman letters;
 absurd, unpredictable, expressive, relatable, family-friendly; the same look, personality, voice, place and body
 proportions in all three parts; dialogue and actions must really fit inside each 10 s with room for reactions and
@@ -300,15 +308,32 @@ HARD RULES (fix any break):
 7. Nothing unsafe for an animal, no body/diet jokes, no clear human face, no known film/cartoon character.
 8. ANY pig, piglet, hog, boar or guinea pig anywhere (character, background, food, toy, picture or word) - banned.
 
-SELF-CHECK: score honestly out of 10 (never inflate): concept_originality, first_second_hook, character_contrast,
-natural_dialogue, comic_timing, visual_storytelling, retention, unpredictability, ending_punchline, replay,
-shareability, ai_video_feasibility. If any is below 9, improve it without losing originality, real comedy or
-feasibility, then score again. A high score does not guarantee views - say what is still weak.
+ANTI-INFLATION QUALITY CONTROL (owner's protocol - do an independent, critical review):
+- Rule compliance is NOT entertainment. Never give a high score because the format or rules are met.
+- Judge whether it is genuinely funny, surprising, memorable and worth sending to a friend.
+- Push unexpected contrasts: voice pitch, physical size, confidence, behaviour, emotional reactions.
+- Every physical action has a clear cause and effect; no object, character or condition changes unexplained.
+- Check every Hindi line for natural grammar, cultural authenticity, flow and punch; replace generic lines with
+  distinctive, character-specific punchlines.
+- Internally write at least 3 alternative hooks and 3 alternative punchlines; keep the strongest combination
+  (entertainment, originality, production feasibility) and list them.
+- Check that it is still entertaining with NO sound and NO dialogue.
+- Score THREE separate groups, honestly:
+  creative (1-10 each): concept_originality, first_second_hook, character_contrast, dialogue, comic_timing,
+    unpredictability, ending_punchline, replay, shareability, funny_without_sound
+  compliance: pass/fail for each hard rule 1-8
+  ai_feasibility (1-10): how likely the video model renders it with no glitches
+- The goal is not a 9.5 rating but a script that truly deserves it. Most first drafts are 5-7. Never claim
+  guaranteed virality. "approve" only if every creative score is honestly 8 or more and every rule passes.
 
 Return JSON with the SAME script format plus extra fields per part:
-{{"problems_found": ["hard-rule breaks you fixed"], "improvements": ["what you made better"],
-  "scores": {{"concept_originality": 0, ...all 12}}, "weaknesses": ["honest remaining risks"],
-  "hook_captions": ["5 curiosity captions in Hinglish"],
+{{"verdict": "approve" or "needs_work", "problems_found": ["hard-rule breaks you fixed"],
+  "improvements": ["what you made better"],
+  "alternatives": {{"hooks": ["3 options"], "punchlines": ["3 options"], "chosen": "which and why"}},
+  "scores": {{"creative": {{"concept_originality": 0, ...all 10}}, "compliance": {{"rule1": "pass", ...}},
+             "ai_feasibility": 0}},
+  "weaknesses": ["creative weaknesses"], "continuity_errors": ["..."], "production_risks": ["..."],
+  "originality_concerns": ["..."], "hook_captions": ["5 curiosity captions in Hinglish"],
   "script": {{...the full improved script; each part may also have "camera": "...", "timing": "0-3 s ..., 3-7 s ...",
              "expressions": "..."}}}}"""
 
@@ -398,8 +423,12 @@ def write_script(cfg, st):
     recent = [f'{s.get("title")} ({s.get("format")}; {s.get("story_source") or "original"}; '
               f'{", ".join(s.get("animals") or [])})' for s in done]
     reg = st.get("omni_stars", {})
-    stars = [f'{c["name"]}: {c["look"]} Personality: {c.get("personality", "")}. Voice: {c["voice"]}'
-             for c in list(reg.values())[-10:]]
+    stars = [f'{c["name"]}: {c["look"]} Personality: {c.get("personality", "")}. Voice: {c["voice"]}.'
+             + (f' Signature: {c["signature"]}' if c.get("signature") else "") for c in list(reg.values())[-20:]]
+    previous = "\n".join(  # every script written so far (made or not), so nothing gets recycled
+        f'- {b["sk"].get("title")}: ' + " / ".join(x.get("action", "")[:90] for x in b["sk"].get("beats", [])[:3]) +
+        " | lines: " + " ".join(ln.get("text", "") for x in b["sk"].get("beats", []) for ln in x.get("lines", []))[:160]
+        for b in list(st.get("omni_scripts", {}).values())[-10:])
     cfg2 = dict(cfg, gemini_api_key=_key())  # the paid key: script writing never waits for the free quota
     import random
     mode = random.choices([m for _, m in MODES], weights=[w for w, _ in MODES])[0]
@@ -411,22 +440,29 @@ def write_script(cfg, st):
     fixes, review = [], {}
     for rnd in range(2):  # the story editor improves, scores and rewrites (twice at most, under Rs 1 in all)
         ed = gemini_json(cfg2, EDITOR.format(script=json.dumps({k: v for k, v in sk.items() if not k.startswith("_")},
-                                                               ensure_ascii=False)),
+                                                               ensure_ascii=False),
+                                             bible="\n".join(stars) or "empty", previous=previous or "none"),
                          temperature=0.5, paid_backup=True) or {}
         new, probs = ed.get("script") or {}, [str(x) for x in ed.get("problems_found") or []]
-        scores = {k: v for k, v in (ed.get("scores") or {}).items() if isinstance(v, (int, float))}
+        sc = ed.get("scores") or {}
+        creative = {k: v for k, v in (sc.get("creative") or {}).items() if isinstance(v, (int, float))}
+        failed = [k for k, v in (sc.get("compliance") or {}).items() if str(v).lower() != "pass"]
+        scores = creative
         log(f"  story editor round {rnd + 1}: {len(probs)} rule fix(es) - {'; '.join(probs)[:300]} | scores "
             f"{json.dumps(scores)[:400]}")
         if len(new.get("beats") or []) >= BEATS and new.get("cast"):
             sk = new
-            review = {k: ed.get(k) for k in ("scores", "improvements", "weaknesses", "hook_captions")}
+            review = {k: ed.get(k) for k in ("verdict", "scores", "improvements", "alternatives", "weaknesses",
+                                             "continuity_errors", "production_risks", "originality_concerns",
+                                             "hook_captions")}
         fixes += probs
-        if not probs and scores and min(scores.values()) >= 9:
+        if str(ed.get("verdict")).lower() == "approve" and not failed and creative and min(creative.values()) >= 8:
             break
     for c in sk["cast"]:  # a returning star always gets its saved look and voice, word for word
         old = reg.get(c.get("name", "").strip().lower())
         if old:
-            c.update(look=old["look"], voice=old["voice"], personality=old.get("personality", ""))
+            c.update(look=old["look"], voice=old["voice"], personality=old.get("personality", ""),
+                     signature=old.get("signature", c.get("signature", "")))
     sk["_editor_fixes"] = len(fixes)
     sk["_review"] = review
     return sk
@@ -491,14 +527,26 @@ def script_text(sk):
 
 def _review_text(sk):
     rv = sk.get("_review") or {}
-    sc = {k: v for k, v in (rv.get("scores") or {}).items() if isinstance(v, (int, float))}
+    sc = rv.get("scores") or {}
+    cr = {k: v for k, v in (sc.get("creative") or {}).items() if isinstance(v, (int, float))}
     out = ""
-    if sc:
-        avg = sum(sc.values()) / len(sc)
-        low = [f"{k.replace('_', ' ')} {v}" for k, v in sc.items() if v < 9]
-        out += f"\n📊 Editor's honest score: {avg:.1f}/10" + (f" (below 9: {', '.join(low)})" if low else "")
-    if rv.get("weaknesses"):
-        out += "\n⚠️ Still weak: " + "; ".join(str(x) for x in rv["weaknesses"][:3])
+    if cr:
+        low = [f"{k.replace('_', ' ')} {v}" for k, v in sorted(cr.items(), key=lambda kv: kv[1])[:3]]
+        out += f"\n📊 Creative {sum(cr.values()) / len(cr):.1f}/10 (lowest: {', '.join(low)})"
+    comp = sc.get("compliance") or {}
+    if comp:
+        bad = [k for k, v in comp.items() if str(v).lower() != "pass"]
+        out += f"\n✅ Rules: {len(comp) - len(bad)}/{len(comp)} pass" + (f" (failed: {', '.join(bad)})" if bad else "")
+    if isinstance(sc.get("ai_feasibility"), (int, float)):
+        out += f"\n🤖 AI video feasibility: {sc['ai_feasibility']}/10"
+    out += f"\n🧑‍⚖️ Editor verdict: {rv.get('verdict', '?')}"
+    alt = rv.get("alternatives") or {}
+    if alt.get("chosen"):
+        out += f"\n🎯 Chosen hook/punchline: {str(alt['chosen'])[:200]}"
+    for key, label in (("weaknesses", "Creative weaknesses"), ("continuity_errors", "Continuity"),
+                       ("production_risks", "Production risks"), ("originality_concerns", "Originality")):
+        if rv.get(key):
+            out += f"\n⚠️ {label}: " + "; ".join(str(x) for x in rv[key][:2])[:250]
     if rv.get("hook_captions"):
         out += "\n\n💬 Caption ideas:\n" + "\n".join(f"• {c}" for c in rv["hook_captions"][:5])
     return out
@@ -598,7 +646,8 @@ def run(task="comedy_omni"):
         k = c.get("name", "").strip().lower()
         if k and k != "narrator" and k not in reg:
             reg[k] = {"name": c["name"], "look": c["look"], "voice": c["voice"],
-                      "personality": c.get("personality", ""), "first": _dt.date.today().isoformat()}
+                      "personality": c.get("personality", ""), "signature": c.get("signature", ""),
+                      "first": _dt.date.today().isoformat()}
     write_json(STATE_PATH, st)
     log(f"Omni skit done: {total:.1f}s, about Rs {cost}, credit left about Rs {left:.0f}")
     if chat:
