@@ -363,6 +363,9 @@ def _push(branch=BRANCH):
 
 
 def run(task="comedy_sample"):
+    if task == "comedy_omni":  # Dec 17: fully automatic talking-kitten skits (Google Omni Flash)
+        from . import omni_skits
+        return omni_skits.run(task)
     cfg = load_config()
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT, exist_ok=True)
