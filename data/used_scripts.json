@@ -1305,5 +1305,15 @@
     "hook_style": "never_seen",
     "hook": "You've never seen an assassin bug wear dead corpses as armor.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "the-3-foot-giant-squirrel-hiding-in-india-s-trees",
+    "title": "The 3-Foot Giant Squirrel Hiding in India's Trees",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "Malabar giant squirrel: a purple-and-maroon squirrel of Indian forests, about a metre long with its tail, that can leap around 6 metres between trees",
+    "hook_style": "you_body",
+    "hook": "Your park squirrel is tiny—India's giant squirrel is rich maroon.",
+    "date": "2026-12-17"
   }
 ]
