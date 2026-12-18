@@ -1324,5 +1324,14 @@
     "hook_style": "contradiction",
     "hook": "Male anglerfish don't just mate. They melt into her body.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "the-tiny-fly-that-decapitates-living-fire-ants",
+    "title": "The Tiny Fly That Decapitates Living Fire Ants",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Phorid flies secretly inject fire ants to pop their heads.",
+    "date": "2026-12-18"
   }
 ]
