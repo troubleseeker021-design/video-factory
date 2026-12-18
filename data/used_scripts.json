@@ -1342,5 +1342,14 @@
     "hook_style": "contradiction",
     "hook": "The flashlight fish shines a glowing blue beam from under its eyes.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "this-parasite-makes-its-host-drown-itself",
+    "title": "This Parasite Makes Its Host Drown Itself",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "Hairworms hijack cricket brains and force them to drown.",
+    "date": "2026-12-18"
   }
 ]
