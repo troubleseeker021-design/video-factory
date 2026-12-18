@@ -1315,5 +1315,14 @@
     "hook_style": "you_body",
     "hook": "Your park squirrel is tiny—India's giant squirrel is rich maroon.",
     "date": "2026-12-17"
+  },
+  {
+    "id": "why-male-anglerfish-melt-into-females-forever",
+    "title": "Why Male Anglerfish Melt Into Females Forever",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Male anglerfish don't just mate. They melt into her body.",
+    "date": "2026-12-18"
   }
 ]
