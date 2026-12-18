@@ -11782,7 +11782,7 @@
         }
       },
       "stats_at": "2026-12-18T11:01:31",
-      "ig_tries": 1,
+      "ig_tries": 2,
       "ig_fix": true
     },
     {
@@ -13648,5 +13648,5 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-17"
+  "ig_retry_block_hi": "2026-12-18"
 }
