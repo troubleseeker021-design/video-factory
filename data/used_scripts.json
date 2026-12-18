@@ -1388,5 +1388,14 @@
     "hook_style": "bold_fact",
     "hook": "Russell's viper venom can cause severe internal bleeding and widespread blood clotting.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "the-ocean-landmine-that-survives-on-dry-land",
+    "title": "The Ocean Landmine That Survives on Dry Land",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your foot could trigger the stonefish's thirteen lethal venom needles.",
+    "date": "2026-12-18"
   }
 ]
