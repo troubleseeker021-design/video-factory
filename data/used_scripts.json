@@ -1397,5 +1397,14 @@
     "hook_style": "you_body",
     "hook": "Your foot could trigger the stonefish's thirteen lethal venom needles.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "the-animal-that-fights-with-its-own-skeleton",
+    "title": "The Animal That Fights With Its Own Skeleton",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "contradiction",
+    "hook": "Ribbed newts aren't helpless. They stab predators with their skeleton.",
+    "date": "2026-12-18"
   }
 ]

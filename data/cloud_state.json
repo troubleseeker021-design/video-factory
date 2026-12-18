@@ -1,6 +1,49 @@
 {
   "offset": 41248597,
-  "pending": {},
+  "pending": {
+    "477b920afb": {
+      "vid": "20261218-193625-the-animal-that-fights-with-its-own-skeleton-hi",
+      "post": {
+        "title": "Nature Ka Asli Wolverine: Ribbed Newt",
+        "created": "2026-12-18T19:42:51",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Humein lagta hai yeh chhota sa jeev bechara hai lekin yeh apne skeleton se hi dushmano ko stab kar deta hai.",
+        "series": "Anokhe Jaanwar #47",
+        "question": "Kya aap is newt ko hath mein uthayenge, yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "contradiction",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Nature Ka Asli Wolverine: Ribbed Newt | Anokhe Jaanwar #47 #shorts",
+          "description": "Spanish ribbed newt apne hi ribcage se dushmano ko poison kar deta hai! 🧪🦎\n\n👇 Kya aap is newt ko hath mein uthayenge, yes ya no?\n\n#animals #nature #wildlife #sciencefacts #hinglish #wolverine #shorts",
+          "tags": [
+            "animals",
+            "nature",
+            "wildlife",
+            "sciencefacts",
+            "hinglish",
+            "wolverine",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Spanish ribbed newt apne hi ribcage se dushmano ko poison kar deta hai! 🧪🦎 #animals #nature #wildlife #sciencefacts #hinglish #wolverine #fyp #facts",
+        "instagram": "Nature Ka Asli Wolverine: Ribbed Newt\n\nSpanish ribbed newt apne hi ribcage se dushmano ko poison kar deta hai! 🧪🦎\n\n👇 Kya aap is newt ko hath mein uthayenge, yes ya no?\n\n#animals #nature #facts",
+        "facebook": "Anokhe Jaanwar #47 🔎 Spanish ribbed newt apne hi ribcage se dushmano ko poison kar deta hai! 🧪🦎\n\n👇 Kya aap is newt ko hath mein uthayenge, yes ya no?\n\n#animals #nature #wildlife #sciencefacts #hinglish #wolverine",
+        "script": "Humein lagta hai yeh chhota sa jeev bechara hai lekin yeh apne skeleton se hi dushmano ko stab kar deta hai. Jab bhi koi predator attack karta hai toh yeh amphibian apna ribcage bahar ki taraf push karta hai. Aur sabse badi baat kya hai asli twist toh ab aata hai. Iski nukili ribs skin ko faad kar toxic spears ki tarah bahar nikal aati hain. Matlab yeh toh nature ka real-life Wolverine hai bas bina metal ke. Phir iske cells regenerate hote hain aur phati hui skin bas 2 se 4 din mein bilkul thik ho jaati hai. Bhai yeh sirf ek din aur zinda rehne ke liye khud ko hi bhaala maar leta hai. Kya aap is newt ko hath mein uthayenge, yes ya no? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIETmsljQe9Ka9uD-j68W1fnXi0d0tmAAKVCQACNOkpRcGsx3BNRPygPQQ",
+      "channel": "hi",
+      "message_id": 1102,
+      "created": "2026-12-18T19:44:08.847548",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -6015,6 +6058,38 @@
         ]
       },
       "instagram": "Why Russell's Viper Is One of Asia's Deadliest Snakes\n\nHow venom from India's Russell's viper turns blood into a solid clot in seconds 🐍\n\n👇 Scarier: cobra venom or viper venom?\n\n#animals #science #facts",
+      "channel": "en"
+    },
+    {
+      "title": "The Animal That Fights With Its Own Skeleton",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/tMS6CfqkBbQ",
+        "Facebook": "https://www.facebook.com/reel/1170009679217605",
+        "Instagram": "https://www.instagram.com/reel/DhGiCJfNl5x/"
+      },
+      "created": "2026-12-18T19:38:26",
+      "theme": "animals",
+      "hook": "Ribbed newts aren't helpless. They stab predators with their skeleton.",
+      "series": "Animal Secrets #47",
+      "hook_style": "contradiction",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIES2sljL5cpkp8aU6e0HnTro635kIEAAKUCQACNOkpRUAcgllIpFegPQQ",
+      "youtube": {
+        "title": "The Animal That Fights With Its Own Skeleton | Animal Secrets #47 #shorts",
+        "description": "The Spanish ribbed newt pushes its sharp ribs straight through its skin to poison predators. 🧪🦎\n\n👇 Would you pick up this newt, yes or no?\n\n#animals #nature #wildlife #creepy #amphibians #spanishribbednewt #shorts",
+        "tags": [
+          "animals",
+          "nature",
+          "wildlife",
+          "creepy",
+          "amphibians",
+          "spanishribbednewt",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Animal That Fights With Its Own Skeleton\n\nThe Spanish ribbed newt pushes its sharp ribs straight through its skin to poison predators. 🧪🦎\n\n👇 Would you pick up this newt, yes or no?\n\n#animals #nature #facts",
       "channel": "en"
     }
   ],
@@ -13637,6 +13712,5 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-18",
-  "make_after": "2026-12-18T19:22"
+  "ig_retry_block_hi": "2026-12-18"
 }
