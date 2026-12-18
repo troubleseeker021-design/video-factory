@@ -1406,5 +1406,25 @@
     "hook_style": "contradiction",
     "hook": "Ribbed newts aren't helpless. They stab predators with their skeleton.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "why-drug-companies-hunt-horseshoe-crabs-for-blue-b",
+    "title": "Why Drug Companies Hunt Horseshoe Crabs for Blue Blood",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "Horseshoe crabs on the Odisha coast: older than dinosaurs, with bright blue blood that is used to test the safety of medicines and vaccines",
+    "hook_style": "secret",
+    "hook": "Drug companies harvest bright blue horseshoe crab blood.",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "the-mystery-of-india-s-blood-red-rain",
+    "title": "The Mystery of India's Blood Red Rain",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Kerala's red rain (2001): rain fell red for weeks; scientists found it was coloured by spores of a tiny alga (Trentepohlia), not blood or aliens",
+    "hook_style": "contradiction",
+    "hook": "Red rain fell over India, but it wasn't blood.",
+    "date": "2026-12-18"
   }
 ]
