@@ -1370,5 +1370,14 @@
     "hook_style": "bold_fact",
     "hook": "Sundarbans villagers tried deterring deadly tiger ambushes with backwards face masks.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "the-ocean-worm-that-bites-with-real-metal-teeth",
+    "title": "The Ocean Worm That Bites With Real Metal Teeth",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "you_body",
+    "hook": "You think worms are soft, but bloodworms bite with metal.",
+    "date": "2026-12-18"
   }
 ]
