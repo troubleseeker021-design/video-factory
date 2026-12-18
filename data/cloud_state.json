@@ -1,48 +1,6 @@
 {
   "offset": 41248597,
   "pending": {
-    "3d8d7341dc": {
-      "vid": "20261217-172536-why-this-bug-wears-dead-corpses-as-armor-hi",
-      "post": {
-        "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach",
-        "created": "2026-12-17T17:31:06",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "animals",
-        "hook": "Aapne aisa khatarnak shikari keeda kabhi nahi dekha hoga jo lashe pehenta hai",
-        "series": "Anokhe Jaanwar #40",
-        "question": "Is this corpse armor genius or gross?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "never_seen",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach | Anokhe Jaanwar #40 #shorts",
-          "description": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug #shorts",
-          "tags": [
-            "animals",
-            "nature",
-            "bugs",
-            "creepy",
-            "insects",
-            "assassinbug",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜 #animals #nature #bugs #creepy #insects #assassinbug #fyp #facts",
-        "instagram": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach\n\nThe assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #facts",
-        "facebook": "Anokhe Jaanwar #40 🔎 The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug",
-        "script": "Aapne aisa khatarnak shikari keeda kabhi nahi dekha hoga jo lashe pehenta hai Hamein lagta hai keede sirf normal camouflage se chhupte hain Lekin yeh predator ek alag hi level ki trick chalaata hai Yeh ants mein venom daal kar unhe andar se khali kar deta hai Aur yahin twist hai ki yeh unke khali skeletons ko apni peeth par chipka leta hai Spiders asli keede ki jagah is fake armor ko kaat ti hain aur yeh uska desi jugaad hai Yeh apni safety ke liye victims ki dead body pehenta hai Sach-sach batana, yeh dead body armor genius hai ya gross? Comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIELWskHJ_RzYSLBzH-OXarDDGS8M-VAAJFCQACNOkhRT593d9dpZRXPQQ",
-      "channel": "hi",
-      "message_id": 1069,
-      "created": "2026-12-17T17:32:16.779441",
-      "scheduled": true
-    },
     "d47a82784f": {
       "vid": "20261217-222129-the-3-foot-giant-squirrel-hiding-in-india-s-trees-hi",
       "post": {
@@ -6048,7 +6006,7 @@
   "comments_day": "2026-12-17",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-17 18:00",
+  "last_hi_slot": "2026-12-18 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -11878,6 +11836,38 @@
         ]
       },
       "instagram": "Hagfish Ka Instant Slime Trap\n\nJab koi shark Hagfish ko bite karti hai, toh 90 glands se nikalta slime unka gala ghont deta hai! 🦈\n\n👇 Kya 1 lakh rupaye ke liye is hagfish ko chhuoge, haan ya naa?\n\n#hagfish #sciencefacts #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/nIMv8MLJfTY",
+        "Facebook": "https://www.facebook.com/reel/1905057450687118",
+        "Instagram": "https://www.instagram.com/reel/DhEr7yrARe3/"
+      },
+      "created": "2026-12-17T17:31:06",
+      "theme": "animals",
+      "hook": "Aapne aisa khatarnak shikari keeda kabhi nahi dekha hoga jo lashe pehenta hai",
+      "series": "Anokhe Jaanwar #40",
+      "hook_style": "never_seen",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIELWskHJ_RzYSLBzH-OXarDDGS8M-VAAJFCQACNOkhRT593d9dpZRXPQQ",
+      "youtube": {
+        "title": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach | Anokhe Jaanwar #40 #shorts",
+        "description": "The assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #bugs #creepy #insects #assassinbug #shorts",
+        "tags": [
+          "animals",
+          "nature",
+          "bugs",
+          "creepy",
+          "insects",
+          "assassinbug",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Kyon Yeh Keeda Pehenta Hai Murdo Ka Kavach\n\nThe assassin bug Acanthaspis petax stacks up to 20 dead ant skeletons on its back to fool jumping spiders! 🐜\n\n👇 Is this corpse armor genius or gross?\n\n#animals #nature #facts",
       "channel": "hi"
     }
   ],
