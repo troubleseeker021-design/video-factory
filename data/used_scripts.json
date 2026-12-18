@@ -1333,5 +1333,14 @@
     "hook_style": "secret",
     "hook": "Phorid flies secretly inject fire ants to pop their heads.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "the-fish-with-a-built-in-flashlight",
+    "title": "The Fish with a Built-in Flashlight",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "The flashlight fish shines a glowing blue beam from under its eyes.",
+    "date": "2026-12-18"
   }
 ]
