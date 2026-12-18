@@ -898,7 +898,7 @@
     "1216-how-owls-turn-their-heads-so-far-hi": {
       "topic": "How owls turn their heads so far (Hindi)",
       "channel": "hi",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-16 06:55",
       "title": "Ullu 270 Degree Gardan Kaise Ghumate Hain?",
       "duration_s": 58.0,
@@ -957,7 +957,13 @@
         "ScienceShorts"
       ],
       "redone": "2026-12-16 07:57",
-      "checked": "2026-12-16 08:07"
+      "checked": "2026-12-16 08:07",
+      "posted": "2026-12-18 13:32",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/cRt6koitrDY",
+        "Facebook": "https://www.facebook.com/reel/1171655138572475",
+        "Instagram": "https://www.instagram.com/reel/DhF3hsysC5B/"
+      }
     },
     "1216-woodpecker-tongue-that-wraps-around-its-": {
       "topic": "Woodpecker tongue that wraps around its skull",
