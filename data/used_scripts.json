@@ -1351,5 +1351,24 @@
     "hook_style": "daily_habit",
     "hook": "Hairworms hijack cricket brains and force them to drown.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "how-this-tiny-spider-hunts-giant-web-masters",
+    "title": "How This Tiny Spider Hunts Giant Web Masters",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "never_seen",
+    "hook": "You've never seen this: will a jumping spider outsmart deadly web-weavers?",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "why-sundarbans-villagers-wore-backwards-masks",
+    "title": "Why Sundarbans Villagers Wore Backwards Masks",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "Sundarbans: villagers once wore face masks on the BACK of their heads, because tigers usually attack from behind - and attacks dropped while they wore them",
+    "hook_style": "bold_fact",
+    "hook": "Sundarbans villagers tried deterring deadly tiger ambushes with backwards face masks.",
+    "date": "2026-12-18"
   }
 ]
