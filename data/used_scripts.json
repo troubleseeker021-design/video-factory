@@ -1379,5 +1379,14 @@
     "hook_style": "you_body",
     "hook": "You think worms are soft, but bloodworms bite with metal.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "why-russell-s-viper-is-one-of-asia-s-deadliest-sna",
+    "title": "Why Russell's Viper Is One of Asia's Deadliest Snakes",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Russell's viper venom can cause severe internal bleeding and widespread blood clotting.",
+    "date": "2026-12-18"
   }
 ]

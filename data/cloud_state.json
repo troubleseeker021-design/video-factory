@@ -1,6 +1,49 @@
 {
   "offset": 41248597,
-  "pending": {},
+  "pending": {
+    "1ac69e2faa": {
+      "vid": "20261218-131120-why-russell-s-viper-is-one-of-asia-s-deadliest-sna-hi",
+      "post": {
+        "title": "Russell's Viper Ka Venom Itna Khatarnak Kyun Hai",
+        "created": "2026-12-18T13:21:45",
+        "source": "gemini:gemini-3.8-flash",
+        "theme": "animals",
+        "hook": "Russell's viper ka venom body mein ek saath severe bleeding aur blood clotting kara deta hai",
+        "series": "Anokhe Jaanwar #46",
+        "question": "Scarier: cobra venom ya viper venom?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "bold_fact",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Russell's Viper Ka Venom Itna Khatarnak Kyun Hai | Anokhe Jaanwar #46 #shorts",
+          "description": "Russell's viper ka venom blood ko seconds mein solid bana deta hai 🐍\n\n👇 Scarier: cobra venom ya viper venom?\n\n#russellsviper #snakebite #sciencefacts #hindi #shorts #wildlife #shorts",
+          "tags": [
+            "russellsviper",
+            "snakebite",
+            "sciencefacts",
+            "hindi",
+            "shorts",
+            "wildlife",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Russell's viper ka venom blood ko seconds mein solid bana deta hai 🐍 #russellsviper #snakebite #sciencefacts #hindi #shorts #wildlife #fyp #facts",
+        "instagram": "Russell's Viper Ka Venom Itna Khatarnak Kyun Hai\n\nRussell's viper ka venom blood ko seconds mein solid bana deta hai 🐍\n\n👇 Scarier: cobra venom ya viper venom?\n\n#russellsviper #snakebite #facts",
+        "facebook": "Anokhe Jaanwar #46 🔎 Russell's viper ka venom blood ko seconds mein solid bana deta hai 🐍\n\n👇 Scarier: cobra venom ya viper venom?\n\n#russellsviper #snakebite #sciencefacts #hindi #shorts #wildlife",
+        "script": "Russell's viper ka venom body mein ek saath severe bleeding aur blood clotting kara deta hai Iska venom nason ke andar ghuste hi poore blood ko ekdam gaadha jelly bana deta hai Aur sabse darawni baat toh abhi baaki hai Bite ke sirf 20 minutes ke andar insaan ko blood ki ultiyan shuru ho sakti hain Yeh venom brain ki pituitary gland ko hamesha ke liye damage kar deta hai Research mein dekha gaya ki 29 percent survivors ke zaroori hormones hi banne band ho gaye Isiliye yeh India ke sabse deadly Big Four saapon mein gina jaata hai Cobra ka venom ya viper ka kaun sa zyada dangerous hai comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIERmslM8ZcwWMnV63vQ3S9rFkucc7QAAJyCQACNOkpRULw-uZAT4TGPQQ",
+      "channel": "hi",
+      "message_id": 1094,
+      "created": "2026-12-18T13:23:19.084941",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -5984,6 +6027,38 @@
         }
       },
       "stats_at": "2026-12-18T11:00:42"
+    },
+    {
+      "title": "Why Russell's Viper Is One of Asia's Deadliest Snakes",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/WoPpMheqeIY",
+        "Facebook": "https://www.facebook.com/reel/2229753707636420",
+        "Instagram": "https://www.instagram.com/reel/DhF2ce_Cgqm/"
+      },
+      "created": "2026-12-18T13:14:54",
+      "theme": "animals",
+      "hook": "Russell's viper venom can cause severe internal bleeding and widespread blood clotting.",
+      "series": "Animal Secrets #46",
+      "hook_style": "bold_fact",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEQ2slM2ywrWCaJJIFv9wqSxiLS-xIAAJxCQACNOkpRYpcCUdM2gtfPQQ",
+      "youtube": {
+        "title": "Why Russell's Viper Is One of Asia's Deadliest Snakes | Animal Secrets #46 #shorts",
+        "description": "How venom from India's Russell's viper turns blood into a solid clot in seconds 🐍\n\n👇 Scarier: cobra venom or viper venom?\n\n#animals #science #snakes #india #creepy #venom #shorts",
+        "tags": [
+          "animals",
+          "science",
+          "snakes",
+          "india",
+          "creepy",
+          "venom",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why Russell's Viper Is One of Asia's Deadliest Snakes\n\nHow venom from India's Russell's viper turns blood into a solid clot in seconds 🐍\n\n👇 Scarier: cobra venom or viper venom?\n\n#animals #science #facts",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-17 19:15",
@@ -13542,6 +13617,5 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-17",
-  "make_after": "2026-12-18T12:58"
+  "ig_retry_block_hi": "2026-12-17"
 }
