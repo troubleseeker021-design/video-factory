@@ -612,7 +612,7 @@
     },
     "1216-how-owls-turn-their-heads-so-far": {
       "topic": "How owls turn their heads so far",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-16 06:55",
       "spent_usd": 1.7543,
       "title": "How Owls Turn Their Heads 270 Degrees",
@@ -893,7 +893,13 @@
         "hiddenfactshq"
       ],
       "redone": "2026-12-16 07:50",
-      "checked": "2026-12-16 08:05"
+      "checked": "2026-12-16 08:05",
+      "posted": "2026-12-18 22:03",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/oRj_a6HXnVU",
+        "Facebook": "https://www.facebook.com/reel/1157979867211238",
+        "Instagram": "https://www.instagram.com/reel/DhGyAbQiVfM/"
+      }
     },
     "1216-how-owls-turn-their-heads-so-far-hi": {
       "topic": "How owls turn their heads so far (Hindi)",
