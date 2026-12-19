@@ -42,6 +42,48 @@
       "message_id": 1102,
       "created": "2026-12-18T19:44:08.847548",
       "scheduled": true
+    },
+    "f8b7f2beea": {
+      "vid": "20261219-012000-why-you-should-never-touch-this-blue-sea-slug-hi",
+      "post": {
+        "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai",
+        "created": "2026-12-19T01:23:57",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "ocean",
+        "hook": "Is chhote se blue dragon sea slug ko bhool kar bhi mat chhoona.",
+        "series": "Samundar Ke Rahasya #28",
+        "question": "Kya aap is blue slug ko chhoona chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "danger_warning",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai | Samundar Ke Rahasya #28 #shorts",
+          "description": "Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon #shorts",
+          "tags": [
+            "ocean",
+            "animals",
+            "nature",
+            "creepy",
+            "marinebiology",
+            "bluedragon",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret #ocean #animals #nature #creepy #marinebiology #bluedragon #fyp #facts",
+        "instagram": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai\n\nYeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #facts",
+        "facebook": "Samundar Ke Rahasya #28 🔎 Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon",
+        "script": "Is chhote se blue dragon sea slug ko bhool kar bhi mat chhoona. Humein lagta hai yeh 1 inch ka jeev ekdum harmless hai. Lekin ise chhoote hi jellyfish se bhi khatarnak attack hota hai. Yeh zaharili Man o' War ke stinging cells ko kha jaata hai. Aur digest karne ke bajaye yeh unhein apni body mein store kar leta hai. Matlab yeh chori ke venom ko concentrate karke aur bhi khatarnak sting deta hai. Kya aap is khoobsurat blue slug ko chhoona chahoge? Yes ya no comment mein likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEVGsl3PL-cjTRFzNBw1C9N4kB0MOrAAJbCAACRLAwRZftoYYsq8QWPQQ",
+      "channel": "hi",
+      "message_id": 1108,
+      "created": "2026-12-19T01:25:06.988050",
+      "scheduled": true
     }
   },
   "history": [
@@ -6121,9 +6163,41 @@
       },
       "instagram": "Owls can twist their heads 270 degrees thanks to 14 neck bones and extra-wide tunnels that keep blood flowing to their brain. Did you know their eyes are completely locked in place? Send this to someone who loves wild nature facts! #owl #wildlife #naturefacts #birdsofprey #animalanatomy #hiddenfactshq",
       "channel": "en"
+    },
+    {
+      "title": "Why You Should Never Touch This Blue Sea Slug",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/P84o5l9QC_g",
+        "Facebook": "https://www.facebook.com/reel/4671217046529495",
+        "Instagram": "https://www.instagram.com/reel/DhHJEAmskEW/"
+      },
+      "created": "2026-12-19T01:21:53",
+      "theme": "ocean",
+      "hook": "Never pick up this tiny blue dragon sea slug.",
+      "series": "Ocean Secrets #28",
+      "hook_style": "danger_warning",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEUWsl3LC7RWdaBh4_babPMYNMSIbPAAJaCAACRLAwRZHkyUNild4wPQQ",
+      "youtube": {
+        "title": "Why You Should Never Touch This Blue Sea Slug | Ocean Secrets #28 #shorts",
+        "description": "This pretty little sea slug is actually an ocean pirate that steals venom! 🌊 stinging hazard\n\n👇 Would you touch this blue slug, yes or no?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "nature",
+          "creepy",
+          "marinebiology",
+          "bluedragon",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why You Should Never Touch This Blue Sea Slug\n\nThis pretty little sea slug is actually an ocean pirate that steals venom! 🌊 stinging hazard\n\n👇 Would you touch this blue slug, yes or no?\n\n#ocean #animals #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-18 11:15",
+  "last_slot": "2026-12-18 19:15",
   "stats_day": "2026-12-18",
   "stats_problems": {},
   "followers": {

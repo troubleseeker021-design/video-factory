@@ -1426,5 +1426,14 @@
     "hook_style": "contradiction",
     "hook": "Red rain fell over India, but it wasn't blood.",
     "date": "2026-12-18"
+  },
+  {
+    "id": "why-you-should-never-touch-this-blue-sea-slug",
+    "title": "Why You Should Never Touch This Blue Sea Slug",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "danger_warning",
+    "hook": "Never pick up this tiny blue dragon sea slug.",
+    "date": "2026-12-19"
   }
 ]
