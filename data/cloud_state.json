@@ -1,50 +1,6 @@
 {
   "offset": 41248597,
-  "pending": {
-    "c6bb16bd55": {
-      "vid": "20261219-103403-classic-cows-friends-hi",
-      "post": {
-        "title": "Gaayon Ke Best Friends",
-        "created": "2026-12-19T10:43:23",
-        "source": "bank",
-        "theme": "animals",
-        "hook": "Gaayon ke bhi best friends hote hain aur wo unke bina stress mein aa jaati hain",
-        "series": "Anokhe Jaanwar #50",
-        "question": "Kya aapko ye baat pehle pata thi?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Gaayon Ke Best Friends | Anokhe Jaanwar #50 #shorts",
-          "description": "Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #sciencefacts #shorts #dosti #animals #shorts",
-          "tags": [
-            "cowfacts",
-            "animalfacts",
-            "sciencefacts",
-            "shorts",
-            "dosti",
-            "animals",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️ #cowfacts #animalfacts #sciencefacts #shorts #dosti #animals #fyp #facts",
-        "instagram": "Gaayon Ke Best Friends\n\nGaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #facts",
-        "facebook": "Anokhe Jaanwar #50 🔎 Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #sciencefacts #shorts #dosti #animals",
-        "script": "Gaayon ke bhi best friends hote hain aur wo unke bina stress mein aa jaati hain Researchers ne alag alag gaayon ke heart rate aur stress levels naape Jab gaay apne bestie ke saath thi toh bahut shaant thi Lekin dost se alag hote hi unka stress achanak badh gaya Matlab gaayein bhi humari tarah asli dosti nibhaati hain Apne best friend ko turant tag karo Kya aapko ye baat pehle pata thi comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAIEWWsmX83U9KjzvgSNexBQPkMZmOTdAAK3CAACRLAwRcARsa2lrvxiPQQ",
-      "channel": "hi",
-      "message_id": 1113,
-      "created": "2026-12-19T10:43:26.640694",
-      "scheduled": true
-    }
-  },
+  "pending": {},
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -6238,7 +6194,7 @@
   "comments_day": "2026-12-18",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-19 13:00",
+  "last_hi_slot": "2026-12-19 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -12437,6 +12393,38 @@
         }
       },
       "stats_at": "2026-12-19T11:01:40"
+    },
+    {
+      "title": "Gaayon Ke Best Friends",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/Fp_i30B5ufo",
+        "Facebook": "https://www.facebook.com/reel/1658103985522218",
+        "Instagram": "https://www.instagram.com/reel/DhIVXqshgzn/"
+      },
+      "created": "2026-12-19T10:43:23",
+      "theme": "animals",
+      "hook": "Gaayon ke bhi best friends hote hain aur wo unke bina stress mein aa jaati hain",
+      "series": "Anokhe Jaanwar #50",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEWWsmX83U9KjzvgSNexBQPkMZmOTdAAK3CAACRLAwRcARsa2lrvxiPQQ",
+      "youtube": {
+        "title": "Gaayon Ke Best Friends | Anokhe Jaanwar #50 #shorts",
+        "description": "Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #sciencefacts #shorts #dosti #animals #shorts",
+        "tags": [
+          "cowfacts",
+          "animalfacts",
+          "sciencefacts",
+          "shorts",
+          "dosti",
+          "animals",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Gaayon Ke Best Friends\n\nGaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-19",
