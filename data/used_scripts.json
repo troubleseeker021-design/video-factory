@@ -1472,5 +1472,15 @@
     "hook_style": "contradiction",
     "hook": "Fangtooth fish look gigantic, but they're only six inches long.",
     "date": "2026-12-19"
+  },
+  {
+    "id": "the-blind-dolphin-that-sees-with-sound",
+    "title": "The Blind Dolphin That Sees With Sound",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "The Ganges river dolphin: India's national aquatic animal is almost blind and 'sees' with sound (echolocation) in muddy water",
+    "hook_style": "danger_warning",
+    "hook": "Never think India's blind Ganges river dolphin is helpless prey.",
+    "date": "2026-12-19"
   }
 ]
