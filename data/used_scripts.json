@@ -1463,5 +1463,14 @@
     "hook_style": "",
     "hook": "Cows have best friends, and they get stressed without them.",
     "date": "2026-12-19"
+  },
+  {
+    "id": "why-this-deep-sea-monster-has-sockets-for-teeth",
+    "title": "Why This Deep-Sea Monster Has Sockets for Teeth",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Fangtooth fish look gigantic, but they're only six inches long.",
+    "date": "2026-12-19"
   }
 ]

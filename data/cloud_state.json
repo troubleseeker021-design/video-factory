@@ -1,6 +1,49 @@
 {
   "offset": 41248597,
-  "pending": {},
+  "pending": {
+    "d8e8bc052c": {
+      "vid": "20261219-172312-why-this-deep-sea-monster-has-sockets-for-teeth-hi",
+      "post": {
+        "title": "Is Deep-Sea Monster Ke Daanton Ka Pocket Kyun Hai",
+        "created": "2026-12-19T17:28:35",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Dikhne mein yeh fangtooth monster lagti hai par asal mein sirf 6 inch lambi hai.",
+        "series": "Samundar Ke Rahasya #29",
+        "question": "Kya aap ise haath mein pakadne ki himmat karoge, haan ya naa?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "contradiction",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Is Deep-Sea Monster Ke Daanton Ka Pocket Kyun Hai | Samundar Ke Rahasya #29 #shorts",
+          "description": "Deep-sea fangtooth ke daant uski body se bhi bade hote hain! 🐟\n\n👇 Kya aap ise haath mein pakadne ki himmat karoge, haan ya naa?\n\n#shorts #deepsea #sciencefacts #hinglish #oceanlife #amazingfacts #shorts",
+          "tags": [
+            "shorts",
+            "deepsea",
+            "sciencefacts",
+            "hinglish",
+            "oceanlife",
+            "amazingfacts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Deep-sea fangtooth ke daant uski body se bhi bade hote hain! 🐟 #shorts #deepsea #sciencefacts #hinglish #oceanlife #amazingfacts #fyp #facts",
+        "instagram": "Is Deep-Sea Monster Ke Daanton Ka Pocket Kyun Hai\n\nDeep-sea fangtooth ke daant uski body se bhi bade hote hain! 🐟\n\n👇 Kya aap ise haath mein pakadne ki himmat karoge, haan ya naa?\n\n#shorts #deepsea #facts",
+        "facebook": "Samundar Ke Rahasya #29 🔎 Deep-sea fangtooth ke daant uski body se bhi bade hote hain! 🐟\n\n👇 Kya aap ise haath mein pakadne ki himmat karoge, haan ya naa?\n\n#shorts #deepsea #sciencefacts #hinglish #oceanlife #amazingfacts",
+        "script": "Dikhne mein yeh fangtooth monster lagti hai par asal mein sirf 6 inch lambi hai. Samundar mein 5,000 meter neeche iske paas body size ke hisaab se sabse bade daant hain. Aur asli twist tab aata hai jab yeh apna muh band karti hai. Neeche wale daant itne bade hain ki wo seedhe iske brain ke paas tak pahunch jaate hain. Isliye nature ne khopdi mein special pockets bana diye jaise chaaku rakhne ka cover ho. Agar yeh jugaad na hota toh muh band karte hi iske apne daant brain mein ghus jaate. Kya aap ise haath mein pakadne ki himmat karoge haan ya naa comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEYWsmv5JOZHMLXzRU1ZiNaCWfBrvAAALtCQACRLA4RScnYhjlvLHgPQQ",
+      "channel": "hi",
+      "message_id": 1121,
+      "created": "2026-12-19T17:32:03.682342",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -6180,9 +6223,42 @@
         }
       },
       "stats_at": "2026-12-19T11:00:41"
+    },
+    {
+      "title": "Why This Deep-Sea Monster Has Sockets for Teeth",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/dW83uvpU098",
+        "Facebook": "https://www.facebook.com/reel/1545551774304376",
+        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+      },
+      "created": "2026-12-19T17:25:42",
+      "theme": "ocean",
+      "hook": "Fangtooth fish look gigantic, but they're only six inches long.",
+      "series": "Ocean Secrets #29",
+      "hook_style": "contradiction",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEXGsmvsYdKwkXBXXeGK40G-ISN4nLAALsCQACRLA4RWuHMw314P7gPQQ",
+      "youtube": {
+        "title": "Why This Deep-Sea Monster Has Sockets for Teeth | Ocean Secrets #29 #shorts",
+        "description": "The deep-sea fangtooth has the largest teeth of any marine fish relative to its body. 🐟\n\n👇 Would you hold this fish in your bare hand, yes or no?\n\n#ocean #deepsea #nature #marinebiology #creepycreatures #fangtooth #shorts",
+        "tags": [
+          "ocean",
+          "deepsea",
+          "nature",
+          "marinebiology",
+          "creepycreatures",
+          "fangtooth",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why This Deep-Sea Monster Has Sockets for Teeth\n\nThe deep-sea fangtooth has the largest teeth of any marine fish relative to its body. 🐟\n\n👇 Would you hold this fish in your bare hand, yes or no?\n\n#ocean #deepsea #facts",
+      "channel": "en",
+      "ig_manual": true
     }
   ],
-  "last_slot": "2026-12-18 19:15",
+  "last_slot": "2026-12-19 11:15",
   "stats_day": "2026-12-19",
   "stats_problems": {},
   "followers": {
