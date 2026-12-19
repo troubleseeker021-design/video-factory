@@ -1,49 +1,6 @@
 {
   "offset": 41248597,
-  "pending": {
-    "f8b7f2beea": {
-      "vid": "20261219-012000-why-you-should-never-touch-this-blue-sea-slug-hi",
-      "post": {
-        "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai",
-        "created": "2026-12-19T01:23:57",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "ocean",
-        "hook": "Is chhote se blue dragon sea slug ko bhool kar bhi mat chhoona.",
-        "series": "Samundar Ke Rahasya #28",
-        "question": "Kya aap is blue slug ko chhoona chahoge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "danger_warning",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai | Samundar Ke Rahasya #28 #shorts",
-          "description": "Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon #shorts",
-          "tags": [
-            "ocean",
-            "animals",
-            "nature",
-            "creepy",
-            "marinebiology",
-            "bluedragon",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret #ocean #animals #nature #creepy #marinebiology #bluedragon #fyp #facts",
-        "instagram": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai\n\nYeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #facts",
-        "facebook": "Samundar Ke Rahasya #28 🔎 Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon",
-        "script": "Is chhote se blue dragon sea slug ko bhool kar bhi mat chhoona. Humein lagta hai yeh 1 inch ka jeev ekdum harmless hai. Lekin ise chhoote hi jellyfish se bhi khatarnak attack hota hai. Yeh zaharili Man o' War ke stinging cells ko kha jaata hai. Aur digest karne ke bajaye yeh unhein apni body mein store kar leta hai. Matlab yeh chori ke venom ko concentrate karke aur bhi khatarnak sting deta hai. Kya aap is khoobsurat blue slug ko chhoona chahoge? Yes ya no comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIEVGsl3PL-cjTRFzNBw1C9N4kB0MOrAAJbCAACRLAwRZftoYYsq8QWPQQ",
-      "channel": "hi",
-      "message_id": 1108,
-      "created": "2026-12-19T01:25:06.988050",
-      "scheduled": true
-    }
-  },
+  "pending": {},
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -6167,7 +6124,7 @@
   "comments_day": "2026-12-18",
   "compile_week": "2026-W50",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-19 08:00",
+  "last_hi_slot": "2026-12-19 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -12243,6 +12200,38 @@
         ]
       },
       "instagram": "Nature Ka Asli Wolverine: Ribbed Newt\n\nSpanish ribbed newt apne hi ribcage se dushmano ko poison kar deta hai! 🧪🦎\n\n👇 Kya aap is newt ko hath mein uthayenge, yes ya no?\n\n#animals #nature #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/JEqUr-b3qmE",
+        "Facebook": "https://www.facebook.com/reel/2903342277045840",
+        "Instagram": "https://www.instagram.com/reel/DhHzGEnJgHF/"
+      },
+      "created": "2026-12-19T01:23:57",
+      "theme": "ocean",
+      "hook": "Is chhote se blue dragon sea slug ko bhool kar bhi mat chhoona.",
+      "series": "Samundar Ke Rahasya #28",
+      "hook_style": "danger_warning",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEVGsl3PL-cjTRFzNBw1C9N4kB0MOrAAJbCAACRLAwRZftoYYsq8QWPQQ",
+      "youtube": {
+        "title": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai | Samundar Ke Rahasya #28 #shorts",
+        "description": "Yeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #nature #creepy #marinebiology #bluedragon #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "nature",
+          "creepy",
+          "marinebiology",
+          "bluedragon",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Kyu Is Blue Sea Slug Ko Chhoona Mana Hai\n\nYeh sundar sa sea slug actually doosron ka venom chorata hai! 🌊 blue dragon secret\n\n👇 Kya aap is blue slug ko chhoona chahoge?\n\n#ocean #animals #facts",
       "channel": "hi"
     }
   ],
