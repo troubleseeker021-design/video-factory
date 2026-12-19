@@ -1435,5 +1435,33 @@
     "hook_style": "danger_warning",
     "hook": "Never pick up this tiny blue dragon sea slug.",
     "date": "2026-12-19"
+  },
+  {
+    "id": "how-asian-bees-cook-giant-hornets-alive",
+    "title": "How Asian Bees Cook Giant Hornets Alive",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "Honeybees don't flee giant hornets; can five hundred bees cook one alive?",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "why-mawsynram-is-the-wettest-place-on-earth",
+    "title": "Why Mawsynram Is the Wettest Place on Earth",
+    "theme": "nature",
+    "format": "standard",
+    "requested": "Mawsynram, Meghalaya - one of the wettest places on Earth: locals wear 'knups', full-body umbrellas woven from bamboo and leaves",
+    "hook_style": "never_seen",
+    "hook": "Welcome to Mawsynram, one of the rainiest places on Earth.",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "classic-cows-friends",
+    "title": "Cows Have Best Friends",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Cows have best friends, and they get stressed without them.",
+    "date": "2026-12-19"
   }
 ]

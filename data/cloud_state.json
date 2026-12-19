@@ -1,6 +1,50 @@
 {
   "offset": 41248597,
-  "pending": {},
+  "pending": {
+    "c6bb16bd55": {
+      "vid": "20261219-103403-classic-cows-friends-hi",
+      "post": {
+        "title": "Gaayon Ke Best Friends",
+        "created": "2026-12-19T10:43:23",
+        "source": "bank",
+        "theme": "animals",
+        "hook": "Gaayon ke bhi best friends hote hain aur wo unke bina stress mein aa jaati hain",
+        "series": "Anokhe Jaanwar #50",
+        "question": "Kya aapko ye baat pehle pata thi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Gaayon Ke Best Friends | Anokhe Jaanwar #50 #shorts",
+          "description": "Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #sciencefacts #shorts #dosti #animals #shorts",
+          "tags": [
+            "cowfacts",
+            "animalfacts",
+            "sciencefacts",
+            "shorts",
+            "dosti",
+            "animals",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️ #cowfacts #animalfacts #sciencefacts #shorts #dosti #animals #fyp #facts",
+        "instagram": "Gaayon Ke Best Friends\n\nGaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #facts",
+        "facebook": "Anokhe Jaanwar #50 🔎 Gaayon ki dosti insaano jaisi pakki hoti hai 🐄❤️\n\n👇 Kya aapko ye baat pehle pata thi?\n\n#cowfacts #animalfacts #sciencefacts #shorts #dosti #animals",
+        "script": "Gaayon ke bhi best friends hote hain aur wo unke bina stress mein aa jaati hain Researchers ne alag alag gaayon ke heart rate aur stress levels naape Jab gaay apne bestie ke saath thi toh bahut shaant thi Lekin dost se alag hote hi unka stress achanak badh gaya Matlab gaayein bhi humari tarah asli dosti nibhaati hain Apne best friend ko turant tag karo Kya aapko ye baat pehle pata thi comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIEWWsmX83U9KjzvgSNexBQPkMZmOTdAAK3CAACRLAwRcARsa2lrvxiPQQ",
+      "channel": "hi",
+      "message_id": 1113,
+      "created": "2026-12-19T10:43:26.640694",
+      "scheduled": true
+    }
+  },
   "history": [
     {
       "title": "The Animal That Survived Outer Space",
@@ -12244,8 +12288,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-18",
-  "last_hi_only_slot": "2026-12-18 16:15",
+  "story_day": "2026-12-19",
+  "last_hi_only_slot": "2026-12-19 04:15",
   "hi_doc_due": "2026-W50",
   "hi_doc_done": "2026-W50",
   "last_real_make": "2026-12-17 13:15",
