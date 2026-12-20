@@ -1591,5 +1591,25 @@
     "hook_style": "you_body",
     "hook": "Your body feels impending doom from an Irukandji jellyfish.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-deadly-rhino-weapon-that-isn-t-bone",
+    "title": "The Deadly Rhino Weapon That Isn't Bone",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "The one-horned rhino of Kaziranga, Assam: its horn is not bone - it is made of keratin, the same stuff as your nails and hair",
+    "hook_style": "danger_warning",
+    "hook": "Never underestimate an Indian rhino: that deadly horn isn't bone.",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "the-shrimp-that-fires-superheated-shockwaves",
+    "title": "The Shrimp That Fires Superheated Shockwaves",
+    "theme": "ocean",
+    "format": "standard",
+    "requested": "The pistol shrimp: snapping its claw makes a bubble that collapses with a bang louder than a gunshot and a flash of heat for a split second",
+    "hook_style": "secret",
+    "hook": "Pistol shrimp fire bubbles that make them a major source of noise in the ocean.",
+    "date": "2026-12-20"
   }
 ]
