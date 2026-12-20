@@ -1573,5 +1573,14 @@
     "hook_style": "daily_habit",
     "hook": "You rub your eyes daily, but Greenland sharks host eyeball parasites.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-snake-that-bites-you-while-you-sleep",
+    "title": "The Snake That Bites You While You Sleep",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never ignore a painless bite from an Indian krait.",
+    "date": "2026-12-20"
   }
 ]
