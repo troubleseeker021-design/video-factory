@@ -1518,5 +1518,24 @@
     "hook_style": "secret",
     "hook": "Lancet flukes secretly control ant brains to get eaten.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-monster-hiding-beneath-the-sand-pit",
+    "title": "The Monster Hiding Beneath the Sand Pit",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "never_seen",
+    "hook": "You've never seen this: can a desert ant escape the antlion's sand pit?",
+    "date": "2026-12-20"
+  },
+  {
+    "id": "how-india-saved-the-last-asiatic-lions",
+    "title": "How India Saved the Last Asiatic Lions",
+    "theme": "animals",
+    "format": "myth",
+    "requested": "Asiatic lions: the last wild ones live only in and around Gir, Gujarat - they came back from about 20 animals in the early 1900s to more than 600 today",
+    "hook_style": "you_body",
+    "hook": "You think wild Asiatic lions went completely extinct.",
+    "date": "2026-12-20"
   }
 ]

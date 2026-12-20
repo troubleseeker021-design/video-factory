@@ -74,6 +74,49 @@
       "created": "2026-12-20T07:13:26",
       "doc_clip": true,
       "post_after": "2026-12-23T19:15:00"
+    },
+    "9fcb5ae170": {
+      "vid": "20261220-103101-how-india-saved-the-last-asiatic-lions-hi",
+      "post": {
+        "title": "Kaise Bachaye Bharat Ke Aakhiri Lions",
+        "created": "2026-12-20T10:36:21",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "animals",
+        "hook": "Humein lagta hai Asiatic lions poori tarah extinct ho chuke hain",
+        "series": "Anokhe Jaanwar #55",
+        "question": "Kya aap sheron ke itne kareeb reh sakte ho yes ya no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "you_body",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kaise Bachaye Bharat Ke Aakhiri Lions | Anokhe Jaanwar #55 #shorts",
+          "description": "India ke Asiatic lions ne wildlife history ka sabse bada comeback kiya 🦁\n\n👇 Kya aap sheron ke itne kareeb reh sakte ho yes ya no?\n\n#wildlifehindi #girforest #asiaticlion #shorts #facts #desiscience #shorts",
+          "tags": [
+            "wildlifehindi",
+            "girforest",
+            "asiaticlion",
+            "shorts",
+            "facts",
+            "desiscience",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "India ke Asiatic lions ne wildlife history ka sabse bada comeback kiya 🦁 #wildlifehindi #girforest #asiaticlion #shorts #facts #desiscience #fyp #facts",
+        "instagram": "Kaise Bachaye Bharat Ke Aakhiri Lions\n\nIndia ke Asiatic lions ne wildlife history ka sabse bada comeback kiya 🦁\n\n👇 Kya aap sheron ke itne kareeb reh sakte ho yes ya no?\n\n#wildlifehindi #girforest #facts",
+        "facebook": "Anokhe Jaanwar #55 🔎 India ke Asiatic lions ne wildlife history ka sabse bada comeback kiya 🦁\n\n👇 Kya aap sheron ke itne kareeb reh sakte ho yes ya no?\n\n#wildlifehindi #girforest #asiaticlion #shorts #facts #desiscience",
+        "script": "Humein lagta hai Asiatic lions poori tarah extinct ho chuke hain Lekin sach yeh hai ki aakhiri survivors chupke se Gujarat ke Gir jungle par raaj kar rahe hain 1900 ke aas paas inki population gir kar sirf 20 bachi thi par twist yeh nahi hai Phir ek local nawab ne scene mein aakar inke shikaar par total ban lagakar sanctuary bana di Aur aaj dekho 600 se zyada sher poore Gir mein aaraam se ghoomte hain Sabse kamaal ki baat yeh saare ke saare sher unhi bache hue aakhiri sheron ke bacche hain Kya aap sheron ke itne kareeb reh sakte ho yes ya no comment karo aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIEb2snr6hzCldykkfko0Vw6YLhMpYPAAJdCAACmWlARQ1X_vqyNrhSPQQ",
+      "channel": "hi",
+      "message_id": 1135,
+      "created": "2026-12-20T10:36:25.538772",
+      "scheduled": true
     }
   },
   "history": [
@@ -12628,8 +12671,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-19",
-  "last_hi_only_slot": "2026-12-19 16:15",
+  "story_day": "2026-12-20",
+  "last_hi_only_slot": "2026-12-20 04:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-17 13:15",
