@@ -1537,5 +1537,14 @@
     "hook_style": "you_body",
     "hook": "You think wild Asiatic lions went completely extinct.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-deep-sea-fish-that-floats-to-its-death-from-ov",
+    "title": "The Deep-Sea Fish That Floats to Its Death From Overeating",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You swallow food daily, but black swallowers devour ten-fold prey.",
+    "date": "2026-12-20"
   }
 ]
