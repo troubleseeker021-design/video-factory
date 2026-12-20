@@ -1324,6 +1324,213 @@
       "made": "2026-12-17 19:16",
       "spent_usd": 0.2039,
       "error": "fal.ai fal-ai/nano-banana result error: {'detail': [{'loc': ['body'], 'msg': 'The model did not generate the expected output for this prompt. This may occur for several reasons, including unsafe content, a prompt that is incompatible with the selected media type (e.g., prompting an image model to ge"
+    },
+    "1220-chameleon-tongue-strike": {
+      "topic": "Chameleon tongue strike",
+      "status": "review",
+      "made": "2026-12-20 19:16",
+      "spent_usd": 0.4066,
+      "title": "This Lizard Shoots Its Tongue Like a Rocket",
+      "duration_s": 35.8,
+      "plan": {
+        "title": "This Lizard Shoots Its Tongue Like a Rocket",
+        "hook_text": "TONGUE FASTER THAN A ROCKET ⚡",
+        "lines": [
+          "Your eyes will miss it completely because this tongue moves faster than a sports car.",
+          "Imagine a tiny hunter sitting on a branch, looking like a little green leaf.",
+          "Its two eyes move all by themselves, staring at two different worlds at once.",
+          "Then both eyes snap forward, locking onto a bug sitting on a leaf far away.",
+          "The secret weapon is tucked inside the mouth like a coiled up rubber band.",
+          "In a split second, that sticky tongue shoots out like a rocket and grabs the bug.",
+          "It hits the target so hard the poor insect has zero time to even blink.",
+          "Then it zips right back into the mouth with dinner in less than a second.",
+          "That is how a master of stealth turns your whole day upside down,"
+        ],
+        "labels": [
+          "BLINDING SPEED",
+          "TREE HUNTER",
+          "TWO EYES",
+          "LOCKED ON",
+          "SECRET WEAPON",
+          "ROCKET LAUNCH",
+          "ZERO CHANCE",
+          "QUICK SNACK",
+          "HIDDEN TRICK"
+        ],
+        "shots": [
+          {
+            "type": "real",
+            "search": [
+              "chameleon tongue strike",
+              "chameleon catching insect tongue",
+              "chameleon feeding action"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon sitting on branch",
+              "chameleon in tree",
+              "green chameleon resting"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon eyes moving independently",
+              "chameleon eye rotation",
+              "chameleon head close up"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon eyes focusing forward",
+              "chameleon hunting bug",
+              "chameleon staring at prey"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon mouth close up",
+              "chameleon tongue coiled",
+              "chameleon head profile"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon shooting tongue at prey",
+              "chameleon tongue catching fly",
+              "chameleon tongue action"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon hitting insect with tongue",
+              "chameleon eating bug",
+              "chameleon prey capture"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon pulling tongue into mouth",
+              "chameleon chewing insect",
+              "chameleon eating prey"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "chameleon moving on branch",
+              "chameleon swaying gait",
+              "chameleon walking in tree"
+            ]
+          }
+        ],
+        "caption": "A chameleon can shoot its sticky tongue out at blinding speed to catch bugs before they can even react. What is your favorite animal superpower? Send this to someone who loves cool reptiles! #Chameleon #Wildlife #NatureFacts #Animals #Reptiles #HiddenFactsHQ",
+        "wiki": [
+          "Chameleon"
+        ],
+        "fact_checked": true,
+        "sounds": [
+          "chameleon tongue snap",
+          "forest birds ambience",
+          "",
+          "",
+          "",
+          "chameleon tongue shoot",
+          "insect buzzing stop",
+          "chameleon chewing leaves",
+          "forest birds ambience"
+        ],
+        "emojis": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "ambience": "forest birds ambience"
+      },
+      "shots": [
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "real",
+          "fx": 0.51,
+          "start": 3.7,
+          "id": "pb72394",
+          "why": "Veiled chameleon perched on a branch among leaves, perfectly camouflaged with a ",
+          "alt": {
+            "kind": "real",
+            "fx": 0.58,
+            "start": 2.4,
+            "id": "pb216445",
+            "why": "A tiny chameleon perched on a green plant stem, blending with the greenery"
+          }
+        },
+        {
+          "kind": "real",
+          "fx": 0.5,
+          "start": 0.0,
+          "id": "pb219153",
+          "why": "Frontal close-up clearly showing both eyes pointing in completely different dire",
+          "alt": {
+            "kind": "real",
+            "fx": 0.55,
+            "start": 3.7,
+            "id": "pb67502",
+            "why": "Frontal shot clearly showing both eyes pointing in different directions simultan"
+          }
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "real",
+          "fx": 0.5,
+          "start": 1.2,
+          "id": "pb233037",
+          "why": "Detailed close-up of chameleon's head and mouth",
+          "alt": {
+            "kind": "real",
+            "fx": 0.35,
+            "start": 1.9,
+            "id": "pb268193",
+            "why": "Clear close-up of chameleon head and mouth"
+          }
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still",
+          "loop": true
+        }
+      ],
+      "tags": [
+        "Chameleon",
+        "Wildlife",
+        "NatureFacts",
+        "Animals",
+        "Reptiles",
+        "HiddenFactsHQ"
+      ]
     }
   }
 }
