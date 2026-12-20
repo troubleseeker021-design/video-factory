@@ -1546,5 +1546,14 @@
     "hook_style": "daily_habit",
     "hook": "You swallow food daily, but black swallowers devour ten-fold prey.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-bug-that-shoots-twin-slime-cannons",
+    "title": "The Bug That Shoots Twin Slime Cannons",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "The velvet worm fires twin glue cannons from its head.",
+    "date": "2026-12-20"
   }
 ]
