@@ -1555,5 +1555,14 @@
     "hook_style": "bold_fact",
     "hook": "The velvet worm fires twin glue cannons from its head.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-vampire-moth-that-drinks-human-blood",
+    "title": "The Vampire Moth That Drinks Human Blood",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a moth that drinks human blood.",
+    "date": "2026-12-20"
   }
 ]
