@@ -1482,5 +1482,14 @@
     "hook_style": "danger_warning",
     "hook": "Never think India's blind Ganges river dolphin is helpless prey.",
     "date": "2026-12-19"
+  },
+  {
+    "id": "the-sea-creature-that-shoots-its-own-guts",
+    "title": "The Sea Creature That Shoots Its Own Guts",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "secret",
+    "hook": "Some sea cucumbers hide a gross secret: they fire toxic threads.",
+    "date": "2026-12-20"
   }
 ]

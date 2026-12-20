@@ -6301,7 +6301,7 @@
       "ig_manual": true
     }
   ],
-  "last_slot": "2026-12-19 11:15",
+  "last_slot": "2026-12-19 19:15",
   "stats_day": "2026-12-19",
   "stats_problems": {},
   "followers": {
@@ -14107,5 +14107,6 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-19"
+  "ig_retry_block_hi": "2026-12-19",
+  "make_after": "2026-12-20T03:31"
 }
