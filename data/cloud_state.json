@@ -1,49 +1,6 @@
 {
   "offset": 41248597,
   "pending": {
-    "234a0547c5": {
-      "vid": "20261219-222301-the-blind-dolphin-that-sees-with-sound-hi",
-      "post": {
-        "title": "Ganga Ki Andhi Dolphin Ka Radar System",
-        "created": "2026-12-19T22:29:08",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "animals",
-        "hook": "Ganga ki andhi dolphin ko kamzor shikaar samajhne ki galti mat karna.",
-        "series": "Anokhe Jaanwar #51",
-        "question": "Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "myth",
-        "hook_style": "danger_warning",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Ganga Ki Andhi Dolphin Ka Radar System | Anokhe Jaanwar #51 #shorts",
-          "description": "India ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬\n\n👇 Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?\n\n#ganga #dolphin #sciencefacts #amazingnature #desiwildlife #shorts #shorts",
-          "tags": [
-            "ganga",
-            "dolphin",
-            "sciencefacts",
-            "amazingnature",
-            "desiwildlife",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "India ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬 #ganga #dolphin #sciencefacts #amazingnature #desiwildlife #shorts #fyp #facts",
-        "instagram": "Ganga Ki Andhi Dolphin Ka Radar System\n\nIndia ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬\n\n👇 Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?\n\n#ganga #dolphin #facts",
-        "facebook": "Anokhe Jaanwar #51 🔎 India ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬\n\n👇 Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?\n\n#ganga #dolphin #sciencefacts #amazingnature #desiwildlife #shorts",
-        "script": "Ganga ki andhi dolphin ko kamzor shikaar samajhne ki galti mat karna. Log sochte hain ki machhli pakadne ke liye dolphin ki nazar tez honi chahiye Iski chhoti aankhein bas naam ki hain lekin asli superpower toh kuch aur hi hai Yeh ultrasonic aawazein chhodti hai jo gande keechad ka high-definition 3D map banati hain Yeh nadi ke maile paani ko ek chalte phirte radar ki tarah scan karti hai Iska echolocation chhupi hui machhliyon aur jheengon ki sateek location bata deta hai Bina aankhon ke bhi yeh aawaz ke dam par gande paani ka asli raja bani hui hai Kya tum bilkul kaale paani mein tair sakte ho, haan ya na? Comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAIEYmsnBTZA3oLTCV_nLUo1Bb0CX0c8AAIeCgACRLA4Rfrd26irvwqNPQQ",
-      "channel": "hi",
-      "message_id": 1122,
-      "created": "2026-12-19T22:29:11.140623",
-      "scheduled": true
-    },
     "dcb35ed001": {
       "vid": "dcb35ed001",
       "post": {
@@ -6355,7 +6312,7 @@
   "comments_day": "2026-12-19",
   "compile_week": "2026-W51",
   "report_week": "2026-W50",
-  "last_hi_slot": "2026-12-20 08:00",
+  "last_hi_slot": "2026-12-20 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -12628,6 +12585,38 @@
       "theme": "documentary",
       "channel": "hi",
       "created": "2026-12-20T07:27:37"
+    },
+    {
+      "title": "Ganga Ki Andhi Dolphin Ka Radar System",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/OKyY-K3gngw",
+        "Facebook": "https://www.facebook.com/reel/1732981541810567",
+        "Instagram": "https://www.instagram.com/reel/DhKX2HAA0tB/"
+      },
+      "created": "2026-12-19T22:29:08",
+      "theme": "animals",
+      "hook": "Ganga ki andhi dolphin ko kamzor shikaar samajhne ki galti mat karna.",
+      "series": "Anokhe Jaanwar #51",
+      "hook_style": "danger_warning",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEYmsnBTZA3oLTCV_nLUo1Bb0CX0c8AAIeCgACRLA4Rfrd26irvwqNPQQ",
+      "youtube": {
+        "title": "Ganga Ki Andhi Dolphin Ka Radar System | Anokhe Jaanwar #51 #shorts",
+        "description": "India ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬\n\n👇 Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?\n\n#ganga #dolphin #sciencefacts #amazingnature #desiwildlife #shorts #shorts",
+        "tags": [
+          "ganga",
+          "dolphin",
+          "sciencefacts",
+          "amazingnature",
+          "desiwildlife",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Ganga Ki Andhi Dolphin Ka Radar System\n\nIndia ka national aquatic animal bina aankhon ke bhi sound waves se poori nadi par raaj karta hai. 🐬\n\n👇 Kya tum bilkul kaale paani mein tair sakte ho, haan ya na?\n\n#ganga #dolphin #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-19",
