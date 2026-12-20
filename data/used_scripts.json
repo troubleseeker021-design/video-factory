@@ -1509,5 +1509,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a stargazer fish hunt from underground.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-parasite-that-secretly-controls-ant-brains",
+    "title": "The Parasite That Secretly Controls Ant Brains",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Lancet flukes secretly control ant brains to get eaten.",
+    "date": "2026-12-20"
   }
 ]
