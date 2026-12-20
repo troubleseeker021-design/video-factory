@@ -1582,5 +1582,14 @@
     "hook_style": "danger_warning",
     "hook": "Never ignore a painless bite from an Indian krait.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-jellyfish-sting-that-injects-pure-doom",
+    "title": "The Jellyfish Sting That Injects Pure Doom",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your body feels impending doom from an Irukandji jellyfish.",
+    "date": "2026-12-20"
   }
 ]
