@@ -1564,5 +1564,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a moth that drinks human blood.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-eyeball-parasite-that-lives-inside-greenland-s",
+    "title": "The Eyeball Parasite That Lives Inside Greenland Sharks",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You rub your eyes daily, but Greenland sharks host eyeball parasites.",
+    "date": "2026-12-20"
   }
 ]
