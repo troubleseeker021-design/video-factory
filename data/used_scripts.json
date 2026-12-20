@@ -1491,5 +1491,14 @@
     "hook_style": "secret",
     "hook": "Some sea cucumbers hide a gross secret: they fire toxic threads.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "why-you-should-never-swat-a-rove-beetle",
+    "title": "Why You Should Never Swat a Rove Beetle",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "danger_warning",
+    "hook": "Never swat this harmless-looking rove beetle on your skin.",
+    "date": "2026-12-20"
   }
 ]
