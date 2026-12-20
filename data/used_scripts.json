@@ -1500,5 +1500,14 @@
     "hook_style": "danger_warning",
     "hook": "Never swat this harmless-looking rove beetle on your skin.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-fish-that-electrocutes-prey-from-underground",
+    "title": "The Fish That Electrocutes Prey From Underground",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a stargazer fish hunt from underground.",
+    "date": "2026-12-20"
   }
 ]
