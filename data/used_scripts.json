@@ -1656,5 +1656,14 @@
     "hook_style": "daily_habit",
     "hook": "Sleeping tonight invites kissing bugs to bite your lips.",
     "date": "2026-12-21"
+  },
+  {
+    "id": "the-deep-sea-predator-with-secret-red-night-vision",
+    "title": "The Deep-Sea Predator With Secret Red Night Vision",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "The stoplight loosejaw uses invisible red searchlights to hunt prey.",
+    "date": "2026-12-21"
   }
 ]
