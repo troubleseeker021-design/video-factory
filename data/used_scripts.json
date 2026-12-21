@@ -1647,5 +1647,14 @@
     "hook_style": "bold_fact",
     "hook": "The Portuguese man-o'-war isn't a single animal, but an entire colony.",
     "date": "2026-12-21"
+  },
+  {
+    "id": "the-bug-that-kisses-you-while-you-sleep",
+    "title": "The Bug That Kisses You While You Sleep",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "Sleeping tonight invites kissing bugs to bite your lips.",
+    "date": "2026-12-21"
   }
 ]
