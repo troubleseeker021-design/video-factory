@@ -12996,7 +12996,9 @@
         ]
       },
       "instagram": "Katthaphor bina chot lage lakdi pe kaise vaar karta hai? Kya aapko iska yeh zabardast jugaad pata tha? #woodpecker #wildlife #facts #nature #animals #kyaSachHai",
-      "channel": "hi"
+      "channel": "hi",
+      "ig_tries": 1,
+      "ig_fix": true
     }
   ],
   "stats_day_hi": "2026-12-21",
@@ -14561,5 +14563,5 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-19"
+  "ig_retry_block_hi": "2026-12-21"
 }
