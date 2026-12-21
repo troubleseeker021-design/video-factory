@@ -1665,5 +1665,24 @@
     "hook_style": "you_body",
     "hook": "The stoplight loosejaw uses invisible red searchlights to hunt prey.",
     "date": "2026-12-21"
+  },
+  {
+    "id": "the-fungus-that-hijacks-ant-brains",
+    "title": "The Fungus That Hijacks Ant Brains",
+    "theme": "nature",
+    "format": "myth",
+    "requested": "The zombie-ant fungus (Ophiocordyceps): it takes over an ant's body, makes it climb and bite a leaf, then grows out of its head",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a fungus that turns ants into zombies.",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "the-cute-primate-with-a-toxic-bite",
+    "title": "The Cute Primate With a Toxic Bite",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never cuddle this cute slow loris—its bite is actually toxic.",
+    "date": "2026-12-21"
   }
 ]
