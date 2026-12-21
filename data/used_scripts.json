@@ -1611,5 +1611,14 @@
     "hook_style": "secret",
     "hook": "Pistol shrimp fire bubbles that make them a major source of noise in the ocean.",
     "date": "2026-12-20"
+  },
+  {
+    "id": "the-indian-bullfrog-changes-skin-color-when-it-s-r",
+    "title": "The Indian Bullfrog Changes Skin Color When It's Ready to Mate",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "bold_fact",
+    "hook": "Male Indian purple frogs scream just before leaping onto females.",
+    "date": "2026-12-21"
   }
 ]
