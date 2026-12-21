@@ -159,6 +159,48 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "281ea757c1": {
+      "vid": "20261221-011948-classic-octopus-hearts-hi",
+      "post": {
+        "title": "Octopus Ke 3 Dil Aur Neela Blood",
+        "created": "2026-12-21T01:23:54",
+        "source": "bank",
+        "theme": "ocean",
+        "hook": "Is jaanwar ke paas 3 dil aur bilkul neela blood hota hai.",
+        "series": "Samundar Ke Rahasya #36",
+        "question": "Agla amazing topic kaun sa hona chahiye?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Octopus Ke 3 Dil Aur Neela Blood | Samundar Ke Rahasya #36 #shorts",
+          "description": "3 dil, neela blood, aur swimming se nafrat! 🐙\n\n👇 Agla amazing topic kaun sa hona chahiye?\n\n#octopus #oceanfacts #animalfacts #didyouknow #sciencefacts #marinelife #shorts",
+          "tags": [
+            "octopus",
+            "oceanfacts",
+            "animalfacts",
+            "didyouknow",
+            "sciencefacts",
+            "marinelife",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "3 dil, neela blood, aur swimming se nafrat! 🐙 #octopus #oceanfacts #animalfacts #didyouknow #sciencefacts #marinelife #fyp #facts",
+        "instagram": "Octopus Ke 3 Dil Aur Neela Blood\n\n3 dil, neela blood, aur swimming se nafrat! 🐙\n\n👇 Agla amazing topic kaun sa hona chahiye?\n\n#octopus #oceanfacts #facts",
+        "facebook": "Samundar Ke Rahasya #36 🔎 3 dil, neela blood, aur swimming se nafrat! 🐙\n\n👇 Agla amazing topic kaun sa hona chahiye?\n\n#octopus #oceanfacts #animalfacts #didyouknow #sciencefacts #marinelife",
+        "script": "Is jaanwar ke paas 3 dil aur bilkul neela blood hota hai. Octopus ke 2 dil gills tak blood pump karte hain aur teesra baaki poori body mein. Iska blood neela isliye hai kyunki oxygen transfer ke liye ismein iron nahi copper hota hai. Aur ab twist dekho swimming karte time iska main dil actually dhadakna band kar deta hai. Isliye octopus tairne ke bajaye rengna pasand karte hain kyunki swimming inhein poori tarah thaka deti hai. Aise hi amazing science facts ke liye abhi follow karo. Agla amazing topic kaun sa hona chahiye comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEgWsof_Ud-GlQRpu_oowvZV9E2yUsAAINBwACmWlIRUwNoTUFBNJjPQQ",
+      "channel": "hi",
+      "message_id": 1153,
+      "created": "2026-12-21T01:25:10.514202",
+      "scheduled": true
     }
   },
   "history": [
@@ -6399,9 +6441,41 @@
       "theme": "documentary",
       "seed": "Why You Should Never Touch This Blue Sea Slug",
       "created": "2026-12-20T07:08:50"
+    },
+    {
+      "title": "Octopuses Have Three Hearts",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/BHVc7K11iwE",
+        "Facebook": "https://www.facebook.com/reel/1877116633287892",
+        "Instagram": "https://www.instagram.com/reel/DhMSpW7zszF/"
+      },
+      "created": "2026-12-21T01:21:40",
+      "theme": "ocean",
+      "hook": "This animal has three hearts and blue blood.",
+      "series": "Ocean Secrets #36",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEfmsof6wz70Dgvi6ZJ9g4zF_7aCFAAAIMBwACmWlIRbadV7YuxO92PQQ",
+      "youtube": {
+        "title": "Octopuses Have Three Hearts | Ocean Secrets #36 #shorts",
+        "description": "Three hearts, blue blood, and it hates swimming 🐙\n\n👇 What should we cover next?\n\n#octopus #oceanfacts #animalfacts #didyouknow #science #marinelife #shorts",
+        "tags": [
+          "octopus",
+          "oceanfacts",
+          "animalfacts",
+          "didyouknow",
+          "science",
+          "marinelife",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Octopuses Have Three Hearts\n\nThree hearts, blue blood, and it hates swimming 🐙\n\n👇 What should we cover next?\n\n#octopus #oceanfacts #facts",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-20 11:15",
+  "last_slot": "2026-12-20 19:15",
   "stats_day": "2026-12-20",
   "stats_problems": {},
   "followers": {

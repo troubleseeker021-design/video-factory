@@ -1620,5 +1620,14 @@
     "hook_style": "bold_fact",
     "hook": "Male Indian purple frogs scream just before leaping onto females.",
     "date": "2026-12-21"
+  },
+  {
+    "id": "classic-octopus-hearts",
+    "title": "Octopuses Have Three Hearts",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "This animal has three hearts and blue blood.",
+    "date": "2026-12-21"
   }
 ]
