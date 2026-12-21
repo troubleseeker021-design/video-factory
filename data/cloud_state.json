@@ -159,6 +159,48 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "fc58e7afdb": {
+      "vid": "20261221-102248-when-an-eagle-attacks-a-deadly-viper-hi",
+      "post": {
+        "title": "Eagle Ne Kiya Zehrile Viper Par Hamla",
+        "created": "2026-12-21T10:35:20",
+        "source": "gemini:gemini-3.8-flash",
+        "theme": "animals",
+        "hook": "Aap palke jhapkaane mein jitna time lete ho kya eagle usse bhi tez ek zehrile viper ko hara sakta hai",
+        "series": "Anokhe Jaanwar #61",
+        "question": "Eagle ya viper - kisme zyada power hai?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "daily_habit",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Eagle Ne Kiya Zehrile Viper Par Hamla | Anokhe Jaanwar #61 #shorts",
+          "description": "Dekhiye kaise Crested Serpent Eagle duniya ke sabse deadly viper ka shikar karta hai bina kate 🦅\n\n👇 Eagle ya viper - kisme zyada power hai?\n\n#wildlifehindi #animals #eagle #snake #facts #shorts #shorts",
+          "tags": [
+            "wildlifehindi",
+            "animals",
+            "eagle",
+            "snake",
+            "facts",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Dekhiye kaise Crested Serpent Eagle duniya ke sabse deadly viper ka shikar karta hai bina kate 🦅 #wildlifehindi #animals #eagle #snake #facts #shorts #fyp #facts",
+        "instagram": "Eagle Ne Kiya Zehrile Viper Par Hamla\n\nDekhiye kaise Crested Serpent Eagle duniya ke sabse deadly viper ka shikar karta hai bina kate 🦅\n\n👇 Eagle ya viper - kisme zyada power hai?\n\n#wildlifehindi #animals #facts",
+        "facebook": "Anokhe Jaanwar #61 🔎 Dekhiye kaise Crested Serpent Eagle duniya ke sabse deadly viper ka shikar karta hai bina kate 🦅\n\n👇 Eagle ya viper - kisme zyada power hai?\n\n#wildlifehindi #animals #eagle #snake #facts #shorts",
+        "script": "Aap palke jhapkaane mein jitna time lete ho kya eagle usse bhi tez ek zehrile viper ko hara sakta hai Indian jhaadiyon mein pattharon ke beech ek saw-scaled viper chupchap baitha hai Upar aasmaan se ek crested serpent eagle ise dekh leta hai aur yahin se twist shuru hota hai Yeh viper ek spring ki tarah lethal venom ke saath attack karne ke liye ready hai Lekin yeh eagle apne wings fold karke bullet ki speed se seedha neeche dive karta hai Viper ko khatra feel hota hai aur woh turant apne daant upar nikaal leta hai Yeh itni fast strike karta hai ki seedha eagle ke peele panje par jaake lagta hai Lekin bhai hamara eagle bilkul nahi darta Actually nature ne iske panjon ko ekdum bulletproof leather combat boots jaisa banaya hai Iske thick scales zehrile daant ko rok lete hain aur iske talons viper ka skull crush kar dete hain Yahi solid protection is eagle ko snake hunting ka asli master banaati hai 1 millisecond ki bhi deri aur viper ka venom eagle ke liye fatal ho sakta tha Eagle ya viper aap kis par daav lagate comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEhGspAAHrGVXUDtNUZRrnU-YUppgyhwACWAcAAplpSEW5R55KcDz7vz0E",
+      "channel": "hi",
+      "message_id": 1156,
+      "created": "2026-12-21T10:35:23.391128",
+      "scheduled": true
     }
   },
   "history": [
@@ -12879,8 +12921,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-20",
-  "last_hi_only_slot": "2026-12-20 16:15",
+  "story_day": "2026-12-21",
+  "last_hi_only_slot": "2026-12-21 04:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-20 13:15",

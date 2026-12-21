@@ -1629,5 +1629,14 @@
     "hook_style": "",
     "hook": "This animal has three hearts and blue blood.",
     "date": "2026-12-21"
+  },
+  {
+    "id": "when-an-eagle-attacks-a-deadly-viper",
+    "title": "When an Eagle Attacks a Deadly Viper",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "daily_habit",
+    "hook": "You blink daily, but can a crested serpent eagle outstrike a venomous viper?",
+    "date": "2026-12-21"
   }
 ]
