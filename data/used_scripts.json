@@ -1638,5 +1638,14 @@
     "hook_style": "daily_habit",
     "hook": "You blink daily, but can a crested serpent eagle outstrike a venomous viper?",
     "date": "2026-12-21"
+  },
+  {
+    "id": "why-this-beach-creature-is-actually-an-entire-colo",
+    "title": "Why This Beach Creature Is Actually an Entire Colony",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "The Portuguese man-o'-war isn't a single animal, but an entire colony.",
+    "date": "2026-12-21"
   }
 ]
