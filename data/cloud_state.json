@@ -1,43 +1,6 @@
 {
   "offset": 41248597,
   "pending": {
-    "dcb35ed001": {
-      "vid": "dcb35ed001",
-      "post": {
-        "title": "Blue Dragon: The Slug That Steals Poison",
-        "created": "2026-12-20T07:13:01",
-        "theme": "doc_clip",
-        "hook": "It Steals Lethal Weapons From Sea",
-        "series": "Documentary clip",
-        "question": "",
-        "needs_check": false,
-        "doubts": [],
-        "format": "doc_clip",
-        "hook_style": "doc_clip",
-        "youtube": {
-          "title": "Blue Dragon: The Slug That Steals Poison #shorts",
-          "description": "Floating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY\n\n#shorts #documentary #facts",
-          "tags": [
-            "shorts",
-            "documentary",
-            "facts",
-            "nature",
-            "science"
-          ]
-        },
-        "instagram": "Blue Dragon: The Slug That Steals Poison\n\nFloating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
-        "facebook": "Blue Dragon: The Slug That Steals Poison\n\nFloating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY",
-        "tiktok": "Floating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊 #facts #documentary",
-        "script": "Picture a creature no longer than your fingernail that floats upside down on the open ocean and eats things ten times its size. That is the blue dragon, and picking it up is the worst mistake you can make on a beach walk. Let us dive into why this tiny sapphire masterpiece is basically a swimming hazard sign. Now here is where it gets weird. The blue dragon does not make its own poison. Instead, it goes shopping for the most lethal weapons in the sea and steals them.",
-        "status": "review",
-        "doc_url": "https://youtube.com/watch?v=pUpJzHv2WAY"
-      },
-      "file_id": "BAACAgEAAxkDAAIEaWsngAABZXiEwpIO02OnumOMmJZ6ygACkQoAAkSwOEUZC_GyJ30cbj0E",
-      "channel": "en",
-      "created": "2026-12-20T07:13:01",
-      "doc_clip": true,
-      "post_after": "2026-12-21T19:15:00"
-    },
     "dc053ed944": {
       "vid": "dc053ed944",
       "post": {
@@ -6455,6 +6418,35 @@
         }
       },
       "stats_at": "2026-12-21T11:00:52"
+    },
+    {
+      "title": "Blue Dragon: The Slug That Steals Poison",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/juLD5CdqUVs",
+        "Facebook": "https://www.facebook.com/reel/1698180678454258",
+        "Instagram": "https://www.instagram.com/reel/DhONYuPTfqO/"
+      },
+      "created": "2026-12-20T07:13:01",
+      "theme": "doc_clip",
+      "hook": "It Steals Lethal Weapons From Sea",
+      "series": "Documentary clip",
+      "hook_style": "doc_clip",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAIEaWsngAABZXiEwpIO02OnumOMmJZ6ygACkQoAAkSwOEUZC_GyJ30cbj0E",
+      "youtube": {
+        "title": "Blue Dragon: The Slug That Steals Poison #shorts",
+        "description": "Floating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY\n\n#shorts #documentary #facts",
+        "tags": [
+          "shorts",
+          "documentary",
+          "facts",
+          "nature",
+          "science"
+        ]
+      },
+      "instagram": "Blue Dragon: The Slug That Steals Poison\n\nFloating upside down, the blue dragon eats prey ten times its size. Instead of making its own poison, it steals the most lethal weapons in the ocean. 🌊\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-21 11:15",
