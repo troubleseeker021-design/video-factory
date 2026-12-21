@@ -1258,7 +1258,7 @@
     "1216-woodpecker-tongue-that-wraps-around-its--hi": {
       "topic": "Woodpecker tongue that wraps around its skull (Hindi)",
       "channel": "hi",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-16 23:57",
       "title": "Katthaphor ka Asli Raaz",
       "duration_s": 56.3,
@@ -1316,7 +1316,13 @@
         "animals",
         "kyaSachHai"
       ],
-      "checked": "2026-12-17 00:43"
+      "checked": "2026-12-17 00:43",
+      "posted": "2026-12-21 13:34",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/XBYfqEZtiGs",
+        "Facebook": "https://www.facebook.com/reel/1852143652659210",
+        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+      }
     },
     "1217-chameleon-tongue-strike": {
       "topic": "Chameleon tongue strike",
