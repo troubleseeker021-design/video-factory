@@ -6479,7 +6479,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-21 11:15",
+  "last_slot": "2026-12-21 19:15",
   "stats_day": "2026-12-21",
   "stats_problems": {},
   "followers": {
@@ -14587,5 +14587,5 @@
     }
   },
   "ig_retry_block_hi": "2026-12-21",
-  "make_after": "2026-12-22T02:15"
+  "make_after": "2026-12-22T03:20"
 }
