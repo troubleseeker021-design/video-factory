@@ -656,7 +656,7 @@ def _render(cfg, plan, src, folder, hi=None):
     moves = ["in_fast", "out", "in", "pan", "in", "out", "in", "pan", "in", "out", "in_slow", "in"]
     shots = []  # (source, start time, length, camera move)
     for i, (a, b) in enumerate(zip(lstart, lend)):
-        kind = "still" if src[i]["kind"] == "xray_mp4" else (moves[i % len(moves)] if i < len(lines) - 1 else "out")
+        kind = "still" if src[i]["kind"] == "xray_mp4" or src[i].get("share") else (moves[i % len(moves)] if i < len(lines) - 1 else "out")
         if i == 0:
             kind = "in_fast"
         alt = src[i].get("alt")
@@ -665,6 +665,18 @@ def _render(cfg, plan, src, folder, hi=None):
             shots += [(src[i], a, h, kind), (alt, a + h, b - a - h, moves[(i + 3) % len(moves)])]
         else:
             shots.append((src[i], a, b - a, kind))
+    # Dec 22: one AI clip (e.g. the Omni catch) shared by several lines plays ONCE straight through across them -
+    # each line takes the next piece of the clip (slowed a little if the lines are longer than the clip)
+    groups, sh_start, sh_slow = {}, {}, {}
+    for j, (s_, a, d, kind) in enumerate(shots):
+        if s_.get("share"):
+            groups.setdefault(s_["share"], []).append(j)
+    for js in groups.values():
+        a0 = shots[js[0]][1]
+        span = shots[js[-1]][1] + shots[js[-1]][2] - a0
+        sp = max(1.0, span / (_probe_dur(shots[js[0]][0]["path"]) or span))
+        for j in js:
+            sh_start[j], sh_slow[j] = (shots[j][1] - a0) / sp, sp
     XF, parts, trans = 0.45, [], []
     for j, (s_, a, d, kind) in enumerate(shots):
         nxt = j + 1 < len(shots)
@@ -679,7 +691,8 @@ def _render(cfg, plan, src, folder, hi=None):
         p = os.path.join(work, f"s{j}.mp4")
         # +0.1 s spare: each part is rounded to whole frames, and a part even 1 frame shorter than its cut point
         # makes ffmpeg's xfade stop the whole film there
-        E._fit(s_["path"], s_.get("start", 0.0), d + tr + 0.1, kind, p, xray=isx, fx=s_.get("fx", 0.5))
+        E._fit(s_["path"], sh_start.get(j, s_.get("start", 0.0)), d + tr + 0.1, kind, p, xray=isx, fx=s_.get("fx", 0.5),
+               slow_min=sh_slow.get(j, 1.0))
         if to_x or from_x:
             try:
                 _scan(p, d + tr + 0.1, at_end=to_x, work=work)
@@ -1162,6 +1175,50 @@ def recut(slug, hi_hook=None, wiki=None):
     log(f"Re-cut done: {slug} (${en.get('spent_usd', 0):.2f} in total)")
 
 
+def _omni_shots(idx, en, slug, folder, om, keep, src):
+    """Owner, Dec 22: ONE Google Omni clip (AI Studio key) animates the catch, starting from our own picture so the
+    same chameleon and the same beetle stay in every shot; the clip plays straight through across om["lines"].
+    Paid ONCE only: the 'paying' mark is saved to the branch before Google is paid, and a clip that failed is never
+    made again (owner's rule) - those lines then show the starting picture with a slow zoom (Option B fallback)."""
+    from PIL import Image
+    from . import omni_skits as O
+    rows = [keep.index(int(k)) for k in om["lines"] if int(k) in keep]
+    still = os.path.join(folder, om["from"])
+    if not rows or not os.path.exists(still):
+        log("  Omni clip skipped (its lines or its starting picture are gone)")
+        return src
+    clip = os.path.join(folder, om.get("file", "o5.mp4"))
+    rec = en.setdefault("omni_clip", {})
+    if not os.path.exists(clip):
+        if rec.get("status"):
+            log(f"  Omni clip was already tried once ({rec['status']}) - never made again, the still is used")
+            clip = None
+        else:
+            rec.update(status="paying", at=time.strftime("%Y-%m-%d %H:%M"), est_inr=om.get("est_inr"))
+            _push(idx, f"Omni clip for {slug}: paying once")  # saved BEFORE paying: a crash can never pay twice
+            try:
+                jpg = os.path.join(tempfile.mkdtemp(prefix="omni_"), "start.jpg")
+                Image.open(still).convert("RGB").save(jpg, quality=92)
+                model = om.get("model") or O._video_model()
+                O._clip(model, om["prompt"], clip, start_frame=jpg)
+                dur = _probe_dur(clip) or 0
+                if dur < 3:
+                    raise RuntimeError(f"clip is only {dur:.1f}s")
+                rec.update(status="done", model=model, duration_s=round(dur, 1))
+                log(f"  Omni catch clip made with {model}: {dur:.1f}s (about Rs {om.get('est_inr')})")
+            except Exception as e:
+                rec.update(status="failed", why=str(e)[:300])
+                log(f"  Omni clip FAILED ({str(e)[:200]}) - not made again; the still is used")
+                if os.path.exists(clip):
+                    os.remove(clip)
+                clip = None
+            _push(idx, f"Omni clip for {slug}: {rec['status']}")
+    for j in rows:
+        src[j] = ({"kind": "ai_mp4", "path": clip, "file": os.path.basename(clip), "share": "omni", "fx": 0.5}
+                  if clip else {"kind": "ai_still", "path": still, "file": om["from"]})
+    return src
+
+
 def fix(slug, more=True):
     """Checks a made Short again with the newest, stricter fact-check (spoken lines, on-screen hook, caption) and
     cuts both versions again with the SAME pictures - wrong lines are corrected, named ancestors get their
@@ -1217,7 +1274,7 @@ def fix(slug, more=True):
     plan.update({"lines": new_lines, "labels": s["labels"], "sounds": s["art"], "shots": s["visuals"],
                  "hook_text": (hook_new + (" " + emo[0] if emo else "")).upper(),
                  "caption": cap.replace(fact1, fact_new, 1) if fact1 else cap, "fact_checked": True})
-    en["title"] = plan["title"] = s["title"]
+    en["title"] = plan["title"] = man.get("title") or s["title"]
     tmp = tempfile.mkdtemp(prefix="fix_")
     old = en["shots"]
     src = []
@@ -1231,7 +1288,8 @@ def fix(slug, more=True):
         elif sh["kind"] == "photo" and sh.get("title") and _wiki_photo(sh["title"], folder, i):  # newest background
             src.append({**sh, "path": os.path.join(folder, f"w{i}.png")})
         else:
-            name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png", "photo": f"w{i}.png"}[sh["kind"]]
+            name = sh.get("file") or {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png",
+                                      "photo": f"w{i}.png"}[sh["kind"]]
             src.append({**sh, "path": os.path.join(folder, name)})
     animal = next((t["animal"] for t in read_json(TOPICS, []) if t["topic"] == en["topic"]), "")
     for j, (ln, sh) in enumerate(zip(new_lines, src)):
@@ -1246,6 +1304,8 @@ def fix(slug, more=True):
                 if p:
                     src[j] = {"kind": "photo", "path": p, "title": m}
                     break
+    if man.get("omni"):  # owner, Dec 22: animate the catch with ONE Google Omni clip (AI Studio)
+        src = _omni_shots(idx, en, slug, folder, man["omni"], keep, src)
     for k, v in (man.get("shots") or {}).items():  # hand choice: e.g. {"1": "use_alt"} = show only the better 2nd clip
         k = int(k)
         if v == "use_alt" and 0 <= k < len(src) and src[k].get("alt"):

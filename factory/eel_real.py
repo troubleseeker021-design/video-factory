@@ -330,10 +330,10 @@ def _move_filter(kind, d):
             f"setsar=1")
 
 
-def _fit(src, start, d, kind, out, xray=False, fx=0.5, pre=0.0):
+def _fit(src, start, d, kind, out, xray=False, fx=0.5, pre=0.0, slow_min=1.0):
     cdur = _probe_dur(src) or d
     avail = max(0.5, cdur - start)
-    slow = min(1.6, max(1.0, d / avail))  # real clip a bit short: slow it (nature footage looks fine slowed)
+    slow = min(1.6, max(1.0, slow_min, d / avail))  # real clip a bit short: slow it; slow_min = one AI clip spread over several lines (Dec 22)
     grade = "eq=contrast=1.12:saturation=0.92:brightness=-0.03,vignette=PI/4.5" if not xray else "eq=contrast=1.05"
     # fx = where the vertical crop sits across a wide clip (0 = left edge, 0.5 = middle, 1 = right edge)
     pc = f"crop=iw*{1 - pre:.3f}:ih*{1 - pre:.3f}:iw*{pre:.3f}:ih*{pre / 2:.3f}," if pre else ""
