@@ -36,5 +36,78 @@
     "roman": "Aur yahi kamaal ki safety plumbing asli wajah hai ki"
    }
   }
+ },
+ "1220-chameleon-tongue-strike": {
+  "title": "This Lizard's Tongue Hits Its Prey in 0.07 Seconds",
+  "hook_text": "TONGUE HITS IN 0.07 SECONDS ⚡",
+  "caption": "A chameleon's tongue can reach its prey in as little as 0.07 seconds, and it can be up to twice as long as its body. Which animal superpower would you want? Send this to someone who loves reptiles! #Chameleon #Wildlife #NatureFacts #Animals #Reptiles #HiddenFactsHQ",
+  "lines": {
+   "0": "This tongue can hit a bug faster than you can blink, in just seven hundredths of a second.",
+   "3": "Then both eyes snap forward, locking onto a beetle sitting on a leaf far away.",
+   "4": "Its secret weapon is a springy tongue, loaded inside the mouth like a stretched rubber band.",
+   "5": "In a split second, the sticky tongue shoots out and grabs the beetle.",
+   "6": "This tongue can stretch up to twice as long as the chameleon's body.",
+   "7": "Then it snaps back into the mouth, and the beetle is gone.",
+   "8": "So the next time you see a chameleon sitting still, remember,"
+  },
+  "hi_lines": {
+   "0": {
+    "dev": "यह ज़बान पलक झपकने से भी तेज़ शिकार तक पहुँच जाती है!",
+    "roman": "Yeh zubaan palak jhapakne se bhi tez shikaar tak pahunch jaati hai!"
+   },
+   "1": {
+    "dev": "सोचो, एक छोटा शिकारी डाली पर बैठा है, बिल्कुल एक हरे पत्ते जैसा।",
+    "roman": "Socho, ek chhota shikaari daali par baitha hai, bilkul ek hare patte jaisa."
+   },
+   "2": {
+    "dev": "इसकी दोनों आँखें अलग-अलग घूमती हैं, जैसे एक साथ दो अलग दुनिया देख रही हों।",
+    "roman": "Iski dono aankhein alag-alag ghoomti hain, jaise ek saath do alag duniya dekh rahi hon."
+   },
+   "3": {
+    "dev": "फिर दोनों आँखें एकदम सामने आती हैं और दूर पत्ते पर बैठे एक बीटल कीड़े पर टिक जाती हैं।",
+    "roman": "Phir dono aankhein ekdam saamne aati hain aur door patte par baithe ek beetle keede par tik jaati hain."
+   },
+   "4": {
+    "dev": "इसका असली हथियार मुँह के अंदर तैयार रहता है, खिंचे हुए रबर बैंड की तरह।",
+    "roman": "Iska asli hathiyaar munh ke andar taiyaar rehta hai, khinche hue rubber band ki tarah."
+   },
+   "5": {
+    "dev": "पल भर में चिपचिपी ज़बान बाहर निकलती है और बीटल को पकड़ लेती है।",
+    "roman": "Pal bhar mein chipchipi zubaan baahar nikalti hai aur beetle ko pakad leti hai."
+   },
+   "6": {
+    "dev": "यह ज़बान गिरगिट के शरीर से दोगुनी तक लंबी हो सकती है।",
+    "roman": "Yeh zubaan girgit ke shareer se doguni tak lambi ho sakti hai."
+   },
+   "7": {
+    "dev": "फिर ज़बान वापस मुँह में आती है, और बीटल गायब!",
+    "roman": "Phir zubaan waapas munh mein aati hai, aur beetle gaayab!"
+   },
+   "8": {
+    "dev": "तो अगली बार जब कोई गिरगिट चुपचाप बैठा दिखे, याद रखना,",
+    "roman": "To agli baar jab koi girgit chupchaap baitha dikhe, yaad rakhna,"
+   }
+  },
+  "sounds": {
+   "5": "chameleon tongue shoot",
+   "6": "",
+   "7": ""
+  },
+  "shots": {
+   "5": "omni",
+   "6": "omni",
+   "7": "omni"
+  },
+  "omni": {
+   "from": "s3.png",
+   "lines": [
+    5,
+    6,
+    7
+   ],
+   "file": "o5.mp4",
+   "est_inr": 95,
+   "prompt": "Start exactly from this picture and keep the same chameleon, the same branch, the same blue-green beetle on the same leaf and the same camera, lighting and rainforest. Realistic wildlife documentary footage, static camera, one continuous shot, no cuts. The chameleon stays gripping the branch with all four feet and only moves its head slightly. Second 1: it opens its mouth and its pink sticky tongue shoots straight out in a blur and the club-shaped sticky tip hits the beetle on the leaf. Seconds 2-4: the beetle is stuck to the tongue tip and the tongue pulls straight back into the mouth with it. Seconds 4-10: the mouth closes, the chameleon chews slowly, the leaf is now empty, its eyes swivel calmly. Only one chameleon and one beetle, no other animals, no extra legs, no text, no music, only quiet forest sound."
+  }
  }
 }
