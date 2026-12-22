@@ -164,6 +164,49 @@
       "message_id": 1183,
       "created": "2026-12-22T17:43:01.263516",
       "scheduled": true
+    },
+    "74e5ea720e": {
+      "vid": "20261222-221828-the-river-monster-that-spends-most-of-its-life-bur-hi",
+      "post": {
+        "title": "Ret Mein Chhupa 100 Kilo Ka River Monster",
+        "created": "2026-12-22T22:24:06",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Humein lagta hai kachhue slow hote hain lekin Cantors softshell turtle ek khatarnak shikaari hai",
+        "series": "Anokhe Jaanwar #68",
+        "question": "Kya aap is turtle wali nadi mein tairna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "contradiction",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Ret Mein Chhupa 100 Kilo Ka River Monster | Anokhe Jaanwar #68 #shorts",
+          "description": "Cantor softshell turtle ret ke neeche chhupkar milliseconds mein shikaar karta hai 🐢\n\n👇 Kya aap is turtle wali nadi mein tairna chahoge?\n\n#animals #nature #wildlife #facts #hindi #shorts #shorts",
+          "tags": [
+            "animals",
+            "nature",
+            "wildlife",
+            "facts",
+            "hindi",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Cantor softshell turtle ret ke neeche chhupkar milliseconds mein shikaar karta hai 🐢 #animals #nature #wildlife #facts #hindi #shorts #fyp #facts",
+        "instagram": "Ret Mein Chhupa 100 Kilo Ka River Monster\n\nCantor softshell turtle ret ke neeche chhupkar milliseconds mein shikaar karta hai 🐢\n\n👇 Kya aap is turtle wali nadi mein tairna chahoge?\n\n#animals #nature #facts",
+        "facebook": "Anokhe Jaanwar #68 🔎 Cantor softshell turtle ret ke neeche chhupkar milliseconds mein shikaar karta hai 🐢\n\n👇 Kya aap is turtle wali nadi mein tairna chahoge?\n\n#animals #nature #wildlife #facts #hindi #shorts",
+        "script": "Humein lagta hai kachhue slow hote hain lekin Cantors softshell turtle ek khatarnak shikaari hai Yeh 100 kilo ka nadi ka predator apni 95 percent life ret mein dabe rehkar bitaata hai Lekin is zinda pancake ki yeh baat bhi sabse ajeeb nahi hai Shikaar dikhte hi yeh rocket ki speed se apni gardan baahar nikaalkar use jhapat leta hai Aur sabse crazy baat kya hai iske paas normal kachhuon jaisa koi hard shell hota hi nahi Iski rubber jaisi peeth ke neeche aise solid jabde hain jo palak jhapakte hi haddiyan tod dete hain Sach bataana kya aap is nadi mein tairna chahoge haan ya na comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIEoWsq-IhJqSpVpYsgB9aliyCATzG0AAKPCAAC2bpZRWMHQ5ZdbyTLPQQ",
+      "channel": "hi",
+      "message_id": 1185,
+      "created": "2026-12-22T22:24:09.933768",
+      "scheduled": true
     }
   },
   "history": [
@@ -13299,7 +13342,7 @@
     "Facebook": 1
   },
   "story_day": "2026-12-22",
-  "last_hi_only_slot": "2026-12-22 04:15",
+  "last_hi_only_slot": "2026-12-22 16:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-22 13:15",

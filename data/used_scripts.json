@@ -1738,5 +1738,14 @@
     "hook_style": "secret",
     "hook": "Desert spider mothers liquefy their internal tissues to feed hatchlings.",
     "date": "2026-12-22"
+  },
+  {
+    "id": "the-river-monster-that-spends-most-of-its-life-bur",
+    "title": "The River Monster That Spends Most of Its Life Buried in Sand",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Turtles aren't always slow; Cantor's softshell turtle is an ambush predator.",
+    "date": "2026-12-22"
   }
 ]
