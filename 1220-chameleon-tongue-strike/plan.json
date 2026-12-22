@@ -2,22 +2,22 @@
   "topic": "Chameleon tongue strike",
   "status": "review",
   "made": "2026-12-20 19:16",
-  "spent_usd": 0.4066,
-  "title": "This Lizard Shoots Its Tongue Like a Rocket",
-  "duration_s": 35.8,
+  "spent_usd": 0.4159,
+  "title": "This Lizard's Tongue Hits Its Prey in 0.07 Seconds",
+  "duration_s": 37.7,
   "plan": {
-    "title": "This Lizard Shoots Its Tongue Like a Rocket",
-    "hook_text": "TONGUE FASTER THAN A ROCKET ⚡",
+    "title": "This Lizard's Tongue Hits Its Prey in 0.07 Seconds",
+    "hook_text": "TONGUE HITS IN 0.07 SECONDS ⚡",
     "lines": [
-      "Your eyes will miss it completely because this tongue moves faster than a sports car.",
+      "This tongue can hit a bug faster than you can blink, in just seven hundredths of a second.",
       "Imagine a tiny hunter sitting on a branch, looking like a little green leaf.",
       "Its two eyes move all by themselves, staring at two different worlds at once.",
-      "Then both eyes snap forward, locking onto a bug sitting on a leaf far away.",
-      "The secret weapon is tucked inside the mouth like a coiled up rubber band.",
-      "In a split second, that sticky tongue shoots out like a rocket and grabs the bug.",
-      "It hits the target so hard the poor insect has zero time to even blink.",
-      "Then it zips right back into the mouth with dinner in less than a second.",
-      "That is how a master of stealth turns your whole day upside down,"
+      "Then both eyes snap forward, locking onto a beetle sitting on a leaf far away.",
+      "Its secret weapon is a springy tongue, loaded inside the mouth like a stretched rubber band.",
+      "In a split second, the sticky tongue shoots out and grabs the beetle.",
+      "This tongue can stretch up to twice as long as the chameleon's body.",
+      "Then it snaps back into the mouth, and the beetle is gone.",
+      "So the next time you see a chameleon sitting still, remember,"
     ],
     "labels": [
       "BLINDING SPEED",
@@ -104,7 +104,7 @@
         ]
       }
     ],
-    "caption": "A chameleon can shoot its sticky tongue out at blinding speed to catch bugs before they can even react. What is your favorite animal superpower? Send this to someone who loves cool reptiles! #Chameleon #Wildlife #NatureFacts #Animals #Reptiles #HiddenFactsHQ",
+    "caption": "A chameleon's tongue can reach its prey in as little as 0.07 seconds, and it can be up to twice as long as its body. Which animal superpower would you want? Send this to someone who loves reptiles! #Chameleon #Wildlife #NatureFacts #Animals #Reptiles #HiddenFactsHQ",
     "wiki": [
       "Chameleon"
     ],
@@ -116,8 +116,8 @@
       "",
       "",
       "chameleon tongue shoot",
-      "insect buzzing stop",
-      "chameleon chewing leaves",
+      "",
+      "",
       "forest birds ambience"
     ],
     "emojis": [
@@ -183,13 +183,22 @@
       }
     },
     {
-      "kind": "ai_still"
+      "kind": "ai_mp4",
+      "file": "o5.mp4",
+      "share": "omni",
+      "fx": 0.5
     },
     {
-      "kind": "ai_still"
+      "kind": "ai_mp4",
+      "file": "o5.mp4",
+      "share": "omni",
+      "fx": 0.5
     },
     {
-      "kind": "ai_still"
+      "kind": "ai_mp4",
+      "file": "o5.mp4",
+      "share": "omni",
+      "fx": 0.5
     },
     {
       "kind": "ai_still",
@@ -203,5 +212,13 @@
     "Animals",
     "Reptiles",
     "HiddenFactsHQ"
-  ]
+  ],
+  "omni_clip": {
+    "status": "done",
+    "at": "2026-12-22 23:40",
+    "est_inr": 95,
+    "model": "gemini-omni-1.2-flash",
+    "duration_s": 10.0
+  },
+  "redone": "2026-12-22 23:46"
 }
