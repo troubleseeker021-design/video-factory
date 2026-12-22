@@ -1,0 +1,210 @@
+{
+  "topic": "Octopus three hearts and blue blood",
+  "status": "review",
+  "made": "2026-12-22 19:16",
+  "spent_usd": 1.7181,
+  "title": "Why an Octopus Has 3 Hearts and Blue Blood",
+  "duration_s": 46.7,
+  "plan": {
+    "title": "Why an Octopus Has 3 Hearts and Blue Blood",
+    "hook_text": "HEART STOPS WHILE SWIMMING 💙",
+    "lines": [
+      "An octopus shuts down its main heart every time it swims.",
+      "So why would a hunter turn off its main engine while escaping danger?",
+      "This ocean creature is built different, running on three hearts like a three-engine speedboat.",
+      "Two gill hearts pump blood into its gills, while one main heart handles the rest.",
+      "If you looked inside its blood pipes, you would see blue blood instead of red.",
+      "That blue fluid uses copper to transport oxygen, working amazingly well in freezing ocean water.",
+      "Pumping this thick fluid takes massive pressure, like pushing cold honey through a tiny straw.",
+      "When it swims, the main heart turns off, draining energy fast so it mostly crawls.",
+      "Without any bones, this absolute unit squeezes through tiny gaps like a squishy squeeze toy.",
+      "And that is why, whenever it jets through open water,"
+    ],
+    "labels": [
+      "SHUTS DOWN HEART",
+      "HIDDEN SECRET",
+      "3 HEARTS",
+      "GILL HEARTS",
+      "BLUE BLOOD",
+      "COPPER POWERED",
+      "HIGH PRESSURE",
+      "MAIN HEART STOPS",
+      "NO BONES",
+      ""
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "octopus swimming fast underwater",
+          "octopus swimming backwards jet propulsion",
+          "octopus swimming open water"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus swimming away danger",
+          "octopus fleeing predator ocean",
+          "octopus jetting underwater"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "inside view of octopus body showing three hearts pumping",
+        "motion": "three hearts beating in rhythmic contraction"
+      },
+      {
+        "type": "xray",
+        "subject": "close up of octopus gill hearts pumping blood into gills",
+        "motion": "fluid moving through gill hearts into gills"
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus underwater transparent skin view",
+          "octopus close up body detail",
+          "octopus swimming underwater macro"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus cold deep ocean water",
+          "octopus seabed abyssal depths",
+          "octopus underwater freezing water"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus resting on seabed",
+          "octopus crawling slow ocean floor",
+          "octopus sitting on reef"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus crawling on ocean floor",
+          "octopus crawling using arms seabed",
+          "octopus walking on sea floor"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus squeezing through tiny gap",
+          "octopus squeezing small hole rock",
+          "octopus squeezing through pipe"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "octopus jet propulsion swimming",
+          "octopus swimming fast ocean",
+          "octopus jetting water"
+        ]
+      }
+    ],
+    "caption": "Octopuses have three hearts and copper-rich blue blood! What surprised you most about their body? Send this to someone who loves weird ocean creatures! #octopus #marinelife #wildlife #ocean #naturefacts #hiddenfactshq",
+    "wiki": [
+      "Octopus"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "water jetting splash sound",
+      "underwater water surge sound",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "octopus suction arms crawling on sea floor sound",
+      "water squishing sound underwater",
+      "water jet propulsion sound"
+    ],
+    "emojis": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ambience": "deep ocean underwater ambience"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb348396",
+      "why": "Octopus in open water"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb216284",
+      "why": "striking and clear underwater shot of an octopus",
+      "alt": {
+        "kind": "real",
+        "fx": 0.42,
+        "start": 5.9,
+        "id": "pb283395",
+        "why": "Clear, detailed close-up shot of an octopus."
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 4.7,
+      "id": "pb1198",
+      "why": "clearly shows a real octopus"
+    },
+    {
+      "kind": "real",
+      "fx": 0.52,
+      "start": 5.5,
+      "id": "pb152482",
+      "why": "clear close-up of a real octopus"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb348396",
+      "why": "Octopus in open water",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "octopus",
+    "marinelife",
+    "wildlife",
+    "ocean",
+    "naturefacts",
+    "hiddenfactshq"
+  ]
+}
