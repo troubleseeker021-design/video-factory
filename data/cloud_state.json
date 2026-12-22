@@ -122,6 +122,49 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "c81b8bd7f8": {
+      "vid": "20261222-103745-classic-sharks-trees-hi",
+      "post": {
+        "title": "Sharks Pedon Se Bhi Purani Hain",
+        "created": "2026-12-22T10:51:19",
+        "source": "bank",
+        "theme": "ocean",
+        "hook": "Zameen par pehla ped ugne se pehle hi samundar mein sharks tair rahi thi.",
+        "series": "Samundar Ke Rahasya #40",
+        "question": "Kya aap aisi shark ko samne se dekhna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Sharks Pedon Se Bhi Purani Hain | Samundar Ke Rahasya #40 #shorts",
+          "description": "Sharks pedon se bhi purani hain aur 5 mass extinctions jhel chuki hain 🦈\n\n👇 Kya aap aisi shark ko samne se dekhna chahoge?\n\n#shorts #sciencefacts #sharkfacts #gyan #prehistoric #amazingfacts #shorts",
+          "tags": [
+            "shorts",
+            "sciencefacts",
+            "sharkfacts",
+            "gyan",
+            "prehistoric",
+            "amazingfacts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Sharks pedon se bhi purani hain aur 5 mass extinctions jhel chuki hain 🦈 #shorts #sciencefacts #sharkfacts #gyan #prehistoric #amazingfacts #fyp #facts",
+        "instagram": "Sharks Pedon Se Bhi Purani Hain\n\nSharks pedon se bhi purani hain aur 5 mass extinctions jhel chuki hain 🦈\n\n👇 Kya aap aisi shark ko samne se dekhna chahoge?\n\n#shorts #sciencefacts #facts",
+        "facebook": "Samundar Ke Rahasya #40 🔎 Sharks pedon se bhi purani hain aur 5 mass extinctions jhel chuki hain 🦈\n\n👇 Kya aap aisi shark ko samne se dekhna chahoge?\n\n#shorts #sciencefacts #sharkfacts #gyan #prehistoric #amazingfacts",
+        "script": "Zameen par pehla ped ugne se pehle hi samundar mein sharks tair rahi thi. Science kehti hai ki pehli shark kareeb 450 million saal pehle aayi thi. Aur hamare pehle asli ped lagbhag 385 million saal pehle uge. Matlab sharks pedon se bhi kai million saal zyada purani hain. Inhone dinosaurs ko khatam karne wale event samet 5 mass extinctions jhele hain. Dimaag hila diya toh abhi follow karo. Kya aap aisi prehistoric shark ko samne se dekhna chahoge? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIEmWsqVioPOCNK1fi82C-qt2fsIEB-AAIQCAAC2bpZRUtCSlxCXcRePQQ",
+      "channel": "hi",
+      "message_id": 1177,
+      "created": "2026-12-22T10:51:23.065201",
+      "scheduled": true
     }
   },
   "history": [
@@ -13096,8 +13139,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-21",
-  "last_hi_only_slot": "2026-12-21 16:15",
+  "story_day": "2026-12-22",
+  "last_hi_only_slot": "2026-12-22 04:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-20 13:15",

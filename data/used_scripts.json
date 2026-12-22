@@ -1711,5 +1711,23 @@
     "hook_style": "bold_fact",
     "hook": "Portia spiders usually build sticky webs and hunt other spiders by trickery.",
     "date": "2026-12-22"
+  },
+  {
+    "id": "the-tarantula-s-tiny-pet-frog",
+    "title": "The Tarantula's Tiny Pet Frog",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "Tarantulas usually eat frogs, but this giant spider actually keeps one as a pet.",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "classic-sharks-trees",
+    "title": "Sharks Are Older Than Trees",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "Sharks were swimming in the ocean before trees existed.",
+    "date": "2026-12-22"
   }
 ]
