@@ -122,48 +122,6 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
-    },
-    "168cf8f7e3": {
-      "vid": "20261222-033452-the-spider-found-in-india-that-hunts-on-other-spid-hi",
-      "post": {
-        "title": "Makdiyon Ka Shikar Karne Wala Portia Spider",
-        "created": "2026-12-22T03:47:18",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "animals",
-        "hook": "Yeh Portia spider koi normal shikar nahi karta balki doosri makdiyon ko dhokhe se fasata hai.",
-        "series": "Anokhe Jaanwar #65",
-        "question": "Kya aap aise spider ko ghar mein rakhoge?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "bold_fact",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Makdiyon Ka Shikar Karne Wala Portia Spider | Anokhe Jaanwar #65 #shorts",
-          "description": "Yeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️\n\n👇 Kya aap aise spider ko ghar mein rakhoge?\n\n#shorts #facts #wildlife #spider #nature #science #shorts",
-          "tags": [
-            "shorts",
-            "facts",
-            "wildlife",
-            "spider",
-            "nature",
-            "science",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️ #shorts #facts #wildlife #spider #nature #science #fyp #facts",
-        "instagram": "Makdiyon Ka Shikar Karne Wala Portia Spider\n\nYeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️\n\n👇 Kya aap aise spider ko ghar mein rakhoge?\n\n#shorts #wildlife #facts",
-        "facebook": "Anokhe Jaanwar #65 🔎 Yeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️\n\n👇 Kya aap aise spider ko ghar mein rakhoge?\n\n#shorts #facts #wildlife #spider #nature #science",
-        "script": "Yeh Portia spider koi normal shikar nahi karta balki doosri makdiyon ko dhokhe se fasata hai. Pehle yeh chhota jumping spider chupke se jaale par jaata hai aur khas vibration banata hai. Phir jaise hi doosri makdi check karne bahar aati hai Portia us par attack kar deta hai. Aur sabse badi baat kya hai yeh ek shikar ke liye 3 din tak naatak kar sakta hai. Matlab yeh toh nature ka asli mastermind aur dimag wala shikari hai. Kya aap aise shatir spider ko ghar mein rakhoge haan ya naa comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIElmsp8xGnkhm4ifbkUz6vYDYMtPTzAAIhCQAC2bpRRfPfPU1cbliOPQQ",
-      "channel": "hi",
-      "message_id": 1174,
-      "created": "2026-12-22T03:48:33.832211",
-      "scheduled": true
     }
   },
   "history": [
@@ -6565,7 +6523,7 @@
   "comments_day": "2026-12-21",
   "compile_week": "2026-W51",
   "report_week": "2026-W51",
-  "last_hi_slot": "2026-12-21 18:00",
+  "last_hi_slot": "2026-12-22 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -13095,6 +13053,38 @@
       "channel": "hi",
       "ig_tries": 1,
       "ig_fix": true
+    },
+    {
+      "title": "Makdiyon Ka Shikar Karne Wala Portia Spider",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/KpdjFT4VVlE",
+        "Facebook": "https://www.facebook.com/reel/1889365405412218",
+        "Instagram": "https://www.instagram.com/reel/DhPILgJhosx/"
+      },
+      "created": "2026-12-22T03:47:18",
+      "theme": "animals",
+      "hook": "Yeh Portia spider koi normal shikar nahi karta balki doosri makdiyon ko dhokhe se fasata hai.",
+      "series": "Anokhe Jaanwar #65",
+      "hook_style": "bold_fact",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIElmsp8xGnkhm4ifbkUz6vYDYMtPTzAAIhCQAC2bpRRfPfPU1cbliOPQQ",
+      "youtube": {
+        "title": "Makdiyon Ka Shikar Karne Wala Portia Spider | Anokhe Jaanwar #65 #shorts",
+        "description": "Yeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️\n\n👇 Kya aap aise spider ko ghar mein rakhoge?\n\n#shorts #facts #wildlife #spider #nature #science #shorts",
+        "tags": [
+          "shorts",
+          "facts",
+          "wildlife",
+          "spider",
+          "nature",
+          "science",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Makdiyon Ka Shikar Karne Wala Portia Spider\n\nYeh chhota spider doosri makdiyon ka shikar dimaag se karta hai. 🕷️\n\n👇 Kya aap aise spider ko ghar mein rakhoge?\n\n#shorts #wildlife #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-21",
