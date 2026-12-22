@@ -1809,6 +1809,65 @@
         "naturefacts",
         "hiddenfactshq"
       ]
+    },
+    "1222-octopus-three-hearts-and-blue-blood-hi": {
+      "topic": "Octopus three hearts and blue blood (Hindi)",
+      "channel": "hi",
+      "status": "review",
+      "made": "2026-12-22 19:16",
+      "title": "Octopus Ke 3 Dil Aur Neela Khoon Kyon? 🐙",
+      "duration_s": 58.0,
+      "folder": "1222-octopus-three-hearts-and-blue-blood",
+      "file": "video_hi.mp4",
+      "spent_usd": 0.0,
+      "plan": {
+        "caption": "Octopus ke paas teen dil aur neela khoon hota hai jo thande paani mein oxygen bhejta hai. Lekin tairte waqt iska main dil aakhir band kyon ho jaata hai? #octopus #oceanlife #wildlifehindi #kyasachhai #amazingfacts #seacreatures",
+        "lines": [
+          "ऑक्टोपस तैरते हुए हर बार अपना मेन दिल बंद कर लेता है।",
+          "तो फिर कोई शिकारी खतरे से भागते वक्त अपना मेन इंजन बंद क्यों करेगा?",
+          "समंदर का ये जीव सबसे अलग है, जो तीन-इंजन वाली स्पीडबोट की तरह तीन दिलों पर चलता है।",
+          "दो गिल-दिल इसके गिल्स में खून पंप करते हैं, जबकि एक मेन दिल बाकी पूरे शरीर को संभालता है।",
+          "अगर आप इसकी खून की नसों में झांकेंगे, तो लाल की जगह नीला खून दिखाई देगा।",
+          "ये नीला खून ऑक्सीजन पहुंचाने के लिए तांबे यानी कॉपर का इस्तेमाल करता है, जो बर्फीले पानी में गजब का काम करता है।",
+          "इस गाढ़े खून को बहाने में बहुत ज़्यादा प्रेशर लगता है, जैसे पतली स्ट्रॉ से ठंडा शहद खींचना!",
+          "तैरते ही इसका मेन दिल बंद हो जाता है, जिससे एनर्जी तेज़ी से खत्म होती है, इसलिए ये ज़्यादातर रेंगता ही है।",
+          "बिना किसी हड्डी के, ये कमाल का जीव रबर के खिलौने की तरह पतली से पतली दरारों से निकल जाता है।",
+          "और इसीलिए, जब भी ये खुले पानी में जेट की तरह आगे बढ़ता है कि"
+        ],
+        "roman": [
+          "octopus tairte hue har baar apna main dil band kar leta hai.",
+          "Toh phir koi shikari khatre se bhaagte waqt apna main engine band kyon karega?",
+          "Samandar ka ye jeev sabse alag hai, jo teen-engine wali speedboat ki tarah teen dilon par chalta hai.",
+          "Do gill-dil iske gills mein khoon pump karte hain, jabki ek main dil baaki poore shareer ko sambhaalta hai.",
+          "Agar aap iski khoon ki nason mein jhaankenge, toh laal ki jagah neela khoon dikhai dega.",
+          "Ye neela khoon oxygen pahunchane ke liye taambe yaani copper ka istemaal karta hai, jo barfeele paani mein gajab ka kaam karta hai.",
+          "Is gaadhe khoon ko bahaane mein bahut zyada pressure lagta hai, jaise patli straw se thanda shehad kheanchna!",
+          "Tairte hi iska main dil band ho jaata hai, jisse energy tezi se khatam hoti hai, isliye ye zyadaatar rengta hi hai.",
+          "Bina kisi haddi ke, ye kamaal ka jeev rubber ke khilone ki tarah patli se patli daraaron se nikal jaata hai.",
+          "aur isiliye, jab bhi ye khule paani mein jet ki tarah aage badhta hai ki"
+        ],
+        "labels": [
+          "DIL BAND HO GAYA",
+          "CHHUPA HUA RAAZ",
+          "3 DIL",
+          "GILL KE DIL",
+          "NEELA KHOON",
+          "COPPER KI TAAQAT",
+          "BHAARI PRESSURE",
+          "MAIN DIL BAND",
+          "BINA HADDI KA",
+          ""
+        ],
+        "hook_text": "TAIRTE WAQT DIL BAND 💙"
+      },
+      "tags": [
+        "octopus",
+        "oceanlife",
+        "wildlifehindi",
+        "kyasachhai",
+        "amazingfacts",
+        "seacreatures"
+      ]
     }
   }
 }
