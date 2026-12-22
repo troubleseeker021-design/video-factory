@@ -1702,5 +1702,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a beetle larva that eats adult frogs.",
     "date": "2026-12-22"
+  },
+  {
+    "id": "the-spider-found-in-india-that-hunts-on-other-spid",
+    "title": "The Spider Found in India That Hunts on Other Spiders' Webs",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Portia spiders usually build sticky webs and hunt other spiders by trickery.",
+    "date": "2026-12-22"
   }
 ]
