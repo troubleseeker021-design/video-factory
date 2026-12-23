@@ -156,6 +156,16 @@ def _arrow(d, p0, p1, p2, width=26):
 def make(script, scenes, cfg, seed, out_path=None, lang="en"):
     rng = random.Random(seed)
     bg, real = _background(script, scenes, seed)
+    # owner, Dec 22: the new click-pull cover (English on both channels, true stickers) for every video;
+    # the old design below is only a safety net if the new one fails
+    try:
+        from . import cover_art
+        text = "\n".join(str(x) for x in [script.get("hook", ""), *(script.get("body") or []), script.get("cta", "")])
+        cov = cover_art.make(cfg, bg, text, script.get("title", ""), out_path, seed)
+        if cov is not None:
+            return cov
+    except Exception as e:
+        log(f"  new cover skipped ({str(e)[:120]})")
     bg = ImageEnhance.Color(bg).enhance(1.45)
     bg = ImageEnhance.Contrast(bg).enhance(1.22)
     bg = ImageEnhance.Sharpness(bg).enhance(1.6)

@@ -793,10 +793,21 @@ def _render(cfg, plan, src, folder, hi=None):
     except Exception as e:
         log(f"  wildlife sound skipped ({str(e)[:120]})")
     mus = music.pick_music(total, random.randint(1, 99), work)
-    if hook.strip():  # the thumbnail / cover: the opening picture + the hook WITH its emoji
+    if hook.strip():  # the thumbnail / cover (owner, Dec 22: the new English click-pull cover on BOTH channels)
+        en_cover = os.path.join(folder, "cover.jpg")
         try:
-            _cover(film, hook.strip().upper(), min(1.0, lend[0] / 2),
-                   os.path.join(folder, "cover_hi.jpg" if hi else "cover.jpg"), work)
+            if hi and os.path.exists(en_cover):  # Hindi uses the SAME English cover
+                shutil.copy(en_cover, os.path.join(folder, "cover_hi.jpg"))
+            else:
+                from PIL import Image
+                from . import cover_art
+                fr = os.path.join(work, "cover_src.png")
+                at = min(1.0, lend[0] / 2)
+                subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", film, "-frames:v",
+                                "1", fr], check=True, timeout=120)
+                out = os.path.join(folder, "cover_hi.jpg" if hi else "cover.jpg")
+                if cover_art.make(cfg, Image.open(fr), "\n".join(plan["lines"]), plan.get("title", ""), out) is None:
+                    _cover(film, hook.strip().upper(), at, out, work)  # safety net only
         except Exception as ex:
             log(f"  cover picture skipped ({str(ex)[:120]})")
     cur_film = film
