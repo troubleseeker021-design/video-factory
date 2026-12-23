@@ -15584,7 +15584,8 @@
       }
     },
     "approved": {
-      "sultan_master": "M1e.png"
+      "sultan_master": "M1e.png",
+      "toofan_master": "M2f.png"
     },
     "events": [
       {
@@ -15622,6 +15623,10 @@
       {
         "t": "2026-12-23T09:14:27Z",
         "msg": "M2f done; files ['M2f.png']"
+      },
+      {
+        "t": "2026-12-23T09:20:25Z",
+        "msg": "approved toofan_master = M2f.png"
       }
     ]
   }
