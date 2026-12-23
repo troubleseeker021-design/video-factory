@@ -437,6 +437,8 @@ def run(task):
 
     if retry:
         lab["tests"].setdefault(tid + "_history", []).append(prev)
+    # retries get their own file names so earlier raw outputs are never replaced (owner rule: keep everything)
+    base = f"{tid}_r{len(lab['tests'].get(tid + '_history', []))}" if retry else tid
     rec = lab["tests"][tid] = {"step": tid, "kind": step["kind"], "status": "running", "attempt": "retry" if retry else 1,
                                "est_inr": step["est_inr"], "upper_inr": step["upper_inr"], "billed_inr": None,
                                "started": _now(), "authorisation": auth["date"]}
@@ -468,7 +470,7 @@ def run(task):
                 raise RuntimeError("Google answered without an image")
             for i, im in enumerate(images):            # keep every image, interim ones too; the LAST is the result
                 ext = "png" if "png" in im["mime_type"] else "jpg"
-                name = f"{tid}.{ext}" if i == len(images) - 1 else f"{tid}_interim{i + 1}.{ext}"
+                name = f"{base}.{ext}" if i == len(images) - 1 else f"{base}_interim{i + 1}.{ext}"
                 files.append(_save(work, name, base64.b64decode(im["data"])))
             rec["result_file"] = os.path.basename(files[-1])
             actual = _actual_image_inr(rec["usage"])
@@ -486,9 +488,9 @@ def run(task):
                        settings_sent={k: v for k, v in body.items() if k != "prompt"})
             url, answer = _fal_clip(step["model"], body)
             rec["provider_answer"] = answer
-            clip = _get(url, os.path.join(work, f"{tid}_raw.mp4"))
+            clip = _get(url, os.path.join(work, f"{base}_raw.mp4"))
             files.append(clip)
-            files += _frame_sheets(clip, os.path.join(work, tid), step["secs"])
+            files += _frame_sheets(clip, os.path.join(work, base), step["secs"])
             rec["result_file"] = os.path.basename(clip)
         rec.update(status="done", finished=_now())
         _event(lab, f"{tid} done; files {[os.path.basename(f) for f in files]}")
@@ -498,7 +500,7 @@ def run(task):
         _event(lab, f"{tid} FAILED: {str(e)[:300]}")
     finally:
         rec["files"] = [os.path.basename(f) for f in files]
-        rj = os.path.join(work, f"{tid}_record.json")
+        rj = os.path.join(work, f"{base}_record.json")
         with open(rj, "w") as f:
             json.dump(rec, f, indent=1, ensure_ascii=False)
         try:
