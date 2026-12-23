@@ -1747,5 +1747,14 @@
     "hook_style": "contradiction",
     "hook": "Turtles aren't always slow; Cantor's softshell turtle is an ambush predator.",
     "date": "2026-12-22"
+  },
+  {
+    "id": "the-indian-fish-that-shoots-water-bullets",
+    "title": "The Indian Fish That Shoots Water Bullets",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your mouth spits water, but the archerfish shoots water bullets.",
+    "date": "2026-12-23"
   }
 ]

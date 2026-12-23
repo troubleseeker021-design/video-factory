@@ -6678,7 +6678,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-22 11:15",
+  "last_slot": "2026-12-22 19:15",
   "stats_day": "2026-12-22",
   "stats_problems": {},
   "followers": {
@@ -14895,5 +14895,6 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-22"
+  "ig_retry_block_hi": "2026-12-22",
+  "make_after": "2026-12-23T03:20"
 }
