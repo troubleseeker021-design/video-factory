@@ -15061,9 +15061,11 @@
           "M2f"
         ],
         "max_inr": 17.5,
-        "spent_inr": 0.0,
+        "spent_inr": 17.01,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "M2f"
+        ],
         "date": "2026-12-23T09:09:37Z"
       }
     ],
@@ -15472,6 +15474,17 @@
         "files": [
           "M2e.png"
         ]
+      },
+      "M2f": {
+        "step": "M2f",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.84,
+        "upper_inr": 17.01,
+        "billed_inr": null,
+        "started": "2026-12-23T09:13:55Z",
+        "authorisation": "2026-12-23T09:09:37Z"
       }
     },
     "approved": {
