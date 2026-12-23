@@ -15074,9 +15074,11 @@
           "KF2"
         ],
         "max_inr": 34.02,
-        "spent_inr": 0.0,
+        "spent_inr": 17.01,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "KF1"
+        ],
         "date": "2026-12-23T09:48:07Z"
       }
     ],
@@ -15592,6 +15594,17 @@
         "files": [
           "M2f.png"
         ]
+      },
+      "KF1": {
+        "step": "KF1",
+        "kind": "keyframe",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.84,
+        "upper_inr": 17.01,
+        "billed_inr": null,
+        "started": "2026-12-23T09:52:43Z",
+        "authorisation": "2026-12-23T09:48:07Z"
       }
     },
     "approved": {
