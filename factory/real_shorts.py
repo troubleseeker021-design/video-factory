@@ -1483,6 +1483,31 @@ def _to_history(st, rec):
         "channel": rec.get("channel", "en")})
 
 
+def _ig_by_hand(rec, video):
+    """Owner, Dec 22: Instagram refused a realistic Short (the giraffe and woodpecker never reached Instagram) -
+    send an Instagram-ready copy (normal speed, small file) + the caption to Telegram for a 30-second post from
+    the phone, as regular videos already do. The factory never retries it, so there is no double post."""
+    from . import telegram as tg
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not chat:
+        return
+    acct = "@kya_sach_hai.facts" if rec.get("channel") == "hi" else "@hiddenfacts.hq"
+    try:
+        out = os.path.join(tempfile.mkdtemp(prefix="igh_"), "reel.mp4")
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", video, "-vf", "scale=1080:1920,fps=30",
+                        "-c:v", "libx264", "-preset", "medium", "-profile:v", "main", "-pix_fmt", "yuv420p", "-crf", "22",
+                        "-maxrate", "4000k", "-bufsize", "8000k", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                        "-movflags", "+faststart", out], check=True, timeout=600)
+        tg.send_video(chat, out, f"📲 POST THIS ON INSTAGRAM ({acct})\nInstagram refused the automatic upload of "
+                                 f"'{rec.get('title')}'. Save this video, open Instagram > + > Reel, and paste the "
+                                 f"caption from the next message.")
+        tg.send_message(chat, _post_item(rec)["post"]["instagram"])
+        rec["ig_manual"] = True
+        log(f"  Instagram refused it - video + caption sent to Telegram for posting by hand ({acct})")
+    except Exception as e:
+        log(f"  (could not send the video for posting by hand: {str(e)[:150]})")
+
+
 def _post_one(ch, publish, notify, st=None):
     idx = _pull()
     ready = sorted((s for s, v in idx["videos"].items() if v.get("status") == "approved" and v.get("channel", "en") == ch),
@@ -1494,6 +1519,8 @@ def _post_one(ch, publish, notify, st=None):
     rec = idx["videos"][slug]
     results = publish(_post_item(rec), os.path.join(OUT, rec.get("folder", slug), rec.get("file", "video.mp4")))
     rec["status"], rec["posted"], rec["results"] = "posted", time.strftime("%Y-%m-%d %H:%M"), results
+    if str(results.get("Instagram", "")).startswith("FAILED"):
+        _ig_by_hand(rec, os.path.join(OUT, rec.get("folder", slug), rec.get("file", "video.mp4")))
     _push(idx, f"Posted: {rec['title']}")
     if st is not None:
         _to_history(st, rec)

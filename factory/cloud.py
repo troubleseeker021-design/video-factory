@@ -1245,6 +1245,19 @@ if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
+    if sys.argv[1].startswith("ig_probe:"):  # ig_probe:<folder/file on real-shorts>~hi - uploads, NEVER publishes
+        from . import meta_upload, real_shorts
+        rel, _, ch = sys.argv[1].split(":", 1)[1].partition("~")
+        real_shorts._pull()
+        with channel_env(ch or "en"):
+            res = meta_upload.probe(os.path.join(real_shorts.OUT, rel), os.environ["IG_USER_ID"],
+                                    os.environ["META_PAGE_TOKEN"])
+        msg = f"🔬 Instagram test of {rel} ({ch or 'en'}) - nothing was posted:\n" + \
+              "\n".join(f"{k}: {v}" for k, v in res)
+        log(msg)
+        if CHAT:
+            tg.send_message(CHAT, msg)
+        sys.exit(0)
     if sys.argv[1].startswith("real_"):  # real_make | real_ok:<slug> | real_no:<slug>
         from . import real_shorts
         a = sys.argv[1]

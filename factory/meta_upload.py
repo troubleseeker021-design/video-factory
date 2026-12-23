@@ -236,6 +236,72 @@ def instagram_reel(video_path, caption, ig_user_id, token, tries=2, fallback_url
     raise last
 
 
+def probe(video_path, ig_user_id, token):
+    """Owner, Dec 22: find out WHY Instagram refuses a video - WITHOUT POSTING ANYTHING. Each test copy is uploaded
+    as an unpublished Reel container (never media_publish: nobody sees it, Instagram drops it after 24 h) and we
+    only read whether Instagram accepts it. Returns [(test, result)]."""
+    import subprocess
+    import tempfile
+    from .common import ffmpeg_exe
+    global TRIAL
+    d = tempfile.mkdtemp(prefix="igprobe_")
+    src = os.path.join(d, "src.mp4")
+    import shutil
+    shutil.copy(video_path, src)
+    base = _fit_for_instagram(src)  # exactly the copy the publisher uploads (and Instagram refused)
+    dur = _duration(base)
+    enc = ["-c:v", "libx264", "-preset", "medium", "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p",
+           "-crf", "24", "-maxrate", "1500k", "-bufsize", "3000k", "-g", "60", "-r", "30",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart"]
+
+    def ff(name, args):
+        out = os.path.join(d, name + ".mp4")
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", *args, *enc, out], check=True, timeout=600)
+        return out
+
+    tests = [("1 normal Instagram copy", lambda: base),
+             ("2 pictures only (silent sound)", lambda: ff("pics", ["-i", base, "-f", "lavfi", "-i",
+                                                                     "anullsrc=r=44100:cl=stereo", "-map", "0:v",
+                                                                     "-map", "1:a", "-shortest"])),
+             ("3 sound only (black picture)", lambda: ff("sound", ["-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30",
+                                                                    "-i", base, "-map", "0:v", "-map", "1:a",
+                                                                    "-shortest"])),
+             ("4 first half", lambda: ff("first", ["-i", base, "-t", f"{dur / 2:.2f}"])),
+             ("5 second half", lambda: ff("second", ["-ss", f"{dur / 2:.2f}", "-i", base])),
+             ("6 full length, normal speed", lambda: ff("full", ["-i", src, "-vf", "scale=1080:1920,fps=30"]))]
+    trial, TRIAL = TRIAL, False
+    res = []
+    try:
+        for name, make in tests:
+            try:
+                path = make()
+                c = _create(ig_user_id, {"media_type": "REELS", "upload_type": "resumable", "caption": "test",
+                                         "share_to_feed": "false", "access_token": token})
+                with open(path, "rb") as f:
+                    _check(requests.post(f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}", data=f,
+                                         timeout=600, headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                                               "file_size": str(os.path.getsize(path))}))
+                verdict = "no answer after 3 min"
+                for _ in range(36):
+                    st = _check(requests.get(f"{G}/{c['id']}", params={"fields": "status_code,status",
+                                                                      "access_token": token}, timeout=30))
+                    if st.get("status_code") == "FINISHED":
+                        verdict = "ACCEPTED"
+                        break
+                    if st.get("status_code") == "ERROR":
+                        verdict = f"REFUSED while processing ({str(st.get('status'))[:90]})"
+                        break
+                    time.sleep(5)
+            except Exception as e:
+                verdict = f"REFUSED at upload ({str(e)[:90]})"
+            log(f"  Instagram test {name}: {verdict}")  # nothing is ever published by this test
+            res.append((name, verdict))
+            time.sleep(10)
+    finally:
+        TRIAL = trial
+    return res
+
+
 def _ig_variant(path):
     """Instagram-only copy that looks slightly different: 5% zoom, small colour shift, 2% faster audio+video."""
     import subprocess
