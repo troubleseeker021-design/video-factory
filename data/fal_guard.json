@@ -91,6 +91,15 @@
    "cost_usd": 0.0,
    "basis": "confirmed refusal: nothing generated",
    "done": "2026-12-23T22:45:10Z"
+  },
+  "51465877351-24a074b986": {
+   "id": "51465877351-24a074b986",
+   "t": "2026-12-23T23:42:37Z",
+   "run": "51465877351",
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "workflow": "AFC",
+   "max_usd": 0.188,
+   "status": "open"
   }
  },
  "envelopes": {
@@ -103,6 +112,15 @@
    "t": "2026-12-23T22:45:09Z",
    "updated": "2026-12-23T22:45:09Z",
    "done": "2026-12-23T22:45:19Z"
+  },
+  "51465877351:AFC": {
+   "id": "51465877351:AFC",
+   "run": "51465877351",
+   "workflow": "AFC",
+   "usd": 0.188,
+   "status": "open",
+   "t": "2026-12-23T23:42:37Z",
+   "updated": "2026-12-23T23:42:37Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
