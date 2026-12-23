@@ -15284,9 +15284,11 @@
           "T1c"
         ],
         "max_inr": 82.56,
-        "spent_inr": 0.0,
+        "spent_inr": 18.05,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "T1a"
+        ],
         "date": "2026-12-23T21:12:54Z"
       }
     ],
@@ -16018,7 +16020,18 @@
             "KF1.png"
           ]
         }
-      ]
+      ],
+      "T1a": {
+        "step": "T1a",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 15.36,
+        "upper_inr": 18.05,
+        "billed_inr": null,
+        "started": "2026-12-23T21:14:39Z",
+        "authorisation": "2026-12-23T21:12:54Z"
+      }
     },
     "approved": {
       "sultan_master": "M1e.png",
