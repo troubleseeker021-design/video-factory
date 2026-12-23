@@ -272,8 +272,8 @@
     },
     "1215-giraffe-heart-and-blood-pressure-in-its-": {
       "topic": "Giraffe heart and blood pressure in its long neck",
-      "status": "review",
-      "made": "2026-12-15 21:40",
+      "status": "approved",
+      "made": "2026-12-23 03:46",
       "spent_usd": 2.2051,
       "title": "Why Giraffes Have Such Massive Necks",
       "duration_s": 47.9,
@@ -484,21 +484,22 @@
         "animalbehavior"
       ],
       "redone": "2026-12-23 03:38",
-      "checked": "2026-12-16 06:38",
+      "checked": "2026-12-22 21:55",
       "posted": "2026-12-16 22:02",
       "results": {
         "YouTube": "https://youtube.com/shorts/XzeDoxJjRbU",
         "Facebook": "https://www.facebook.com/reel/961751293558079",
         "Instagram": "https://www.instagram.com/reel/DhBoTPsqrUH/"
-      }
+      },
+      "made_first": "2026-12-15 21:40"
     },
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
       "channel": "hi",
-      "status": "review",
-      "made": "2026-12-15 21:40",
+      "status": "approved",
+      "made": "2026-12-23 03:46",
       "title": "Giraffe Ki Itni Lambi Gardan Ka Raaz",
-      "duration_s": 58.0,
+      "duration_s": 58,
       "folder": "1215-giraffe-heart-and-blood-pressure-in-its-",
       "file": "video_hi.mp4",
       "spent_usd": 0,
@@ -554,13 +555,14 @@
         "shorts"
       ],
       "redone": "2026-12-23 03:46",
-      "checked": "2026-12-16 06:40",
+      "checked": "2026-12-22 21:55",
       "posted": "2026-12-16 13:34",
       "results": {
         "YouTube": "https://youtube.com/shorts/UcBwIeB8SwE",
         "Facebook": "https://www.facebook.com/reel/1523503006353417",
         "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
-      }
+      },
+      "made_first": "2026-12-15 21:40"
     },
     "1215-how-owls-turn-their-heads-so-far": {
       "topic": "How owls turn their heads so far",
