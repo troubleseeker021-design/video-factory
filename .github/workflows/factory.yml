@@ -103,6 +103,8 @@ jobs:
           git config user.name "video-factory-bot"
           git config user.email "factory-bot@users.noreply.github.com"
           git add data/cloud_state.json data/used_scripts.json data/viewer_questions.json 2>/dev/null || true
+          git add data/fal_guard.json 2>/dev/null || true   # shared fal.ai guard (owner, Dec 23)
+          git add data/fal_ledger 2>/dev/null || true       # fal.ai request ledger, one file per month
           if ! git diff --cached --quiet; then
             git commit -m "factory: update state" && git pull --rebase && git push
           fi
