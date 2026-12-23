@@ -15067,6 +15067,17 @@
           "M2f"
         ],
         "date": "2026-12-23T09:09:37Z"
+      },
+      {
+        "steps": [
+          "KF1",
+          "KF2"
+        ],
+        "max_inr": 34.02,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-23T09:48:07Z"
       }
     ],
     "tests": {
@@ -15627,6 +15638,10 @@
       {
         "t": "2026-12-23T09:20:25Z",
         "msg": "approved toofan_master = M2f.png"
+      },
+      {
+        "t": "2026-12-23T09:48:07Z",
+        "msg": "authorised ['KF1', 'KF2'] up to Rs 34.02"
       }
     ]
   }
