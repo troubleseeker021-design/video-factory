@@ -63,7 +63,8 @@ VIDEO = {  # code -> (fal endpoint, $ per second, start-image field, extra body)
 CLIP_S = 5
 MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about 0.7 s longer", billed per second made
 # Stage 2 (owner, Dec 23): shot -> (start keyframe, seconds). T = fight tests, W = victory celebrations.
-STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF2", 5), "T3": ("KF2", 5), "T4": ("KF2", 5), "T5": ("KF2", 5),
+# Dec 23: KF2 skipped for now (owner) - every fight test starts from the approved KF1 (KF1_r1, technical tests only).
+STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF1", 5), "T5": ("KF1", 5),
                 "W1": ("KF3", 5), "W2": ("KF4", 5)}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
@@ -131,7 +132,7 @@ def _authorised_total(lab):
     any authorisation that still has unrun steps."""
     tot = 0.0
     for a in lab["authorizations"]:
-        closed = set(a["steps"]) <= set(a.get("used_by", [])) and not a.get("frozen")
+        closed = (set(a["steps"]) <= set(a.get("used_by", [])) or a.get("closed")) and not a.get("frozen")
         tot += a["spent_inr"] if closed else a["max_inr"]
     return round(tot, 2)
 
@@ -141,7 +142,8 @@ def _find_auth(lab, tid, retry, need_inr):
     money left. Returns (authorisation or None, rupees left on the best matching one)."""
     best = None
     for a in lab["authorizations"]:
-        if tid in a["steps"] and a.get("retry", False) == retry and tid not in a.get("used_by", []):
+        if tid in a["steps"] and a.get("retry", False) == retry and tid not in a.get("used_by", []) \
+                and not a.get("closed"):
             if best is None or a["max_inr"] - a["spent_inr"] > best["max_inr"] - best["spent_inr"]:
                 best = a
     if best is None:
@@ -385,6 +387,13 @@ def run(task):
         _event(lab, f"approved {parts[1]} = {parts[2]}")
         write_json(STATE_PATH, st)
         return
+    if parts[0] == "afc_lab_close":                     # afc_lab_close:KF2 - release unused steps (owner decision)
+        for a in lab["authorizations"]:
+            if parts[1] in a["steps"] and parts[1] not in a.get("used_by", []) and not a.get("closed"):
+                a["closed"] = f"{parts[1]} released unused on {_now()} (owner)"
+                _event(lab, f"authorisation {a['steps']} closed: {parts[1]} released; it counts at Rs {a['spent_inr']} spent")
+        write_json(STATE_PATH, st)
+        return
     if parts[0] == "afc_lab_billed":
         lab["tests"].setdefault(parts[1], {})["billed_inr"] = float(parts[2])
         _event(lab, f"{parts[1]} billed Rs {parts[2]}")
@@ -402,7 +411,7 @@ def run(task):
     auth, left = _find_auth(lab, tid, retry, step["upper_inr"])
     reason = None
     named = any(tid in a["steps"] and a.get("retry", False) == retry and tid not in a.get("used_by", [])
-                for a in lab["authorizations"])
+                and not a.get("closed") for a in lab["authorizations"])
     frozen = [a for a in lab["authorizations"] if tid in a["steps"] and a.get("frozen")
               and tid not in a.get("used_by", [])]
     if not named:
