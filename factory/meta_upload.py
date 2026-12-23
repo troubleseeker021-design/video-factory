@@ -54,7 +54,7 @@ def _plain(caption):
 def _instagram_once(video_path, caption, ig_user_id, token, plain=False):
     size = os.path.getsize(video_path)
     data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "thumb_offset": "0",
-            "share_to_feed": "true", "access_token": token}
+            "share_to_feed": "true", "is_ai_generated": "true", "access_token": token}  # AI info label (owner, Dec 22)
     if plain:  # no cover offset, simple caption
         data.pop("thumb_offset")
         data["caption"] = _plain(caption)
@@ -155,7 +155,7 @@ def facebook_video_source(fb_url, token):
 def _instagram_from_url(video_url, caption, ig_user_id, token):
     c = _create(ig_user_id, {
         "media_type": "REELS", "video_url": video_url, "caption": caption[:2200], "thumb_offset": "0",
-        "share_to_feed": "true", "access_token": token})
+        "share_to_feed": "true", "is_ai_generated": "true", "access_token": token})
     return _wait_and_publish(c["id"], ig_user_id, token)
 
 
