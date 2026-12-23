@@ -83,6 +83,14 @@ def _steps():
          "KF3": {"kind": "keyframe", "needs": ["toofan_master"]}}
     for v in s.values():
         v.update(est_inr=img_exp, upper_inr=img_up)
+    # Stage 1b (owner, Dec 23): targeted edits of the first masters, using the raw M1/M2 files on the afc-tests
+    # branch as references. Upper estimate: image 1,120 tok x $120/M + up to 3,300 text/thinking tok x $12/M
+    # + ~500 prompt tok x $2/M + $0.0011 per input image.
+    for tid, who, bases in (("M1e", "sultan", ["M1.png"]), ("M2e", "toofan", ["M2.png", "M1.png"])):
+        exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
+        up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
+        s[tid] = {"kind": "edit", "who": who, "bases": bases, "needs": [],
+                  "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
     for shot, kf in (("F1", "KF1"), ("F2", "KF1"), ("V1", "KF2"), ("V2", "KF3"),
                      ("A1", "KF1"), ("A2", "KF1"), ("A3", "KF1"), ("A4", "KF1"), ("A5", "KF1")):
         for code, (_ep, usd, _f, _x) in VIDEO.items():
@@ -305,6 +313,8 @@ def check():
     for tid, s in steps.items():
         if s["kind"] == "master" and not pack["masters"].get(s["who"]):
             problems.append(f"{tid}: prompt missing")
+        if s["kind"] == "edit" and not pack.get("edits", {}).get(tid):
+            problems.append(f"{tid}: prompt missing")
         if s["kind"] == "keyframe" and not pack["keyframes"].get(tid):
             problems.append(f"{tid}: prompt missing")
         if s["kind"] == "clip" and not pack["shots"].get(s["shot"]):
@@ -415,10 +425,16 @@ def run(task):
     work = tempfile.mkdtemp(prefix=f"afc_{tid}_")
     files = []
     try:
-        if step["kind"] in ("master", "keyframe"):
-            prompt = pack["masters"][step["who"]] if step["kind"] == "master" else pack["keyframes"][tid]
-            refs = [_raw(lab["approved"][n]) for n in step["needs"]]
-            rec.update(model=PRO, prompt=prompt, reference_images=[lab["approved"][n] for n in step["needs"]])
+        if step["kind"] in ("master", "keyframe", "edit"):
+            if step["kind"] == "edit":
+                prompt = pack["edits"][tid]
+                refs = [_raw(b) for b in step["bases"]]          # the raw, unmodified earlier outputs
+                ref_names = step["bases"]
+            else:
+                prompt = pack["masters"][step["who"]] if step["kind"] == "master" else pack["keyframes"][tid]
+                refs = [_raw(lab["approved"][n]) for n in step["needs"]]
+                ref_names = [lab["approved"][n] for n in step["needs"]]
+            rec.update(model=PRO, prompt=prompt, reference_images=ref_names)
             answer, sent = _gemini_image(prompt, refs, _gemini_key())
             rec.update(settings_sent=sent, provider_answer=_strip_bytes(answer), usage=_usage(answer))
             images = _images_in(answer)
