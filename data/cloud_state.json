@@ -14651,7 +14651,8 @@
           "c1s_Seedance_15_Pro.mp4",
           "c1s_frames.jpg",
           "c1s_every_0.5s.jpg"
-        ]
+        ],
+        "owner_verdict": "PASS with minor issues (blink imperfect, beagle looks young) - owner-accepted"
       },
       "c1o": {
         "name": "Cardio Uncle upright - Omni 1.2 Flash",
@@ -14881,7 +14882,32 @@
           "c2s_Seedance_15_Pro.mp4",
           "c2s_frames.jpg",
           "c2s_every_0.5s.jpg"
-        ]
+        ],
+        "owner_verdict": "PASS with minor issues (Pari turned too far and is small in frame; both voices distinct, words correct, ending good) - Claude's frame-by-frame review, owner-accepted"
+      },
+      "c3s": {
+        "name": "Gaddar - Seedance 1.5 Pro",
+        "capability": "reaction comedy: off-screen voice + one talking dog (second Seedance script)",
+        "status": "running",
+        "settings": {
+          "model": "bytedance/seedance-1.5-pro (fal.ai)",
+          "aspect_ratio": "9:16",
+          "resolution": "720p",
+          "length_s": 10,
+          "camera_fixed": true,
+          "generate_audio": true,
+          "input": "text only (no start frame)"
+        },
+        "prompt": "Photoreal vertical 9:16 phone video, 10 seconds, ONE continuous shot, fixed camera on a tripod at the animals' eye level, natural daylight. Every character and prop described below is visible from the very first frame; nothing else appears. Real animals with natural anatomy: exactly one head, two front paws, two back legs and one tail each, never duplicated, never morphing. Only small, natural movements: head turns, blinks, ear and tail movements, slow paw movements. No rolling, flopping, jumping or tumbling. Only one character moves or speaks at a time. No background music. No text, subtitles, captions, logos or watermarks. Family-friendly. Character: Kaalu, a black Indian street dog (desi pariah) with tall upright ears, a short glossy coat and amber eyes, sitting upright on a blue sofa cushion, LARGE in the frame from chest up, facing the camera, his jaw and mouth completely free and clearly visible. He looks happy, tongue out, tail gently wagging. An unseen owner's calm adult male voice from off-screen (no person visible) says in Hinglish: \"Kaalu, kal vet ke paas chalna hai.\" Kaalu instantly freezes: his tongue goes in, his tail stops, his ears flatten back, his eyes widen in shock. He keeps facing the camera, stares straight into it with a betrayed look and whispers in a hurt young male voice with a neutral Indian accent, his jaw and lips clearly moving with the word: \"Gaddar.\" Sounds: quiet living room, a soft dramatic sting on the freeze.",
+        "provider": "fal",
+        "expected_lines": [
+          "(off-screen owner) Kaalu, kal vet ke paas chalna hai.",
+          "Kaalu: Gaddar."
+        ],
+        "est_inr": 55,
+        "billed_inr": null,
+        "date": "2026-12-23T06:28Z",
+        "source": "live"
       }
     },
     "capabilities": {
@@ -14912,7 +14938,8 @@
       }
     },
     "decisions": {
-      "talking-animal comedy": "PROVISIONAL preferred model: Seedance 1.5 Pro (fal.ai) - clear jaw movement tied to speech (c1s), ~Rs 55 per 10 s. Still to prove: two speakers, Hinglish pronunciation by ear.",
+      "talking-animal comedy": "PROVISIONAL preferred model: Seedance 1.5 Pro (fal.ai) - clear jaw movement tied to speech (c1s), ~Rs 55 per 10 s. Two speakers PROVEN in c2s (distinct voices, every Hinglish word right, kitten's mouth opens on her line - owner review Dec 22). Still to prove: a second script (c3s Gaddar), then a 2-part continuity test.",
+      "framing lessons (c2s)": "keep every speaking animal LARGE in the frame (no tiny kitten next to a huge husky); a 'slight' head turn must say 'only a few degrees, face stays towards the camera'.",
       "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, props and consistency were good in both).",
       "Kling 2.6 Pro": "not tested yet"
     }
