@@ -88,7 +88,9 @@ def _steps():
     for v in s.values():
         v.update(est_inr=img_exp, upper_inr=img_up)
     # Stage 2 keyframes: the locked masters as references (KF1/KF2 both fighters; KF3/KF4 victory, one each).
-    for kf, needs in (("KF1", ["sultan_master", "toofan_master"]), ("KF2", ["sultan_master", "toofan_master"]),
+    # KF2 also gets the approved KF1 as an arena reference (owner, Dec 23) so the Den stays identical.
+    for kf, needs in (("KF1", ["sultan_master", "toofan_master"]),
+                      ("KF2", ["sultan_master", "toofan_master", "KF1_keyframe"]),
                       ("KF3", ["sultan_master"]), ("KF4", ["toofan_master"])):
         exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(needs)
         up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(needs)
