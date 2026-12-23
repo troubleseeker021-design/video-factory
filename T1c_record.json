@@ -1,0 +1,39 @@
+{
+ "step": "T1c",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 64.51,
+ "upper_inr": 64.51,
+ "billed_inr": null,
+ "started": "2026-12-23T23:48:15Z",
+ "authorisation": "2026-12-23T21:12:54Z",
+ "model": "fal-ai/kling-video/v3/pro/image-to-video",
+ "prompt": "One continuous, stationary cage-side broadcast shot at natural real-time speed. No cuts, slow motion, zoom or camera shake.\n\nSULTAN, the muscular gorilla in black shorts, maintains a high orthodox guard and takes two short, heavy forward shuffle steps.\n\nTOOFAN, the athletic red kangaroo in orange shorts, maintains a southpaw guard, makes two quick lateral steps and lightly bounces with natural weight transfer.\n\nBoth maintain eye contact and realistic fighting distance. Their movements reflect their species: Sultan is powerful and grounded; Toofan is explosive, agile and springy.\n\nFeet maintain realistic contact with the canvas without sliding. Knees, hips, shoulders, muscles and fur move naturally. Toofan's single thick tail moves naturally for balance.\n\nPreserve both fighters' exact identities, proportions, outfits and anatomy. Keep the cage and background stable.\n\nNeither fighter throws a strike.\n\nAudio: natural arena ambience, canvas footfalls, deep gorilla breathing and authentic kangaroo huffs synchronized with physical effort.\n\nNo music, dialogue, human voices or generated text.",
+ "settings_sent": {
+  "start_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KF1_r1.png",
+  "duration": "4",
+  "generate_audio": true,
+  "cfg_scale": 0.5,
+  "negative_prompt": "slow motion, speed ramp, camera cut, zoom, camera shake, morphing, merging bodies, extra limbs, extra tail, duplicate tail, missing tail, detached tail, stretched limbs, face changing, costume changing, cartoon, 3D render, plastic skin, human face, human hands, text, logo, watermark, blur, low quality"
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7a331/HK6Xyk-KZtQB--CFpP8sy_UKoI2FfD.mp4",
+   "content_type": "video/mp4",
+   "file_name": "HK6Xyk-KZtQB--CFpP8sy_UKoI2FfD.mp4",
+   "file_size": 11855753
+  }
+ },
+ "result_file": "T1c_raw.mp4",
+ "finished": "2026-12-23T23:57:46Z",
+ "fal_reservation": "51466807555-e87ae908e9",
+ "files": [
+  "T1c_raw.mp4",
+  "T1c_frames_0s.jpg",
+  "T1c_frames_1s.jpg",
+  "T1c_frames_2s.jpg",
+  "T1c_frames_3s.jpg",
+  "T1c_frames_4s.jpg"
+ ]
+}
