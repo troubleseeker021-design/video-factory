@@ -15277,6 +15277,17 @@
           "KF1"
         ],
         "date": "2026-12-23T20:19:35Z"
+      },
+      {
+        "steps": [
+          "T1a",
+          "T1c"
+        ],
+        "max_inr": 82.56,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-23T21:12:54Z"
       }
     ],
     "tests": {
@@ -16078,6 +16089,10 @@
       {
         "t": "2026-12-23T21:11:08Z",
         "msg": "authorisation ['KF1', 'KF2'] closed: KF2 released; it counts at Rs 14.08 spent"
+      },
+      {
+        "t": "2026-12-23T21:12:54Z",
+        "msg": "authorised ['T1a', 'T1c'] up to Rs 82.56"
       }
     ]
   }
