@@ -1756,5 +1756,14 @@
     "hook_style": "you_body",
     "hook": "Your mouth spits water, but the archerfish shoots water bullets.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "classic-otters-hands",
+    "title": "Sea Otters Hold Hands While Sleeping",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Sea otters hold hands so they don't lose each other.",
+    "date": "2026-12-23"
   }
 ]
