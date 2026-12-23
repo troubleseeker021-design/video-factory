@@ -27,6 +27,7 @@ def _check(r):
 TRIAL = True  # Instagram "trial reels" (owner, Dec 10): tried again; on error code 10 it falls back to a normal reel
 WANT_TRIAL = False  # set per video by the publisher: only videos marked "ig_trial" go out as trial reels
 COVER_URL = None  # owner, Dec 22: public link of our click-pull cover - Instagram shows it as the Reel's cover
+COVER_PATH = None  # the cover picture itself (owner: NEVER fall back to the plain first frame - try other ways)
 
 
 def _create(ig_user_id, data):
@@ -56,11 +57,10 @@ def _instagram_once(video_path, caption, ig_user_id, token, plain=False):
     size = os.path.getsize(video_path)
     data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "thumb_offset": "0",
             "share_to_feed": "true", "is_ai_generated": "true", "access_token": token}  # AI info label (owner, Dec 22)
-    if COVER_URL and not plain:  # our designed cover instead of the first frame
+    if COVER_URL:  # our designed cover instead of the first frame (kept on the plain try too)
         data.pop("thumb_offset", None)
         data["cover_url"] = COVER_URL
-    if plain:  # no cover offset, simple caption
-        data.pop("thumb_offset")
+    if plain:  # simple caption (the cover stays)
         data["caption"] = _plain(caption)
     c = _create(ig_user_id, data)
     cid = c["id"]
@@ -205,6 +205,83 @@ def _fit_for_instagram(path):
     return out
 
 
+def _fb_cover_url(cover, token):
+    """The cover as an unpublished photo on the Facebook Page - Meta's own servers (fbcdn) always reach Instagram."""
+    page = os.environ.get("META_PAGE_ID", "").strip()
+    with open(cover, "rb") as f:
+        ph = _check(requests.post(f"{G}/{page}/photos", data={"published": "false", "access_token": token},
+                                  files={"source": ("cover.jpg", f, "image/jpeg")}, timeout=120))
+    imgs = _check(requests.get(f"{G}/{ph['id']}", params={"fields": "images", "access_token": token}, timeout=30))
+    return max(imgs.get("images") or [{}], key=lambda i: i.get("width", 0)).get("source")
+
+
+def _burn_cover(video_path, cover):
+    """Last way: the cover becomes the Reel's first 0.2 s, and Instagram's cover is that first frame."""
+    import subprocess
+    from .common import ffmpeg_exe
+    out = os.path.splitext(video_path)[0] + "_cov.mp4"
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", video_path, "-loop", "1", "-t", "0.2", "-i", cover,
+                    "-filter_complex",
+                    "[1:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[c];[0:v]scale=1080:1920,fps=30,format=yuv420p,"
+                    "setsar=1[v];[c][v]concat=n=2:v=1:a=0[vv];[0:a]adelay=200|200[aa]",
+                    "-map", "[vv]", "-map", "[aa]", "-c:v", "libx264", "-preset", "medium", "-profile:v", "main",
+                    "-level", "4.0", "-pix_fmt", "yuv420p", "-crf", "23", "-maxrate", "1800k", "-bufsize", "3600k",
+                    "-g", "60", "-r", "30", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                    "-movflags", "+faststart", out], check=True, timeout=600)
+    return out
+
+
+def _instagram_with_cover(video_path, caption, ig_user_id, token, fallback_url=None):
+    """Owner, Dec 22: our designed cover on EVERY Reel - never the plain first frame. Different ways in turn:
+    our link (GitHub), a second link (jsDelivr CDN), Meta's own photo server, the Facebook copy of the video with
+    the cover, and finally the cover burned in as the first frame."""
+    global COVER_URL
+    first = COVER_URL
+    tries = []
+    if first:
+        tries.append(("GitHub link", first, False))
+        if "raw.githubusercontent.com/" in first:
+            repo_path = first.split("raw.githubusercontent.com/", 1)[1]  # owner/repo/branch/file
+            o, r, b, f = repo_path.split("/", 3)
+            tries.append(("jsDelivr link", f"https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{f}", True))
+    tries.append(("Meta photo server", "fb", False))
+    last, fb_url = None, None
+    for how, link, plain in tries:
+        try:
+            if link == "fb":
+                fb_url = link = _fb_cover_url(COVER_PATH, token)
+            COVER_URL = link
+            url = _instagram_once(video_path, caption, ig_user_id, token, plain=plain)
+            log(f"  Instagram posted with our cover ({how})")
+            return url
+        except Exception as e:
+            last = e
+            log(f"  Instagram with cover via {how} failed: {str(e)[:160]}")
+            time.sleep(15)
+    if fallback_url:
+        try:
+            COVER_URL = fb_url or first
+            src = fallback_url() if callable(fallback_url) else fallback_url
+            url = _instagram_from_url(src, caption, ig_user_id, token)
+            log("  Instagram posted with our cover (Facebook copy of the video)")
+            return url
+        except Exception as e:
+            last = e
+            log(f"  Instagram via Facebook copy (with cover) failed: {str(e)[:160]}")
+    COVER_URL = None  # the cover is now the first frame itself
+    for how, make in (("cover burned in as first frame", lambda: _burn_cover(video_path, COVER_PATH)),
+                      ("cover burned in, changed copy", lambda: _ig_variant(_burn_cover(video_path, COVER_PATH)))):
+        try:
+            url = _instagram_once(make(), caption, ig_user_id, token)
+            log(f"  Instagram posted with our cover ({how})")
+            return url
+        except Exception as e:
+            last = e
+            log(f"  Instagram {how} failed: {str(e)[:160]}")
+    COVER_URL = first
+    raise last
+
+
 def instagram_reel(video_path, caption, ig_user_id, token, tries=2, fallback_url=None):
     """Upload a Reel. Instagram's direct upload sometimes fails with "ProcessingFailedError";
     then we hand Instagram the same video from Facebook's servers instead (fallback_url)."""
@@ -213,6 +290,8 @@ def instagram_reel(video_path, caption, ig_user_id, token, tries=2, fallback_url
         video_path = _fit_for_instagram(video_path)
     except Exception as e:
         log(f"  (could not shorten the Instagram copy: {str(e)[:120]})")
+    if COVER_PATH and os.path.exists(COVER_PATH):  # owner: our cover always - never the old first-frame way
+        return _instagram_with_cover(video_path, caption, ig_user_id, token, fallback_url)
     for i in range(tries):
         plain = i == tries - 1  # last try: plain caption + no cover offset (tells us if those are the cause)
         try:

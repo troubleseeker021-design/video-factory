@@ -197,8 +197,15 @@ def _deliver(st, vid, cfg, channel="en", preview_only=False):
                               "(Telegram was slow). Ignore that copy - send /make for a new one.")
         shutil.rmtree(d, ignore_errors=True)
         return
+    cover_link = None
+    if not preview_only and os.path.exists(os.path.join(d, "cover.jpg")):  # keep our designed cover for later posting
+        try:
+            cover_link = _public_cover(os.path.join(d, "cover.jpg"))
+        except Exception as e:
+            log(f"  (cover link skipped: {str(e)[:100]})")
     if not preview_only:
         st["pending"][short] = {"vid": vid, "post": post, "file_id": msg["video"]["file_id"], "channel": channel,
+                                **({"cover_link": cover_link} if cover_link else {}),
                                 "message_id": msg["message_id"], "created": dt.datetime.utcnow().isoformat(),
                                 **({"scheduled": True} if scheduled else {})}
         write_json(STATE_PATH, st)
@@ -361,8 +368,8 @@ def _ig_safe_audio(path):
 
 
 def _public_cover(cover):
-    """Owner, Dec 22: Instagram needs a PUBLIC link to use our cover - put the picture on the repo's 'ig-covers'
-    branch (a fresh one-file commit each time) and return its raw.githubusercontent.com link. None on failure."""
+    """Owner, Dec 22: Instagram needs a PUBLIC link to use our cover - add the picture to the repo's 'ig-covers'
+    branch (kept, so older links keep working) and return its raw.githubusercontent.com link. None on failure."""
     import hashlib
     import subprocess
     import tempfile
@@ -374,15 +381,19 @@ def _public_cover(cover):
     hdr, url = E._git_auth()
     d = tempfile.mkdtemp(prefix="igc_")
     g = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, timeout=180)
-    g("init", "-q", "-b", "ig-covers")
-    shutil.copy(cover, os.path.join(d, name))
+    g("init", "-q")
     g("config", "user.name", "video-factory-bot")
     g("config", "user.email", "factory-bot@users.noreply.github.com")
     if hdr:
         g("config", "http.https://github.com/.extraheader", hdr)
+    if g("fetch", "-q", "--depth", "1", url, "ig-covers").returncode == 0:
+        g("checkout", "-q", "-b", "ig-covers", "FETCH_HEAD")
+    else:
+        g("checkout", "-q", "--orphan", "ig-covers")
+    shutil.copy(cover, os.path.join(d, name))
     g("add", name)
     g("commit", "-q", "-m", f"cover {name}")
-    r = g("push", "-q", "-f", url, "ig-covers:ig-covers")
+    r = g("push", "-q", url, "ig-covers:ig-covers")
     if r.returncode != 0:
         log(f"  (cover link skipped: {r.stderr[-150:]})")
         return None
@@ -413,6 +424,15 @@ def _publish(item, local_path=None):
     cover = os.path.join(os.path.dirname(local_path), "cover.jpg") if local_path else None
     if local_path and os.path.basename(local_path) == "video_hi.mp4":  # realistic Shorts: the Hindi one has its own cover
         cover = os.path.join(os.path.dirname(local_path), "cover_hi.jpg")
+    if (not cover or not os.path.exists(cover)) and item.get("cover_link"):  # owner, Dec 22: our designed cover
+        try:
+            cover = os.path.join(REVIEW, "cover_dl.jpg")
+            with requests.get(item["cover_link"], timeout=60) as r_:
+                r_.raise_for_status()
+                open(cover, "wb").write(r_.content)
+        except Exception as e:
+            log(f"  (could not fetch the saved cover: {str(e)[:100]})")
+            cover = None
     if not cover or not os.path.exists(cover):  # e.g. queued Hindi videos: the first frame IS the thumbnail
         cover = os.path.join(REVIEW, "cover_from_video.jpg")
         try:
@@ -424,6 +444,7 @@ def _publish(item, local_path=None):
             log(f"  (could not take the cover from the video: {e})")
             cover = None
     meta_upload.COVER_URL = None
+    meta_upload.COVER_PATH = cover if cover and os.path.exists(cover) and "cover_from_video" not in cover else None
     try:
         meta_upload.COVER_URL = _public_cover(cover)
         if meta_upload.COVER_URL:
