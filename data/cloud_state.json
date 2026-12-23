@@ -14888,7 +14888,7 @@
       "c3s": {
         "name": "Gaddar - Seedance 1.5 Pro",
         "capability": "reaction comedy: off-screen voice + one talking dog (second Seedance script)",
-        "status": "running",
+        "status": "done",
         "settings": {
           "model": "bytedance/seedance-1.5-pro (fal.ai)",
           "aspect_ratio": "9:16",
@@ -14907,7 +14907,91 @@
         "est_inr": 55,
         "billed_inr": null,
         "date": "2026-12-23T06:28Z",
-        "source": "live"
+        "source": "live",
+        "request_body": {
+          "aspect_ratio": "9:16",
+          "duration": "10",
+          "generate_audio": true,
+          "resolution": "720p",
+          "camera_fixed": true
+        },
+        "paid": true,
+        "usage": {
+          "fal_seed": 1482134081,
+          "fal_file_size": 7686808
+        },
+        "resolution_actual": "768x1344",
+        "duration_s": 10.1,
+        "has_sound": true,
+        "check": {
+          "transcript": "Kaalu, kal vet ke paas chalna hai. Gaddar.",
+          "technical": {
+            "no_duplication": {
+              "pass": true,
+              "note": "Single subject throughout."
+            },
+            "anatomy": {
+              "pass": true,
+              "note": "Consistent canine anatomy without melting or extra limbs."
+            },
+            "characters_match": {
+              "pass": true,
+              "note": "Black dog with amber eyes matches the prompt."
+            },
+            "props_consistent": {
+              "pass": true,
+              "note": "Sofa and background remain stable."
+            },
+            "lip_sync": {
+              "pass": true,
+              "note": "Mouth moves reasonably in sync with the spoken word."
+            },
+            "dialogue_accuracy": {
+              "pass": true,
+              "note": "Both lines match expected dialogue."
+            },
+            "speaker_attribution": {
+              "pass": true,
+              "note": "Owner speaks off-screen; dog mouth moves only for the final line."
+            },
+            "voices_distinct": {
+              "pass": true,
+              "note": "Voices are clearly differentiated."
+            },
+            "action_as_described": {
+              "pass": true,
+              "note": "Happy expression shifts to shock, ears flatten, and dog speaks."
+            },
+            "no_text_or_watermark": {
+              "pass": true,
+              "note": "No text overlays or watermarks present."
+            },
+            "audio_present": {
+              "pass": true,
+              "note": "Dialogue and sound effects audible and timed well."
+            }
+          },
+          "creative": {
+            "verdict": "pass",
+            "note": "Expression change and comedic timing effectively executed."
+          },
+          "failure_reasons": [],
+          "_checker": "gemini-flash-latest"
+        },
+        "technical_verdict": "PASS",
+        "failed_criteria": [],
+        "creative": {
+          "verdict": "pass",
+          "note": "Expression change and comedic timing effectively executed."
+        },
+        "transcript": "Kaalu, kal vet ke paas chalna hai. Gaddar.",
+        "failure_reasons": [],
+        "claude_review": null,
+        "branch_files": [
+          "c3s_Seedance_15_Pro.mp4",
+          "c3s_frames.jpg",
+          "c3s_every_0.5s.jpg"
+        ]
       }
     },
     "capabilities": {
@@ -14935,6 +15019,14 @@
           "c2s 2026-12-17: FAIL (critical: lip_sync, speaker_attribution); lip_sync; speaker_attribution"
         ],
         "confidence": "provisional - 0/1 passes; small samples are never conclusive, re-test whenever settings or models change"
+      },
+      "reaction comedy: off-screen voice + one talking dog (second Seedance script)": {
+        "trials": 1,
+        "passes": 1,
+        "notes": [
+          "c3s 2026-12-23: PASS; "
+        ],
+        "confidence": "provisional - 1/1 passes; small samples are never conclusive, re-test whenever settings or models change"
       }
     },
     "decisions": {
