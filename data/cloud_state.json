@@ -15048,10 +15048,11 @@
           "M2e"
         ],
         "max_inr": 34.0,
-        "spent_inr": 13.6,
+        "spent_inr": 30.61,
         "retry": false,
         "used_by": [
-          "M1e"
+          "M1e",
+          "M2e"
         ],
         "date": "2026-12-23T08:47:39Z"
       }
@@ -15354,6 +15355,17 @@
         "files": [
           "M1e.png"
         ]
+      },
+      "M2e": {
+        "step": "M2e",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.84,
+        "upper_inr": 17.01,
+        "billed_inr": null,
+        "started": "2026-12-23T08:55:23Z",
+        "authorisation": "2026-12-23T08:47:39Z"
       }
     },
     "approved": {},
