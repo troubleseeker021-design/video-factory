@@ -1311,6 +1311,52 @@ if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
+    if sys.argv[1].startswith(("yt_frames:", "yt_setthumb:")):  # owner, Dec 23: new thumbnails for old videos
+        # yt_frames:<id>  -> YouTube's own still frames of that video go to the 'thumb-work' branch for Claude to design
+        # yt_setthumb:<id>~en|hi -> uploads thumb-work/<id>/thumb.jpg as that video's thumbnail (owner-approved)
+        import subprocess
+        import tempfile
+        from . import eel_real as E
+        from . import youtube_upload
+        task, arg = sys.argv[1].split(":", 1)
+        vid, _, ch = arg.partition("~")
+        hdr, url = E._git_auth()
+        d = tempfile.mkdtemp(prefix="tw_")
+        g = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, timeout=180)
+        g("init", "-q")
+        g("config", "user.name", "video-factory-bot")
+        g("config", "user.email", "factory-bot@users.noreply.github.com")
+        if hdr:
+            g("config", "http.https://github.com/.extraheader", hdr)
+        if g("fetch", "-q", "--depth", "1", url, "thumb-work").returncode == 0:
+            g("checkout", "-q", "-b", "thumb-work", "FETCH_HEAD")
+        else:
+            g("checkout", "-q", "--orphan", "thumb-work")
+        os.makedirs(os.path.join(d, vid), exist_ok=True)
+        if task == "yt_frames":
+            got = []
+            for n in ("maxres1", "maxres2", "maxres3", "maxresdefault", "hq1", "hq2", "hq3"):
+                r = requests.get(f"https://i.ytimg.com/vi/{vid}/{n}.jpg", timeout=30)
+                if r.status_code == 200 and len(r.content) > 5000:
+                    open(os.path.join(d, vid, f"{n}.jpg"), "wb").write(r.content)
+                    got.append(n)
+            g("add", "-A")
+            g("commit", "-q", "-m", f"frames of {vid}")
+            r = g("push", "-q", url, "thumb-work:thumb-work")
+            log(f"YouTube frames of {vid}: {', '.join(got) or 'none'} (push {'ok' if r.returncode == 0 else r.stderr[-120:]})")
+        else:
+            thumb = os.path.join(d, vid, "thumb.jpg")
+            if not os.path.exists(thumb):
+                raise SystemExit(f"no thumb-work/{vid}/thumb.jpg")
+            with channel_env(ch or "en"):
+                if not youtube_upload.prepare_token():
+                    raise SystemExit("no YouTube sign-in for this channel")
+                youtube_upload.set_thumbnail(vid, thumb)
+            msg = f"🖼 New thumbnail set on YouTube ({ch or 'en'}): https://youtube.com/watch?v={vid}"
+            log(msg)
+            if CHAT:
+                tg.send_message(CHAT, msg)
+        sys.exit(0)
     if sys.argv[1] == "meta_check":  # owner, Dec 22: after renewing the Meta keys - reads only, never posts
         import datetime as _dt
         out = []
