@@ -1765,5 +1765,23 @@
     "hook_style": "",
     "hook": "Sea otters hold hands so they don't lose each other.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "bloop",
+    "title": "The Bloop: The Ocean's Mystery Sound",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "In 1997, underwater microphones caught a sound louder than any known animal.",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "when-a-bengal-tiger-ambushes-a-mugger-crocodile",
+    "title": "When a Bengal Tiger Ambushes a Mugger Crocodile",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "daily_habit",
+    "hook": "Can a Bengal tiger survive a death roll from a 4-meter crocodile?",
+    "date": "2026-12-23"
   }
 ]
