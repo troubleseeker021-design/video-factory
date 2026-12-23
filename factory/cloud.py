@@ -1307,6 +1307,9 @@ def anim(task):
 
 
 if __name__ == "__main__":
+    if sys.argv[1].startswith("afc_lab"):  # AFC technical tests (owner, Dec 23) - one approved step at a time
+        __import__("factory.afc_lab", fromlist=["x"]).run(sys.argv[1])
+        sys.exit(0)
     if sys.argv[1].startswith("comedy_"):  # comedy channel samples (owner, Dec 17) - never posted
         __import__("factory.comedy", fromlist=["x"]).run(sys.argv[1])
         sys.exit(0)
