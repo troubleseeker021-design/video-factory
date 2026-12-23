@@ -15034,13 +15034,27 @@
           "M2"
         ],
         "max_inr": 33.5,
-        "spent_inr": 0.0,
+        "spent_inr": 16.75,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "M1"
+        ],
         "date": "2026-12-23T08:21:17Z"
       }
     ],
-    "tests": {},
+    "tests": {
+      "M1": {
+        "step": "M1",
+        "kind": "master",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 14.11,
+        "upper_inr": 16.75,
+        "billed_inr": null,
+        "started": "2026-12-23T08:31:45Z",
+        "authorisation": "2026-12-23T08:21:17Z"
+      }
+    },
     "approved": {},
     "events": [
       {
