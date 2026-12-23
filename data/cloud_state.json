@@ -16287,6 +16287,10 @@
       {
         "t": "2026-12-23T23:39:04Z",
         "msg": "T1a: zero billing confirmed - Rs 18.05 released, attempt restored"
+      },
+      {
+        "t": "2026-12-23T23:40:48Z",
+        "msg": "fal.ai resumed; MOE confirmed a balance of $9.96 (next authorised generation $0.67)"
       }
     ],
     "halts": {}
