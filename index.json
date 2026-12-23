@@ -6,7 +6,7 @@
       "made": "2026-12-15 12:05",
       "spent_usd": 1.42,
       "title": "The Terrifying Secret Inside a Woodpecker's Skull",
-      "duration_s": 53.0,
+      "duration_s": 53,
       "plan": {
         "title": "The Terrifying Secret Inside a Woodpecker's Skull",
         "hook_text": "1000 G FORCE IMPACT",
@@ -144,7 +144,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 5.0,
+          "start": 5,
           "id": "pb3285",
           "why": "top search result (Gemini vision busy)"
         },
@@ -158,7 +158,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 1.0,
+          "start": 1,
           "id": "pb4974",
           "why": "top search result (Gemini vision busy)"
         },
@@ -179,14 +179,14 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 0.0,
+          "start": 0,
           "id": "pb306602",
           "why": "top search result (Gemini vision busy)"
         },
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 5.0,
+          "start": 5,
           "id": "pb150713",
           "why": "top search result (Gemini vision busy)"
         },
@@ -206,7 +206,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 5.0,
+          "start": 5,
           "id": "pb3285",
           "why": "top search result (Gemini vision busy)",
           "loop": true
@@ -228,10 +228,10 @@
       "status": "redo",
       "made": "2026-12-15 12:05",
       "title": "Woodpecker Ka Khopdi Bachane Wala Secret Jugaad!",
-      "duration_s": 58.0,
+      "duration_s": 58,
       "folder": "1215-woodpecker-tongue-that-wraps-around-its-",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Woodpeckers slam their heads into trees at a shocking 1000 G force without brain damage. Did you know their own tongue wraps around their skull like a built-in safety belt? #KyaSachHai #Woodpecker #NatureFacts #ScienceFacts #HindiShorts #WildlifeSecrets",
         "lines": [
@@ -427,7 +427,7 @@
         {
           "kind": "real",
           "fx": 0.52,
-          "start": 0.0,
+          "start": 0,
           "id": "pb249458",
           "why": "clearly shows the full body, balance, and long neck of a real giraffe"
         },
@@ -456,7 +456,7 @@
           "alt": {
             "kind": "real",
             "fx": 0.6,
-            "start": 0.0,
+            "start": 0,
             "id": "pb267188",
             "why": "Clearly displays the full body, long neck, and long legs of giraffes in their na"
           }
@@ -495,10 +495,10 @@
       "status": "posted",
       "made": "2026-12-15 21:40",
       "title": "Giraffe Ki Gardan Itni Lambi Kaise Hui?",
-      "duration_s": 58.0,
+      "duration_s": 58,
       "folder": "1215-giraffe-heart-and-blood-pressure-in-its-",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Giraffe ki gardan 7.9 foot tak lambi ho sakti hai aur yeh ladai mein kisi hathode ki tarah kaam aati hai. Par kya aap jaante hain ki laakhon saal pehle inki gardan aam janwaron jaisi chhoti thi? #Giraffe #KyaSachHai #WildlifeFacts #AnimalEvolution #HindiShorts #JungleLife",
         "lines": [
@@ -563,7 +563,7 @@
       "topic": "How owls turn their heads so far",
       "status": "failed",
       "made": "2026-12-15 20:49",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "error": "could not get a fact-checked script in 3 tries"
     },
     "1215-how-owls-turn-their-heads-so-far-hi": {
@@ -575,7 +575,7 @@
       "duration_s": 56.4,
       "folder": "1215-how-owls-turn-their-heads-so-far",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Ullu bina blood supply roke apni gardan 270 degree tak ghuma sakta hai kyunki uski aankhein hil nahi sakti. Kya aapko nature ka yeh anokha jugaad pata tha? #KyaSachHai #OwlFacts #WildlifeSecrets #AmazingNature #HindiShorts #ScienceFacts",
         "lines": [
@@ -774,7 +774,7 @@
         {
           "kind": "real",
           "fx": 0.48,
-          "start": 0.0,
+          "start": 0,
           "id": "pb358929",
           "why": "Clear, beautiful shot of a real owl in nature",
           "alt": {
@@ -816,7 +816,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 5.0,
+          "start": 5,
           "id": "pb161402",
           "why": "Clear, beautiful shot of a real owl showing its head and neck",
           "alt": {
@@ -833,7 +833,7 @@
         {
           "kind": "real",
           "fx": 0.28,
-          "start": 0.0,
+          "start": 0,
           "id": "pb91186",
           "why": "Clear, beautiful shot of a real owl with dramatic lighting and no text or letter",
           "alt": {
@@ -907,10 +907,10 @@
       "status": "posted",
       "made": "2026-12-16 06:55",
       "title": "Ullu 270 Degree Gardan Kaise Ghumate Hain?",
-      "duration_s": 58.0,
+      "duration_s": 58,
       "folder": "1216-how-owls-turn-their-heads-so-far",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Ullu gardan ko 270 degrees ghumane ke baad bhi behosh kyon nahi hote? Kya aapko nature ke is anokhe jugaad ke baare mein pata tha? #KyaSachHai #Owls #WildFacts #NatureJugaad #AnimalFacts #ScienceShorts",
         "lines": [
@@ -1163,7 +1163,7 @@
         {
           "kind": "real",
           "fx": 0.48,
-          "start": 0.0,
+          "start": 0,
           "id": "pb306602",
           "why": "Clear, beautiful shot of a woodpecker resting calmly on a branch",
           "alt": {
@@ -1270,7 +1270,7 @@
       "duration_s": 56.3,
       "folder": "1216-woodpecker-tongue-that-wraps-around-its-",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Katthaphor bina chot lage lakdi pe kaise vaar karta hai? Kya aapko iska yeh zabardast jugaad pata tha? #woodpecker #wildlife #facts #nature #animals #kyaSachHai",
         "lines": [
@@ -1339,7 +1339,7 @@
     },
     "1220-chameleon-tongue-strike": {
       "topic": "Chameleon tongue strike",
-      "status": "review",
+      "status": "approved",
       "made": "2026-12-20 19:16",
       "spent_usd": 0.4159,
       "title": "This Lizard's Tongue Hits Its Prey in 0.07 Seconds",
@@ -1493,7 +1493,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 0.0,
+          "start": 0,
           "id": "pb219153",
           "why": "Frontal close-up clearly showing both eyes pointing in completely different dire",
           "alt": {
@@ -1557,20 +1557,21 @@
         "at": "2026-12-22 23:40",
         "est_inr": 95,
         "model": "gemini-omni-1.2-flash",
-        "duration_s": 10.0
+        "duration_s": 10
       },
-      "redone": "2026-12-22 23:46"
+      "redone": "2026-12-22 23:46",
+      "checked": "2026-12-22 19:22"
     },
     "1220-chameleon-tongue-strike-hi": {
       "topic": "Chameleon tongue strike (Hindi)",
       "channel": "hi",
-      "status": "review",
+      "status": "approved",
       "made": "2026-12-20 19:16",
       "title": "Chameleon Ki Jibh Ki Speed Hai 0.07 Seconds! ⚡",
       "duration_s": 40.7,
       "folder": "1220-chameleon-tongue-strike",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Chameleon apni jeebh se sirf 0.07 second mein shikaar tak pahunch jaata hai, aur yeh jeebh uske shareer se do guna tak lambi ho sakti hai. Kya aapne kabhi girgit ko shikar karte dekha hai? #chameleon #wildlife #naturefacts #kyasachhai #animalfacts #nature",
         "lines": [
@@ -1616,11 +1617,12 @@
         "animalfacts",
         "nature"
       ],
-      "redone": "2026-12-22 23:52"
+      "redone": "2026-12-22 23:52",
+      "checked": "2026-12-22 19:22"
     },
     "1222-octopus-three-hearts-and-blue-blood": {
       "topic": "Octopus three hearts and blue blood",
-      "status": "review",
+      "status": "approved",
       "made": "2026-12-22 19:16",
       "spent_usd": 1.8314,
       "title": "Why an Octopus Has 3 Hearts and Blue Blood",
@@ -1763,14 +1765,14 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 0.0,
+          "start": 0,
           "id": "pb348396",
           "why": "Octopus in open water"
         },
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 0.0,
+          "start": 0,
           "id": "pb216284",
           "why": "striking and clear underwater shot of an octopus",
           "alt": {
@@ -1814,7 +1816,7 @@
         {
           "kind": "real",
           "fx": 0.5,
-          "start": 0.0,
+          "start": 0,
           "id": "pb348396",
           "why": "Octopus in open water",
           "loop": true
@@ -1828,18 +1830,19 @@
         "naturefacts",
         "hiddenfactshq"
       ],
-      "redone": "2026-12-23 00:34"
+      "redone": "2026-12-23 00:34",
+      "checked": "2026-12-22 19:22"
     },
     "1222-octopus-three-hearts-and-blue-blood-hi": {
       "topic": "Octopus three hearts and blue blood (Hindi)",
       "channel": "hi",
-      "status": "review",
+      "status": "approved",
       "made": "2026-12-22 19:16",
       "title": "Octopus Ke Paas 3 Dil Aur Neela Khoon Kyun Hota Hai?",
-      "duration_s": 58.0,
+      "duration_s": 58,
       "folder": "1222-octopus-three-hearts-and-blue-blood",
       "file": "video_hi.mp4",
-      "spent_usd": 0.0,
+      "spent_usd": 0,
       "plan": {
         "caption": "Octopus ke paas 3 dil aur neela khoon hota hai jo copper se chalta hai. Lekin kya aapko pata tha ki tairte waqt iska main dil ruk jata hai? #Octopus #OceanLife #AmazingAnimals #SeaCreatures #WildLifeHindi #KyaSachHai",
         "lines": [
@@ -1888,7 +1891,8 @@
         "WildLifeHindi",
         "KyaSachHai"
       ],
-      "redone": "2026-12-23 00:41"
+      "redone": "2026-12-23 00:41",
+      "checked": "2026-12-22 19:22"
     }
   }
 }
