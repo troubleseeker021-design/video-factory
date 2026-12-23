@@ -109,5 +109,75 @@
    "est_inr": 95,
    "prompt": "Start exactly from this picture and keep the same chameleon, the same branch, the same blue-green beetle on the same leaf and the same camera, lighting and rainforest. Realistic wildlife documentary footage, static camera, one continuous shot, no cuts. The chameleon stays gripping the branch with all four feet and only moves its head slightly. Second 1: it opens its mouth and its pink sticky tongue shoots straight out in a blur and the club-shaped sticky tip hits the beetle on the leaf. Seconds 2-4: the beetle is stuck to the tongue tip and the tongue pulls straight back into the mouth with it. Seconds 4-10: the mouth closes, the chameleon chews slowly, the leaf is now empty, its eyes swivel calmly. Only one chameleon and one beetle, no other animals, no extra legs, no text, no music, only quiet forest sound."
   }
+ },
+ "1222-octopus-three-hearts-and-blue-blood": {
+  "hook_text": "HEART STOPS WHILE SWIMMING 💙",
+  "lines": {
+   "0": "An octopus's main heart stops working every time it swims.",
+   "1": "So what happens when this hunter jets away from danger?",
+   "5": "That blue blood uses copper to carry oxygen, which works better than red blood in cold, low-oxygen water.",
+   "9": "So if you ever see one jet away and tire out fast, remember,"
+  },
+  "hi_lines": {
+   "0": {
+    "dev": "ऑक्टोपस जब भी तैरता है, उसका मेन दिल काम करना बंद कर देता है।",
+    "roman": "Octopus jab bhi tairta hai, uska main dil kaam karna band kar deta hai."
+   },
+   "1": {
+    "dev": "तो जब ये शिकारी खतरे से जेट की तरह भागता है, तब क्या होता है?",
+    "roman": "Toh jab ye shikaari khatre se jet ki tarah bhaagta hai, tab kya hota hai?"
+   },
+   "2": {
+    "dev": "समंदर का ये जीव सबसे अलग है, जो तीन इंजन वाली स्पीडबोट की तरह तीन दिलों पर चलता है।",
+    "roman": "Samandar ka ye jeev sabse alag hai, jo teen engine wali speedboat ki tarah teen dilon par chalta hai."
+   },
+   "3": {
+    "dev": "दो गिल-दिल इसके गिल्स में खून पंप करते हैं, जबकि एक मेन दिल बाकी पूरे शरीर को संभालता है।",
+    "roman": "Do gill-dil iske gills mein khoon pump karte hain, jabki ek main dil baaki poore shareer ko sambhaalta hai."
+   },
+   "4": {
+    "dev": "अगर आप इसकी खून की नसों में झांकेंगे, तो लाल की जगह नीला खून दिखाई देगा।",
+    "roman": "Agar aap iski khoon ki nason mein jhaankenge, toh laal ki jagah neela khoon dikhai dega."
+   },
+   "5": {
+    "dev": "ये नीला खून ऑक्सीजन पहुंचाने के लिए तांबे का इस्तेमाल करता है, जो ठंडे और कम ऑक्सीजन वाले पानी में लाल खून से बेहतर काम करता है।",
+    "roman": "Ye neela khoon oxygen pahunchane ke liye taambe ka istemaal karta hai, jo thande aur kam oxygen wale paani mein laal khoon se behtar kaam karta hai."
+   },
+   "6": {
+    "dev": "इस गाढ़े खून को पंप करने में बहुत ज़्यादा प्रेशर लगता है, जैसे पतली स्ट्रॉ से ठंडा शहद खींचना!",
+    "roman": "Is gaadhe khoon ko pump karne mein bahut zyada pressure lagta hai, jaise patli straw se thanda shehad kheenchna!"
+   },
+   "7": {
+    "dev": "तैरते ही इसका मेन दिल बंद हो जाता है, जिससे एनर्जी तेज़ी से खत्म होती है, इसलिए ये ज़्यादातर रेंगता ही है।",
+    "roman": "Tairte hi iska main dil band ho jaata hai, jisse energy tezi se khatam hoti hai, isliye ye zyaadatar rengta hi hai."
+   },
+   "8": {
+    "dev": "बिना किसी हड्डी के, ये कमाल का जीव रबर के खिलौने की तरह पतली से पतली दरारों से निकल जाता है।",
+    "roman": "Bina kisi haddi ke, ye kamaal ka jeev rubber ke khilone ki tarah patli se patli daraaron se nikal jaata hai."
+   },
+   "9": {
+    "dev": "तो अगर कभी कोई ऑक्टोपस जेट की तरह भागकर जल्दी थक जाए, तो याद रखना,",
+    "roman": "Toh agar kabhi koi octopus jet ki tarah bhaagkar jaldi thak jaaye, toh yaad rakhna,"
+   }
+  },
+  "shots": {
+   "6": {
+    "search": [
+     "octopus swimming",
+     "octopus jet propulsion",
+     "octopus swimming open water"
+    ],
+    "hint": "a real octopus swimming or jetting through open water",
+    "fallback_file": "s7.png"
+   },
+   "8": {
+    "search": [
+     "octopus squeezing",
+     "octopus hiding in hole",
+     "octopus crevice"
+    ],
+    "hint": "a real octopus squeezing into a small hole or crevice"
+   }
+  }
  }
 }
