@@ -1801,5 +1801,14 @@
     "hook_style": "",
     "hook": "Butterflies taste their food with their feet.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "the-worm-that-shoots-its-face-inside-out",
+    "title": "The Worm That Shoots Its Face Inside Out",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a ribbon worm shoot its face inside out.",
+    "date": "2026-12-23"
   }
 ]

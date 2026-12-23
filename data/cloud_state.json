@@ -6659,7 +6659,7 @@
       "stats_at": "2026-12-23T11:00:41"
     }
   ],
-  "last_slot": "2026-12-22 19:15",
+  "last_slot": "2026-12-23 11:15",
   "stats_day": "2026-12-23",
   "stats_problems": {},
   "followers": {
@@ -15906,5 +15906,6 @@
         "msg": "KF1 done; files ['KF1.png']"
       }
     ]
-  }
+  },
+  "make_after": "2026-12-23T19:22"
 }
