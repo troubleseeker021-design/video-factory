@@ -15264,6 +15264,16 @@
           "KF1"
         ],
         "date": "2026-12-23T09:48:07Z"
+      },
+      {
+        "steps": [
+          "KF1"
+        ],
+        "max_inr": 17.01,
+        "spent_inr": 0.0,
+        "retry": true,
+        "used_by": [],
+        "date": "2026-12-23T20:19:35Z"
       }
     ],
     "tests": {
@@ -15939,6 +15949,10 @@
       {
         "t": "2026-12-23T09:53:16Z",
         "msg": "KF1 done; files ['KF1.png']"
+      },
+      {
+        "t": "2026-12-23T20:19:35Z",
+        "msg": "authorised ['KF1'] up to Rs 17.01 (retry)"
       }
     ]
   }
