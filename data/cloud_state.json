@@ -16010,7 +16010,8 @@
     },
     "approved": {
       "sultan_master": "M1e.png",
-      "toofan_master": "M2f.png"
+      "toofan_master": "M2f.png",
+      "KF1_keyframe": "KF1_r1.png"
     },
     "events": [
       {
@@ -16068,6 +16069,10 @@
       {
         "t": "2026-12-23T20:21:35Z",
         "msg": "KF1 done; files ['KF1_r1.png']"
+      },
+      {
+        "t": "2026-12-23T20:49:23Z",
+        "msg": "approved KF1_keyframe = KF1_r1.png"
       }
     ]
   }
