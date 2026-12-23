@@ -1431,6 +1431,9 @@ def decide(slug, ok, note=""):
     _push(idx, f"{'Approved' if ok else 'Rejected'} after checking: {rec.get('title', slug)}")
 
 
+REAL_PLAYLIST = "Real Wildlife Secrets"  # owner, Dec 23: every realistic Short goes into this playlist (both channels)
+
+
 def _post_item(rec):
     if rec.get("channel") == "hi":
         cap = rec["plan"]["caption"].strip()
@@ -1439,7 +1442,8 @@ def _post_item(rec):
             "title": rec["title"],
             "youtube": {"title": f"{rec['title']} #shorts"[:100], "description": cap + ("" if "#shorts" in cap.lower() else " #shorts"),
                         "tags": tags[:15]},
-            "instagram": cap, "facebook": cap, "tiktok": cap}}
+            "instagram": cap, "facebook": cap, "tiktok": cap,
+            "series": REAL_PLAYLIST}}
     title = rec["title"]
     tags = rec.get("tags") or ["animalfacts", "wildlife", "naturefacts", "hiddenfacts", "shorts"]
     caption = rec["plan"]["caption"].strip()
@@ -1447,7 +1451,8 @@ def _post_item(rec):
     return {"channel": "en", "post": {
         "title": title,
         "youtube": {"title": f"{title} #shorts"[:100], "description": desc, "tags": tags[:15]},
-        "instagram": caption, "facebook": caption, "tiktok": caption}}
+        "instagram": caption, "facebook": caption, "tiktok": caption,
+        "series": REAL_PLAYLIST}}
 
 
 def post_due(cfg, st, publish, notify=None):

@@ -327,9 +327,11 @@ def playlists():
 
     en = {t: writer.SERIES[t] for t in niche}
     en["documentary"] = "Hidden Facts Documentaries"
+    en["realistic"] = "Real Wildlife Secrets"  # owner, Dec 23
     run("history", en)
     if hindi.enabled():
-        _in_hi(lambda: run("history_hi", {t: hindi.HI_SERIES[t] for t in niche}))
+        _in_hi(lambda: run("history_hi", {**{t: hindi.HI_SERIES[t] for t in niche},
+                                          "realistic": "Real Wildlife Secrets"}))
 
 
 def _record(item, status, results):

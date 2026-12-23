@@ -197,6 +197,7 @@ if __name__ == "__main__":
 
 
 PLAYLIST_DESC = {  # used only when a series playlist does not exist yet
+    "Real Wildlife Secrets": "Real animals, real science - the hidden tricks wildlife uses to hunt, fight and survive.",
     "Earth Secrets": "Trees that drink gold, rivers that boil, plants that hunt. The strangest true secrets of planet Earth, one Short at a time.",
     "Ocean Secrets": "Hidden waterfalls, glowing creatures, invisible animals and sharks that bite submarines. The deepest true secrets of the ocean, one Short at a time.",
     "Animal Secrets": "Animals with superpowers you never knew about. Strange, true and fact-checked, one Short at a time.",
