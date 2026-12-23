@@ -15359,9 +15359,11 @@
           "T1c"
         ],
         "max_inr": 82.56,
-        "spent_inr": 0.0,
+        "spent_inr": 18.05,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "T1a"
+        ],
         "date": "2026-12-23T21:12:54Z",
         "released": [
           {
@@ -16168,7 +16170,18 @@
           "reconciled": "2026-12-23T23:39:04Z",
           "outcome": "refused - zero billed (confirmed by MOE); reservation released and attempt restored"
         }
-      ]
+      ],
+      "T1a": {
+        "step": "T1a",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 15.36,
+        "upper_inr": 18.05,
+        "billed_inr": null,
+        "started": "2026-12-23T23:42:29Z",
+        "authorisation": "2026-12-23T21:12:54Z"
+      }
     },
     "approved": {
       "sultan_master": "M1e.png",
