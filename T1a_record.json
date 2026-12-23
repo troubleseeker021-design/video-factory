@@ -1,0 +1,27 @@
+{
+ "step": "T1a",
+ "kind": "clip",
+ "status": "failed",
+ "attempt": 1,
+ "est_inr": 15.36,
+ "upper_inr": 18.05,
+ "billed_inr": null,
+ "started": "2026-12-23T21:14:39Z",
+ "authorisation": "2026-12-23T21:12:54Z",
+ "model": "minimax/h3-max-turbo/image-to-video",
+ "prompt": "One continuous, stationary cage-side broadcast shot at natural real-time speed. No cuts, slow motion, zoom or camera shake.\n\nSULTAN, the muscular gorilla in black shorts, maintains a high orthodox guard and takes two short, heavy forward shuffle steps.\n\nTOOFAN, the athletic red kangaroo in orange shorts, maintains a southpaw guard, makes two quick lateral steps and lightly bounces with natural weight transfer.\n\nBoth maintain eye contact and realistic fighting distance. Their movements reflect their species: Sultan is powerful and grounded; Toofan is explosive, agile and springy.\n\nFeet maintain realistic contact with the canvas without sliding. Knees, hips, shoulders, muscles and fur move naturally. Toofan's single thick tail moves naturally for balance.\n\nPreserve both fighters' exact identities, proportions, outfits and anatomy. Keep the cage and background stable.\n\nNeither fighter throws a strike.\n\nAudio: natural arena ambience, canvas footfalls, deep gorilla breathing and authentic kangaroo huffs synchronized with physical effort.\n\nNo music, dialogue, human voices or generated text.",
+ "settings_sent": {
+  "image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KF1_r1.png",
+  "duration": 4,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 2412,
+  "generate_audio": true
+ },
+ "finished": "2026-12-23T21:14:47Z",
+ "failure_reasons": [
+  "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
+ ],
+ "charge_note": "unknown until the provider's billing shows it; counted at the upper estimate",
+ "files": []
+}
