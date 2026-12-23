@@ -1318,6 +1318,10 @@ def fix(slug, more=True):
             if c:
                 src[k] = _real_src(c, slug, k)
                 log(f"  hand correction, shot {k}: new clip {c['id']} ({c['why']})")
+            elif v.get("fallback_file") and os.path.exists(os.path.join(folder, v["fallback_file"])):
+                # Dec 22: no fitting real clip - a named picture of this video instead (never keep a wrong picture)
+                src[k] = {"kind": "ai_still", "path": os.path.join(folder, v["fallback_file"]), "file": v["fallback_file"]}
+                log(f"  hand correction, shot {k}: no fitting clip - picture {v['fallback_file']} instead")
     if more:  # owner, Dec 15: more real clips - fights, eating - and real footage instead of AI pictures when it exists
         wallet = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
         used = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
