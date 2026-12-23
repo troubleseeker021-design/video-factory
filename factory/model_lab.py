@@ -51,7 +51,11 @@ FAL_BUDGET_INR = 180
 # Owner's decisions from the results so far (Dec 17) - written into the database on every lab run
 DECISIONS = {
     "talking-animal comedy": "PROVISIONAL preferred model: Seedance 1.5 Pro (fal.ai) - clear jaw movement tied to speech "
-                             "(c1s), ~Rs 55 per 10 s. Still to prove: two speakers, Hinglish pronunciation by ear.",
+                             "(c1s), ~Rs 55 per 10 s. Two speakers PROVEN in c2s (distinct voices, every Hinglish word "
+                             "right, kitten's mouth opens on her line - owner review Dec 22). Still to prove: a second "
+                             "script (c3s Gaddar), then a 2-part continuity test.",
+    "framing lessons (c2s)": "keep every speaking animal LARGE in the frame (no tiny kitten next to a huge husky); a "
+                             "'slight' head turn must say 'only a few degrees, face stays towards the camera'.",
     "Omni 1.2 Flash": "PROVISIONAL evidence, not proof: failed single-character talking-animal lip-sync in 2 of 2 "
                       "trials (t1 chin-down, c1o upright, same line) - voice clean, jaw barely moves. Could change with "
                       "other prompts or model updates. Kept as a candidate for NON-speaking animal scenes (anatomy, "
@@ -69,6 +73,14 @@ UPRIGHT = (
 LINE = "Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"
 CMP = {"capability": "single-character lip-sync (upright, free jaw)", "expected_lines": [LINE], "speakers": 1,
        "props": ["TV remote"]}
+
+# Owner's review has the last word over the automatic checker (Dec 22: the checker said the c2s kitten's mouth was
+# closed, frame crops show it opening at 4.4-5.2 s, 5.6-5.8 s and 6.4 s)
+OWNER_REVIEW = {
+    "c1s": "PASS with minor issues (blink imperfect, beagle looks young) - owner-accepted",
+    "c2s": "PASS with minor issues (Pari turned too far and is small in frame; both voices distinct, words correct, "
+           "ending good) - Claude's frame-by-frame review, owner-accepted",
+}
 
 TESTS = {
     "c1s": dict(CMP, name="Cardio Uncle upright - Seedance 1.5 Pro", provider="fal", est_inr=50,
@@ -104,6 +116,24 @@ TESTS = {
                     "neutral Indian accent, her mouth clearly moving with every syllable, while Toofan stays still with "
                     "his mouth closed: \"Tu husky hai ya tissue paper?\" Toofan blinks, then slowly lowers his head "
                     "onto his front paws with a long sigh. Sounds: steady rain outside, the sigh.")),
+    "c3s": dict(name="Gaddar - Seedance 1.5 Pro", provider="fal", est_inr=55,
+                capability="reaction comedy: off-screen voice + one talking dog (second Seedance script)",
+                expected_lines=["(off-screen owner) Kaalu, kal vet ke paas chalna hai.", "Kaalu: Gaddar."],
+                speakers=2, props=["blue sofa cushion"],
+                endpoint="fal-ai/bytedance/seedance/v1.5/pro/text-to-video",
+                settings={"model": "bytedance/seedance-1.5-pro (fal.ai)", "aspect_ratio": "9:16", "resolution": "720p",
+                          "length_s": 10, "camera_fixed": True, "generate_audio": True,
+                          "input": "text only (no start frame)"},
+                prompt=(
+                    "Character: Kaalu, a black Indian street dog (desi pariah) with tall upright ears, a short glossy "
+                    "coat and amber eyes, sitting upright on a blue sofa cushion, LARGE in the frame from chest up, "
+                    "facing the camera, his jaw and mouth completely free and clearly visible. He looks happy, tongue "
+                    "out, tail gently wagging. An unseen owner's calm adult male voice from off-screen (no person "
+                    "visible) says in Hinglish: \"Kaalu, kal vet ke paas chalna hai.\" Kaalu instantly freezes: his "
+                    "tongue goes in, his tail stops, his ears flatten back, his eyes widen in shock. He keeps facing the "
+                    "camera, stares straight into it with a betrayed look and whispers in a hurt young male voice with a "
+                    "neutral Indian accent, his jaw and lips clearly moving with the word: \"Gaddar.\" Sounds: quiet "
+                    "living room, a soft dramatic sting on the freeze.")),
     "t1": {
         "name": "Cardio Uncle", "capability": "single-character lip-sync",
         "expected_lines": ["Doctor bola cardio karo... remote dabata hoon roz. Aur kya chahiye?"],
@@ -295,6 +325,9 @@ def _lab(st):
     lab = st.setdefault("model_lab", {"budget_inr": BUDGET_INR, "settings": SETTINGS, "tests": {},
                                       "capabilities": {}})
     lab["decisions"] = DECISIONS
+    for tid, v in OWNER_REVIEW.items():  # the owner's verdict beside the automatic one
+        if tid in lab.get("tests", {}):
+            lab["tests"][tid]["owner_verdict"] = v
     return lab
 
 
