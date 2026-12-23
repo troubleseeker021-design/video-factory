@@ -1311,6 +1311,10 @@ def fix(slug, more=True):
         if v == "use_alt" and 0 <= k < len(src) and src[k].get("alt"):
             src[k] = {x: y for x, y in src[k]["alt"].items()}
             log(f"  hand correction, shot {k}: only the second clip")
+        elif isinstance(v, dict) and v.get("file") and not v.get("search") and 0 < k < len(src) - 1 and \
+                os.path.exists(os.path.join(folder, v["file"])):  # Dec 22: a named picture of this video, by hand
+            src[k] = {"kind": "ai_still", "path": os.path.join(folder, v["file"]), "file": v["file"]}
+            log(f"  hand correction, shot {k}: picture {v['file']}")
         elif isinstance(v, dict) and v.get("search") and 0 < k < len(src) - 1:  # a new clip of a described view
             w = Wallet(float(cfg.get("real_cap_usd", 2.0)) + 0.5, en)
             taken = {x.get("id") for x in src if x.get("id")} | {x["alt"]["id"] for x in src if x.get("alt")}
