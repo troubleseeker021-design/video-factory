@@ -1,5 +1,9 @@
 {
- "halt": null,
+ "halt": {
+  "since": "2026-12-23T22:45:10Z",
+  "by": "AFC: minimax/h3-max-turbo/image-to-video",
+  "reason": "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
+ },
  "halt_log": [
   {
    "event": "halted",
@@ -51,6 +55,12 @@
     "by": "AFC: minimax/h3-max-turbo/image-to-video (T1a, refused before generation)",
     "reason": "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
    }
+  },
+  {
+   "event": "halted",
+   "since": "2026-12-23T22:45:10Z",
+   "by": "AFC: minimax/h3-max-turbo/image-to-video",
+   "reason": "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
   }
  ],
  "limits_usd": {
@@ -69,7 +79,10 @@
    "endpoint": "minimax/h3-max-turbo/image-to-video",
    "workflow": "AFC",
    "max_usd": 0.188,
-   "status": "open"
+   "status": "released",
+   "cost_usd": 0.0,
+   "basis": "confirmed refusal: nothing generated",
+   "done": "2026-12-23T22:45:10Z"
   }
  },
  "envelopes": {
@@ -78,9 +91,10 @@
    "run": "51456207359",
    "workflow": "AFC",
    "usd": 0.188,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-23T22:45:09Z",
-   "updated": "2026-12-23T22:45:09Z"
+   "updated": "2026-12-23T22:45:09Z",
+   "done": "2026-12-23T22:45:19Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
