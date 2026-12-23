@@ -1245,6 +1245,34 @@ if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
+    if sys.argv[1] == "meta_check":  # owner, Dec 22: after renewing the Meta keys - reads only, never posts
+        import datetime as _dt
+        out = []
+        for ch, label in (("en", "Hidden Facts HQ"), ("hi", "Kya Sach Hai?")):
+            with channel_env(ch):
+                tok = os.environ.get("META_PAGE_TOKEN", "").strip()
+                pid, ig = os.environ.get("META_PAGE_ID", "").strip(), os.environ.get("IG_USER_ID", "").strip()
+                G = "https://graph.facebook.com/v24.0"
+                try:
+                    pg = requests.get(f"{G}/{pid}", params={"fields": "name", "access_token": tok}, timeout=30).json()
+                    igr = requests.get(f"{G}/{ig}", params={"fields": "username", "access_token": tok}, timeout=30).json()
+                    dbg = requests.get(f"{G}/debug_token", params={"input_token": tok, "access_token": tok},
+                                       timeout=30).json().get("data", {})
+                    exp = dbg.get("expires_at")
+                    exp_s = "never" if exp == 0 else (_dt.datetime.utcfromtimestamp(exp).strftime("%Y-%m-%d") if exp else "?")
+                    dax = dbg.get("data_access_expires_at")
+                    dax_s = _dt.datetime.utcfromtimestamp(dax).strftime("%Y-%m-%d") if dax else "?"
+                    out.append(f"{label}: Facebook page = {pg.get('name') or ('ERROR ' + str(pg.get('error', {}).get('message', ''))[:80])}; "
+                               f"Instagram = @{igr.get('username') or ('ERROR ' + str(igr.get('error', {}).get('message', ''))[:80])}; "
+                               f"key valid = {dbg.get('is_valid')}, expires = {exp_s}, data access until = {dax_s}, "
+                               f"type = {dbg.get('type')}")
+                except Exception as e:
+                    out.append(f"{label}: check failed ({str(e)[:120]})")
+        msg = "🔑 Meta key check (nothing was posted):\n" + "\n".join(out)
+        log(msg)
+        if CHAT:
+            tg.send_message(CHAT, msg)
+        sys.exit(0)
     if sys.argv[1].startswith("yt_private:"):  # yt_private:<id>,<id>~hi - hide repeats (owner-approved, reversible)
         from . import youtube_upload
         ids, _, ch = sys.argv[1].split(":", 1)[1].partition("~")
