@@ -15055,6 +15055,16 @@
           "M2e"
         ],
         "date": "2026-12-23T08:47:39Z"
+      },
+      {
+        "steps": [
+          "M2f"
+        ],
+        "max_inr": 17.5,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-23T09:09:37Z"
       }
     ],
     "tests": {
@@ -15495,6 +15505,10 @@
       {
         "t": "2026-12-23T09:05:10Z",
         "msg": "approved sultan_master = M1e.png"
+      },
+      {
+        "t": "2026-12-23T09:09:37Z",
+        "msg": "authorised ['M2f'] up to Rs 17.5"
       }
     ]
   }
