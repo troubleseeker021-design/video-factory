@@ -1819,5 +1819,14 @@
     "hook_style": "bold_fact",
     "hook": "Ribeiroia parasites force host frogs to grow extra legs.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "mariana-bag",
+    "title": "What Divers Found at the Bottom of the Ocean",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "At the deepest point on Earth, scientists found... a plastic bag.",
+    "date": "2026-12-23"
   }
 ]
