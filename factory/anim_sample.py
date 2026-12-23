@@ -81,11 +81,42 @@ PRICES = {"fal-ai/nano-banana-pro": 0.15, "fal-ai/nano-banana/edit": 0.0398,
 
 # ------------------------------------------------------------------ fal.ai
 def _fal(endpoint, body, timeout=1200):
+    """Every fal.ai request in the factory goes through here (owner, Dec 23). The shared fal guard
+    (factory/fal_guard.py) refuses to send anything when fal.ai is halted, a workflow is over its monthly limit or
+    the guard's records are unreadable, and logs every request in the spending ledger."""
+    from . import fal_guard
+    try:
+        rid = fal_guard.check(endpoint, body)    # reserves the maximum cost, or raises BEFORE anything is sent
+    except Exception as e:
+        try:
+            fal_guard.record(None, endpoint, body, "blocked", err=e)
+        except Exception:
+            pass
+        raise
+    try:
+        out = _fal_request(endpoint, body, timeout)
+    except Exception as e:
+        fal_guard.record(rid, endpoint, body, fal_guard.classify(e), err=e)
+        raise
+    try:
+        fal_guard.record(rid, endpoint, body, "ok", out=out)
+    except fal_guard.GuardError as e:            # already paid: keep the result, block the rest of the run
+        log(f"fal guard: {e}")
+    return out
+
+
+def _fal_request(endpoint, body, timeout=1200):
+    """Only ever called by _fal above - never call this directly (the guard would be bypassed)."""
     key = os.environ.get("FAL_KEY", "").strip()
     if not key:
         raise RuntimeError("FAL_KEY secret is missing - add it in GitHub > Settings > Secrets > Actions")
     hdr = {"Authorization": f"Key {key}", "Content-Type": "application/json"}
-    r = requests.post(f"https://queue.fal.run/{endpoint}", headers=hdr, json=body, timeout=60)
+    try:
+        r = requests.post(f"https://queue.fal.run/{endpoint}", headers=hdr, json=body, timeout=60)
+    except requests.exceptions.Timeout as e:     # fal may or may not have queued it
+        raise RuntimeError(f"fal.ai submission timeout {endpoint}: {str(e)[:200]}")
+    except requests.exceptions.RequestException as e:
+        raise RuntimeError(f"fal.ai submission error {endpoint}: {str(e)[:200]}")
     if r.status_code >= 400:
         raise RuntimeError(f"fal.ai refused {endpoint}: {r.status_code} {r.text[:300]}")
     job = r.json()

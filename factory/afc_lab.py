@@ -30,12 +30,14 @@ import copy
 import datetime as _dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 
 import requests
 
+from . import fal_guard
 from . import telegram as tg
 from .common import DATA, ffmpeg_exe, log, read_json, write_json
 
@@ -117,9 +119,99 @@ def _steps():
 
 def _lab(st):
     lab = st.setdefault("afc_lab", {})
-    for k, v in (("authorizations", []), ("tests", {}), ("approved", {}), ("events", [])):
+    for k, v in (("authorizations", []), ("tests", {}), ("approved", {}), ("events", []), ("halts", {})):
         lab.setdefault(k, v)
+    # one-time migration (Dec 23): a balance refusal recorded before this code existed still halts its provider
+    for tid, t in lab["tests"].items():
+        if isinstance(t, dict) and t.get("status") == "failed" and not t.get("reconciled"):
+            ref = _refusal(" ".join(t.get("failure_reasons") or []))
+            if ref and ref["balance"]:
+                if t.get("kind") == "clip":
+                    fal_guard.halt_now(ref["text"], f"AFC {tid} (recorded before the guard existed)")
+                elif "google" not in lab["halts"]:
+                    lab["halts"]["google"] = {"since": t.get("finished"), "by": tid, "reason": ref["text"]}
     return lab
+
+
+def _outcome(err, kind):
+    """refused (confirmed: said no at submission, nothing generated) | uncertain | failed."""
+    if kind == "clip":
+        return fal_guard.classify(err)
+    return "refused" if _refusal(str(err)) else "failed"
+
+
+def _open_settlements(lab, prov):
+    """AFC requests to this provider that were refused or uncertain and are not yet reconciled by MOE."""
+    out = []
+    for k, t in lab["tests"].items():
+        if not isinstance(t, dict) or k.endswith(("_history", "_refused", "_uncertain")):
+            continue
+        if ("fal" if t.get("kind") == "clip" else "google") != prov or t.get("reconciled"):
+            continue
+        legacy = t.get("status") == "failed" and _refusal(" ".join(t.get("failure_reasons") or []))
+        if t.get("status") in ("refused", "uncertain") or legacy:
+            out.append(k)
+    return out
+
+
+def _next_fal_need_usd(lab):
+    """The most the next authorised AFC fal.ai generation can cost, in USD (0 if none is authorised)."""
+    steps, need = _steps(), 0.0
+    for a in lab["authorizations"]:
+        if a.get("closed") or a.get("frozen"):
+            continue
+        for sid in a["steps"]:
+            st_ = steps.get(sid)
+            if st_ and st_["kind"] == "clip" and sid not in a.get("used_by", []):
+                need = max(need, st_["upper_inr"] / USD_INR)
+    return round(need, 2)
+
+
+def fal_admin(task):
+    """fal_resume:<balance USD> | fal_report - the factory-wide fal.ai guard, run as a factory task."""
+    st = read_json(STATE_PATH, {})
+    lab = _lab(st)
+    if task == "fal_report":
+        log("fal.ai ledger: " + json.dumps(fal_guard.report(), indent=1)[:3000])
+        write_json(STATE_PATH, st)
+        return
+    if task.startswith("fal_settle:"):                  # fal_settle:<reservation id>|run:<run id>:<usd> (MOE)
+        body = task[len("fal_settle:"):]
+        rid, _, usd = body.rpartition(":")
+        ok, msg = fal_guard.settle(rid, usd)
+        _event(lab, msg)
+        write_json(STATE_PATH, st)
+        return
+    if task.startswith("fal_limit:"):                   # fal_limit:<workflow>:<usd> (MOE only)
+        _, flow, usd = (task.split(":", 2) + ["", ""])[:3]
+        ok, msg = fal_guard.set_limit(flow, usd)
+        _event(lab, msg)
+        write_json(STATE_PATH, st)
+        return
+    bal = task.split(":", 1)[1] if ":" in task else ""
+    open_ = _open_settlements(lab, "fal")
+    if open_:
+        msg = f"fal.ai NOT resumed: reconcile {open_} first (afc_lab_billed:<step>:<rupees>)"
+    else:
+        ok, msg = fal_guard.resume(bal, _next_fal_need_usd(lab), note="fal_resume task")
+    _event(lab, msg)
+    write_json(STATE_PATH, st)
+
+
+# ------------------------------------------------------------------ provider refusals (owner, Dec 23)
+# A refusal = the provider said no BEFORE generating anything (HTTP 401/402/403/429 at submission).
+# It is recorded in full, keeps its reservation until MOE confirms zero billing, and - when it is about money
+# (balance, quota, locked account) - halts every further request to that provider until MOE resumes it after
+# checking the balance. Nothing is ever topped up or retried automatically.
+BALANCE_WORDS = ("exhausted balance", "insufficient", "user is locked", "quota", "top up", "billing", "credit")
+
+
+def _refusal(msg):
+    m = re.search(r"fal\.ai refused [^:]+: (\d{3})", msg) or re.search(r"Google refused \((\d{3})\)", msg)
+    if not m or int(m.group(1)) not in (401, 402, 403, 429):
+        return None
+    low = msg.lower()
+    return {"http": int(m.group(1)), "balance": any(w in low for w in BALANCE_WORDS), "text": msg[:400]}
 
 
 def _event(lab, msg):
@@ -394,9 +486,65 @@ def run(task):
                 _event(lab, f"authorisation {a['steps']} closed: {parts[1]} released; it counts at Rs {a['spent_inr']} spent")
         write_json(STATE_PATH, st)
         return
-    if parts[0] == "afc_lab_billed":
-        lab["tests"].setdefault(parts[1], {})["billed_inr"] = float(parts[2])
-        _event(lab, f"{parts[1]} billed Rs {parts[2]}")
+    if parts[0] == "afc_lab_billed":                    # afc_lab_billed:T1a:0 (MOE checked the provider's billing)
+        tid, checked = parts[1], len(parts) > 3 and parts[3] == "checked"
+        try:
+            amount = float(parts[2])
+            assert amount >= 0 and amount == amount and amount != float("inf")
+        except Exception:
+            _event(lab, f"billing for {tid} not recorded: '{parts[2] if len(parts) > 2 else ''}' is not an amount")
+            write_json(STATE_PATH, st)
+            return
+        t = lab["tests"].get(tid)
+        if t is None:                   # idempotent: already reconciled (or never ran) - nothing is released twice
+            done = [r for r in lab["tests"].get(tid + "_refused", []) + lab["tests"].get(tid + "_uncertain", [])
+                    if r.get("reconciled")]
+            _event(lab, f"{tid}: " + ("already reconciled - nothing released again" if done else "no such test run"))
+            write_json(STATE_PATH, st)
+            return
+        t["billed_inr"] = amount
+        _event(lab, f"{tid} billed Rs {amount} (confirmed by MOE)")
+        legacy = t.get("status") == "failed" and _refusal(" ".join(t.get("failure_reasons") or []))
+        kind = "refused" if (t.get("status") == "refused" or legacy) else t.get("status")
+        if t.get("fal_reservation") and kind in ("uncertain", "failed") and (checked or amount > 0):
+            ok_, msg_ = fal_guard.settle(t["fal_reservation"], round(amount / USD_INR, 4),
+                                         note=f"AFC {tid}: MOE confirmed Rs {amount} from fal's billing")
+            _event(lab, "fal guard: " + msg_)
+        if kind in ("refused", "uncertain") and amount == 0 and (kind == "refused" or checked):
+            key = f"{tid}@{t.get('started')}"            # one release per attempt, ever
+            for a in lab["authorizations"]:
+                if a.get("date") == t.get("authorisation") and tid in a.get("used_by", []) \
+                        and key not in [r.get("key") for r in a.get("released", [])]:
+                    a["used_by"].remove(tid)
+                    a["spent_inr"] = round(a["spent_inr"] - t.get("upper_inr", 0), 2)
+                    a.setdefault("released", []).append({"key": key, "step": tid, "inr": t.get("upper_inr"),
+                                                         "on": _now()})
+            t.update(reconciled=_now(), outcome=f"{kind} - zero billed (confirmed by MOE); reservation released "
+                                                "and attempt restored")
+            lab["tests"].setdefault(f"{tid}_{kind}", []).append(t)   # complete record kept, never overwritten
+            del lab["tests"][tid]
+            _event(lab, f"{tid}: zero billing confirmed - Rs {t.get('upper_inr')} released, attempt restored")
+        elif kind == "uncertain" and amount == 0:
+            _event(lab, f"{tid}: uncertain submission - check fal's request history first, then "
+                        f"afc_lab_billed:{tid}:0:checked. Nothing released.")
+        elif kind in ("refused", "uncertain"):
+            t["reconciled"] = _now()
+            _event(lab, f"{tid}: {kind} but billed Rs {amount} - attempt NOT restored; MOE to decide")
+        write_json(STATE_PATH, st)
+        return
+    if parts[0] == "afc_lab_resume":                    # afc_lab_resume:google:<note> (Google key, AFC only)
+        prov = parts[1]                                 # fal.ai is resumed factory-wide with fal_resume:<balance>
+        if prov == "fal":
+            write_json(STATE_PATH, st)
+            return fal_admin("fal_resume:" + (parts[2] if len(parts) > 2 else ""))
+        open_ = _open_settlements(lab, prov)
+        if open_:
+            _event(lab, f"{prov} NOT resumed: reconcile {open_} first (afc_lab_billed:<step>:<rupees>)")
+        elif lab["halts"].pop(prov, None) is not None:
+            lab.setdefault("halt_log", []).append({"event": "resumed", "provider": prov, "t": _now()})
+            _event(lab, f"{prov} resumed by MOE")
+        else:
+            _event(lab, f"{prov} was not halted - nothing to resume")
         write_json(STATE_PATH, st)
         return
 
@@ -433,6 +581,17 @@ def run(task):
         return
 
     pack = _pack()
+    prov = "fal" if step["kind"] == "clip" else "google"
+    try:
+        h = fal_guard.halted() if prov == "fal" else lab["halts"].get(prov)
+    except fal_guard.GuardError as e:   # fail closed: unreadable guard = halted
+        h = {"since": "now", "reason": str(e)}
+    if h:
+        how = "fal_resume:<balance in USD>" if prov == "fal" else "afc_lab_resume:google"
+        _event(lab, f"{tid} not run: {prov} is halted since {h.get('since')} ({h.get('reason', '')[:120]}). "
+                    f"MOE tops up, then {how}. Nothing spent.")
+        write_json(STATE_PATH, st)
+        return
     if step["kind"] == "clip":
         if not os.environ.get("FAL_KEY", "").strip():
             _event(lab, f"{tid} not run: FAL_KEY missing. Nothing spent.")
@@ -504,10 +663,39 @@ def run(task):
         rec.update(status="done", finished=_now())
         _event(lab, f"{tid} done; files {[os.path.basename(f) for f in files]}")
     except Exception as e:
-        rec.update(status="failed", finished=_now(), failure_reasons=[str(e)[:600]],
-                   charge_note="unknown until the provider's billing shows it; counted at the upper estimate")
-        _event(lab, f"{tid} FAILED: {str(e)[:300]}")
+        outcome = _outcome(e, step["kind"])
+        if outcome == "blocked":    # the shared guard stopped it before anything was sent: certain zero cost
+            rec.update(status="blocked", finished=_now(), failure_reasons=[str(e)[:600]],
+                       outcome="blocked by the fal guard before sending - reservation released, attempt kept")
+            if tid in auth["used_by"]:
+                auth["used_by"].remove(tid)
+                auth["spent_inr"] = round(auth["spent_inr"] - step["upper_inr"], 2)
+            lab["tests"].setdefault(tid + "_blocked", []).append(dict(rec))
+            _event(lab, f"{tid} BLOCKED by the fal guard (nothing sent): {str(e)[:200]}")
+        elif outcome == "refused":    # confirmed: said no at submission, nothing generated - reservation held
+            rec.update(status="refused", finished=_now(), failure_reasons=[str(e)[:600]],
+                       charge_note="refused before generation - expected zero; reservation held until MOE "
+                                   f"confirms with afc_lab_billed:{tid}:0")
+            _event(lab, f"{tid} REFUSED by {prov} before generation: {str(e)[:200]}")
+            money = fal_guard.is_money_refusal(e) if prov == "fal" else bool((_refusal(str(e)) or {}).get("balance"))
+            if money and prov == "fal":
+                fal_guard.halt_now(str(e)[:300], f"AFC {tid}")      # already done inside _fal; kept as a backstop
+                _event(lab, "fal.ai halted for the whole factory until MOE resumes it")
+            elif money:
+                lab["halts"][prov] = {"since": _now(), "by": tid, "reason": str(e)[:300]}
+                _event(lab, f"{prov} halted for AFC until MOE resumes it")
+        elif outcome == "uncertain":  # submission error/timeout: fal may have started it - reservation held
+            rec.update(status="uncertain", finished=_now(), failure_reasons=[str(e)[:600]],
+                       charge_note="submission uncertain - may or may not be billed; check fal's request history, "
+                                   f"then afc_lab_billed:{tid}:<rupees>[:checked]")
+            _event(lab, f"{tid} UNCERTAIN ({prov}): {str(e)[:200]}")
+        else:
+            rec.update(status="failed", finished=_now(), failure_reasons=[str(e)[:600]],
+                       charge_note="unknown until the provider's billing shows it; counted at the upper estimate")
+            _event(lab, f"{tid} FAILED: {str(e)[:300]}")
     finally:
+        if step["kind"] == "clip":
+            rec["fal_reservation"] = fal_guard.last_reservation()
         rec["files"] = [os.path.basename(f) for f in files]
         rj = os.path.join(work, f"{base}_record.json")
         with open(rj, "w") as f:
