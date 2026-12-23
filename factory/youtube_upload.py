@@ -53,6 +53,20 @@ def _service():
     return _svc
 
 
+def set_private(vid):
+    """Owner, Dec 22: hide a repeated Short. Reversible - it can be set back to Public in YouTube Studio.
+    Only the privacy changes; every other status setting is kept as it was."""
+    yt = _service()
+    items = yt.videos().list(part="status,snippet", id=vid).execute().get("items", [])
+    if not items:
+        raise RuntimeError(f"video {vid} is not on this channel")
+    st = items[0]["status"]
+    keep = {k: st[k] for k in ("selfDeclaredMadeForKids", "embeddable", "license", "publicStatsViewable",
+                               "containsSyntheticMedia") if k in st}
+    yt.videos().update(part="status", body={"id": vid, "status": {**keep, "privacyStatus": "private"}}).execute()
+    return items[0]["snippet"]["title"]
+
+
 def video_id(url):
     url = str(url)
     for marker in ("/shorts/", "watch?v=", "youtu.be/"):

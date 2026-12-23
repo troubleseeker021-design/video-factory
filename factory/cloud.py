@@ -1245,6 +1245,23 @@ if __name__ == "__main__":
     if sys.argv[1].startswith("anim_"):
         anim(sys.argv[1])
         sys.exit(0)
+    if sys.argv[1].startswith("yt_private:"):  # yt_private:<id>,<id>~hi - hide repeats (owner-approved, reversible)
+        from . import youtube_upload
+        ids, _, ch = sys.argv[1].split(":", 1)[1].partition("~")
+        done = []
+        with channel_env(ch or "en"):
+            if not youtube_upload.prepare_token():
+                raise SystemExit("no YouTube sign-in for this channel")
+            for vid in [x for x in ids.split(",") if x]:
+                try:
+                    done.append(f"🔒 {youtube_upload.set_private(vid)} ({vid})")
+                except Exception as e:
+                    done.append(f"❌ {vid}: {str(e)[:120]}")
+        msg = f"YouTube ({ch or 'en'}): made Private (undo any time in Studio):\n" + "\n".join(done)
+        log(msg)
+        if CHAT:
+            tg.send_message(CHAT, msg)
+        sys.exit(0)
     if sys.argv[1].startswith("ig_probe:"):  # ig_probe:<folder/file on real-shorts>~hi - uploads, NEVER publishes
         from . import meta_upload, real_shorts
         rel, _, ch = sys.argv[1].split(":", 1)[1].partition("~")
