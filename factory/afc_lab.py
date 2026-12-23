@@ -19,7 +19,8 @@ Spending rules (owner, Dec 23):
 Tasks:  afc_lab_check                       free: lists models, validates prompts/settings, spends nothing
         afc_lab_authorize:<steps>:<rupees>[:retry]
         afc_lab:M1  afc_lab:M2              (Stage 1: the two masters only)
-        afc_lab:KF1 afc_lab:KF2 afc_lab:KF3  (Stage 2, after both masters are approved)
+        afc_lab:KF1 .. afc_lab:KF4          (Stage 2 keyframes; KF3/KF4 = victory start frames)
+        afc_lab:T1a / T2c / W1b ...          (Stage 2 clips: shot + model a=H3 Max Turbo, b=H3 Max, c=Kling 3 Pro)
         afc_lab:F1a/b/c  F2x  V1x  V2x       (Stages 3-5; a = H3 Max Turbo, b = H3 Max, c = Kling v3 Pro)
         afc_lab:A1x ... A5x                  (Stage 6)
         afc_lab_approve:<name>:<file>       (MOE approved this image, e.g. afc_lab_approve:sultan_master:M1.png)
@@ -53,12 +54,17 @@ PRO = "gemini-3-pro-image"
 IMG_EXPECTED_USD, IMG_UPPER_USD = 0.147, 0.1745
 VIDEO = {  # code -> (fal endpoint, $ per second, start-image field, extra body)
     "a": ("minimax/h3-max-turbo/image-to-video", 0.04, "image_url",
-          {"resolution": "768P", "prompt_expansion_mode": "disabled"}),
+          {"resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 2412, "generate_audio": True}),
     "b": ("minimax/h3-max/image-to-video", 0.08, "image_url",
-          {"resolution": "768P", "prompt_expansion_mode": "disabled"}),
-    "c": ("fal-ai/kling-video/v3/pro/image-to-video", 0.168, "start_image_url", {"generate_audio": True}),
+          {"resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 2412, "generate_audio": True}),
+    "c": ("fal-ai/kling-video/v3/pro/image-to-video", 0.168, "start_image_url",
+          {"generate_audio": True, "cfg_scale": 0.5}),     # + negative_prompt from the pack
 }
 CLIP_S = 5
+MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about 0.7 s longer", billed per second made
+# Stage 2 (owner, Dec 23): shot -> (start keyframe, seconds). T = fight tests, W = victory celebrations.
+STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF2", 5), "T3": ("KF2", 5), "T4": ("KF2", 5), "T5": ("KF2", 5),
+                "W1": ("KF3", 5), "W2": ("KF4", 5)}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
 
@@ -78,11 +84,16 @@ def _steps():
     img_exp, img_up = round(IMG_EXPECTED_USD * USD_INR, 2), round(IMG_UPPER_USD * USD_INR, 2)
     s = {"M1": {"kind": "master", "who": "sultan", "needs": []},
          "M2": {"kind": "master", "who": "toofan", "needs": []},
-         "KF1": {"kind": "keyframe", "needs": ["sultan_master", "toofan_master"]},
-         "KF2": {"kind": "keyframe", "needs": ["sultan_master"]},
-         "KF3": {"kind": "keyframe", "needs": ["toofan_master"]}}
+         }
     for v in s.values():
         v.update(est_inr=img_exp, upper_inr=img_up)
+    # Stage 2 keyframes: the locked masters as references (KF1/KF2 both fighters; KF3/KF4 victory, one each).
+    for kf, needs in (("KF1", ["sultan_master", "toofan_master"]), ("KF2", ["sultan_master", "toofan_master"]),
+                      ("KF3", ["sultan_master"]), ("KF4", ["toofan_master"])):
+        exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(needs)
+        up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(needs)
+        s[kf] = {"kind": "keyframe", "needs": needs, "est_inr": round(exp * USD_INR, 2),
+                 "upper_inr": round(up * USD_INR, 2)}
     # Stage 1b (owner, Dec 23): targeted edits of the first masters, using the raw M1/M2 files on the afc-tests
     # branch as references. Upper estimate: image 1,120 tok x $120/M + up to 3,300 text/thinking tok x $12/M
     # + ~500 prompt tok x $2/M + $0.0011 per input image.
@@ -92,12 +103,12 @@ def _steps():
         up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         s[tid] = {"kind": "edit", "who": who, "bases": bases, "needs": [],
                   "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
-    for shot, kf in (("F1", "KF1"), ("F2", "KF1"), ("V1", "KF2"), ("V2", "KF3"),
-                     ("A1", "KF1"), ("A2", "KF1"), ("A3", "KF1"), ("A4", "KF1"), ("A5", "KF1")):
+    for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
-            cost = round(usd * CLIP_S * USD_INR, 2)
-            s[f"{shot}{code}"] = {"kind": "clip", "shot": shot, "model": code, "needs": [kf + "_keyframe"],
-                                  "est_inr": cost, "upper_inr": cost}
+            over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
+            s[f"{shot}{code}"] = {"kind": "clip", "shot": shot, "model": code, "secs": secs,
+                                  "needs": [kf + "_keyframe"], "est_inr": round(usd * secs * USD_INR, 2),
+                                  "upper_inr": round(usd * (secs + over) * USD_INR, 2)}
     return s
 
 
@@ -114,7 +125,13 @@ def _event(lab, msg):
 
 
 def _authorised_total(lab):
-    return round(sum(a["max_inr"] for a in lab["authorizations"]), 2)
+    """Counts toward the Rs 600 ceiling: what a finished authorisation actually spent, and the full maximum of
+    any authorisation that still has unrun steps."""
+    tot = 0.0
+    for a in lab["authorizations"]:
+        closed = set(a["steps"]) <= set(a.get("used_by", [])) and not a.get("frozen")
+        tot += a["spent_inr"] if closed else a["max_inr"]
+    return round(tot, 2)
 
 
 def _find_auth(lab, tid, retry, need_inr):
@@ -226,10 +243,13 @@ def _usage(answer):
 
 
 # ------------------------------------------------------------------ fal
-def _fal_body(code, prompt, image_url):
+def _fal_body(code, prompt, image_url, secs=CLIP_S, negative=None):
     _ep, _usd, field, extra = VIDEO[code]
-    dur = CLIP_S if code in ("a", "b") else str(CLIP_S)   # MiniMax: number; Kling: text
-    return {"prompt": prompt, field: image_url, "duration": dur, **extra}
+    dur = secs if code in ("a", "b") else str(secs)   # MiniMax: number; Kling: text
+    body = {"prompt": prompt, field: image_url, "duration": dur, **extra}
+    if code == "c" and negative:
+        body["negative_prompt"] = negative
+    return body
 
 
 def _fal_clip(code, body):
@@ -242,9 +262,9 @@ def _fal_clip(code, body):
 
 
 # ------------------------------------------------------------------ review material (raw, never edited)
-def _frame_sheets(clip, prefix):
+def _frame_sheets(clip, prefix, secs=CLIP_S):
     sheets = []
-    for sec in range(CLIP_S + 1):
+    for sec in range(secs + 1):
         out = f"{prefix}_frames_{sec}s.jpg"
         r = subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-ss", str(sec), "-t", "1", "-i", clip, "-vf",
                             "scale=180:-2,drawtext=text='%{pts\\:hms}':x=3:y=3:fontsize=12:fontcolor=yellow:box=1:"
@@ -320,13 +340,16 @@ def check():
             problems.append(f"{tid}: prompt missing")
         if s["kind"] == "clip" and not pack["shots"].get(s["shot"]):
             problems.append(f"{tid}: prompt missing")
+        if s["kind"] == "clip" and s["model"] == "c" and not pack.get("kling_negative"):
+            problems.append(f"{tid}: Kling negative prompt missing")
     have = _gemini_models(_gemini_key())
     found = PRO in have
     log(f"AFC lab check: {PRO} available = {found}; image models seen = {sorted(m for m in have if 'image' in m)}")
     log(f"AFC lab check: prompt problems = {problems or 'none'}")
     log("AFC lab check: example bodies -> M1 " + json.dumps({"model": PRO, "response_format": IMAGE_SETTINGS}) +
-        " | F1a " + json.dumps({k: v for k, v in _fal_body('a', '...', 'URL').items() if k != 'prompt'}) +
-        " | F1c " + json.dumps({k: v for k, v in _fal_body('c', '...', 'URL').items() if k != 'prompt'}))
+        " | T1a " + json.dumps({k: v for k, v in _fal_body('a', '...', 'URL', 4).items() if k != 'prompt'}) +
+        " | T2c " + json.dumps({k: v for k, v in _fal_body('c', '...', 'URL', 5, pack.get('kling_negative'))
+                                .items() if k != 'prompt'}))
     return found and not problems
 
 
@@ -455,14 +478,15 @@ def run(task):
         else:
             from .anim_sample import _get
             prompt = pack["shots"][step["shot"]]
-            body = _fal_body(step["model"], prompt, REPO_RAW + lab["approved"][step["needs"][0]])
+            body = _fal_body(step["model"], prompt, REPO_RAW + lab["approved"][step["needs"][0]], step["secs"],
+                             pack.get("kling_negative"))
             rec.update(model=VIDEO[step["model"]][0], prompt=prompt,
                        settings_sent={k: v for k, v in body.items() if k != "prompt"})
             url, answer = _fal_clip(step["model"], body)
             rec["provider_answer"] = answer
             clip = _get(url, os.path.join(work, f"{tid}_raw.mp4"))
             files.append(clip)
-            files += _frame_sheets(clip, os.path.join(work, tid))
+            files += _frame_sheets(clip, os.path.join(work, tid), step["secs"])
             rec["result_file"] = os.path.basename(clip)
         rec.update(status="done", finished=_now())
         _event(lab, f"{tid} done; files {[os.path.basename(f) for f in files]}")
