@@ -16231,6 +16231,10 @@
       {
         "t": "2026-12-23T22:40:34Z",
         "msg": "experimental monthly fal.ai limit: $5.0 -> $0.00"
+      },
+      {
+        "t": "2026-12-23T22:42:31Z",
+        "msg": "fal.ai resumed; MOE confirmed a balance of $9.96 (next authorised generation $0.67)"
       }
     ],
     "halts": {}

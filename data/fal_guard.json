@@ -1,9 +1,5 @@
 {
- "halt": {
-  "since": "2026-12-23T21:14:47Z",
-  "by": "AFC: minimax/h3-max-turbo/image-to-video (T1a, refused before generation)",
-  "reason": "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
- },
+ "halt": null,
  "halt_log": [
   {
    "event": "halted",
@@ -43,6 +39,18 @@
    "workflow": "experimental",
    "from": 5.0,
    "to": 0.0
+  },
+  {
+   "event": "resumed",
+   "t": "2026-12-23T22:42:31Z",
+   "balance_usd": 9.96,
+   "needed_usd": 0.67,
+   "note": "fal_resume task",
+   "was": {
+    "since": "2026-12-23T21:14:47Z",
+    "by": "AFC: minimax/h3-max-turbo/image-to-video (T1a, refused before generation)",
+    "reason": "fal.ai refused minimax/h3-max-turbo/image-to-video: 403 {\"detail\":\"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing.\"}"
+   }
   }
  ],
  "limits_usd": {
