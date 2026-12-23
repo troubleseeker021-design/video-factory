@@ -15025,5 +15025,28 @@
       "Kling 2.6 Pro": "not tested yet"
     }
   },
-  "ig_retry_block_hi": "2026-12-22"
+  "ig_retry_block_hi": "2026-12-22",
+  "afc_lab": {
+    "authorizations": [
+      {
+        "steps": [
+          "M1",
+          "M2"
+        ],
+        "max_inr": 33.5,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-23T08:21:17Z"
+      }
+    ],
+    "tests": {},
+    "approved": {},
+    "events": [
+      {
+        "t": "2026-12-23T08:21:17Z",
+        "msg": "authorised ['M1', 'M2'] up to Rs 33.5"
+      }
+    ]
+  }
 }
