@@ -21,7 +21,13 @@
   },
   "ambience": "savanna wind birds",
   "shots": {
-   "1": "keep"
+   "1": "keep",
+   "0": {
+    "file": "fight1.mp4"
+   },
+   "8": {
+    "file": "fight2.mp4"
+   }
   },
   "hook_text": "NECKS UP TO 7.9 FEET LONG 🤯"
  },
