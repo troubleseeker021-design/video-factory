@@ -16219,6 +16219,10 @@
       {
         "t": "2026-12-23T22:07:30Z",
         "msg": "T1a: zero billing confirmed - Rs 18.05 released, attempt restored"
+      },
+      {
+        "t": "2026-12-23T22:36:48Z",
+        "msg": "normal Shorts monthly fal.ai limit: $30.0 -> $0.00"
       }
     ],
     "halts": {}
