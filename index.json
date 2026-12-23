@@ -1835,13 +1835,13 @@
       "channel": "hi",
       "status": "review",
       "made": "2026-12-22 19:16",
-      "title": "Octopus Ke 3 Dil Aur Neela Khoon",
-      "duration_s": 56.4,
+      "title": "Octopus Ke Paas 3 Dil Aur Neela Khoon Kyun Hota Hai?",
+      "duration_s": 58.0,
       "folder": "1222-octopus-three-hearts-and-blue-blood",
       "file": "video_hi.mp4",
       "spent_usd": 0.0,
       "plan": {
-        "caption": "Octopus ka main dil tairte waqt ruk jaata hai aur iska khoon neela hota hai! Kya aapko pata tha iske baare mein? #octopus #wildlife #facts #ocean #science #nature",
+        "caption": "Octopus ke paas 3 dil aur neela khoon hota hai jo copper se chalta hai. Lekin kya aapko pata tha ki tairte waqt iska main dil ruk jata hai? #Octopus #OceanLife #AmazingAnimals #SeaCreatures #WildLifeHindi #KyaSachHai",
         "lines": [
           "ऑक्टोपस जब भी तैरता है, उसका मेन दिल काम करना बंद कर देता है।",
           "तो जब ये शिकारी खतरे से जेट की तरह भागता है, तब क्या होता है?",
@@ -1868,27 +1868,27 @@
         ],
         "labels": [
           "DIL BAND HOTA HAI",
-          "CHHUPA RAHAST",
+          "CHHUPA HUA RAAZ",
           "3 DIL",
-          "GILL HEARTS",
+          "GILL WALE DIL",
           "NEELA KHOON",
-          "COPPER POWER",
-          "HIGH PRESSURE",
+          "COPPER KI TAAQAT",
+          "BHAARI PRESSURE",
           "MAIN DIL RUKTA HAI",
-          "KOI HADDI NAHI",
+          "BINA HADDI KE",
           ""
         ],
-        "hook_text": "TAIRTE WAQT DIL RUK JAATA HAI 💙"
+        "hook_text": "TAIRTE WAQT DIL RUKTA HAI 💙"
       },
       "tags": [
-        "octopus",
-        "wildlife",
-        "facts",
-        "ocean",
-        "science",
-        "nature"
+        "Octopus",
+        "OceanLife",
+        "AmazingAnimals",
+        "SeaCreatures",
+        "WildLifeHindi",
+        "KyaSachHai"
       ],
-      "redone": "2026-12-23 00:15"
+      "redone": "2026-12-23 00:41"
     }
   }
 }
