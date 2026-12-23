@@ -2,9 +2,9 @@
   "topic": "Octopus three hearts and blue blood",
   "status": "review",
   "made": "2026-12-22 19:16",
-  "spent_usd": 1.7804,
+  "spent_usd": 1.8314,
   "title": "Why an Octopus Has 3 Hearts and Blue Blood",
-  "duration_s": 42.6,
+  "duration_s": 44.2,
   "plan": {
     "title": "Why an Octopus Has 3 Hearts and Blue Blood",
     "hook_text": "HEART STOPS WHILE SWIMMING 💙",
@@ -15,9 +15,9 @@
       "Two gill hearts pump blood into its gills, while one main heart handles the rest.",
       "If you looked inside its blood pipes, you would see blue blood instead of red.",
       "That blue blood uses copper to carry oxygen, which works better than red blood in cold, low-oxygen water.",
-      "Pumping this thick fluid takes massive pressure, with blood pressures that can surpass 75 mmHg.",
+      "Pumping this thick blood takes massive pressure, like pushing cold honey through a tiny straw.",
       "When it swims, the main heart turns off, draining energy fast so it mostly crawls.",
-      "Without skeletal support, this creature squeezes through tiny gaps like a master of disguise.",
+      "Without any bones, even a big octopus can squeeze through a gap about the size of a coin.",
       "So if you ever see one jet away and tire out fast, remember,"
     ],
     "labels": [
@@ -183,7 +183,7 @@
     },
     {
       "kind": "ai_still",
-      "file": "s7.png"
+      "file": "x2.png"
     },
     {
       "kind": "ai_still"
@@ -208,5 +208,5 @@
     "naturefacts",
     "hiddenfactshq"
   ],
-  "redone": "2026-12-23 00:07"
+  "redone": "2026-12-23 00:34"
 }
