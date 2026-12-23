@@ -26,6 +26,7 @@ def _check(r):
 
 TRIAL = True  # Instagram "trial reels" (owner, Dec 10): tried again; on error code 10 it falls back to a normal reel
 WANT_TRIAL = False  # set per video by the publisher: only videos marked "ig_trial" go out as trial reels
+COVER_URL = None  # owner, Dec 22: public link of our click-pull cover - Instagram shows it as the Reel's cover
 
 
 def _create(ig_user_id, data):
@@ -55,6 +56,9 @@ def _instagram_once(video_path, caption, ig_user_id, token, plain=False):
     size = os.path.getsize(video_path)
     data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "thumb_offset": "0",
             "share_to_feed": "true", "is_ai_generated": "true", "access_token": token}  # AI info label (owner, Dec 22)
+    if COVER_URL and not plain:  # our designed cover instead of the first frame
+        data.pop("thumb_offset", None)
+        data["cover_url"] = COVER_URL
     if plain:  # no cover offset, simple caption
         data.pop("thumb_offset")
         data["caption"] = _plain(caption)
@@ -155,7 +159,8 @@ def facebook_video_source(fb_url, token):
 def _instagram_from_url(video_url, caption, ig_user_id, token):
     c = _create(ig_user_id, {
         "media_type": "REELS", "video_url": video_url, "caption": caption[:2200], "thumb_offset": "0",
-        "share_to_feed": "true", "is_ai_generated": "true", "access_token": token})
+        "share_to_feed": "true", "is_ai_generated": "true", "access_token": token,
+        **({"cover_url": COVER_URL} if COVER_URL else {})})
     return _wait_and_publish(c["id"], ig_user_id, token)
 
 

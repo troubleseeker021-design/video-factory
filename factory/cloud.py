@@ -360,6 +360,44 @@ def _ig_safe_audio(path):
         log(f"  (sound check skipped: {str(e)[:120]})")
 
 
+def _public_cover(cover):
+    """Owner, Dec 22: Instagram needs a PUBLIC link to use our cover - put the picture on the repo's 'ig-covers'
+    branch (a fresh one-file commit each time) and return its raw.githubusercontent.com link. None on failure."""
+    import hashlib
+    import subprocess
+    import tempfile
+    from . import eel_real as E
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not cover or not os.path.exists(cover) or not repo:
+        return None
+    name = hashlib.sha1(open(cover, "rb").read()).hexdigest()[:16] + ".jpg"
+    hdr, url = E._git_auth()
+    d = tempfile.mkdtemp(prefix="igc_")
+    g = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, timeout=180)
+    g("init", "-q", "-b", "ig-covers")
+    shutil.copy(cover, os.path.join(d, name))
+    g("config", "user.name", "video-factory-bot")
+    g("config", "user.email", "factory-bot@users.noreply.github.com")
+    if hdr:
+        g("config", "http.https://github.com/.extraheader", hdr)
+    g("add", name)
+    g("commit", "-q", "-m", f"cover {name}")
+    r = g("push", "-q", "-f", url, "ig-covers:ig-covers")
+    if r.returncode != 0:
+        log(f"  (cover link skipped: {r.stderr[-150:]})")
+        return None
+    link = f"https://raw.githubusercontent.com/{repo}/ig-covers/{name}"
+    import time as _t
+    for _ in range(6):  # wait until the link really serves the picture
+        try:
+            if requests.head(link, timeout=20).status_code == 200:
+                return link
+        except Exception:
+            pass
+        _t.sleep(5)
+    return None
+
+
 def _publish(item, local_path=None):
     from . import meta_upload
     path = os.path.join(REVIEW, "approved.mp4")
@@ -385,6 +423,13 @@ def _publish(item, local_path=None):
         except Exception as e:
             log(f"  (could not take the cover from the video: {e})")
             cover = None
+    meta_upload.COVER_URL = None
+    try:
+        meta_upload.COVER_URL = _public_cover(cover)
+        if meta_upload.COVER_URL:
+            log("  Instagram will use our designed cover")
+    except Exception as e:
+        log(f"  (Instagram cover link skipped: {str(e)[:120]})")
     jobs = [
         ("YouTube", lambda: _youtube(path, post, cover, hi=item.get("channel") == "hi")),
         ("Facebook", lambda: meta_upload.facebook_reel(path, post["facebook"], os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"], cover)
