@@ -15464,7 +15464,9 @@
         ]
       }
     },
-    "approved": {},
+    "approved": {
+      "sultan_master": "M1e.png"
+    },
     "events": [
       {
         "t": "2026-12-23T08:21:17Z",
@@ -15489,6 +15491,10 @@
       {
         "t": "2026-12-23T08:55:54Z",
         "msg": "M2e done; files ['M2e.png']"
+      },
+      {
+        "t": "2026-12-23T09:05:10Z",
+        "msg": "approved sultan_master = M1e.png"
       }
     ]
   }
