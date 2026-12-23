@@ -86,7 +86,8 @@ def _steps():
     # Stage 1b (owner, Dec 23): targeted edits of the first masters, using the raw M1/M2 files on the afc-tests
     # branch as references. Upper estimate: image 1,120 tok x $120/M + up to 3,300 text/thinking tok x $12/M
     # + ~500 prompt tok x $2/M + $0.0011 per input image.
-    for tid, who, bases in (("M1e", "sultan", ["M1.png"]), ("M2e", "toofan", ["M2.png", "M1.png"])):
+    for tid, who, bases in (("M1e", "sultan", ["M1.png"]), ("M2e", "toofan", ["M2.png", "M1.png"]),
+                           ("M2f", "toofan", ["M2e.png", "M1e.png"])):  # final Toofan refinement (owner review Dec 23)
         exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         s[tid] = {"kind": "edit", "who": who, "bases": bases, "needs": [],
