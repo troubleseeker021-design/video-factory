@@ -1783,5 +1783,23 @@
     "hook_style": "daily_habit",
     "hook": "Can a Bengal tiger survive a death roll from a 4-meter crocodile?",
     "date": "2026-12-23"
+  },
+  {
+    "id": "the-snail-that-shoots-poison-harpoons",
+    "title": "The Snail That Shoots Poison Harpoons",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Conus snails fire a venomous harpoon with unbelievable speed.",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "classic-butterfly-feet",
+    "title": "Butterflies Taste With Their Feet",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "Butterflies taste their food with their feet.",
+    "date": "2026-12-23"
   }
 ]

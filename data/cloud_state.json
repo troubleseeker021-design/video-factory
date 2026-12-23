@@ -122,6 +122,50 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "f11f422403": {
+      "vid": "20261223-103414-classic-butterfly-feet-hi",
+      "post": {
+        "title": "Butterflies Pairon Se Taste Karti Hain",
+        "created": "2026-12-23T10:43:23",
+        "source": "bank",
+        "theme": "animals",
+        "hook": "Butterflies apna khana munh se nahi balki apne pairon se taste karti hain",
+        "series": "Anokhe Jaanwar #71",
+        "question": "Kya aapko yeh fact pehle se pata tha?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Butterflies Pairon Se Taste Karti Hain | Anokhe Jaanwar #71 #shorts",
+          "description": "Har kadam par taste test 🦋\n\n👇 Kya aapko yeh fact pehle se pata tha?\n\n#butterfly #amazingfacts #sciencefacts #naturelovers #didyouknow #shorts #shorts",
+          "tags": [
+            "butterfly",
+            "amazingfacts",
+            "sciencefacts",
+            "naturelovers",
+            "didyouknow",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Har kadam par taste test 🦋 #butterfly #amazingfacts #sciencefacts #naturelovers #didyouknow #shorts #fyp #facts",
+        "instagram": "Butterflies Pairon Se Taste Karti Hain\n\nHar kadam par taste test 🦋\n\n👇 Kya aapko yeh fact pehle se pata tha?\n\n#butterfly #amazingfacts #facts",
+        "facebook": "Anokhe Jaanwar #71 🔎 Har kadam par taste test 🦋\n\n👇 Kya aapko yeh fact pehle se pata tha?\n\n#butterfly #amazingfacts #sciencefacts #naturelovers #didyouknow #shorts",
+        "script": "Butterflies apna khana munh se nahi balki apne pairon se taste karti hain Dekho asal mein inke pairon par hi taste sensors hote hain Aur jaise hi yeh kisi patte par baithti hain turant pata chal jata hai ki yeh sahi paudha hai ya nahi Female butterflies iska use ande dene ke liye sabse perfect patta dhoondhne mein karti hain Matlab inka har ek kadam actually ek quick taste test hota hai Yeh video apne nature lover dost ke saath share zaroor karna Kya aapko yeh fact pehle se pata tha? Comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIEumsrpc2ySavQI4WADxTDRFuwEEJpAAIECQACM5thRZrFJEIrjAJTPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/d6fe73a42ef528e8.jpg",
+      "message_id": 1210,
+      "created": "2026-12-23T10:43:28.428531",
+      "scheduled": true
     }
   },
   "history": [
@@ -13353,7 +13397,7 @@
     "Facebook": 1
   },
   "story_day": "2026-12-23",
-  "last_hi_only_slot": "2026-12-22 16:15",
+  "last_hi_only_slot": "2026-12-23 04:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-22 13:15",
