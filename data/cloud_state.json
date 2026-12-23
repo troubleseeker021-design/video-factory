@@ -15359,10 +15359,11 @@
           "T1c"
         ],
         "max_inr": 82.56,
-        "spent_inr": 18.05,
+        "spent_inr": 82.56,
         "retry": false,
         "used_by": [
-          "T1a"
+          "T1a",
+          "T1c"
         ],
         "date": "2026-12-23T21:12:54Z",
         "released": [
@@ -16214,6 +16215,17 @@
           "T1a_frames_3s.jpg",
           "T1a_frames_4s.jpg"
         ]
+      },
+      "T1c": {
+        "step": "T1c",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 64.51,
+        "upper_inr": 64.51,
+        "billed_inr": null,
+        "started": "2026-12-23T23:48:15Z",
+        "authorisation": "2026-12-23T21:12:54Z"
       }
     },
     "approved": {
