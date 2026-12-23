@@ -1344,7 +1344,7 @@
     },
     "1220-chameleon-tongue-strike": {
       "topic": "Chameleon tongue strike",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-20 19:16",
       "spent_usd": 0.4159,
       "title": "This Lizard's Tongue Hits Its Prey in 0.07 Seconds",
@@ -1565,7 +1565,13 @@
         "duration_s": 10
       },
       "redone": "2026-12-22 23:46",
-      "checked": "2026-12-22 19:22"
+      "checked": "2026-12-22 19:22",
+      "posted": "2026-12-23 22:02",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/SOGnbzeG0GI",
+        "Facebook": "https://www.facebook.com/reel/1611205497694147",
+        "Instagram": "https://www.instagram.com/reel/DhTp29UiIac/"
+      }
     },
     "1220-chameleon-tongue-strike-hi": {
       "topic": "Chameleon tongue strike (Hindi)",
