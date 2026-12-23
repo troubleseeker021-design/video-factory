@@ -15034,10 +15034,11 @@
           "M2"
         ],
         "max_inr": 33.5,
-        "spent_inr": 13.45,
+        "spent_inr": 30.2,
         "retry": false,
         "used_by": [
-          "M1"
+          "M1",
+          "M2"
         ],
         "date": "2026-12-23T08:21:17Z"
       }
@@ -15138,6 +15139,17 @@
         "files": [
           "M1.png"
         ]
+      },
+      "M2": {
+        "step": "M2",
+        "kind": "master",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 14.11,
+        "upper_inr": 16.75,
+        "billed_inr": null,
+        "started": "2026-12-23T08:36:38Z",
+        "authorisation": "2026-12-23T08:21:17Z"
       }
     },
     "approved": {},
