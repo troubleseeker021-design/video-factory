@@ -106,11 +106,12 @@ def pexels_video(query, key):
         return None
     random.shuffle(vids)
     for v in vids:
-        files = [f for f in v.get("video_files", []) if (f.get("height") or 0) >= 1280 and (f.get("width") or 0) < f["height"]]
+        # Dec 22 (owner): good quality only - a full 1080x1920 (or sharper) portrait file, never 720x1280 blown up
+        files = [f for f in v.get("video_files", []) if (f.get("height") or 0) >= 1920 and (f.get("width") or 0) < f["height"]]
         if files:
             best = min(files, key=lambda f: abs(f["height"] - 1920))
             try:
-                return _download(best["link"], ".mp4")
+                return _download(best["link"], ".mp4", max_mb=200)
             except Exception as e:
                 log(f"  pexels download failed: {e}")
     return None
@@ -145,11 +146,13 @@ def pixabay_video(query, key, used):
         if h.get("id") in used:
             continue
         vids = h.get("videos", {})
-        for size in ("medium", "large", "small"):
+        for size in ("large", "medium"):  # Dec 22 (owner): sharpest first; "small" (540p) is never used
             v = vids.get(size) or {}
-            if v.get("url") and (v.get("height") or 0) >= 540:
+            pw, ph = (v.get("width") or 0), (v.get("height") or 0)
+            if v.get("url") and ((ph > pw and ph >= 1920) or (pw >= ph and pw >= 1920)) \
+                    and (v.get("size") or 0) < 200 * (1 << 20):  # full-screen portrait, or a full-width card
                 try:
-                    path = _download(v["url"], ".mp4")
+                    path = _download(v["url"], ".mp4", max_mb=200)
                 except Exception as e:
                     log(f"  pixabay download failed: {e}")
                     break

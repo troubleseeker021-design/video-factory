@@ -298,6 +298,24 @@ def _thumbs(c):
     return out
 
 
+MIN_SHARP = 1080  # owner, Dec 22: good quality clips only - never 720p footage blown up to fill the screen
+
+
+def _sharp(w, h):
+    """Real pixels in the height of the 9:16 window we cut from a clip: 1920 = full sharpness on a 1080x1920 Short.
+    A 1280x720 landscape clip gives only 720 (blown up 2.7x = blurry); a 4K one gives 2160."""
+    return min(int(h or 0), int((w or 0) * 16 / 9))
+
+
+def _best_file(files):
+    """The sharpest version of a clip (enough for a full-sharp crop, then the smallest such file)."""
+    ok = [f for f in files if _sharp(f.get("width"), f.get("height")) >= MIN_SHARP]
+    if not ok:
+        return None
+    return min(ok, key=lambda f: (-min(_sharp(f.get("width"), f.get("height")), 1920),
+                                  _sharp(f.get("width"), f.get("height"))))
+
+
 def _search(q):
     out = []
     key = os.environ.get("PEXELS_API_KEY", "").strip()
@@ -308,11 +326,11 @@ def _search(q):
         except Exception:
             vids = []
         for v in vids:
-            files = [f for f in v.get("video_files", []) if f.get("link") and (f.get("height") or 0) >= 720]
-            if files and (v.get("duration") or 0) >= 4:
-                f = min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))
+            f = _best_file([f for f in v.get("video_files", []) if f.get("link")])
+            if f and (v.get("duration") or 0) >= 4:
                 pics = [p["picture"] for p in (v.get("video_pictures") or [])][::4][:3] or [v.get("image")]
                 out.append({"id": f"px{v['id']}", "url": f["link"], "dur": v.get("duration"), "thumbs": pics, "q": q,
+                            "sharp": _sharp(f.get("width"), f.get("height")),
                             "text": str(v.get("url", "")).replace("-", " ").lower()})
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if key:
@@ -323,14 +341,14 @@ def _search(q):
             hits = []
         for h in hits:
             vs = h.get("videos") or {}
-            for size in ("medium", "large"):  # medium = 1920x1080: plenty for our crop, 4x faster than 4K
-                v = vs.get(size) or {}
-                if v.get("url") and (v.get("height") or 0) >= 720 and (v.get("size") or 0) < 90 * (1 << 20) \
-                        and (h.get("duration") or 0) >= 4:
-                    out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"), "q": q,
-                                "text": str(h.get("tags", "")).lower(),
-                                "thumbs": [x for x in [v.get("thumbnail"), (vs.get("medium") or {}).get("thumbnail")] if x]})
-                    break
+            # Dec 22 (owner): the sharpest size first - "large" is often 4K/2.5K; 1080p landscape is cut to a
+            # 607x1080 strip, so it only counts when nothing sharper exists; 720p is never used
+            v = _best_file([x for x in (vs.get("large"), vs.get("medium")) if x and x.get("url")
+                            and (x.get("size") or 0) < 200 * (1 << 20)])
+            if v and (h.get("duration") or 0) >= 4:
+                out.append({"id": f"pb{h['id']}", "url": v["url"], "dur": h.get("duration"), "q": q,
+                            "text": str(h.get("tags", "")).lower(), "sharp": _sharp(v.get("width"), v.get("height")),
+                            "thumbs": [x for x in [v.get("thumbnail"), (vs.get("medium") or {}).get("thumbnail")] if x]})
     return out
 
 
@@ -369,7 +387,7 @@ def _pick_real(cfg, animal, line, queries, used, wallet=None, free_first=False, 
     # only clips whose stock title / tags actually name the animal (Dec 15: a ruler, horse fur and empty trees got in)
     word = animal.lower().split()[-1]
     tagged = [c for c in cands if word in c.get("text", "") or word.rstrip("s") in c.get("text", "")]
-    cands = (tagged or cands)[:8]
+    cands = sorted(tagged or cands, key=lambda c: -c.get("sharp", 0))[:8]  # sharpest clips are shown first (Dec 22)
     if not cands:
         return None
     cands = [c for c in cands if c.get("thumbs")]
@@ -1091,11 +1109,13 @@ def _clip_url(cid):
         key = os.environ.get("PIXABAY_API_KEY", "").strip()
         h = requests.get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": key, "id": cid[2:]}),
                          timeout=30).json()["hits"][0]["videos"]
-        return (h.get("medium") or h.get("large"))["url"]
+        f = _best_file([x for x in (h.get("large"), h.get("medium")) if x and x.get("url")])
+        return (f or h.get("medium") or h.get("large"))["url"]
     key = os.environ.get("PEXELS_API_KEY", "").strip()
     v = requests.get(f"https://api.pexels.com/videos/videos/{cid[2:]}", headers={"Authorization": key}, timeout=30).json()
     files = [f for f in v.get("video_files", []) if f.get("link") and (f.get("height") or 0) >= 720]
-    return min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920))["link"]
+    f = _best_file(files)
+    return (f or min(files, key=lambda f: abs(max(f["height"], f["width"]) - 1920)))["link"]
 
 
 def rehindi(slug, hook):
