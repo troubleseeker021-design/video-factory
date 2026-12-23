@@ -1,43 +1,6 @@
 {
   "offset": 41248597,
   "pending": {
-    "dc053ed944": {
-      "vid": "dc053ed944",
-      "post": {
-        "title": "Blue Dragon Holds More Venom Than Jellyfish",
-        "created": "2026-12-20T07:13:26",
-        "theme": "doc_clip",
-        "hook": "Stores More Venom Than The Jellyfish",
-        "series": "Documentary clip",
-        "question": "",
-        "needs_check": false,
-        "doubts": [],
-        "format": "doc_clip",
-        "hook_style": "doc_clip",
-        "youtube": {
-          "title": "Blue Dragon Holds More Venom Than Jellyfish #shorts",
-          "description": "The blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY\n\n#shorts #documentary #facts",
-          "tags": [
-            "shorts",
-            "documentary",
-            "facts",
-            "nature",
-            "science"
-          ]
-        },
-        "instagram": "Blue Dragon Holds More Venom Than Jellyfish\n\nThe blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
-        "facebook": "Blue Dragon Holds More Venom Than Jellyfish\n\nThe blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY",
-        "tiktok": "The blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️ #facts #documentary",
-        "script": "Eating a stinging jellyfish sounds like swallowing a cactus made of needles. But the blue dragon has a superpower stomach that ignores the venom entirely. Instead of digesting the jellyfish's stinging cells, the slug packs them up and moves them to the tips of its finger-like lobes. Think of it as strapping stolen machine guns to your knuckles. And this is the part nobody expected. Because it eats the biggest and baddest stinging cells, the blue dragon actually stores more venom than the jellyfi",
-        "status": "review",
-        "doc_url": "https://youtube.com/watch?v=pUpJzHv2WAY"
-      },
-      "file_id": "BAACAgEAAxkDAAIEamsngBipzY4EYNCEIXoT-at5v1hDAAKSCgACRLA4RSQF5ja39C4NPQQ",
-      "channel": "en",
-      "created": "2026-12-20T07:13:26",
-      "doc_clip": true,
-      "post_after": "2026-12-23T19:15:00"
-    },
     "7effee0eb8": {
       "vid": "20261221-000138-the-indian-bullfrog-changes-skin-color-when-it-s-r",
       "post": {
@@ -6657,6 +6620,35 @@
         }
       },
       "stats_at": "2026-12-23T11:00:41"
+    },
+    {
+      "title": "Blue Dragon Holds More Venom Than Jellyfish",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/tn-VNS-jX94",
+        "Facebook": "https://www.facebook.com/reel/1439280058026961",
+        "Instagram": "https://www.instagram.com/reel/DhTW8dNKRif/"
+      },
+      "created": "2026-12-20T07:13:26",
+      "theme": "doc_clip",
+      "hook": "Stores More Venom Than The Jellyfish",
+      "series": "Documentary clip",
+      "hook_style": "doc_clip",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAIEamsngBipzY4EYNCEIXoT-at5v1hDAAKSCgACRLA4RSQF5ja39C4NPQQ",
+      "youtube": {
+        "title": "Blue Dragon Holds More Venom Than Jellyfish #shorts",
+        "description": "The blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️\n\nWatch the full documentary: https://youtube.com/watch?v=pUpJzHv2WAY\n\n#shorts #documentary #facts",
+        "tags": [
+          "shorts",
+          "documentary",
+          "facts",
+          "nature",
+          "science"
+        ]
+      },
+      "instagram": "Blue Dragon Holds More Venom Than Jellyfish\n\nThe blue dragon moves a jellyfish's stinging cells directly to its finger-like lobes. Because of this, it actually stores more venom than the jellyfish itself. ⚠️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-23 11:15",
