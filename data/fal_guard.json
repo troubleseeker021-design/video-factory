@@ -80,7 +80,7 @@
  },
  "settled": {
   "2026-12": {
-   "AFC": 0.188
+   "AFC": 0.86
   }
  },
  "reservations": {
@@ -115,7 +115,10 @@
    "endpoint": "fal-ai/kling-video/v3/pro/image-to-video",
    "workflow": "AFC",
    "max_usd": 0.672,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.672,
+   "basis": "listed price",
+   "done": "2026-12-23T23:57:42Z"
   }
  },
  "envelopes": {
@@ -144,9 +147,10 @@
    "run": "51466807555",
    "workflow": "AFC",
    "usd": 0.672,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-23T23:48:23Z",
-   "updated": "2026-12-23T23:48:23Z"
+   "updated": "2026-12-23T23:48:23Z",
+   "done": "2026-12-23T23:57:58Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
