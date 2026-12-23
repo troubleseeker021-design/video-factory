@@ -1810,5 +1810,14 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a ribbon worm shoot its face inside out.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "the-parasite-that-makes-frogs-grow-extra-legs",
+    "title": "The Parasite That Makes Frogs Grow Extra Legs",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Ribeiroia parasites force host frogs to grow extra legs.",
+    "date": "2026-12-23"
   }
 ]
