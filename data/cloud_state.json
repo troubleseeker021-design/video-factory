@@ -15263,7 +15263,8 @@
         "used_by": [
           "KF1"
         ],
-        "date": "2026-12-23T09:48:07Z"
+        "date": "2026-12-23T09:48:07Z",
+        "closed": "KF2 released unused on 2026-12-23T21:11:08Z (owner)"
       },
       {
         "steps": [
@@ -16073,6 +16074,10 @@
       {
         "t": "2026-12-23T20:49:23Z",
         "msg": "approved KF1_keyframe = KF1_r1.png"
+      },
+      {
+        "t": "2026-12-23T21:11:08Z",
+        "msg": "authorisation ['KF1', 'KF2'] closed: KF2 released; it counts at Rs 14.08 spent"
       }
     ]
   }
