@@ -1,0 +1,39 @@
+{
+ "step": "C6e",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 25.34,
+ "upper_inr": 25.34,
+ "billed_inr": null,
+ "started": "2026-12-24T06:32:56Z",
+ "authorisation": "2026-12-24T06:30:08Z",
+ "model": "kling/v4.5-preview/image-to-video",
+ "prompt": "Continue seamlessly from the exact start frame @image_1: one continuous 4-second shot, live MMA broadcast, real-time speed, vertical 9:16.\n\nCHARACTERS (locked for the whole shot)\nScreen-left: SULTAN, a black silverback gorilla fighter, black fur, black-and-silver shorts with gold crown emblems, black open-finger MMA gloves.\nScreen-right: TOOFAN, a red kangaroo fighter, red-brown fur, burnt-orange shorts with a white star, orange open-finger MMA gloves, long thick tail.\nThey never swap sides. Gloves and shorts stay on.\n\nCHOREOGRAPHY\n0-1s: both hold their guards, eyes locked.\n1-2s: Sultan steps in and fires one fast straight punch with his lead arm. It lands on Toofan's raised gloves: the gloves are driven back into his face guard with a heavy thud.\n2-3s: the force rocks Toofan's head and shoulders back; he takes one short hop backward on his long feet and his tail swings out to catch his balance. Sultan's arm snaps straight back to his chin.\n3-4s: both settle into their guards a little further apart, chests heaving.\n\nCAMERA\nFixed cage-side broadcast camera on a tripod. The framing does not change.\n\nENVIRONMENT\nThe same lit AFC cage, gold XXI floor logo and animal crowd as @image_1; the crowd cheers with empty hands.",
+ "settings_sent": {
+  "start_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC1.png",
+  "duration": 4,
+  "resolution": "480p"
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7ac88/-cy8eBhHAmLs9S23qiY26_output.mp4",
+   "content_type": "video/mp4",
+   "file_name": "output.mp4",
+   "file_size": 1391438
+  },
+  "draft_id": "fala1_gAAAAABrLL1TaxlqUlA2LVfKTlCZGLxQecG6AOvtvSkyE_AnImyU1DMZ3VnuLCHVjK5NeyC4hlYzHr66xplQjsLNA6r3lATaHLPhCmG6bKp58OOElMy2E6oUMCjOFvpFZdyjZFfHsJtLBw5DE6GLkjjcSXZgn4QYoiedEDZeTAVW76tY3fZCswwxj9bzId8dLEIOSepdB8bZ3RLyAP4HMajaP7zPs7jafyepG-kSQzctbJFx4mUXnVA",
+  "draft_expires_at": 1798097761212
+ },
+ "result_file": "C6e_raw.mp4",
+ "finished": "2026-12-24T06:36:13Z",
+ "fal_reservation": "51527436626-8c67a0ebff",
+ "files": [
+  "C6e_raw.mp4",
+  "C6e_frames_0s.jpg",
+  "C6e_frames_1s.jpg",
+  "C6e_frames_2s.jpg",
+  "C6e_frames_3s.jpg",
+  "C6e_frames_4s.jpg"
+ ]
+}
