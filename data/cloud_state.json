@@ -86,50 +86,6 @@
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
     },
-    "8530e69fd5": {
-      "vid": "20261223-222234-mariana-bag-hi",
-      "post": {
-        "title": "What Divers Found at the Bottom of the Ocean",
-        "created": "2026-12-23T22:30:18",
-        "source": "bank",
-        "theme": "ocean",
-        "hook": "Samudra ke sabse gehre kone mein scientists ko mila plastic bag.",
-        "series": "Samundar Ke Rahasya #45",
-        "question": "Did you already know this?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "What Divers Found at the Bottom of the Ocean | Samundar Ke Rahasya #45 #shorts",
-          "description": "Our trash got there first 🌊\n\n👇 Did you already know this?\n\n#ocean #environment #marianatrench #plastic #didyouknow #earth #shorts",
-          "tags": [
-            "ocean",
-            "environment",
-            "marianatrench",
-            "plastic",
-            "didyouknow",
-            "earth",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Our trash got there first 🌊 #ocean #environment #marianatrench #plastic #didyouknow #earth #fyp #facts",
-        "instagram": "What Divers Found at the Bottom of the Ocean\n\nOur trash got there first 🌊\n\n👇 Did you already know this?\n\n#ocean #environment #facts",
-        "facebook": "Samundar Ke Rahasya #45 🔎 Our trash got there first 🌊\n\n👇 Did you already know this?\n\n#ocean #environment #marianatrench #plastic #didyouknow #earth",
-        "script": "Samudra ke sabse gehre kone mein scientists ko mila plastic bag. Mariana Trench samudra mein 11 km niche jaati hai. Agar Everest ko bhi ismein daal dein toh choti pani ke andar hogi. Lekin jab scientists ne footage dekhi toh wahan plastic bag mila. Researchers ko trench ke jeevo ke andar bhi plastic ke tukde mile. Hum dharti ki sabse gehre jagah pahunch gaye aur kachra wahan pehle pahunch gaya. Kya aapko yeh pehle se pata tha? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAIExmssS3z72qp2fzUpMhXywy7X1RHJAAKvCQACM5thRS_Ml1THdUTqPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/3b7e299824558e3a.jpg",
-      "message_id": 1222,
-      "created": "2026-12-23T22:30:24.812099",
-      "scheduled": true
-    },
     "ba3e9d78a8": {
       "vid": "20261224-011955-the-world-s-most-venomous-fish-looks-like-a-rock-hi",
       "post": {
@@ -6780,7 +6736,7 @@
   "comments_day": "2026-12-23",
   "compile_week": "2026-W51",
   "report_week": "2026-W51",
-  "last_hi_slot": "2026-12-24 08:00",
+  "last_hi_slot": "2026-12-24 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -13629,6 +13585,38 @@
         ]
       },
       "instagram": "Parasite Jo Frog Ke Extra Legs Uga Deta Hai\n\nYeh chhota sa parasite frog ke 10 extra legs uga deta hai taaki bird ise aasaani se kha sake! 🐸\n\n👇 Kya aap is mutant frog ko haath lagaoge?\n\n#animals #wildlife #facts",
+      "channel": "hi"
+    },
+    {
+      "title": "What Divers Found at the Bottom of the Ocean",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/FoxfZfXJ0M4",
+        "Facebook": "https://www.facebook.com/reel/1165668156378977",
+        "Instagram": "https://www.instagram.com/reel/DhUrAl0uHDu/"
+      },
+      "created": "2026-12-23T22:30:18",
+      "theme": "ocean",
+      "hook": "Samudra ke sabse gehre kone mein scientists ko mila plastic bag.",
+      "series": "Samundar Ke Rahasya #45",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIExmssS3z72qp2fzUpMhXywy7X1RHJAAKvCQACM5thRS_Ml1THdUTqPQQ",
+      "youtube": {
+        "title": "What Divers Found at the Bottom of the Ocean | Samundar Ke Rahasya #45 #shorts",
+        "description": "Our trash got there first 🌊\n\n👇 Did you already know this?\n\n#ocean #environment #marianatrench #plastic #didyouknow #earth #shorts",
+        "tags": [
+          "ocean",
+          "environment",
+          "marianatrench",
+          "plastic",
+          "didyouknow",
+          "earth",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "What Divers Found at the Bottom of the Ocean\n\nOur trash got there first 🌊\n\n👇 Did you already know this?\n\n#ocean #environment #facts",
       "channel": "hi"
     }
   ],
