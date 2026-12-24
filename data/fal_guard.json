@@ -101,7 +101,7 @@
  },
  "settled": {
   "2026-12": {
-   "AFC": 4.0316,
+   "AFC": 4.3022,
    "normal Shorts": 0.0177,
    "stock-clip selection": 0.3917
   }
@@ -618,7 +618,10 @@
    "endpoint": "kling/v4.5-preview/image-to-video",
    "workflow": "AFC",
    "max_usd": 0.2706,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.2706,
+   "basis": "listed price",
+   "done": "2026-12-24T06:36:11Z"
   }
  },
  "envelopes": {
@@ -757,9 +760,10 @@
    "run": "51527436626",
    "workflow": "AFC",
    "usd": 0.2706,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-24T06:33:10Z",
-   "updated": "2026-12-24T06:33:10Z"
+   "updated": "2026-12-24T06:33:10Z",
+   "done": "2026-12-24T06:36:41Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
