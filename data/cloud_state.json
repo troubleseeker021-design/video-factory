@@ -17823,7 +17823,8 @@
       "TOO1_asset": "TOO1E_final_cutout.png",
       "KFC1_keyframe": "KFC1.png",
       "KFC2_keyframe": "KFC2.png",
-      "KFC3_keyframe": "KFC3.png"
+      "KFC3_keyframe": "KFC3.png",
+      "E1S7_keyframe": "EP1_S7_start.png"
     },
     "events": [
       {
@@ -18149,6 +18150,10 @@
       {
         "t": "2026-12-24T12:47:58Z",
         "msg": "AFC monthly fal.ai limit: $6.25 -> $6.90"
+      },
+      {
+        "t": "2026-12-24T23:39:35Z",
+        "msg": "approved E1S7_keyframe = EP1_S7_start.png"
       }
     ],
     "halts": {}
