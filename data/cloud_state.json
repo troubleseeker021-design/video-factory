@@ -85,49 +85,6 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
-    },
-    "40d0f95eb3": {
-      "vid": "20261224-083611-the-unique-leaf-insect-with-a-chemical-defense-hi",
-      "post": {
-        "title": "Leaf Insect Ka Khatarnaak Chemical Attack",
-        "created": "2026-12-24T08:49:09",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "animals",
-        "hook": "Sookhi patti samajh kar chhoone ki galti mat karna kyunki yeh keeda aap par acid spray kar sakta hai",
-        "series": "Anokhe Jaanwar #75",
-        "question": "Would you touch this leaf insect, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "story",
-        "hook_style": "danger_warning",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Leaf Insect Ka Khatarnaak Chemical Attack | Anokhe Jaanwar #75 #shorts",
-          "description": "Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #wildlife #facts #science #shorts #shorts",
-          "tags": [
-            "insects",
-            "nature",
-            "wildlife",
-            "facts",
-            "science",
-            "shorts",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks! #insects #nature #wildlife #facts #science #shorts #fyp #facts",
-        "instagram": "Leaf Insect Ka Khatarnaak Chemical Attack\n\nPatti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #facts",
-        "facebook": "Anokhe Jaanwar #75 🔎 Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #wildlife #facts #science #shorts",
-        "script": "Sookhi patti samajh kar chhoone ki galti mat karna kyunki yeh keeda aap par acid spray kar sakta hai Dakshin Bharat ke jangalon mein milne wala yeh keeda bilkul ek hari sookhi patti jaisa dikhta hai Aur yahan twist yeh hai ki iski body ke andar ek secret weapon chupa hota hai Jab bhi koi shikari ise pareshan karta hai toh yeh apni defense glands active kar leta hai Phir yeh apni body ke chedon se ek khatarnaak acidic liquid spray kar deta hai Aur is liquid ki jalan se bade bade shikari bhi turant dum dabakar bhaag jaate hain Isliye agli baar agar jangal mein koi patti khud chalti dikhe toh door hi rehna Matlab jo keeda sabse maasoom dikhta hai woh asal mein chemical warfare lekar ghoom raha hai Sach mein kudrat ke in chote fighters ka yeh jugaad dekhkar hairani hoti hai Kya aap is patti ko chhoone ki himmat karoge? Yes ya no comment mein likho aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIE52ss3NWhZZsdQf3FkWfC2d5iK4o9AAIhCwACM5tpRXO6kiaZDL0sPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/0fc1772477183f3c.jpg",
-      "message_id": 1255,
-      "created": "2026-12-24T08:50:32.418077",
-      "scheduled": true
     }
   },
   "history": [
@@ -6822,7 +6779,7 @@
   "comments_day": "2026-12-23",
   "compile_week": "2026-W51",
   "report_week": "2026-W51",
-  "last_hi_slot": "2026-12-24 18:00",
+  "last_hi_slot": "2026-12-24 21:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -13806,6 +13763,39 @@
       },
       "instagram": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai\n\nWatch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #facts",
       "channel": "hi"
+    },
+    {
+      "title": "Leaf Insect Ka Khatarnaak Chemical Attack",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/-3S7u-3Y-1I",
+        "Facebook": "https://www.facebook.com/reel/1221390260831551",
+        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+      },
+      "created": "2026-12-24T08:49:09",
+      "theme": "animals",
+      "hook": "Sookhi patti samajh kar chhoone ki galti mat karna kyunki yeh keeda aap par acid spray kar sakta hai",
+      "series": "Anokhe Jaanwar #75",
+      "hook_style": "danger_warning",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIE52ss3NWhZZsdQf3FkWfC2d5iK4o9AAIhCwACM5tpRXO6kiaZDL0sPQQ",
+      "youtube": {
+        "title": "Leaf Insect Ka Khatarnaak Chemical Attack | Anokhe Jaanwar #75 #shorts",
+        "description": "Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #wildlife #facts #science #shorts #shorts",
+        "tags": [
+          "insects",
+          "nature",
+          "wildlife",
+          "facts",
+          "science",
+          "shorts",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Leaf Insect Ka Khatarnaak Chemical Attack\n\nPatti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #facts",
+      "channel": "hi",
+      "ig_manual": true
     }
   ],
   "stats_day_hi": "2026-12-24",
