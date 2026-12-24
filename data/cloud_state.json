@@ -15399,9 +15399,11 @@
           "KF6"
         ],
         "max_inr": 34.24,
-        "spent_inr": 0.0,
+        "spent_inr": 17.12,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "KF5"
+        ],
         "date": "2026-12-24T00:45:13Z"
       }
     ],
@@ -16317,6 +16319,17 @@
           "T2c_frames_4s.jpg",
           "T2c_frames_5s.jpg"
         ]
+      },
+      "KF5": {
+        "step": "KF5",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.95,
+        "upper_inr": 17.12,
+        "billed_inr": null,
+        "started": "2026-12-24T00:48:25Z",
+        "authorisation": "2026-12-24T00:45:13Z"
       }
     },
     "approved": {
