@@ -1848,5 +1848,14 @@
     "hook_style": "contradiction",
     "hook": "This deadly snake can bite you while you sleep with little to no pain.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "why-the-sawfish-swings-a-living-chainsaw",
+    "title": "Why the Sawfish Swings a Living Chainsaw",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "The giant sawfish uses its saw-like snout to slash at fish and stir up prey.",
+    "date": "2026-12-24"
   }
 ]
