@@ -454,6 +454,15 @@
    "cost_usd": 0.148,
    "basis": "listed price",
    "done": "2026-12-24T05:06:36Z"
+  },
+  "51518340596-082eb16a9c": {
+   "id": "51518340596-082eb16a9c",
+   "t": "2026-12-24T05:32:14Z",
+   "run": "51518340596",
+   "endpoint": "bytedance/seedance-2.0/fast/image-to-video",
+   "workflow": "AFC",
+   "max_usd": 0.9676,
+   "status": "open"
   }
  },
  "envelopes": {
@@ -566,6 +575,15 @@
    "t": "2026-12-24T05:06:28Z",
    "updated": "2026-12-24T05:06:28Z",
    "done": "2026-12-24T05:07:15Z"
+  },
+  "51518340596:AFC": {
+   "id": "51518340596:AFC",
+   "run": "51518340596",
+   "workflow": "AFC",
+   "usd": 0.9676,
+   "status": "open",
+   "t": "2026-12-24T05:32:14Z",
+   "updated": "2026-12-24T05:32:14Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
