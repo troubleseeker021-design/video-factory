@@ -123,13 +123,18 @@ def _steps():
                               # cam02 (owner, Dec 24): lower cage-side camera; SUL1 doubles as the light/camera reference
                               # TOO1 retry (owner, Dec 24): SUL1 removed - Toofan copied its facing; guide v3 has arrows
                               ("TOO1", ["M2f.png", "pose_guide_toofan_v3.png"], "SUL1"),
-                              ("ARENA1", ["arena_guide_cam02.png"], "TOO1")):
+                              ("ARENA1", ["arena_guide_cam02.png"], "TOO1"),
+                              # TOO1 costume/stance edit (owner, Dec 24): TOO1_r1 is the base image, M2f the costume
+                              # reference only. Never regenerates Toofan. Runs only after MOE approves TOO1_r1 as the
+                              # edit base; the edited result is then masked back onto TOO1_r1 (hips and legs only), free.
+                              ("TOO1E", ["@TOO1_edit_base", "M2f.png"], "TOO1")):
         exp = (1120 * 120 + 550 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
         s[tid] = {"kind": "edit", "who": "asset", "bases": bases, "needs": [f"{after}_asset"] if after else [],
                   "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
         if after:
             s[tid].update(after=after, after_key=f"{after}_asset")
+    s["TOO1E"].update(needs=["TOO1_edit_base"], after_key="TOO1_edit_base")
     for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
             over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
