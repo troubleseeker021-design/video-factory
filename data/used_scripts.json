@@ -1828,5 +1828,15 @@
     "hook_style": "",
     "hook": "At the deepest point on Earth, scientists found... a plastic bag.",
     "date": "2026-12-23"
+  },
+  {
+    "id": "the-world-s-most-venomous-fish-looks-like-a-rock",
+    "title": "The World's Most Venomous Fish Looks Like a Rock",
+    "theme": "ocean",
+    "format": "standard",
+    "requested": "The reef stonefish (Synanceia verrucosa): the most venomous fish known - it looks exactly like a rock on the sea floor, and stepping on its spines can kill a person",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a reef stonefish disguised as a rock.",
+    "date": "2026-12-24"
   }
 ]

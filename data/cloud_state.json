@@ -172,6 +172,49 @@
       "message_id": 1222,
       "created": "2026-12-23T22:30:24.812099",
       "scheduled": true
+    },
+    "ba3e9d78a8": {
+      "vid": "20261224-011955-the-world-s-most-venomous-fish-looks-like-a-rock-hi",
+      "post": {
+        "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai",
+        "created": "2026-12-24T01:27:36",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "ocean",
+        "hook": "Reef stonefish aisi khatarnak machli hai jo bilkul patthar lagti hai.",
+        "series": "Samundar Ke Rahasya #46",
+        "question": "Would you go ocean walking barefoot, yes or no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "never_seen",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai | Samundar Ke Rahasya #46 #shorts",
+          "description": "Watch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #nature #marinelife #stonefish #venomous #shorts",
+          "tags": [
+            "ocean",
+            "animals",
+            "nature",
+            "marinelife",
+            "stonefish",
+            "venomous",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Watch out where you step in the shallow ocean! 🪨 #ocean #animals #nature #marinelife #stonefish #venomous #fyp #facts",
+        "instagram": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai\n\nWatch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #facts",
+        "facebook": "Samundar Ke Rahasya #46 🔎 Watch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #nature #marinelife #stonefish #venomous",
+        "script": "Reef stonefish aisi khatarnak machli hai jo bilkul patthar lagti hai. Yeh ek jagah chupchaap baithi rehti hai aur nature ka sabse deadly hide and seek game khelti hai. Par asli twist yeh hai ki iski peeth par 13 spine wale needle jaise sharp kaante hote hain. Agar ispar paer pada toh iska pressure seedha potent neurotoxin aapke foot mein inject kar deta hai. Isse severe pain aur intense shock hota hai aur yeh human ke liye fatal bhi ho sakta hai. Shukar hai ki iski antivenom hai lekin garam paani venom ko todne mein madad karta hai. Sach-sach batana, nange paer samundar mein chaloge ya nahi? Comment mein likho aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIEzmssdSqcR8D5kBZ7kMwCHEjdD9JOAALjCgACM5tpRQOAb7bV_3dxPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/439c9539e5fb981a.jpg",
+      "message_id": 1230,
+      "created": "2026-12-24T01:28:14.681506",
+      "scheduled": true
     }
   },
   "history": [
@@ -6768,7 +6811,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-23 11:15",
+  "last_slot": "2026-12-23 19:15",
   "stats_day": "2026-12-23",
   "stats_problems": {},
   "followers": {
