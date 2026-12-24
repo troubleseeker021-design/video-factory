@@ -121,7 +121,8 @@ def _steps():
     # Generated one at a time; each needs the previous asset generated AND approved by MOE first.
     for tid, bases, after in (("SUL1", ["M1e.png", "pose_guide_sultan.png"], None),
                               # cam02 (owner, Dec 24): lower cage-side camera; SUL1 doubles as the light/camera reference
-                              ("TOO1", ["M2f.png", "pose_guide_toofan_v2.png", "@SUL1_asset"], "SUL1"),
+                              # TOO1 retry (owner, Dec 24): SUL1 removed - Toofan copied its facing; guide v3 has arrows
+                              ("TOO1", ["M2f.png", "pose_guide_toofan_v3.png"], "SUL1"),
                               ("ARENA1", ["arena_guide_cam02.png"], "TOO1")):
         exp = (1120 * 120 + 550 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
