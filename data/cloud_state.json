@@ -86,49 +86,6 @@
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
     },
-    "ba3e9d78a8": {
-      "vid": "20261224-011955-the-world-s-most-venomous-fish-looks-like-a-rock-hi",
-      "post": {
-        "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai",
-        "created": "2026-12-24T01:27:36",
-        "source": "gemini:gemini-3.6-flash",
-        "theme": "ocean",
-        "hook": "Reef stonefish aisi khatarnak machli hai jo bilkul patthar lagti hai.",
-        "series": "Samundar Ke Rahasya #46",
-        "question": "Would you go ocean walking barefoot, yes or no?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai | Samundar Ke Rahasya #46 #shorts",
-          "description": "Watch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #nature #marinelife #stonefish #venomous #shorts",
-          "tags": [
-            "ocean",
-            "animals",
-            "nature",
-            "marinelife",
-            "stonefish",
-            "venomous",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Watch out where you step in the shallow ocean! 🪨 #ocean #animals #nature #marinelife #stonefish #venomous #fyp #facts",
-        "instagram": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai\n\nWatch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #facts",
-        "facebook": "Samundar Ke Rahasya #46 🔎 Watch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #nature #marinelife #stonefish #venomous",
-        "script": "Reef stonefish aisi khatarnak machli hai jo bilkul patthar lagti hai. Yeh ek jagah chupchaap baithi rehti hai aur nature ka sabse deadly hide and seek game khelti hai. Par asli twist yeh hai ki iski peeth par 13 spine wale needle jaise sharp kaante hote hain. Agar ispar paer pada toh iska pressure seedha potent neurotoxin aapke foot mein inject kar deta hai. Isse severe pain aur intense shock hota hai aur yeh human ke liye fatal bhi ho sakta hai. Shukar hai ki iski antivenom hai lekin garam paani venom ko todne mein madad karta hai. Sach-sach batana, nange paer samundar mein chaloge ya nahi? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIEzmssdSqcR8D5kBZ7kMwCHEjdD9JOAALjCgACM5tpRQOAb7bV_3dxPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/439c9539e5fb981a.jpg",
-      "message_id": 1230,
-      "created": "2026-12-24T01:28:14.681506",
-      "scheduled": true
-    },
     "40d0f95eb3": {
       "vid": "20261224-083611-the-unique-leaf-insect-with-a-chemical-defense-hi",
       "post": {
@@ -6865,7 +6822,7 @@
   "comments_day": "2026-12-23",
   "compile_week": "2026-W51",
   "report_week": "2026-W51",
-  "last_hi_slot": "2026-12-24 13:00",
+  "last_hi_slot": "2026-12-24 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -13817,6 +13774,38 @@
         }
       },
       "stats_at": "2026-12-24T11:01:26"
+    },
+    {
+      "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/6sn6c-sQ-Bs",
+        "Facebook": "https://www.facebook.com/reel/1208660408768936",
+        "Instagram": "https://www.instagram.com/reel/DhVNli6Nk5Z/"
+      },
+      "created": "2026-12-24T01:27:36",
+      "theme": "ocean",
+      "hook": "Reef stonefish aisi khatarnak machli hai jo bilkul patthar lagti hai.",
+      "series": "Samundar Ke Rahasya #46",
+      "hook_style": "never_seen",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIEzmssdSqcR8D5kBZ7kMwCHEjdD9JOAALjCgACM5tpRQOAb7bV_3dxPQQ",
+      "youtube": {
+        "title": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai | Samundar Ke Rahasya #46 #shorts",
+        "description": "Watch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #nature #marinelife #stonefish #venomous #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "nature",
+          "marinelife",
+          "stonefish",
+          "venomous",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Duniya ki sabse khatarnak machli jo patthar jaisi dikhti hai\n\nWatch out where you step in the shallow ocean! 🪨\n\n👇 Would you go ocean walking barefoot, yes or no?\n\n#ocean #animals #facts",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-24",
