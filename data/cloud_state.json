@@ -16736,7 +16736,8 @@
     "approved": {
       "sultan_master": "M1e.png",
       "toofan_master": "M2f.png",
-      "KF1_keyframe": "KF1_r1.png"
+      "KF1_keyframe": "KF1_r1.png",
+      "SUL1_asset": "SUL1.png"
     },
     "events": [
       {
@@ -16910,6 +16911,10 @@
       {
         "t": "2026-12-24T01:43:25Z",
         "msg": "SUL1 done; files ['SUL1.png']"
+      },
+      {
+        "t": "2026-12-24T02:06:48Z",
+        "msg": "approved SUL1_asset = SUL1.png"
       }
     ],
     "halts": {}
