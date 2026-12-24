@@ -104,9 +104,11 @@ def _steps():
     # + ~500 prompt tok x $2/M + $0.0011 per input image.
     for tid, who, bases in (("M1e", "sultan", ["M1.png"]), ("M2e", "toofan", ["M2.png", "M1.png"]),
                            ("M2f", "toofan", ["M2e.png", "M1e.png"]),   # final Toofan refinement (owner review Dec 23)
-                           # Plan v2 Step 1 (owner, Dec 23): new reference frames at fighting range. KF5 = start frame
-                           # (masters + KF1_r1 for arena and light only); KF6 = KF5 one second later, jab missing.
-                           ("KF5", "both", ["M1e.png", "M2f.png", "KF1_r1.png"]),
+                           # Plan v2 Step 1 (owner, Dec 23): new reference frames at fighting range. KF5 = start frame;
+                           # KF6 = the approved KF5 one second later, jab missing.
+                           # KF5 retry (owner, Dec 24): KF1_r1 removed - it was copied instead of used as a guide.
+                           # Only the two locked masters; the arena is described in words, built from scratch.
+                           ("KF5", "both", ["M1e.png", "M2f.png"]),
                            ("KF6", "both", ["@KF5_keyframe", "M1e.png", "M2f.png"])):
         exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
