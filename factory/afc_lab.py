@@ -117,6 +117,17 @@ def _steps():
     # KF6 may only start from a KF5 that finished AND that MOE's review approved (owner, Dec 23):
     # "@name" bases are resolved through lab["approved"], and "after" is checked before anything is paid.
     s["KF6"].update(needs=["KF5_keyframe"], after="KF5")
+    # Compositing assets (owner, Dec 24): each fighter alone in a measured stance, then the empty arena.
+    # Generated one at a time; each needs the previous asset generated AND approved by MOE first.
+    for tid, bases, after in (("SUL1", ["M1e.png", "pose_guide_sultan.png"], None),
+                              ("TOO1", ["M2f.png", "pose_guide_toofan.png"], "SUL1"),
+                              ("ARENA1", ["arena_guide_cam01.png"], "TOO1")):
+        exp = (1120 * 120 + 550 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
+        up = (1120 * 120 + 3300 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
+        s[tid] = {"kind": "edit", "who": "asset", "bases": bases, "needs": [f"{after}_asset"] if after else [],
+                  "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
+        if after:
+            s[tid].update(after=after, after_key=f"{after}_asset")
     for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
             over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
@@ -584,11 +595,11 @@ def run(task):
             reason = f"needs approved {missing} first"
         elif step.get("after"):
             dep = lab["tests"].get(step["after"]) or {}
-            approved = lab["approved"].get(step["after"] + "_keyframe")
+            approved = lab["approved"].get(step.get("after_key") or step["after"] + "_keyframe")
             if dep.get("status") != "done" or not dep.get("result_file"):
                 reason = f"needs {step['after']} generated successfully first (it is {dep.get('status') or 'not run'})"
             elif approved != dep.get("result_file"):
-                reason = (f"approved {step['after']}_keyframe is {approved!r}, not the generated "
+                reason = (f"approved {step.get('after_key') or step['after'] + '_keyframe'} is {approved!r}, not the generated "
                           f"{dep.get('result_file')!r} - approve the generated file first")
     if reason:
         _event(lab, f"{tid} not run: {reason}. Nothing spent.")
