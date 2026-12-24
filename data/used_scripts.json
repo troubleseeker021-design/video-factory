@@ -1857,5 +1857,14 @@
     "hook_style": "bold_fact",
     "hook": "The giant sawfish uses its saw-like snout to slash at fish and stir up prey.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "the-parasite-that-tunnels-into-bare-feet",
+    "title": "The Parasite That Tunnels Into Bare Feet",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You walk barefoot, but hookworms tunnel straight into your skin.",
+    "date": "2026-12-24"
   }
 ]
