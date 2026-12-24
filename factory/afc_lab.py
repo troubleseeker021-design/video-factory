@@ -64,6 +64,8 @@ VIDEO = {  # code -> (fal endpoint, $ per second, start-image field, extra body)
           {"generate_audio": True, "cfg_scale": 0.5}),     # + negative_prompt from the pack
     "d": ("bytedance/seedance-2.0/fast/image-to-video", 0.2419, "image_url",      # owner-approved Dec 24, 720p price
           {"resolution": "720p", "aspect_ratio": "9:16", "generate_audio": True}),
+    "e": ("kling/v4.5-preview/image-to-video", 0.066, "start_image_url",           # owner Dec 24: 480p draft, no audio
+          {"resolution": "480p"}),
 }
 CLIP_S = 5
 MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about 0.7 s longer", billed per second made
@@ -76,7 +78,8 @@ STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF
                 "C2": ("KFC1", 5),   # jab - slip - counter (Kling 3 Pro only, owner Dec 24)
                 "C3": ("KFC1", 3),   # step-in with an end frame (H3 Max Turbo, owner Dec 24)
                 "C4": ("KFC1", 3),   # straight punch to end keyframe KFC3 (technical test, owner Dec 24)
-                "C5": ("KFC1", 4)}   # same punch on Seedance 2.0 Fast (owner Dec 24)
+                "C5": ("KFC1", 4),   # same punch on Seedance 2.0 Fast (owner Dec 24)
+                "C6": ("KFC1", 4)}   # attack-contact-reaction-recovery, start frame only (Kling 4.5 draft, owner Dec 24)
 # Optional end keyframe per shot (owner, Dec 24): must be approved before the clip can run.
 STAGE2_END = {"C3": "KFC2", "C4": "KFC3", "C5": "KFC3"}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
@@ -393,7 +396,7 @@ def _usage(answer):
 # ------------------------------------------------------------------ fal
 def _fal_body(code, prompt, image_url, secs=CLIP_S, negative=None):
     _ep, _usd, field, extra = VIDEO[code]
-    dur = secs if code in ("a", "b") else str(secs)   # MiniMax: number; Kling: text
+    dur = secs if code in ("a", "b", "e") else str(secs)   # MiniMax + Kling 4.5: number; Kling 3 / Seedance: text
     body = {"prompt": prompt, field: image_url, "duration": dur, **extra}
     if code == "c" and negative:
         body["negative_prompt"] = negative
@@ -562,6 +565,14 @@ def run(task):
             ok_, msg_ = fal_guard.settle(t["fal_reservation"], round(amount / USD_INR, 4),
                                          note=f"AFC {tid}: MOE confirmed Rs {amount} from fal's billing")
             _event(lab, "fal guard: " + msg_)
+        if kind == "done" and not t.get("reconciled"):     # owner, Dec 24: settle a finished test to its real bill
+            for a in lab["authorizations"]:
+                if a.get("date") == t.get("authorisation") and tid in a.get("used_by", []):
+                    held = t.get("actual_inr_from_tokens") if t.get("actual_inr_from_tokens") is not None else t.get("upper_inr", 0)
+                    a["spent_inr"] = round(a["spent_inr"] - held + amount, 2)
+                    _event(lab, f"{tid}: reservation Rs {held} replaced by the confirmed bill Rs {amount}")
+                    break
+            t["reconciled"] = _now()
         if kind in ("refused", "uncertain") and amount == 0 and (kind == "refused" or checked):
             key = f"{tid}@{t.get('started')}"            # one release per attempt, ever
             for a in lab["authorizations"]:
