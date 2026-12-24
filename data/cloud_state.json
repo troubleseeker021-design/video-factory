@@ -15534,6 +15534,16 @@
           "C2c"
         ],
         "date": "2026-12-24T04:18:00Z"
+      },
+      {
+        "steps": [
+          "C3a"
+        ],
+        "max_inr": 14.21,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T04:40:32Z"
       }
     ],
     "tests": {
@@ -17564,6 +17574,10 @@
       {
         "t": "2026-12-24T04:37:53Z",
         "msg": "approved KFC2_keyframe = KFC2.png"
+      },
+      {
+        "t": "2026-12-24T04:40:32Z",
+        "msg": "authorised ['C3a'] up to Rs 14.21"
       }
     ],
     "halts": {}
