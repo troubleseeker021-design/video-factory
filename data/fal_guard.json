@@ -83,13 +83,20 @@
    "workflow": "stock-clip selection",
    "from": 0.0,
    "to": 15.0
+  },
+  {
+   "event": "limit",
+   "t": "2026-12-24T00:21:17Z",
+   "workflow": "experimental",
+   "from": 0.0,
+   "to": 5.0
   }
  ],
  "limits_usd": {
   "AFC": 6.25,
   "normal Shorts": 30.0,
   "stock-clip selection": 15.0,
-  "experimental": 0.0,
+  "experimental": 5.0,
   "other": 0.0
  },
  "settled": {
