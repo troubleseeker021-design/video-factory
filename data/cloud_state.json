@@ -16449,6 +16449,10 @@
       {
         "t": "2026-12-24T00:16:59Z",
         "msg": "normal Shorts monthly fal.ai limit: $0.0 -> $30.00"
+      },
+      {
+        "t": "2026-12-24T00:18:52Z",
+        "msg": "stock-clip selection monthly fal.ai limit: $0.0 -> $15.00"
       }
     ],
     "halts": {}
