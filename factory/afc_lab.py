@@ -28,6 +28,7 @@ Tasks:  afc_lab_check                       free: lists models, validates prompt
 import base64
 import copy
 import datetime as _dt
+import hashlib
 import json
 import os
 import re
@@ -123,7 +124,9 @@ def _steps():
                               # cam02 (owner, Dec 24): lower cage-side camera; SUL1 doubles as the light/camera reference
                               # TOO1 retry (owner, Dec 24): SUL1 removed - Toofan copied its facing; guide v3 has arrows
                               ("TOO1", ["M2f.png", "pose_guide_toofan_v3.png"], "SUL1"),
-                              ("ARENA1", ["arena_guide_cam02.png"], "TOO1"),
+                              # ARENA1 v2 (owner, Dec 24): one empty-arena plate for cam02 52 mm / 260 px lens shift; the
+                              # 58 mm / 200 px camera is a crop of it. Gated on Toofan's FINAL production asset (below).
+                              ("ARENA1", ["arena_guide_cam02_52s.png"], "TOO1E"),
                               # TOO1 costume/stance edit (owner, Dec 24): TOO1_r1 is the base image, M2f the costume
                               # reference only. Never regenerates Toofan. Runs only after MOE approves TOO1_r1 as the
                               # edit base; the edited result is then masked back onto TOO1_r1 (hips and legs only), free.
@@ -135,6 +138,11 @@ def _steps():
         if after:
             s[tid].update(after=after, after_key=f"{after}_asset")
     s["TOO1E"].update(needs=["TOO1_edit_base"], after_key="TOO1_edit_base")
+    # ARENA1 accepts only the owner-approved FINAL composited cut-out (TOO1E's edit masked onto TOO1_r1, made free),
+    # never the raw TOO1E.png, and only if the file on the assets branch still has the locked checksum.
+    s["ARENA1"].update(after="TOO1E", after_key="TOO1_asset", needs=["TOO1_asset"],
+                       expect_file="TOO1E_final_cutout.png",
+                       expect_sha256="be8c9d9438899de8a0e2dbb572fc211963f895c88c966c45c32c2c08c3ce5e9f")
     for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
             over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
@@ -605,6 +613,17 @@ def run(task):
             approved = lab["approved"].get(step.get("after_key") or step["after"] + "_keyframe")
             if dep.get("status") != "done" or not dep.get("result_file"):
                 reason = f"needs {step['after']} generated successfully first (it is {dep.get('status') or 'not run'})"
+            elif step.get("expect_file"):
+                if approved != step["expect_file"]:
+                    reason = (f"approved {step['after_key']} is {approved!r}, not the locked final asset "
+                              f"{step['expect_file']!r} - the raw edit is never accepted")
+                else:
+                    try:
+                        got = hashlib.sha256(_raw(step["expect_file"])).hexdigest()
+                    except Exception as e:                      # free check; nothing is paid if it fails
+                        got = f"unreadable ({str(e)[:80]})"
+                    if got != step["expect_sha256"]:
+                        reason = f"{step['expect_file']} checksum {got[:16]} does not match the locked {step['expect_sha256'][:16]}"
             elif approved != dep.get("result_file"):
                 reason = (f"approved {step.get('after_key') or step['after'] + '_keyframe'} is {approved!r}, not the generated "
                           f"{dep.get('result_file')!r} - approve the generated file first")
