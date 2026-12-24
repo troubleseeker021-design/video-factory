@@ -70,7 +70,8 @@ MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about
 STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF1", 5), "T5": ("KF1", 5),
                 "W1": ("KF3", 5), "W2": ("KF4", 5),
                 # Combat ladder v2 (owner, Dec 24): single actions from the locked composite start frame KFC1
-                "C1": ("KFC1", 5)}
+                "C1": ("KFC1", 5),
+                "C2": ("KFC1", 5)}   # jab - slip - counter (Kling 3 Pro only, owner Dec 24)
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
 
@@ -707,7 +708,7 @@ def run(task):
             from .anim_sample import _get
             prompt = pack["shots"][step["shot"]]
             body = _fal_body(step["model"], prompt, REPO_RAW + lab["approved"][step["needs"][0]], step["secs"],
-                             pack.get("kling_negative"))
+                             pack.get(f"kling_negative_{step['shot']}") or pack.get("kling_negative"))   # per-shot override (C2)
             rec.update(model=VIDEO[step["model"]][0], prompt=prompt,
                        settings_sent={k: v for k, v in body.items() if k != "prompt"})
             url, answer = _fal_clip(step["model"], body)
