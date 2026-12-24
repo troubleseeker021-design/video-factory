@@ -15576,7 +15576,7 @@
           "C5d"
         ],
         "max_inr": 92.89,
-        "spent_inr": 92.89,
+        "spent_inr": 93.86,
         "retry": false,
         "used_by": [
           "C5d"
@@ -17560,7 +17560,7 @@
         "attempt": 1,
         "est_inr": 92.89,
         "upper_inr": 92.89,
-        "billed_inr": null,
+        "billed_inr": 93.86,
         "started": "2026-12-24T05:32:01Z",
         "authorisation": "2026-12-24T05:29:01Z",
         "model": "bytedance/seedance-2.0/fast/image-to-video",
@@ -17592,7 +17592,8 @@
           "C5d_frames_2s.jpg",
           "C5d_frames_3s.jpg",
           "C5d_frames_4s.jpg"
-        ]
+        ],
+        "reconciled": "2026-12-24T06:28:16Z"
       }
     },
     "approved": {
@@ -17911,6 +17912,14 @@
       {
         "t": "2026-12-24T06:26:18Z",
         "msg": "C2c: reservation Rs 80.64 replaced by the confirmed bill Rs 67.2"
+      },
+      {
+        "t": "2026-12-24T06:28:16Z",
+        "msg": "C5d billed Rs 93.86 (confirmed by MOE)"
+      },
+      {
+        "t": "2026-12-24T06:28:16Z",
+        "msg": "C5d: reservation Rs 92.89 replaced by the confirmed bill Rs 93.86"
       }
     ],
     "halts": {}
