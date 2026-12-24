@@ -15760,6 +15760,16 @@
           "C6e"
         ],
         "date": "2026-12-24T06:30:08Z"
+      },
+      {
+        "steps": [
+          "E1S7f"
+        ],
+        "max_inr": 248.0,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T23:42:40Z"
       }
     ],
     "tests": {
@@ -18154,6 +18164,10 @@
       {
         "t": "2026-12-24T23:39:35Z",
         "msg": "approved E1S7_keyframe = EP1_S7_start.png"
+      },
+      {
+        "t": "2026-12-24T23:42:40Z",
+        "msg": "authorised ['E1S7f'] up to Rs 248.0"
       }
     ],
     "halts": {}
