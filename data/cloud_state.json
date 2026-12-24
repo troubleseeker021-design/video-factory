@@ -15564,9 +15564,11 @@
           "C4a"
         ],
         "max_inr": 14.21,
-        "spent_inr": 0.0,
+        "spent_inr": 14.21,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C4a"
+        ],
         "date": "2026-12-24T05:04:09Z"
       }
     ],
@@ -17491,6 +17493,17 @@
         "files": [
           "SUL2.png"
         ]
+      },
+      "C4a": {
+        "step": "C4a",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 11.52,
+        "upper_inr": 14.21,
+        "billed_inr": null,
+        "started": "2026-12-24T05:06:16Z",
+        "authorisation": "2026-12-24T05:04:09Z"
       }
     },
     "approved": {
