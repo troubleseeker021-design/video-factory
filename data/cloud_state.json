@@ -15766,7 +15766,7 @@
           "E1S7f"
         ],
         "max_inr": 248.0,
-        "spent_inr": 247.44,
+        "spent_inr": 243.84,
         "retry": false,
         "used_by": [
           "E1S7f"
@@ -17831,7 +17831,7 @@
         "attempt": 1,
         "est_inr": 242.59,
         "upper_inr": 247.44,
-        "billed_inr": null,
+        "billed_inr": 243.84,
         "started": "2026-12-24T23:45:31Z",
         "authorisation": "2026-12-24T23:42:40Z",
         "model": "bytedance/seedance-2.6/image-to-video",
@@ -17863,7 +17863,8 @@
           "E1S7f_frames_3s.jpg",
           "E1S7f_frames_4s.jpg",
           "E1S7f_frames_5s.jpg"
-        ]
+        ],
+        "reconciled": "2026-12-24T23:59:41Z"
       }
     },
     "approved": {
@@ -18215,6 +18216,14 @@
       {
         "t": "2026-12-24T23:48:52Z",
         "msg": "E1S7f done; files ['E1S7f_raw.mp4', 'E1S7f_frames_0s.jpg', 'E1S7f_frames_1s.jpg', 'E1S7f_frames_2s.jpg', 'E1S7f_frames_3s.jpg', 'E1S7f_frames_4s.jpg', 'E1S7f_frames_5s.jpg']"
+      },
+      {
+        "t": "2026-12-24T23:59:41Z",
+        "msg": "E1S7f billed Rs 243.84 (confirmed by MOE)"
+      },
+      {
+        "t": "2026-12-24T23:59:41Z",
+        "msg": "E1S7f: reservation Rs 247.44 replaced by the confirmed bill Rs 243.84"
       }
     ],
     "halts": {}
