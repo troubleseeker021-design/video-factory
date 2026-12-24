@@ -103,11 +103,18 @@ def _steps():
     # branch as references. Upper estimate: image 1,120 tok x $120/M + up to 3,300 text/thinking tok x $12/M
     # + ~500 prompt tok x $2/M + $0.0011 per input image.
     for tid, who, bases in (("M1e", "sultan", ["M1.png"]), ("M2e", "toofan", ["M2.png", "M1.png"]),
-                           ("M2f", "toofan", ["M2e.png", "M1e.png"])):  # final Toofan refinement (owner review Dec 23)
+                           ("M2f", "toofan", ["M2e.png", "M1e.png"]),   # final Toofan refinement (owner review Dec 23)
+                           # Plan v2 Step 1 (owner, Dec 23): new reference frames at fighting range. KF5 = start frame
+                           # (masters + KF1_r1 for arena and light only); KF6 = KF5 one second later, jab missing.
+                           ("KF5", "both", ["M1e.png", "M2f.png", "KF1_r1.png"]),
+                           ("KF6", "both", ["@KF5_keyframe", "M1e.png", "M2f.png"])):
         exp = (1120 * 120 + 550 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 500 * 2) / 1e6 + 0.0011 * len(bases)
         s[tid] = {"kind": "edit", "who": who, "bases": bases, "needs": [],
                   "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
+    # KF6 may only start from a KF5 that finished AND that MOE's review approved (owner, Dec 23):
+    # "@name" bases are resolved through lab["approved"], and "after" is checked before anything is paid.
+    s["KF6"].update(needs=["KF5_keyframe"], after="KF5")
     for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
             over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
@@ -573,6 +580,14 @@ def run(task):
         missing = [n for n in step["needs"] if n not in lab["approved"]]
         if missing:
             reason = f"needs approved {missing} first"
+        elif step.get("after"):
+            dep = lab["tests"].get(step["after"]) or {}
+            approved = lab["approved"].get(step["after"] + "_keyframe")
+            if dep.get("status") != "done" or not dep.get("result_file"):
+                reason = f"needs {step['after']} generated successfully first (it is {dep.get('status') or 'not run'})"
+            elif approved != dep.get("result_file"):
+                reason = (f"approved {step['after']}_keyframe is {approved!r}, not the generated "
+                          f"{dep.get('result_file')!r} - approve the generated file first")
     if reason:
         _event(lab, f"{tid} not run: {reason}. Nothing spent.")
         write_json(STATE_PATH, st)
@@ -624,8 +639,8 @@ def run(task):
         if step["kind"] in ("master", "keyframe", "edit"):
             if step["kind"] == "edit":
                 prompt = pack["edits"][tid]
-                refs = [_raw(b) for b in step["bases"]]          # the raw, unmodified earlier outputs
-                ref_names = step["bases"]
+                ref_names = [lab["approved"][b[1:]] if b.startswith("@") else b for b in step["bases"]]
+                refs = [_raw(b) for b in ref_names]              # the raw, unmodified earlier outputs
             else:
                 prompt = pack["masters"][step["who"]] if step["kind"] == "master" else pack["keyframes"][tid]
                 refs = [_raw(lab["approved"][n]) for n in step["needs"]]
