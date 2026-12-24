@@ -15576,9 +15576,11 @@
           "C5d"
         ],
         "max_inr": 92.89,
-        "spent_inr": 0.0,
+        "spent_inr": 92.89,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C5d"
+        ],
         "date": "2026-12-24T05:29:01Z"
       }
     ],
@@ -17547,6 +17549,17 @@
           "C4a_frames_2s.jpg",
           "C4a_frames_3s.jpg"
         ]
+      },
+      "C5d": {
+        "step": "C5d",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 92.89,
+        "upper_inr": 92.89,
+        "billed_inr": null,
+        "started": "2026-12-24T05:32:01Z",
+        "authorisation": "2026-12-24T05:29:01Z"
       }
     },
     "approved": {
