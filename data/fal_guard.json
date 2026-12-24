@@ -102,7 +102,7 @@
  "settled": {
   "2026-12": {
    "AFC": 4.3022,
-   "normal Shorts": 0.0177,
+   "normal Shorts": 0.0288,
    "stock-clip selection": 0.3917
   }
  },
@@ -630,7 +630,10 @@
    "endpoint": "openrouter/router",
    "workflow": "normal Shorts",
    "max_usd": 0.05,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.0111285,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-24T08:47:17Z"
   }
  },
  "envelopes": {
@@ -779,9 +782,10 @@
    "run": "51543494928",
    "workflow": "normal Shorts",
    "usd": 3.0,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-24T08:47:03Z",
-   "updated": "2026-12-24T08:47:03Z"
+   "updated": "2026-12-24T08:47:03Z",
+   "done": "2026-12-24T08:50:34Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."

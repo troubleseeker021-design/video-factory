@@ -128,6 +128,49 @@
       "message_id": 1230,
       "created": "2026-12-24T01:28:14.681506",
       "scheduled": true
+    },
+    "40d0f95eb3": {
+      "vid": "20261224-083611-the-unique-leaf-insect-with-a-chemical-defense-hi",
+      "post": {
+        "title": "Leaf Insect Ka Khatarnaak Chemical Attack",
+        "created": "2026-12-24T08:49:09",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "animals",
+        "hook": "Sookhi patti samajh kar chhoone ki galti mat karna kyunki yeh keeda aap par acid spray kar sakta hai",
+        "series": "Anokhe Jaanwar #75",
+        "question": "Would you touch this leaf insect, yes or no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "danger_warning",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Leaf Insect Ka Khatarnaak Chemical Attack | Anokhe Jaanwar #75 #shorts",
+          "description": "Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #wildlife #facts #science #shorts #shorts",
+          "tags": [
+            "insects",
+            "nature",
+            "wildlife",
+            "facts",
+            "science",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks! #insects #nature #wildlife #facts #science #shorts #fyp #facts",
+        "instagram": "Leaf Insect Ka Khatarnaak Chemical Attack\n\nPatti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #facts",
+        "facebook": "Anokhe Jaanwar #75 🔎 Patti samajh kar chhoone ki galti mat karna! 🍃 toxic leaf insect tricks!\n\n👇 Would you touch this leaf insect, yes or no?\n\n#insects #nature #wildlife #facts #science #shorts",
+        "script": "Sookhi patti samajh kar chhoone ki galti mat karna kyunki yeh keeda aap par acid spray kar sakta hai Dakshin Bharat ke jangalon mein milne wala yeh keeda bilkul ek hari sookhi patti jaisa dikhta hai Aur yahan twist yeh hai ki iski body ke andar ek secret weapon chupa hota hai Jab bhi koi shikari ise pareshan karta hai toh yeh apni defense glands active kar leta hai Phir yeh apni body ke chedon se ek khatarnaak acidic liquid spray kar deta hai Aur is liquid ki jalan se bade bade shikari bhi turant dum dabakar bhaag jaate hain Isliye agli baar agar jangal mein koi patti khud chalti dikhe toh door hi rehna Matlab jo keeda sabse maasoom dikhta hai woh asal mein chemical warfare lekar ghoom raha hai Sach mein kudrat ke in chote fighters ka yeh jugaad dekhkar hairani hoti hai Kya aap is patti ko chhoone ki himmat karoge? Yes ya no comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIE52ss3NWhZZsdQf3FkWfC2d5iK4o9AAIhCwACM5tpRXO6kiaZDL0sPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/0fc1772477183f3c.jpg",
+      "message_id": 1255,
+      "created": "2026-12-24T08:50:32.418077",
+      "scheduled": true
     }
   },
   "history": [
@@ -6721,6 +6764,38 @@
         ]
       },
       "instagram": "A chameleon's tongue can reach its prey in as little as 0.07 seconds, and it can be up to twice as long as its body. Which animal superpower would you want? Send this to someone who loves reptiles! #Chameleon #Wildlife #NatureFacts #Animals #Reptiles #HiddenFactsHQ",
+      "channel": "en"
+    },
+    {
+      "title": "This Shrimp's Snap Is Hotter Than the Sun's Surface",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ilTgrK-EQv0",
+        "Facebook": "https://www.facebook.com/reel/1182384334438978",
+        "Instagram": "https://www.instagram.com/reel/DhUz_75ylky/"
+      },
+      "created": "2026-12-24T08:32:19",
+      "theme": "ocean",
+      "hook": "This shrimp shoots a bubble almost as hot as the surface of the Sun.",
+      "series": "Ocean Secrets #48",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIE5Gss3IjirfvE3nVxjaz62zftiroCAAIgCwACM5tpRa7epHgxSQWRPQQ",
+      "youtube": {
+        "title": "This Shrimp's Snap Is Hotter Than the Sun's Surface | Ocean Secrets #48 #shorts",
+        "description": "Tiny shrimp, sun-hot punch 🦐🔥\n\n👇 Did you already know this?\n\n#ocean #shrimp #animalfacts #science #didyouknow #marinelife #shorts",
+        "tags": [
+          "ocean",
+          "shrimp",
+          "animalfacts",
+          "science",
+          "didyouknow",
+          "marinelife",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "This Shrimp's Snap Is Hotter Than the Sun's Surface\n\nTiny shrimp, sun-hot punch 🦐🔥\n\n👇 Did you already know this?\n\n#ocean #shrimp #facts",
       "channel": "en"
     }
   ],
@@ -13629,7 +13704,7 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-23",
+  "story_day": "2026-12-24",
   "last_hi_only_slot": "2026-12-23 16:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
@@ -17970,6 +18045,5 @@
       }
     ],
     "halts": {}
-  },
-  "make_after": "2026-12-24T08:05"
+  }
 }

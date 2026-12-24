@@ -1866,5 +1866,23 @@
     "hook_style": "daily_habit",
     "hook": "You walk barefoot, but hookworms tunnel straight into your skin.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "pistol-shrimp",
+    "title": "This Shrimp's Snap Is Hotter Than the Sun's Surface",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "This shrimp shoots a bubble almost as hot as the surface of the Sun.",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "the-unique-leaf-insect-with-a-chemical-defense",
+    "title": "The Unique Leaf Insect With a Chemical Defense",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "danger_warning",
+    "hook": "Be careful around leaf insects, as some can spray a caustic fluid.",
+    "date": "2026-12-24"
   }
 ]
