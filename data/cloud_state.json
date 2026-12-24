@@ -15380,6 +15380,16 @@
             "on": "2026-12-23T23:39:04Z"
           }
         ]
+      },
+      {
+        "steps": [
+          "T2c"
+        ],
+        "max_inr": 80.64,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T00:07:19Z"
       }
     ],
     "tests": {
@@ -16385,6 +16395,10 @@
       {
         "t": "2026-12-23T23:57:46Z",
         "msg": "T1c done; files ['T1c_raw.mp4', 'T1c_frames_0s.jpg', 'T1c_frames_1s.jpg', 'T1c_frames_2s.jpg', 'T1c_frames_3s.jpg', 'T1c_frames_4s.jpg']"
+      },
+      {
+        "t": "2026-12-24T00:07:19Z",
+        "msg": "authorised ['T2c'] up to Rs 80.64"
       }
     ],
     "halts": {}
