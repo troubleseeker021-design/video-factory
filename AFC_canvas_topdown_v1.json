@@ -1,0 +1,13 @@
+{
+ "asset": "AFC_canvas_topdown_v1.png",
+ "size_px": 2048,
+ "metres_across_image": 9.6,
+ "px_per_m": 213.33333333333334,
+ "cage_across_flats_m": 9.1,
+ "emblem_width_m": 6.1,
+ "emblem_share_of_cage": 0.67,
+ "gold_perimeter_inset_m": 0.35,
+ "finish": "matte printed canvas (highlights compressed, -12% saturation, weave)",
+ "source": "DEN_canvas_reference_overhead.png (approved, unchanged)",
+ "status": "approved by MOE Dec 24 as the permanent reusable AFC canvas"
+}
