@@ -15486,6 +15486,16 @@
           "TOO1"
         ],
         "date": "2026-12-24T02:39:00Z"
+      },
+      {
+        "steps": [
+          "TOO1E"
+        ],
+        "max_inr": 17.5,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T03:07:09Z"
       }
     ],
     "tests": {
@@ -17166,6 +17176,10 @@
       {
         "t": "2026-12-24T02:41:48Z",
         "msg": "TOO1 done; files ['TOO1_r1.png']"
+      },
+      {
+        "t": "2026-12-24T03:07:09Z",
+        "msg": "authorised ['TOO1E'] up to Rs 17.5"
       }
     ],
     "halts": {}
