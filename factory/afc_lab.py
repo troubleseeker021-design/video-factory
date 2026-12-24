@@ -68,7 +68,9 @@ MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about
 # Stage 2 (owner, Dec 23): shot -> (start keyframe, seconds). T = fight tests, W = victory celebrations.
 # Dec 23: KF2 skipped for now (owner) - every fight test starts from the approved KF1 (KF1_r1, technical tests only).
 STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF1", 5), "T5": ("KF1", 5),
-                "W1": ("KF3", 5), "W2": ("KF4", 5)}
+                "W1": ("KF3", 5), "W2": ("KF4", 5),
+                # Combat ladder v2 (owner, Dec 24): single actions from the locked composite start frame KFC1
+                "C1": ("KFC1", 5)}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
 
