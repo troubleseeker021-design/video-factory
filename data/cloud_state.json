@@ -17207,7 +17207,8 @@
       "SUL1_asset": "SUL1.png",
       "TOO1_experimental_ref": "TOO1.png",
       "TOO1_edit_base": "TOO1_r1.png",
-      "TOO1_asset": "TOO1E_final_cutout.png"
+      "TOO1_asset": "TOO1E_final_cutout.png",
+      "KFC1_keyframe": "KFC1.png"
     },
     "events": [
       {
@@ -17429,6 +17430,10 @@
       {
         "t": "2026-12-24T03:40:57Z",
         "msg": "ARENA1 done; files ['ARENA1.png']"
+      },
+      {
+        "t": "2026-12-24T04:01:52Z",
+        "msg": "approved KFC1_keyframe = KFC1.png"
       }
     ],
     "halts": {}
