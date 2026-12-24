@@ -15546,6 +15546,16 @@
           "C3a"
         ],
         "date": "2026-12-24T04:40:32Z"
+      },
+      {
+        "steps": [
+          "SUL2"
+        ],
+        "max_inr": 15.0,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T04:50:22Z"
       }
     ],
     "tests": {
@@ -17628,6 +17638,10 @@
       {
         "t": "2026-12-24T04:42:59Z",
         "msg": "C3a done; files ['C3a_raw.mp4', 'C3a_frames_0s.jpg', 'C3a_frames_1s.jpg', 'C3a_frames_2s.jpg', 'C3a_frames_3s.jpg']"
+      },
+      {
+        "t": "2026-12-24T04:50:22Z",
+        "msg": "authorised ['SUL2'] up to Rs 15.0"
       }
     ],
     "halts": {}
