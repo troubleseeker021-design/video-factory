@@ -119,6 +119,15 @@
    "cost_usd": 0.672,
    "basis": "listed price",
    "done": "2026-12-23T23:57:42Z"
+  },
+  "51470101090-c049743504": {
+   "id": "51470101090-c049743504",
+   "t": "2026-12-24T00:09:06Z",
+   "run": "51470101090",
+   "endpoint": "fal-ai/kling-video/v3/pro/image-to-video",
+   "workflow": "AFC",
+   "max_usd": 0.84,
+   "status": "open"
   }
  },
  "envelopes": {
@@ -151,6 +160,15 @@
    "t": "2026-12-23T23:48:23Z",
    "updated": "2026-12-23T23:48:23Z",
    "done": "2026-12-23T23:57:58Z"
+  },
+  "51470101090:AFC": {
+   "id": "51470101090:AFC",
+   "run": "51470101090",
+   "workflow": "AFC",
+   "usd": 0.84,
+   "status": "open",
+   "t": "2026-12-24T00:09:06Z",
+   "updated": "2026-12-24T00:09:06Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
