@@ -15516,9 +15516,11 @@
           "C1a"
         ],
         "max_inr": 21.89,
-        "spent_inr": 0.0,
+        "spent_inr": 21.89,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C1a"
+        ],
         "date": "2026-12-24T04:04:36Z"
       }
     ],
@@ -17208,6 +17210,17 @@
         "files": [
           "ARENA1.png"
         ]
+      },
+      "C1a": {
+        "step": "C1a",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 19.2,
+        "upper_inr": 21.89,
+        "billed_inr": null,
+        "started": "2026-12-24T04:07:26Z",
+        "authorisation": "2026-12-24T04:04:36Z"
       }
     },
     "approved": {
