@@ -1,0 +1,41 @@
+{
+ "step": "E1S7f",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 242.59,
+ "upper_inr": 247.44,
+ "billed_inr": null,
+ "started": "2026-12-24T23:45:31Z",
+ "authorisation": "2026-12-24T23:42:40Z",
+ "model": "bytedance/seedance-2.6/image-to-video",
+ "prompt": "Continue from the first frame. Shamsher, the battle-scarred lion in the black-and-gold suit, stands at the gold VIP rail holding a gold microphone in his right paw. Camera: 85 mm, eye level, slow push-in. 0-0.5 s: he raises the microphone to his mouth; the arena falls silent. 0.5-4.5 s: he speaks slowly in a deep, gravelly, commanding English voice, pausing between phrases, lips clearly forming each word: \"A-F-C zero-zero-one. Heavyweight title. Fight confirmed.\" 4.5-5 s: he lowers the microphone slightly and holds a cold, steady stare into the lens; a low murmur rises from the animal crowd. Same face, scars, mane, suit, pin and microphone in every frame. Background music: none.",
+ "settings_sent": {
+  "image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/EP1_S7_start.png",
+  "duration": "5",
+  "resolution": "720p",
+  "aspect_ratio": "auto",
+  "generate_audio": true
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7c4bc/4orSN7MJrI_QOhRiIJ0c1_video.mp4",
+   "content_type": "video/mp4",
+   "file_name": "video.mp4",
+   "file_size": 2367578
+  },
+  "seed": 942914629
+ },
+ "result_file": "E1S7f_raw.mp4",
+ "finished": "2026-12-24T23:48:52Z",
+ "fal_reservation": "51688510930-461c568d97",
+ "files": [
+  "E1S7f_raw.mp4",
+  "E1S7f_frames_0s.jpg",
+  "E1S7f_frames_1s.jpg",
+  "E1S7f_frames_2s.jpg",
+  "E1S7f_frames_3s.jpg",
+  "E1S7f_frames_4s.jpg",
+  "E1S7f_frames_5s.jpg"
+ ]
+}
