@@ -17317,7 +17317,8 @@
       "TOO1_experimental_ref": "TOO1.png",
       "TOO1_edit_base": "TOO1_r1.png",
       "TOO1_asset": "TOO1E_final_cutout.png",
-      "KFC1_keyframe": "KFC1.png"
+      "KFC1_keyframe": "KFC1.png",
+      "KFC2_keyframe": "KFC2.png"
     },
     "events": [
       {
@@ -17559,6 +17560,10 @@
       {
         "t": "2026-12-24T04:27:42Z",
         "msg": "C2c done; files ['C2c_raw.mp4', 'C2c_frames_0s.jpg', 'C2c_frames_1s.jpg', 'C2c_frames_2s.jpg', 'C2c_frames_3s.jpg', 'C2c_frames_4s.jpg', 'C2c_frames_5s.jpg']"
+      },
+      {
+        "t": "2026-12-24T04:37:53Z",
+        "msg": "approved KFC2_keyframe = KFC2.png"
       }
     ],
     "halts": {}
