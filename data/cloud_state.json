@@ -15492,9 +15492,11 @@
           "TOO1E"
         ],
         "max_inr": 17.5,
-        "spent_inr": 0.0,
+        "spent_inr": 17.11,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "TOO1E"
+        ],
         "date": "2026-12-24T03:07:09Z"
       }
     ],
@@ -16971,7 +16973,18 @@
             "TOO1.png"
           ]
         }
-      ]
+      ],
+      "TOO1E": {
+        "step": "TOO1E",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.94,
+        "upper_inr": 17.11,
+        "billed_inr": null,
+        "started": "2026-12-24T03:13:54Z",
+        "authorisation": "2026-12-24T03:07:09Z"
+      }
     },
     "approved": {
       "sultan_master": "M1e.png",
