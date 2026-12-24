@@ -101,7 +101,7 @@
  },
  "settled": {
   "2026-12": {
-   "AFC": 2.768,
+   "AFC": 2.916,
    "normal Shorts": 0.0177,
    "stock-clip selection": 0.2339
   }
@@ -438,7 +438,10 @@
    "endpoint": "minimax/h3-max-turbo/image-to-video",
    "workflow": "AFC",
    "max_usd": 0.148,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.148,
+   "basis": "listed price",
+   "done": "2026-12-24T04:42:57Z"
   }
  },
  "envelopes": {
@@ -537,9 +540,10 @@
    "run": "51511254683",
    "workflow": "AFC",
    "usd": 0.148,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-24T04:42:48Z",
-   "updated": "2026-12-24T04:42:48Z"
+   "updated": "2026-12-24T04:42:48Z",
+   "done": "2026-12-24T04:43:30Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
