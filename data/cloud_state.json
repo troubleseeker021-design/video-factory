@@ -17214,13 +17214,47 @@
       "C1a": {
         "step": "C1a",
         "kind": "clip",
-        "status": "running",
+        "status": "done",
         "attempt": 1,
         "est_inr": 19.2,
         "upper_inr": 21.89,
         "billed_inr": null,
         "started": "2026-12-24T04:07:26Z",
-        "authorisation": "2026-12-24T04:04:36Z"
+        "authorisation": "2026-12-24T04:04:36Z",
+        "model": "minimax/h3-max-turbo/image-to-video",
+        "prompt": "One continuous shot from a locked-off, stationary cage-side broadcast camera at natural real-time speed. The camera does not move: no pan, no zoom, no cuts, no slow motion, no camera shake.\n\nInside the AFC cage, at the start of round one, the black silverback gorilla fighter on the left and the red kangaroo fighter on the right size each other up. Neither fighter throws a punch or a kick; there is no contact.\n\nThe gorilla advances with two heavy, controlled steps toward the kangaroo, feet gripping the canvas, knees bent, his weight sinking into each step, both black gloves held high beside his face, shoulders and back muscles rolling with each step.\n\nThe kangaroo answers with light, springy southpaw footwork: small quick bounces on the balls of his long feet, right foot and right glove leading, knees soft, a small step back and to the side to keep his distance. His thick tail rests lightly on the floor behind him for balance and lifts a little with each bounce; his ears swivel toward the gorilla.\n\nThe two fighters keep their eyes locked on each other the whole time. Fur, muscles and breathing move naturally. Both keep exactly their appearance, faces, shorts, gloves and body proportions from the first frame; nothing transforms.\n\nBehind the cage fence, the animal crowd reacts subtly and differently: some lean forward, a few clap, one or two shout. The printed logo on the cage floor stays perfectly still and unchanged.\n\nSound: only natural sound from the scene. The gorilla's heavy breathing and low grunts and huffs, the kangaroo's quick sharp exhales, soft footfalls on the canvas, the creak of the cage, and a distant restless animal crowd. No music, no commentary, no announcer, no human voices or speech.",
+        "settings_sent": {
+          "image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC1.png",
+          "duration": 5,
+          "resolution": "768P",
+          "prompt_expansion_mode": "disabled",
+          "seed": 2412,
+          "generate_audio": true
+        },
+        "provider_answer": {
+          "video": {
+            "url": "https://v3b.fal.media/files/b/0ab7a90e/TIL-xECaapMg1fDuS4-We_minimax-h3.mp4",
+            "content_type": "video/mp4",
+            "file_name": "TIL-xECaapMg1fDuS4-We_minimax-h3.mp4",
+            "file_size": 5752801
+          },
+          "expanded_prompt": null,
+          "timings": {
+            "inference": 1.3956258389998766
+          }
+        },
+        "result_file": "C1a_raw.mp4",
+        "finished": "2026-12-24T04:07:55Z",
+        "fal_reservation": "51506171430-340052a3a8",
+        "files": [
+          "C1a_raw.mp4",
+          "C1a_frames_0s.jpg",
+          "C1a_frames_1s.jpg",
+          "C1a_frames_2s.jpg",
+          "C1a_frames_3s.jpg",
+          "C1a_frames_4s.jpg",
+          "C1a_frames_5s.jpg"
+        ]
       }
     },
     "approved": {
@@ -17461,6 +17495,10 @@
       {
         "t": "2026-12-24T04:04:36Z",
         "msg": "authorised ['C1a'] up to Rs 21.89"
+      },
+      {
+        "t": "2026-12-24T04:07:55Z",
+        "msg": "C1a done; files ['C1a_raw.mp4', 'C1a_frames_0s.jpg', 'C1a_frames_1s.jpg', 'C1a_frames_2s.jpg', 'C1a_frames_3s.jpg', 'C1a_frames_4s.jpg', 'C1a_frames_5s.jpg']"
       }
     ],
     "halts": {}
