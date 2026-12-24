@@ -16978,7 +16978,8 @@
       "toofan_master": "M2f.png",
       "KF1_keyframe": "KF1_r1.png",
       "SUL1_asset": "SUL1.png",
-      "TOO1_experimental_ref": "TOO1.png"
+      "TOO1_experimental_ref": "TOO1.png",
+      "TOO1_edit_base": "TOO1_r1.png"
     },
     "events": [
       {
@@ -17180,6 +17181,10 @@
       {
         "t": "2026-12-24T03:07:09Z",
         "msg": "authorised ['TOO1E'] up to Rs 17.5"
+      },
+      {
+        "t": "2026-12-24T03:10:15Z",
+        "msg": "approved TOO1_edit_base = TOO1_r1.png"
       }
     ],
     "halts": {}
