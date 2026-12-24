@@ -1884,5 +1884,23 @@
     "hook_style": "danger_warning",
     "hook": "Be careful around leaf insects, as some can spray a caustic fluid.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "classic-antarctica-desert",
+    "title": "The Largest Desert Isn't the Sahara",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "The world's biggest desert is covered in ice.",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "the-indian-river-creature-that-ate-humans",
+    "title": "The Indian River Creature That Ate Humans",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "India's rivers hide a giant catfish that eats human meat.",
+    "date": "2026-12-24"
   }
 ]
