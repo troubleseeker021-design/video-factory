@@ -15406,6 +15406,16 @@
         ],
         "date": "2026-12-24T00:45:13Z",
         "closed": "KF6 released unused on 2026-12-24T00:54:59Z (owner)"
+      },
+      {
+        "steps": [
+          "KF5"
+        ],
+        "max_inr": 17.5,
+        "spent_inr": 0.0,
+        "retry": true,
+        "used_by": [],
+        "date": "2026-12-24T01:04:58Z"
       }
     ],
     "tests": {
@@ -16611,6 +16621,10 @@
       {
         "t": "2026-12-24T00:54:59Z",
         "msg": "authorisation ['KF5', 'KF6'] closed: KF6 released; it counts at Rs 14.15 spent"
+      },
+      {
+        "t": "2026-12-24T01:04:58Z",
+        "msg": "authorised ['KF5'] up to Rs 17.5 (retry)"
       }
     ],
     "halts": {}
