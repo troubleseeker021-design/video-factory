@@ -1,0 +1,40 @@
+{
+ "step": "C2c",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 80.64,
+ "upper_inr": 80.64,
+ "billed_inr": null,
+ "started": "2026-12-24T04:20:06Z",
+ "authorisation": "2026-12-24T04:18:00Z",
+ "model": "fal-ai/kling-video/v3/pro/image-to-video",
+ "prompt": "One continuous shot from a locked-off, stationary cage-side broadcast camera at natural real-time fighting speed. The camera does not move: no pan, no zoom, no cuts, no slow motion, no speed ramp, no camera shake.\n\n0–1 second: inside the AFC cage, the black silverback gorilla fighter on the left and the red kangaroo fighter on the right hold their guards at fighting distance, eyes locked on each other.\n\n1–3 seconds: one fast, continuous MMA exchange with no pause between the moves. The gorilla snaps out a fast left jab at the kangaroo's head, stepping in with his lead foot, his weight driving forward behind the punch, with a short sharp grunt. In the same instant the kangaroo slips outside the jab, moving his head to his right so the black glove passes just beside his face without touching it, and immediately fires a fast straight left punch that lands cleanly on the gorilla's cheek with a firm, realistic thud. The gorilla's head turns a little with the impact and he huffs, absorbing the hit with his heavy body; he takes half a step back. The kangaroo's thick tail swings and lifts naturally to balance his weight shift, moving freely, not stuck to the floor.\n\n3–4 seconds: both fighters reset their feet and weight, breathing hard.\n\n4–5 seconds: both fighters return to their fighting guards at a safe distance, breathing hard, eyes locked.\n\nBoth fighters keep exactly their appearance, faces, fur, shorts, gloves and body proportions from the first frame, with natural muscle, fur, ear and tail movement. No blood, no injury, no exaggerated effects. The printed AFC logo on the cage floor stays perfectly still and unchanged. Behind the fence, the animal crowd reacts subtly to the punch: a few lean forward, one or two clap. No new signs, screens or writing appear anywhere.\n\nSound: only natural sound from the scene. The gorilla's grunt on the jab and his huff after the hit, the kangaroo's sharp exhale on the counter, the thud of the glove, footfalls on the canvas and a short, low murmur from the animal crowd. No music, no commentary, no announcer, no human voices or speech.",
+ "settings_sent": {
+  "start_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC1.png",
+  "duration": "5",
+  "generate_audio": true,
+  "cfg_scale": 0.5,
+  "negative_prompt": "slow motion, speed ramp, camera cut, zoom, camera shake, morphing, merging bodies, extra limbs, extra tail, duplicate tail, missing tail, detached tail, stretched limbs, face changing, costume changing, cartoon, 3D render, plastic skin, human face, human hands, new text, new signs, screens, changing floor logo, watermark, blur, low quality"
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7a985/GEwfDT_mOnN0Z__Qe8MhY_5LE6A87i.mp4",
+   "content_type": "video/mp4",
+   "file_name": "GEwfDT_mOnN0Z__Qe8MhY_5LE6A87i.mp4",
+   "file_size": 9837644
+  }
+ },
+ "result_file": "C2c_raw.mp4",
+ "finished": "2026-12-24T04:27:42Z",
+ "fal_reservation": "51508032285-9566795fb4",
+ "files": [
+  "C2c_raw.mp4",
+  "C2c_frames_0s.jpg",
+  "C2c_frames_1s.jpg",
+  "C2c_frames_2s.jpg",
+  "C2c_frames_3s.jpg",
+  "C2c_frames_4s.jpg",
+  "C2c_frames_5s.jpg"
+ ]
+}
