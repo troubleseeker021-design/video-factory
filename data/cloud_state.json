@@ -16270,13 +16270,42 @@
       "T2c": {
         "step": "T2c",
         "kind": "clip",
-        "status": "running",
+        "status": "done",
         "attempt": 1,
         "est_inr": 80.64,
         "upper_inr": 80.64,
         "billed_inr": null,
         "started": "2026-12-24T00:08:58Z",
-        "authorisation": "2026-12-24T00:07:19Z"
+        "authorisation": "2026-12-24T00:07:19Z",
+        "model": "fal-ai/kling-video/v3/pro/image-to-video",
+        "prompt": "One continuous, stationary cage-side broadcast shot at natural real-time fighting speed. No cuts, slow motion, zoom or camera shake.\n\n0–1 second: Sultan and Toofan maintain their fighting guards and adjust their distance.\n\n1–2 seconds: Sultan steps forward and throws one explosive left jab toward Toofan's face, accompanied by a short, powerful gorilla grunt.\n\nToofan quickly slips outside the punch. Sultan's glove narrowly misses without making contact.\n\n2–3 seconds: Toofan immediately rotates his hips and shoulders and delivers a fast rear-left cross. His orange glove visibly connects with Sultan's cheek, accompanied by an authentic, forceful kangaroo grunt.\n\nSultan's head reacts naturally to the impact. A small amount of sweat disperses. His body absorbs the momentum without exaggerated movement.\n\n3–5 seconds: Sultan takes one heavy recovery step backward, raises his guard and releases a deep, angry gorilla growl. Toofan returns to his fighting stance with a confident expression.\n\nMaintain realistic speed, balance, defensive reactions, impact physics and weight transfer. Toofan's tail moves naturally to support balance.\n\nPreserve exact character identities, anatomy, proportions, fur and costumes. No morphing, extra limbs, detached tails or intersecting bodies.\n\nAudio: synchronized species-specific vocalizations, realistic glove impact, footfalls and animal crowd reactions.\n\nNo blood, injuries, music, dialogue, human voices or generated text.",
+        "settings_sent": {
+          "start_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KF1_r1.png",
+          "duration": "5",
+          "generate_audio": true,
+          "cfg_scale": 0.5,
+          "negative_prompt": "slow motion, speed ramp, camera cut, zoom, camera shake, morphing, merging bodies, extra limbs, extra tail, duplicate tail, missing tail, detached tail, stretched limbs, face changing, costume changing, cartoon, 3D render, plastic skin, human face, human hands, text, logo, watermark, blur, low quality"
+        },
+        "provider_answer": {
+          "video": {
+            "url": "https://v3b.fal.media/files/b/0ab7a382/81OUpm5BcU4MO8t6K77Cy_output.mp4",
+            "content_type": "video/mp4",
+            "file_name": "output.mp4",
+            "file_size": 13654549
+          }
+        },
+        "result_file": "T2c_raw.mp4",
+        "finished": "2026-12-24T00:11:14Z",
+        "fal_reservation": "51470101090-c049743504",
+        "files": [
+          "T2c_raw.mp4",
+          "T2c_frames_0s.jpg",
+          "T2c_frames_1s.jpg",
+          "T2c_frames_2s.jpg",
+          "T2c_frames_3s.jpg",
+          "T2c_frames_4s.jpg",
+          "T2c_frames_5s.jpg"
+        ]
       }
     },
     "approved": {
@@ -16412,6 +16441,10 @@
       {
         "t": "2026-12-24T00:07:19Z",
         "msg": "authorised ['T2c'] up to Rs 80.64"
+      },
+      {
+        "t": "2026-12-24T00:11:14Z",
+        "msg": "T2c done; files ['T2c_raw.mp4', 'T2c_frames_0s.jpg', 'T2c_frames_1s.jpg', 'T2c_frames_2s.jpg', 'T2c_frames_3s.jpg', 'T2c_frames_4s.jpg', 'T2c_frames_5s.jpg']"
       }
     ],
     "halts": {}
