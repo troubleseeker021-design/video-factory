@@ -15528,7 +15528,7 @@
           "C2c"
         ],
         "max_inr": 80.64,
-        "spent_inr": 80.64,
+        "spent_inr": 67.2,
         "retry": false,
         "used_by": [
           "C2c"
@@ -17325,7 +17325,7 @@
         "attempt": 1,
         "est_inr": 80.64,
         "upper_inr": 80.64,
-        "billed_inr": null,
+        "billed_inr": 67.2,
         "started": "2026-12-24T04:20:06Z",
         "authorisation": "2026-12-24T04:18:00Z",
         "model": "fal-ai/kling-video/v3/pro/image-to-video",
@@ -17356,7 +17356,8 @@
           "C2c_frames_3s.jpg",
           "C2c_frames_4s.jpg",
           "C2c_frames_5s.jpg"
-        ]
+        ],
+        "reconciled": "2026-12-24T06:26:18Z"
       },
       "C3a": {
         "step": "C3a",
@@ -17902,6 +17903,14 @@
       {
         "t": "2026-12-24T06:24:11Z",
         "msg": "T2c: reservation Rs 80.64 replaced by the confirmed bill Rs 67.2"
+      },
+      {
+        "t": "2026-12-24T06:26:18Z",
+        "msg": "C2c billed Rs 67.2 (confirmed by MOE)"
+      },
+      {
+        "t": "2026-12-24T06:26:18Z",
+        "msg": "C2c: reservation Rs 80.64 replaced by the confirmed bill Rs 67.2"
       }
     ],
     "halts": {}
