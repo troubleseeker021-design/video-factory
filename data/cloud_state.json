@@ -15479,9 +15479,11 @@
           "TOO1"
         ],
         "max_inr": 17.5,
-        "spent_inr": 0.0,
+        "spent_inr": 17.21,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "TOO1"
+        ],
         "date": "2026-12-24T02:20:05Z"
       }
     ],
@@ -16741,6 +16743,17 @@
         "files": [
           "SUL1.png"
         ]
+      },
+      "TOO1": {
+        "step": "TOO1",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 14.04,
+        "upper_inr": 17.21,
+        "billed_inr": null,
+        "started": "2026-12-24T02:21:47Z",
+        "authorisation": "2026-12-24T02:20:05Z"
       }
     },
     "approved": {
