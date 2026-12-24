@@ -1,0 +1,65 @@
+{
+ "name": "cam02 primary combat camera (owner-approved Dec 24)",
+ "camera": {
+  "pos": [
+   0,
+   2.8,
+   -6.6
+  ],
+  "target": [
+   -0.02,
+   1.0,
+   0.25
+  ],
+  "lens_mm": 58,
+  "shift_y_px": -200
+ },
+ "tilt_down_deg": 14.7,
+ "measured": {
+  "sultan_frame_h": 0.359,
+  "toofan_frame_h": 0.39,
+  "tail_right_margin_px": 193,
+  "sultan_left_margin_px": 78,
+  "headroom_pct": 20.6,
+  "near_rail_y_px": 1916,
+  "fence_clear_px": {
+   "sultan": 123,
+   "toofan": 275
+  }
+ },
+ "cage_across_flats_m": 9.1,
+ "fence_m": 1.8,
+ "sultan_base_m": [
+  -0.799,
+  0,
+  -0.282
+ ],
+ "toofan_base_m": [
+  0.39,
+  0,
+  0.582
+ ],
+ "fight_distance_m": 1.47,
+ "sultan_asset": {
+  "cutout": "SUL1_cutout_v2.png",
+  "shadow": "SUL1_shadow_v1.png",
+  "feet_anchor_px": [
+   740,
+   2508
+  ],
+  "head_top_px": 352,
+  "head_top_m": 1.8
+ },
+ "toofan_asset": {
+  "cutout": "TOO1E_final_cutout.png",
+  "shadow": "TOO1E_final_shadow.png",
+  "feet_anchor_px": [
+   720,
+   2470
+  ],
+  "head_top_px": 460,
+  "head_top_m": 1.95,
+  "note": "feet anchor = midpoint of the two foot contacts; upper body pixel-identical to TOO1_r1"
+ },
+ "shift_note": "vertical lens shift in pixels (negative = frame moves down, fighters move up); perspective identical to the unshifted camera"
+}
