@@ -144,6 +144,12 @@ def _steps():
         if after:
             s[tid].update(after=after, after_key=f"{after}_asset")
     s["TOO1E"].update(needs=["TOO1_edit_base"], after_key="TOO1_edit_base")
+    # SUL2 (owner, Dec 24): ONE posed jab keyframe asset edited from the approved SUL1, cap Rs 15. Upper estimate uses
+    # 1,000 thinking tokens (observed on our edits: 241-305); Google has no hard cap, so this is an estimate only.
+    exp = (1120 * 120 + 550 * 12 + 1000 * 2) / 1e6 + 0.0011
+    up = (1120 * 120 + 1000 * 12 + 1000 * 2) / 1e6 + 0.0011
+    s["SUL2"] = {"kind": "edit", "who": "asset", "bases": ["SUL1.png"], "needs": ["SUL1_asset"],
+                 "est_inr": round(exp * USD_INR, 2), "upper_inr": round(up * USD_INR, 2)}
     # ARENA1 accepts only the owner-approved FINAL composited cut-out (TOO1E's edit masked onto TOO1_r1, made free),
     # never the raw TOO1E.png, and only if the file on the assets branch still has the locked checksum.
     s["ARENA1"].update(after="TOO1E", after_key="TOO1_asset", needs=["TOO1_asset"],
