@@ -1911,5 +1911,14 @@
     "hook_style": "",
     "hook": "The tallest volcano in the solar system is two and a half times taller than Everest.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "the-fish-that-lives-inside-sea-cucumber-anuses",
+    "title": "The Fish That Lives Inside Sea Cucumber Anuses",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "This tiny fish lives entirely inside a living sea cucumber's rear end.",
+    "date": "2026-12-24"
   }
 ]
