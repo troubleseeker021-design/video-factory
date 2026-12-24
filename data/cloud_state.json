@@ -15461,6 +15461,16 @@
           "KF5"
         ],
         "date": "2026-12-24T01:04:58Z"
+      },
+      {
+        "steps": [
+          "SUL1"
+        ],
+        "max_inr": 17.5,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T01:40:59Z"
       }
     ],
     "tests": {
@@ -16783,6 +16793,10 @@
       {
         "t": "2026-12-24T01:07:19Z",
         "msg": "KF5 done; files ['KF5_r1.png']"
+      },
+      {
+        "t": "2026-12-24T01:40:59Z",
+        "msg": "authorised ['SUL1'] up to Rs 17.5"
       }
     ],
     "halts": {}
