@@ -1,0 +1,44 @@
+{
+ "step": "C4a",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 11.52,
+ "upper_inr": 14.21,
+ "billed_inr": null,
+ "started": "2026-12-24T05:06:16Z",
+ "authorisation": "2026-12-24T05:04:09Z",
+ "model": "minimax/h3-max-turbo/image-to-video",
+ "prompt": "One continuous 3-second shot from a locked-off, stationary cage-side broadcast camera at natural real-time fighting speed. The camera does not move: no pan, no zoom, no cuts, no slow motion, no camera shake.\n\nThe first image is the start and the second image is the exact end of the shot. Between them, the black silverback gorilla fighter on the left throws one explosive straight punch toward the red kangaroo fighter: his shoulder rotates forward, his hips turn into the punch, his weight drives from the rear foot onto the front foot with a short half step, and his arm extends fast and straight, stopping just short of the kangaroo without touching him. His other glove stays high by his chin. The kangaroo on the right holds his defensive southpaw guard, gloves high, eyes on the gorilla, knees soft, tail resting lightly behind him. One punch only: no contact, no second punch, no counterattack.\n\nBoth feet of each fighter stay planted or step cleanly; nothing slides, floats or merges. Both keep exactly their appearance, faces, fur, shorts, gloves and proportions; nothing transforms. The printed AFC logo on the floor stays perfectly still. The animal crowd behind the fence moves only slightly. No new signs, placards, screens or writing appear anywhere; nobody in the crowd holds anything up.\n\nSound: only natural sound from the scene: the gorilla's short explosive effort grunt as he punches, the kangaroo's quick breathing, a soft footfall on the canvas and a subtle animal crowd murmur. No music, no commentary, no human voices or speech.",
+ "settings_sent": {
+  "image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC1.png",
+  "duration": 3,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 2412,
+  "generate_audio": true,
+  "end_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC3.png"
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7aa6f/cr_a27dkC_pL7v_yN4MJ4_minimax-h3.mp4",
+   "content_type": "video/mp4",
+   "file_name": "cr_a27dkC_pL7v_yN4MJ4_minimax-h3.mp4",
+   "file_size": 3397672
+  },
+  "expanded_prompt": null,
+  "timings": {
+   "inference": 0.8028708930000903
+  }
+ },
+ "result_file": "C4a_raw.mp4",
+ "finished": "2026-12-24T05:06:37Z",
+ "fal_reservation": "51514610442-1d5f31cc97",
+ "files": [
+  "C4a_raw.mp4",
+  "C4a_frames_0s.jpg",
+  "C4a_frames_1s.jpg",
+  "C4a_frames_2s.jpg",
+  "C4a_frames_3s.jpg"
+ ]
+}
