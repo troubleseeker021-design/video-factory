@@ -15467,9 +15467,11 @@
           "SUL1"
         ],
         "max_inr": 17.5,
-        "spent_inr": 0.0,
+        "spent_inr": 17.11,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "SUL1"
+        ],
         "date": "2026-12-24T01:40:59Z"
       }
     ],
@@ -16622,7 +16624,18 @@
             "KF5.png"
           ]
         }
-      ]
+      ],
+      "SUL1": {
+        "step": "SUL1",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.94,
+        "upper_inr": 17.11,
+        "billed_inr": null,
+        "started": "2026-12-24T01:42:50Z",
+        "authorisation": "2026-12-24T01:40:59Z"
+      }
     },
     "approved": {
       "sultan_master": "M1e.png",
