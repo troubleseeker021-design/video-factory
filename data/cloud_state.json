@@ -15540,9 +15540,11 @@
           "C3a"
         ],
         "max_inr": 14.21,
-        "spent_inr": 0.0,
+        "spent_inr": 14.21,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C3a"
+        ],
         "date": "2026-12-24T04:40:32Z"
       }
     ],
@@ -17317,6 +17319,17 @@
           "C2c_frames_4s.jpg",
           "C2c_frames_5s.jpg"
         ]
+      },
+      "C3a": {
+        "step": "C3a",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 11.52,
+        "upper_inr": 14.21,
+        "billed_inr": null,
+        "started": "2026-12-24T04:42:36Z",
+        "authorisation": "2026-12-24T04:40:32Z"
       }
     },
     "approved": {
