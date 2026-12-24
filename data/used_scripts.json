@@ -1838,5 +1838,15 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a reef stonefish disguised as a rock.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "the-deadly-night-snake-you-might-not-feel-biting",
+    "title": "The Deadly Night Snake You Might Not Feel Biting",
+    "theme": "animals",
+    "format": "standard",
+    "requested": "The common krait (Bungarus caeruleus): one of India's 'Big Four' deadly snakes - it hunts at night and often bites people while they sleep on the floor, and the bite can be almost painless",
+    "hook_style": "contradiction",
+    "hook": "This deadly snake can bite you while you sleep with little to no pain.",
+    "date": "2026-12-24"
   }
 ]
