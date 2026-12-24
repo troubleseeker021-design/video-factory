@@ -17088,7 +17088,8 @@
       "KF1_keyframe": "KF1_r1.png",
       "SUL1_asset": "SUL1.png",
       "TOO1_experimental_ref": "TOO1.png",
-      "TOO1_edit_base": "TOO1_r1.png"
+      "TOO1_edit_base": "TOO1_r1.png",
+      "TOO1_asset": "TOO1E_final_cutout.png"
     },
     "events": [
       {
@@ -17298,6 +17299,10 @@
       {
         "t": "2026-12-24T03:14:36Z",
         "msg": "TOO1E done; files ['TOO1E.png']"
+      },
+      {
+        "t": "2026-12-24T03:33:48Z",
+        "msg": "approved TOO1_asset = TOO1E_final_cutout.png"
       }
     ],
     "halts": {}
