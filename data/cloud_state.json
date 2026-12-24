@@ -15588,9 +15588,11 @@
           "C6e"
         ],
         "max_inr": 26.0,
-        "spent_inr": 0.0,
+        "spent_inr": 25.34,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C6e"
+        ],
         "date": "2026-12-24T06:30:08Z"
       }
     ],
@@ -17604,6 +17606,17 @@
           "C5d_frames_4s.jpg"
         ],
         "reconciled": "2026-12-24T06:28:16Z"
+      },
+      "C6e": {
+        "step": "C6e",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 25.34,
+        "upper_inr": 25.34,
+        "billed_inr": null,
+        "started": "2026-12-24T06:32:56Z",
+        "authorisation": "2026-12-24T06:30:08Z"
       }
     },
     "approved": {
