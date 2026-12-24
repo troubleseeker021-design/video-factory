@@ -15473,6 +15473,16 @@
           "SUL1"
         ],
         "date": "2026-12-24T01:40:59Z"
+      },
+      {
+        "steps": [
+          "TOO1"
+        ],
+        "max_inr": 17.5,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T02:20:05Z"
       }
     ],
     "tests": {
@@ -16915,6 +16925,10 @@
       {
         "t": "2026-12-24T02:06:48Z",
         "msg": "approved SUL1_asset = SUL1.png"
+      },
+      {
+        "t": "2026-12-24T02:20:05Z",
+        "msg": "authorised ['TOO1'] up to Rs 17.5"
       }
     ],
     "halts": {}
