@@ -15558,6 +15558,16 @@
           "SUL2"
         ],
         "date": "2026-12-24T04:50:22Z"
+      },
+      {
+        "steps": [
+          "C4a"
+        ],
+        "max_inr": 14.21,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T05:04:09Z"
       }
     ],
     "tests": {
@@ -17759,6 +17769,10 @@
       {
         "t": "2026-12-24T05:01:44Z",
         "msg": "approved KFC3_keyframe = KFC3.png"
+      },
+      {
+        "t": "2026-12-24T05:04:09Z",
+        "msg": "authorised ['C4a'] up to Rs 14.21"
       }
     ],
     "halts": {}
