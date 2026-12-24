@@ -15522,6 +15522,16 @@
           "C1a"
         ],
         "date": "2026-12-24T04:04:36Z"
+      },
+      {
+        "steps": [
+          "C2c"
+        ],
+        "max_inr": 80.64,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T04:18:00Z"
       }
     ],
     "tests": {
@@ -17499,6 +17509,10 @@
       {
         "t": "2026-12-24T04:07:55Z",
         "msg": "C1a done; files ['C1a_raw.mp4', 'C1a_frames_0s.jpg', 'C1a_frames_1s.jpg', 'C1a_frames_2s.jpg', 'C1a_frames_3s.jpg', 'C1a_frames_4s.jpg', 'C1a_frames_5s.jpg']"
+      },
+      {
+        "t": "2026-12-24T04:18:00Z",
+        "msg": "authorised ['C2c'] up to Rs 80.64"
       }
     ],
     "halts": {}
