@@ -15510,6 +15510,16 @@
           "ARENA1"
         ],
         "date": "2026-12-24T03:38:27Z"
+      },
+      {
+        "steps": [
+          "C1a"
+        ],
+        "max_inr": 21.89,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T04:04:36Z"
       }
     ],
     "tests": {
@@ -17434,6 +17444,10 @@
       {
         "t": "2026-12-24T04:01:52Z",
         "msg": "approved KFC1_keyframe = KFC1.png"
+      },
+      {
+        "t": "2026-12-24T04:04:36Z",
+        "msg": "authorised ['C1a'] up to Rs 21.89"
       }
     ],
     "halts": {}
