@@ -15582,6 +15582,16 @@
           "C5d"
         ],
         "date": "2026-12-24T05:29:01Z"
+      },
+      {
+        "steps": [
+          "C6e"
+        ],
+        "max_inr": 26.0,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T06:30:08Z"
       }
     ],
     "tests": {
@@ -17920,6 +17930,10 @@
       {
         "t": "2026-12-24T06:28:16Z",
         "msg": "C5d: reservation Rs 92.89 replaced by the confirmed bill Rs 93.86"
+      },
+      {
+        "t": "2026-12-24T06:30:08Z",
+        "msg": "authorised ['C6e'] up to Rs 26.0"
       }
     ],
     "halts": {}
