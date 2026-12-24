@@ -1,0 +1,226 @@
+{
+  "topic": "Shark electric sense (ampullae of Lorenzini)",
+  "status": "review",
+  "made": "2026-12-24 19:16",
+  "spent_usd": 1.7815,
+  "title": "How Sharks Sense Electric Fields in Pitch Darkness",
+  "duration_s": 48.6,
+  "plan": {
+    "title": "How Sharks Sense Electric Fields in Pitch Darkness",
+    "hook_text": "SHARK SECRET ELECTRIC SENSE 🦈",
+    "lines": [
+      "A shark can easily detect a single muscle twitch in pitch-black water.",
+      "But how does this ocean hunter find hidden food without using its eyes?",
+      "Every single living animal produces weak electric signals whenever its muscles contract.",
+      "You could never feel these tiny sparks, but these top predators are built different.",
+      "Their snouts act like a built-in detector packed with gel-filled skin pores.",
+      "Below the skin, narrow tubes of jelly lead straight to internal sensory cells.",
+      "That special gel works like a super-charged wire to pass electric signals fast.",
+      "This makes sharks more sensitive to electric fields than any other animal alive.",
+      "That internal network also acts like a built-in GPS using magnetic fields to navigate.",
+      "It can even detect tiny ocean temperature changes of just one thousandth of a degree.",
+      "And that is why, even in total darkness,"
+    ],
+    "labels": [
+      "PITCH BLACK HUNT",
+      "HIDDEN PREY",
+      "MUSCLE ELECTRICITY",
+      "BUILT DIFFERENT",
+      "SKIN PORES",
+      "INNER SENSORS",
+      "HIGH CONDUCTIVITY GEL",
+      "MOST SENSITIVE",
+      "BUILT-IN GPS",
+      "0.001 KELVIN",
+      ""
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "shark swimming dark water",
+          "shark night hunting",
+          "shark underwater dark"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark searching prey ocean floor",
+          "shark swimming near sand",
+          "shark hunting bottom"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "fish swimming muscle contraction",
+          "fish moving tail underwater",
+          "fish swimming ocean"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "great white shark swimming close",
+          "shark snout close up",
+          "shark swimming camera"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark snout pores close up",
+          "shark head detail",
+          "shark nose pores"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "head of a shark showing gel-filled canals beneath the snout skin leading to sensory bulbs",
+        "motion": "gentle zoom inward along the gel canals"
+      },
+      {
+        "type": "xray",
+        "subject": "cross section of shark skin canal showing electrical signal moving through gel to receptor cells",
+        "motion": "pulse of electrical charge moving down the canal"
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark swimming near prey",
+          "shark striking prey",
+          "shark opening mouth underwater"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark migrating open ocean",
+          "sharks swimming long distance",
+          "shark swimming blue water"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark swimming cold ocean water",
+          "shark underwater deep ocean",
+          "shark swimming ocean currents"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "shark swimming in pitch black water",
+          "shark deep sea dark",
+          "shark swimming night"
+        ]
+      }
+    ],
+    "caption": "Sharks can detect electrical signals from hidden prey down to five nanovolts per centimeter! Which ocean creature fact surprised you most? Send this to someone who loves marine wildlife! #sharks #marinebiology #oceanlife #wildlife #naturefacts #hiddenfactshq",
+    "wiki": [
+      "Ampullae of Lorenzini",
+      "Shark"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "underwater shark swimming",
+      "",
+      "fish tail splashing",
+      "",
+      "water bubbling",
+      "",
+      "subtle electric humming",
+      "water splashing shark",
+      "",
+      "deep ocean currents sound",
+      ""
+    ],
+    "emojis": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ambience": "underwater ocean ambience"
+  },
+  "shots": [
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.4,
+      "id": "pb6681",
+      "why": "Dramatic close-up of a real shark's face and sensory pores in dark water."
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb360198",
+      "why": "Clear, stunning underwater shot of a great white shark"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "real",
+      "fx": 0.55,
+      "start": 5.1,
+      "id": "pb208492",
+      "why": "Real shark swimming across the bottom of the tank"
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 0.0,
+      "id": "pb391479",
+      "why": "real great white shark swimming in clear ocean water",
+      "alt": {
+        "kind": "real",
+        "fx": 0.45,
+        "start": 0.0,
+        "id": "pb246390",
+        "why": "Clear footage of a real whale shark"
+      }
+    },
+    {
+      "kind": "real",
+      "fx": 0.5,
+      "start": 5.4,
+      "id": "pb6681",
+      "why": "Dramatic close-up of a real shark's face and sensory pores in dark water.",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "sharks",
+    "marinebiology",
+    "oceanlife",
+    "wildlife",
+    "naturefacts",
+    "hiddenfactshq"
+  ]
+}
