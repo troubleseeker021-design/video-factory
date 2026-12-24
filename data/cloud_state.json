@@ -16857,7 +16857,8 @@
       "sultan_master": "M1e.png",
       "toofan_master": "M2f.png",
       "KF1_keyframe": "KF1_r1.png",
-      "SUL1_asset": "SUL1.png"
+      "SUL1_asset": "SUL1.png",
+      "TOO1_experimental_ref": "TOO1.png"
     },
     "events": [
       {
@@ -17043,6 +17044,10 @@
       {
         "t": "2026-12-24T02:22:25Z",
         "msg": "TOO1 done; files ['TOO1.png']"
+      },
+      {
+        "t": "2026-12-24T02:29:04Z",
+        "msg": "approved TOO1_experimental_ref = TOO1.png"
       }
     ],
     "halts": {}
