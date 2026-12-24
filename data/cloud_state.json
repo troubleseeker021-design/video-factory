@@ -15570,6 +15570,16 @@
           "C4a"
         ],
         "date": "2026-12-24T05:04:09Z"
+      },
+      {
+        "steps": [
+          "C5d"
+        ],
+        "max_inr": 92.89,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T05:29:01Z"
       }
     ],
     "tests": {
@@ -17823,6 +17833,10 @@
       {
         "t": "2026-12-24T05:06:37Z",
         "msg": "C4a done; files ['C4a_raw.mp4', 'C4a_frames_0s.jpg', 'C4a_frames_1s.jpg', 'C4a_frames_2s.jpg', 'C4a_frames_3s.jpg']"
+      },
+      {
+        "t": "2026-12-24T05:29:01Z",
+        "msg": "authorised ['C5d'] up to Rs 92.89"
       }
     ],
     "halts": {}
