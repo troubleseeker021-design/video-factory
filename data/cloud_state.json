@@ -15392,6 +15392,17 @@
           "T2c"
         ],
         "date": "2026-12-24T00:07:19Z"
+      },
+      {
+        "steps": [
+          "KF5",
+          "KF6"
+        ],
+        "max_inr": 34.24,
+        "spent_inr": 0.0,
+        "retry": false,
+        "used_by": [],
+        "date": "2026-12-24T00:45:13Z"
       }
     ],
     "tests": {
@@ -16457,6 +16468,10 @@
       {
         "t": "2026-12-24T00:21:17Z",
         "msg": "experimental monthly fal.ai limit: $0.0 -> $5.00"
+      },
+      {
+        "t": "2026-12-24T00:45:13Z",
+        "msg": "authorised ['KF5', 'KF6'] up to Rs 34.24"
       }
     ],
     "halts": {}
