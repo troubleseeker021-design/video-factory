@@ -15552,9 +15552,11 @@
           "SUL2"
         ],
         "max_inr": 15.0,
-        "spent_inr": 0.0,
+        "spent_inr": 14.35,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "SUL2"
+        ],
         "date": "2026-12-24T04:50:22Z"
       }
     ],
@@ -17373,6 +17375,17 @@
           "C3a_frames_2s.jpg",
           "C3a_frames_3s.jpg"
         ]
+      },
+      "SUL2": {
+        "step": "SUL2",
+        "kind": "edit",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 13.83,
+        "upper_inr": 14.35,
+        "billed_inr": null,
+        "started": "2026-12-24T04:52:56Z",
+        "authorisation": "2026-12-24T04:50:22Z"
       }
     },
     "approved": {
