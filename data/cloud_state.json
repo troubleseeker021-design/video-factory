@@ -15766,9 +15766,11 @@
           "E1S7f"
         ],
         "max_inr": 248.0,
-        "spent_inr": 0.0,
+        "spent_inr": 247.44,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "E1S7f"
+        ],
         "date": "2026-12-24T23:42:40Z"
       }
     ],
@@ -17821,6 +17823,17 @@
           "C6e_frames_3s.jpg",
           "C6e_frames_4s.jpg"
         ]
+      },
+      "E1S7f": {
+        "step": "E1S7f",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 242.59,
+        "upper_inr": 247.44,
+        "billed_inr": null,
+        "started": "2026-12-24T23:45:31Z",
+        "authorisation": "2026-12-24T23:42:40Z"
       }
     },
     "approved": {
