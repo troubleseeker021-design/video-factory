@@ -15528,9 +15528,11 @@
           "C2c"
         ],
         "max_inr": 80.64,
-        "spent_inr": 0.0,
+        "spent_inr": 80.64,
         "retry": false,
-        "used_by": [],
+        "used_by": [
+          "C2c"
+        ],
         "date": "2026-12-24T04:18:00Z"
       }
     ],
@@ -17265,6 +17267,17 @@
           "C1a_frames_4s.jpg",
           "C1a_frames_5s.jpg"
         ]
+      },
+      "C2c": {
+        "step": "C2c",
+        "kind": "clip",
+        "status": "running",
+        "attempt": 1,
+        "est_inr": 80.64,
+        "upper_inr": 80.64,
+        "billed_inr": null,
+        "started": "2026-12-24T04:20:06Z",
+        "authorisation": "2026-12-24T04:18:00Z"
       }
     },
     "approved": {
