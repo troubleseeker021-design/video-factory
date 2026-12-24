@@ -1929,5 +1929,23 @@
     "hook_style": "",
     "hook": "Elephants can recognize themselves in a mirror.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "the-fish-that-lives-with-the-portuguese-man-o-war",
+    "title": "The Fish That Lives With the Portuguese Man O' War",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "This fish lives alongside a stinging Portuguese man o' war.",
+    "date": "2026-12-24"
+  },
+  {
+    "id": "the-snake-that-sizzles-like-a-frying-pan",
+    "title": "The Snake That Sizzles Like a Frying Pan",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Saw-scaled vipers don't hiss when threatened. They sizzle.",
+    "date": "2026-12-24"
   }
 ]
