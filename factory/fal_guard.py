@@ -59,6 +59,8 @@ PRICE = {"fal-ai/nano-banana": ("img", 0.0398), "fal-ai/nano-banana/edit": ("img
          "fal-ai/kling-video/v3/pro/image-to-video": ("s", 0.168, 0.0),
          "bytedance/seedance-2.0/fast/image-to-video": ("s", 0.2419, 0.0),   # 720p, audio same price (Dec 24)
          "kling/v4.5-preview/image-to-video": ("s", 0.066, 0.1),   # 480p draft; +0.1 s margin for output overrun (Dec 24)
+         "bytedance/seedance-2.6/image-to-video": ("s", 0.5054, 0.1),   # 720p 9:16; +0.1 s for actual-output billing (C5d lesson)
+         "kling/v4.5-preview/draft-to-video": ("max", 1.25),   # 1080p upgrade, $0.246/s, no duration in the body: cap covers <=5 s drafts (5.1 s x 0.246 = $1.25); the lab caps each step exactly
          "fal-ai/bytedance/seedance/v1/pro/fast/text-to-video": ("max", 0.30),
          "openrouter/router/vision": ("max", 0.05), "openrouter/router": ("max", 0.05)}
 

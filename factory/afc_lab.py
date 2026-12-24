@@ -46,7 +46,7 @@ REAL_STATE = os.path.join(DATA, "cloud_state.json")
 STATE_PATH = os.environ.get("AFC_LAB_STATE") or REAL_STATE   # simulations must use their own state file
 BRANCH = "afc-tests"
 REPO_RAW = "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/"
-CEILING_INR = 600.0          # proposed overall ceiling; NOT an authorisation
+CEILING_INR = 850.0          # owner Dec 24: raised from Rs 600 for the S7 test; NOT an authorisation
 USD_INR = 96.0               # cautious planning rate
 LIVE = os.environ.get("GITHUB_ACTIONS") == "true"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
@@ -66,6 +66,9 @@ VIDEO = {  # code -> (fal endpoint, $ per second, start-image field, extra body)
           {"resolution": "720p", "aspect_ratio": "9:16", "generate_audio": True}),
     "e": ("kling/v4.5-preview/image-to-video", 0.066, "start_image_url",           # owner Dec 24: 480p draft, no audio
           {"resolution": "480p"}),
+    "h": ("kling/v4.5-preview/draft-to-video", 0.246, "draft_id", {}),            # owner Dec 24: 1080p upgrade of a draft
+    "f": ("bytedance/seedance-2.6/image-to-video", 0.5054, "image_url",           # full Seedance 2.6, 720p 9:16 (tokens H*W*s*24/1024 x $0.0234/1k)
+          {"resolution": "720p", "aspect_ratio": "auto", "generate_audio": True}),
 }
 CLIP_S = 5
 MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about 0.7 s longer", billed per second made
@@ -79,7 +82,29 @@ STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF
                 "C3": ("KFC1", 3),   # step-in with an end frame (H3 Max Turbo, owner Dec 24)
                 "C4": ("KFC1", 3),   # straight punch to end keyframe KFC3 (technical test, owner Dec 24)
                 "C5": ("KFC1", 4),   # same punch on Seedance 2.0 Fast (owner Dec 24)
-                "C6": ("KFC1", 4)}   # attack-contact-reaction-recovery, start frame only (Kling 4.5 draft, owner Dec 24)
+                "C6": ("KFC1", 4),   # attack-contact-reaction-recovery, start frame only (Kling 4.5 draft, owner Dec 24)
+                # Episode 1 "The Open Challenge" (prepared Dec 24, nothing authorised): start frame only
+                "E1S1": ("E1S1", 3), "E1S2": ("E1S2", 4), "E1S3": ("E1S3", 4), "E1S4": ("E1S4", 4),
+                "E1S5": ("E1S5", 4), "E1S6": ("E1S6", 3), "E1R1": ("E1R1", 3), "E1S7": ("E1S7", 5)}
+# Owner rule (Dec 24): AFC production uses only Kling 4.5 (draft "e" + upgrade "h") and full Seedance 2.6 ("f").
+EP1_MODELS = {"E1S7": ("f",)}
+# Which locked frame each Episode 1 shot may start from (owner Dec 24; S5: wide preferred, close-up fallback).
+EP1_FRAMES = {"E1S1": ("EP1_S1_start.png",), "E1S2": ("EP1_S2_start.png",), "E1S3": ("EP1_S3_start.png",),
+              "E1S4": ("EP1_S4_start.png",), "E1S5": ("EP1_S5_start_wide.png", "EP1_S5_start_close.png"),
+              "E1S6": ("EP1_S6_start.png",), "E1R1": ("EP1_R1_start.png",), "E1S7": ("EP1_S7_start.png",)}            # S7 = dialogue / lip-sync on Seedance 2.6; every other E1 shot = Kling 4.5 draft
+# Pixel locks (owner Dec 24): an E1 start frame is sent only if its decoded pixels match the registered checksum
+# (the outputs folder re-encodes PNGs losslessly, so file checksums are not stable - pixels are).
+LOCKED_PIXELS = {
+                  "EP1_R1_start.png": "96d72d925ad75cef4cc0fbffe96d4009551ee226de5d2bc1873cd5fb5f09f1b6",
+                  "EP1_S1_start.png": "2d5b3d0a47fcd432c9266a2de6d41b54993d088e1afb70a6b8adef3981fdb39a",
+                  "EP1_S2_start.png": "5947a37e873894a0cd84aa6862039286639be6d65c1ac6cea9993ad1d837e6d1",
+                  "EP1_S3_start.png": "92420450412abbf5eb2cba0df3324c610ffe144e401b3e9d5202311a8e168526",
+                  "EP1_S4_start.png": "cf0ae9c118e612779b35d9e566e61bb9e727148ab5cb37ff2b69b4c307853e80",
+                  "EP1_S5_start_close.png": "2270cefb945a3a3fa2f386ddb024afd735a41d0cbe4fb3514fff17a34ae8671c",
+                  "EP1_S5_start_wide.png": "1e426782e7958bf59b5d9e4323b3ef62370a1a0a7cd2694a6fc88efa1cebf31b",
+                  "EP1_S6_start.png": "fe25df7d56079b6f0c5101f232fb547ae9330a153b09bf1e040fe8e76b9ce5e5",
+                  "EP1_S7_start.png": "644f7369e1d92f07f75eb7cd7220bac99f19fa60a2eeb9dfc47d89bbb95ebed8"
+                 }
 # Optional end keyframe per shot (owner, Dec 24): must be approved before the clip can run.
 STAGE2_END = {"C3": "KFC2", "C4": "KFC3", "C5": "KFC3"}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
@@ -162,14 +187,37 @@ def _steps():
     s["ARENA1"].update(after="TOO1E", after_key="TOO1_asset", needs=["TOO1_asset"],
                        expect_file="TOO1E_final_cutout.png",
                        expect_sha256="be8c9d9438899de8a0e2dbb572fc211963f895c88c966c45c32c2c08c3ce5e9f")
+    # C6 1080p upgrade (owner Dec 24, cap Rs 96): the existing C6e draft only - same take, nothing regenerated.
+    s["C6H"] = {"kind": "clip", "shot": "C6", "model": "h", "secs": 4, "needs": [], "upgrade_of": "C6e",
+                "est_inr": round(0.246 * 4 * USD_INR, 2), "upper_inr": 96.0}
     for shot, (kf, secs) in STAGE2_SHOTS.items():   # price is per second of output, so exact
         for code, (_ep, usd, _f, _x) in VIDEO.items():
-            over = MINIMAX_OVERRUN_S if code in ("a", "b") else 0.0
+            if code == "h":                        # upgrades are their own steps, never a new shot
+                continue
+            if shot.startswith("E1") and code not in EP1_MODELS.get(shot, ("e",)):
+                continue                           # approved production models only
+            if code == "f" and not shot.startswith("E1"):
+                continue                           # Seedance 2.6 is used only where an approved shot names it
+            over = MINIMAX_OVERRUN_S if code in ("a", "b") else (0.1 if code in ("e", "f") else 0.0)
             s[f"{shot}{code}"] = {"kind": "clip", "shot": shot, "model": code, "secs": secs,
                                   "needs": [kf + "_keyframe"] + ([STAGE2_END[shot] + "_keyframe"] if shot in STAGE2_END else []),
                                   "est_inr": round(usd * secs * USD_INR, 2),
                                   "upper_inr": round(usd * (secs + over) * USD_INR, 2)}
+        if shot.startswith("E1") and "f" not in EP1_MODELS.get(shot, ("e",)):
+            # 1080p upgrade of that shot's own 480p draft: same take; separate step, separate approval, sent
+            # only while the draft is valid (provider expiry is ~1 h after the request).
+            s[f"{shot}H"] = {"kind": "clip", "shot": shot, "model": "h", "secs": secs, "needs": [],
+                             "upgrade_of": f"{shot}e", "est_inr": round(0.246 * secs * USD_INR, 2),
+                             "upper_inr": round(0.246 * (secs + 0.1) * USD_INR, 2)}
     return s
+
+
+def _pixel_sha(data):
+    """SHA-256 of decoded RGB pixels + shape (same rule as tools/pixhash.py)."""
+    from PIL import Image
+    import io
+    im = Image.open(io.BytesIO(data)).convert("RGB")
+    return hashlib.sha256(im.tobytes() + str((im.size[1], im.size[0], 3)).encode()).hexdigest()
 
 
 def _lab(st):
@@ -634,8 +682,30 @@ def run(task):
         reason = f"authorisation has Rs {left:.2f} left, step needs up to Rs {step['upper_inr']}"
     else:
         missing = [n for n in step["needs"] if n not in lab["approved"]]
+        src = lab["tests"].get(step.get("upgrade_of") or "") or {}
+        exp = ((src.get("provider_answer") or {}).get("draft_expires_at") or 0) / 1000
         if missing:
             reason = f"needs approved {missing} first"
+        elif step.get("upgrade_of") and not (src.get("provider_answer") or {}).get("draft_id"):
+            reason = f"{step['upgrade_of']} has no draft id"
+        elif step.get("upgrade_of") and exp < _dt.datetime.now(_dt.timezone.utc).timestamp() + 120:   # aware UTC (Dec 24 fix)
+            reason = f"draft of {step['upgrade_of']} expired or expires within 2 minutes - not sent"
+        elif step.get("upgrade_of") and (lab["tests"].get(step["upgrade_of"]) or {}).get("status") != "done":
+            reason = f"{step['upgrade_of']} is not a finished draft"
+        elif step.get("shot", "").startswith("E1") and not step.get("upgrade_of"):
+            fname = lab["approved"].get(step["needs"][0])
+            want = LOCKED_PIXELS.get(fname or "")
+            if fname not in EP1_FRAMES.get(step["shot"], ()):
+                reason = f"{step['needs'][0]} is {fname!r}, not the locked start frame for {step['shot']}"
+            elif not want:
+                reason = f"{step['needs'][0]} is {fname!r}, not a pixel-locked Episode 1 frame"
+            else:
+                try:
+                    got = _pixel_sha(_raw(fname))
+                except Exception as e:                  # free check; nothing is paid if it fails
+                    got = f"unreadable ({str(e)[:80]})"
+                if got != want:
+                    reason = f"{fname} pixels {got[:16]} do not match the locked {want[:16]} - not sent"
         elif step.get("after"):
             dep = lab["tests"].get(step["after"]) or {}
             approved = lab["approved"].get(step.get("after_key") or step["after"] + "_keyframe")
@@ -731,6 +801,19 @@ def run(task):
                 auth["spent_inr"] = round(auth["spent_inr"] - step["upper_inr"] + actual, 2)
         else:
             from .anim_sample import _get
+            if step.get("upgrade_of"):                  # same take: only the draft id is sent
+                prompt = None
+                body = {"draft_id": lab["tests"][step["upgrade_of"]]["provider_answer"]["draft_id"]}
+                rec.update(model=VIDEO[step["model"]][0], upgrade_of=step["upgrade_of"], settings_sent={"draft_id": "<from " + step["upgrade_of"] + ">"})
+                url, answer = _fal_clip(step["model"], body)
+                rec["provider_answer"] = answer
+                clip = _get(url, os.path.join(work, f"{base}_raw.mp4"))
+                files.append(clip)
+                files += _frame_sheets(clip, os.path.join(work, base), step["secs"])
+                rec["result_file"] = os.path.basename(clip)
+                rec.update(status="done", finished=_now())
+                _event(lab, f"{tid} done; files {[os.path.basename(f) for f in files]}")
+                return
             prompt = pack["shots"][step["shot"]]
             body = _fal_body(step["model"], prompt, REPO_RAW + lab["approved"][step["needs"][0]], step["secs"],
                              pack.get(f"kling_negative_{step['shot']}") or pack.get("kling_negative"))   # per-shot override (C2)
