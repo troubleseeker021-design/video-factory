@@ -72,9 +72,10 @@ STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF
                 # Combat ladder v2 (owner, Dec 24): single actions from the locked composite start frame KFC1
                 "C1": ("KFC1", 5),
                 "C2": ("KFC1", 5),   # jab - slip - counter (Kling 3 Pro only, owner Dec 24)
-                "C3": ("KFC1", 3)}   # step-in with an end frame (H3 Max Turbo, owner Dec 24)
+                "C3": ("KFC1", 3),   # step-in with an end frame (H3 Max Turbo, owner Dec 24)
+                "C4": ("KFC1", 3)}   # straight punch to end keyframe KFC3 (technical test, owner Dec 24)
 # Optional end keyframe per shot (owner, Dec 24): must be approved before the clip can run.
-STAGE2_END = {"C3": "KFC2"}
+STAGE2_END = {"C3": "KFC2", "C4": "KFC3"}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
 
