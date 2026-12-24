@@ -2136,6 +2136,68 @@
         "naturefacts",
         "hiddenfactshq"
       ]
+    },
+    "1224-shark-electric-sense-ampullae-of-lorenzi-hi": {
+      "topic": "Shark electric sense (ampullae of Lorenzini) (Hindi)",
+      "channel": "hi",
+      "status": "review",
+      "made": "2026-12-24 19:16",
+      "title": "Shark Ka Secret Electric Sense Kaise Kaam Karta Hai?",
+      "duration_s": 58.0,
+      "folder": "1224-shark-electric-sense-ampullae-of-lorenzi",
+      "file": "video_hi.mp4",
+      "spent_usd": 0.0,
+      "plan": {
+        "caption": "Sharks dark water mein bhi apne prey ki muscle electricity ko feel kar sakti hain. Kya aapko pata tha ki inke paas inbuilt GPS bhi hota hai? #sharks #oceanlife #wildlife #naturefacts #kyasachhai #sciencefacts",
+        "lines": [
+          "ekdum kaale paani mein ek choti si muscle twitch ko bhi shark aasaani se detect kar leti hai.",
+          "par yeh samundari shikaari bina aankhon ke chhipa hua khana kaise dhoondhta hai?",
+          "har zinda jaanwar jab bhi apni masals sikodta hai, toh halki bijli ke signals banata hai.",
+          "aap in chhote jhatkon ko kabhi feel nahi kar sakte, par yeh super predators alag hi level ke bane hain.",
+          "inka thutthan ek inbuilt detector jaisa hai, jismein gel se bhare chamdi ke chhed hote hain.",
+          "chamdi ke neeche, jelly ki patli naliyan seedhe andar ke sensor cells tak jaati hain.",
+          "yeh khas gel ek super-fast taar ki tarah kaam karta hai jo bijli ke signals jald pahunchata hai.",
+          "is wajah se shark bijli ki tarangon ko kisi bhi doosre zinda jaanwar se zyada mehsus kar sakti hai.",
+          "andar ka yeh network magnetic fields se raasta dhoondhne ke liye inbuilt GPS ki tarah bhi kaam karta hai.",
+          "yeh samundar ke taapman mein ek degree ke hazaarvein hisse jitna chhota badlaav bhi pakad sakta hai.",
+          "और यही वजह है कि, बिल्कुल अंधेरे में भी,"
+        ],
+        "roman": [
+          "ekdum kaale paani mein ek choti si muscle twitch ko bhi shark aasaani se detect kar leti hai.",
+          "par yeh samundari shikaari bina aankhon ke chhipa hua khana kaise dhoondhta hai?",
+          "har zinda jaanwar jab bhi apni masals sikodta hai, toh halki bijli ke signals banata hai.",
+          "aap in chhote jhatkon ko kabhi feel nahi kar sakte, par yeh super predators alag hi level ke bane hain.",
+          "inka thutthan ek inbuilt detector jaisa hai, jismein gel se bhare chamdi ke chhed hote hain.",
+          "chamdi ke neeche, jelly ki patli naliyan seedhe andar ke sensor cells tak jaati hain.",
+          "yeh khas gel ek super-fast taar ki tarah kaam karta hai jo bijli ke signals jald pahunchata hai.",
+          "is wajah se shark bijli ki tarangon ko kisi bhi doosre zinda jaanwar se zyada mehsus kar sakti hai.",
+          "andar ka yeh network magnetic fields se raasta dhoondhne ke liye inbuilt GPS ki tarah bhi kaam karta hai.",
+          "yeh samundar ke taapman mein ek degree ke hazaarvein hisse jitna chhota badlaav bhi pakad sakta hai.",
+          "aur yahi wajah hai ki, bilkul andhere mein bhi,"
+        ],
+        "labels": [
+          "GHOR ANDHERE MEIN SHIKAAR",
+          "CHHIPA HUA SHIKAAR",
+          "MASALS KI BIJLI",
+          "ALAG HI LEVEL",
+          "CHAMDI KE CHHED",
+          "ANDARUNEE SENSORS",
+          "SUPER FAST GEL",
+          "SABSE ZYADA SENSITIVE",
+          "INBUILT GPS",
+          "0.001 KELVIN",
+          ""
+        ],
+        "hook_text": "SHARK KI SECRET ELECTRIC SHAKTI 🦈"
+      },
+      "tags": [
+        "sharks",
+        "oceanlife",
+        "wildlife",
+        "naturefacts",
+        "kyasachhai",
+        "sciencefacts"
+      ]
     }
   }
 }
