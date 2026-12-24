@@ -16445,6 +16445,10 @@
       {
         "t": "2026-12-24T00:11:14Z",
         "msg": "T2c done; files ['T2c_raw.mp4', 'T2c_frames_0s.jpg', 'T2c_frames_1s.jpg', 'T2c_frames_2s.jpg', 'T2c_frames_3s.jpg', 'T2c_frames_4s.jpg', 'T2c_frames_5s.jpg']"
+      },
+      {
+        "t": "2026-12-24T00:16:59Z",
+        "msg": "normal Shorts monthly fal.ai limit: $0.0 -> $30.00"
       }
     ],
     "halts": {}
