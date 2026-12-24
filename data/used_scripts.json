@@ -1920,5 +1920,14 @@
     "hook_style": "you_body",
     "hook": "This tiny fish lives entirely inside a living sea cucumber's rear end.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "classic-elephant-mirror",
+    "title": "Elephants Recognize Themselves in Mirrors",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Elephants can recognize themselves in a mirror.",
+    "date": "2026-12-24"
   }
 ]
