@@ -15404,7 +15404,8 @@
         "used_by": [
           "KF5"
         ],
-        "date": "2026-12-24T00:45:13Z"
+        "date": "2026-12-24T00:45:13Z",
+        "closed": "KF6 released unused on 2026-12-24T00:54:59Z (owner)"
       }
     ],
     "tests": {
@@ -16606,6 +16607,10 @@
       {
         "t": "2026-12-24T00:49:03Z",
         "msg": "KF5 done; files ['KF5.png']"
+      },
+      {
+        "t": "2026-12-24T00:54:59Z",
+        "msg": "authorisation ['KF5', 'KF6'] closed: KF6 released; it counts at Rs 14.15 spent"
       }
     ],
     "halts": {}
