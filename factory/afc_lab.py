@@ -120,8 +120,9 @@ def _steps():
     # Compositing assets (owner, Dec 24): each fighter alone in a measured stance, then the empty arena.
     # Generated one at a time; each needs the previous asset generated AND approved by MOE first.
     for tid, bases, after in (("SUL1", ["M1e.png", "pose_guide_sultan.png"], None),
-                              ("TOO1", ["M2f.png", "pose_guide_toofan.png"], "SUL1"),
-                              ("ARENA1", ["arena_guide_cam01.png"], "TOO1")):
+                              # cam02 (owner, Dec 24): lower cage-side camera; SUL1 doubles as the light/camera reference
+                              ("TOO1", ["M2f.png", "pose_guide_toofan_v2.png", "@SUL1_asset"], "SUL1"),
+                              ("ARENA1", ["arena_guide_cam02.png"], "TOO1")):
         exp = (1120 * 120 + 550 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
         up = (1120 * 120 + 3300 * 12 + 1000 * 2) / 1e6 + 0.0011 * len(bases)
         s[tid] = {"kind": "edit", "who": "asset", "bases": bases, "needs": [f"{after}_asset"] if after else [],
