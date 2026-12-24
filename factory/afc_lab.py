@@ -62,6 +62,8 @@ VIDEO = {  # code -> (fal endpoint, $ per second, start-image field, extra body)
           {"resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 2412, "generate_audio": True}),
     "c": ("fal-ai/kling-video/v3/pro/image-to-video", 0.168, "start_image_url",
           {"generate_audio": True, "cfg_scale": 0.5}),     # + negative_prompt from the pack
+    "d": ("bytedance/seedance-2.0/fast/image-to-video", 0.2419, "image_url",      # owner-approved Dec 24, 720p price
+          {"resolution": "720p", "aspect_ratio": "9:16", "generate_audio": True}),
 }
 CLIP_S = 5
 MINIMAX_OVERRUN_S = 0.7   # fal (checked Dec 23): H3 output "can run up to about 0.7 s longer", billed per second made
@@ -73,9 +75,10 @@ STAGE2_SHOTS = {"T1": ("KF1", 4), "T2": ("KF1", 5), "T3": ("KF1", 5), "T4": ("KF
                 "C1": ("KFC1", 5),
                 "C2": ("KFC1", 5),   # jab - slip - counter (Kling 3 Pro only, owner Dec 24)
                 "C3": ("KFC1", 3),   # step-in with an end frame (H3 Max Turbo, owner Dec 24)
-                "C4": ("KFC1", 3)}   # straight punch to end keyframe KFC3 (technical test, owner Dec 24)
+                "C4": ("KFC1", 3),   # straight punch to end keyframe KFC3 (technical test, owner Dec 24)
+                "C5": ("KFC1", 4)}   # same punch on Seedance 2.0 Fast (owner Dec 24)
 # Optional end keyframe per shot (owner, Dec 24): must be approved before the clip can run.
-STAGE2_END = {"C3": "KFC2", "C4": "KFC3"}
+STAGE2_END = {"C3": "KFC2", "C4": "KFC3", "C5": "KFC3"}
 IMAGE_SETTINGS = {"type": "image", "mime_type": "image/png", "aspect_ratio": "9:16", "image_size": "2K"}
 PACK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "afc_test_pack1.json")  # prompts, word for word from the Claude Doc
 

@@ -57,6 +57,7 @@ PRICE = {"fal-ai/nano-banana": ("img", 0.0398), "fal-ai/nano-banana/edit": ("img
          "minimax/h3-max-turbo/image-to-video": ("s", 0.04, 0.7), "minimax/h3-max/image-to-video": ("s", 0.08, 0.7),
          "minimax/h3-max-turbo/text-to-video": ("s", 0.04, 0.7),
          "fal-ai/kling-video/v3/pro/image-to-video": ("s", 0.168, 0.0),
+         "bytedance/seedance-2.0/fast/image-to-video": ("s", 0.2419, 0.0),   # 720p, audio same price (Dec 24)
          "fal-ai/bytedance/seedance/v1/pro/fast/text-to-video": ("max", 0.30),
          "openrouter/router/vision": ("max", 0.05), "openrouter/router": ("max", 0.05)}
 
