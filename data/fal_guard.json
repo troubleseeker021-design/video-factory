@@ -108,7 +108,7 @@
  },
  "settled": {
   "2026-12": {
-   "AFC": 4.3022,
+   "AFC": 6.8797,
    "normal Shorts": 2.2575,
    "stock-clip selection": 1.407
   }
@@ -1693,7 +1693,10 @@
    "endpoint": "bytedance/seedance-2.6/image-to-video",
    "workflow": "AFC",
    "max_usd": 2.5775,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 2.5775,
+   "basis": "listed price",
+   "done": "2026-12-24T23:48:50Z"
   }
  },
  "envelopes": {
@@ -1912,9 +1915,10 @@
    "run": "51688510930",
    "workflow": "AFC",
    "usd": 2.5775,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-24T23:45:45Z",
-   "updated": "2026-12-24T23:45:45Z"
+   "updated": "2026-12-24T23:45:45Z",
+   "done": "2026-12-24T23:49:28Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
