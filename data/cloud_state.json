@@ -15418,7 +15418,7 @@
           "T2c"
         ],
         "max_inr": 80.64,
-        "spent_inr": 80.64,
+        "spent_inr": 67.2,
         "retry": false,
         "used_by": [
           "T2c"
@@ -16465,7 +16465,7 @@
         "attempt": 1,
         "est_inr": 80.64,
         "upper_inr": 80.64,
-        "billed_inr": null,
+        "billed_inr": 67.2,
         "started": "2026-12-24T00:08:58Z",
         "authorisation": "2026-12-24T00:07:19Z",
         "model": "fal-ai/kling-video/v3/pro/image-to-video",
@@ -16496,7 +16496,8 @@
           "T2c_frames_3s.jpg",
           "T2c_frames_4s.jpg",
           "T2c_frames_5s.jpg"
-        ]
+        ],
+        "reconciled": "2026-12-24T06:24:11Z"
       },
       "KF5": {
         "step": "KF5",
@@ -17893,6 +17894,14 @@
       {
         "t": "2026-12-24T06:21:47Z",
         "msg": "T1c: reservation Rs 64.51 replaced by the confirmed bill Rs 53.76"
+      },
+      {
+        "t": "2026-12-24T06:24:11Z",
+        "msg": "T2c billed Rs 67.2 (confirmed by MOE)"
+      },
+      {
+        "t": "2026-12-24T06:24:11Z",
+        "msg": "T2c: reservation Rs 80.64 replaced by the confirmed bill Rs 67.2"
       }
     ],
     "halts": {}
