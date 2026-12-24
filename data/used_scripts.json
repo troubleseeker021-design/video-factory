@@ -1902,5 +1902,14 @@
     "hook_style": "secret",
     "hook": "India's rivers hide a giant catfish that eats human meat.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "classic-olympus-mons",
+    "title": "The Tallest Mountain Is on Mars",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "The tallest volcano in the solar system is two and a half times taller than Everest.",
+    "date": "2026-12-24"
   }
 ]
