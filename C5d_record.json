@@ -1,0 +1,41 @@
+{
+ "step": "C5d",
+ "kind": "clip",
+ "status": "done",
+ "attempt": 1,
+ "est_inr": 92.89,
+ "upper_inr": 92.89,
+ "billed_inr": null,
+ "started": "2026-12-24T05:32:01Z",
+ "authorisation": "2026-12-24T05:29:01Z",
+ "model": "bytedance/seedance-2.0/fast/image-to-video",
+ "prompt": "One continuous 4-second shot from a locked-off, stationary cage-side broadcast camera at natural real-time fighting speed. No camera movement, no zoom, no cuts, no slow motion.\n\nThe first image is the start and the last image is the exact end of the shot. Inside the AFC cage, the black silverback gorilla fighter on the left holds his guard with small, tense adjustments until about 3 seconds, then throws one explosive straight punch that takes only about a third of a second toward the red kangaroo fighter: his shoulder turns forward, his hips rotate, his weight drives from the rear foot onto the front foot with a short half step, and his arm snaps out fully extended, finishing exactly as in the last image. The punch is sudden and fast, never a slow, gradual reach. His other glove stays high by his chin. The kangaroo on the right holds his defensive southpaw guard the whole time, gloves high, eyes on the gorilla. One punch only, no second punch, no counterattack.\n\nBoth fighters keep exactly their appearance from the first image: the gorilla's black fur stays black, the kangaroo's red-brown fur, both faces, gloves, shorts and body proportions stay identical. Nothing transforms, merges or changes colour. Feet step cleanly; nothing slides or floats. The printed AFC XXI logo on the floor stays perfectly still. The animal crowd behind the fence reacts only slightly; nobody holds up signs, placards or screens, and no writing appears anywhere.\n\nSound: natural sound only: the gorilla's short explosive grunt as he punches, the whoosh of the glove, a firm footfall on the canvas, the kangaroo's quick breathing and a subtle animal crowd murmur. No music, no commentary, no human voices or speech.",
+ "settings_sent": {
+  "image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC1.png",
+  "duration": "4",
+  "resolution": "720p",
+  "aspect_ratio": "9:16",
+  "generate_audio": true,
+  "end_image_url": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/afc-tests/KFC3.png"
+ },
+ "provider_answer": {
+  "video": {
+   "url": "https://v3b.fal.media/files/b/0ab7ab19/6CbSYsRk9bysWyVe_r-1m_video.mp4",
+   "content_type": "video/mp4",
+   "file_name": "video.mp4",
+   "file_size": 1099628
+  },
+  "seed": 150452466
+ },
+ "result_file": "C5d_raw.mp4",
+ "finished": "2026-12-24T05:35:03Z",
+ "fal_reservation": "51518340596-082eb16a9c",
+ "files": [
+  "C5d_raw.mp4",
+  "C5d_frames_0s.jpg",
+  "C5d_frames_1s.jpg",
+  "C5d_frames_2s.jpg",
+  "C5d_frames_3s.jpg",
+  "C5d_frames_4s.jpg"
+ ]
+}
