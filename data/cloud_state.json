@@ -128,6 +128,50 @@
       "message_id": 1294,
       "created": "2026-12-25T17:36:35.346471",
       "scheduled": true
+    },
+    "5f887ef91b": {
+      "vid": "20261225-222235-the-fluffy-caterpillar-with-an-excruciating-sting-hi",
+      "post": {
+        "title": "Puss Caterpillar Ka Khaufnak Sach",
+        "created": "2026-12-25T22:28:59",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Ped par dikhe is cute aur fluffy puss caterpillar ko chhoone ki galti mat karna.",
+        "series": "Anokhe Jaanwar #80",
+        "question": "Kya aap 1000 dollar ke liye ise touch karoge, yes or no?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "danger_warning",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Puss Caterpillar Ka Khaufnak Sach | Anokhe Jaanwar #80 #shorts",
+          "description": "Yeh cute aur fluffy lagta hai par iske baalon ke neeche zehrile kaante hain! 🐛\n\n👇 Kya aap 1000 dollar ke liye ise touch karoge, yes or no?\n\n#animals #nature #bugs #insects #wildlife #pusscaterpillar #shorts",
+          "tags": [
+            "animals",
+            "nature",
+            "bugs",
+            "insects",
+            "wildlife",
+            "pusscaterpillar",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh cute aur fluffy lagta hai par iske baalon ke neeche zehrile kaante hain! 🐛 #animals #nature #bugs #insects #wildlife #pusscaterpillar #fyp #facts",
+        "instagram": "Puss Caterpillar Ka Khaufnak Sach\n\nYeh cute aur fluffy lagta hai par iske baalon ke neeche zehrile kaante hain! 🐛\n\n👇 Kya aap 1000 dollar ke liye ise touch karoge, yes or no?\n\n#animals #nature #facts",
+        "facebook": "Anokhe Jaanwar #80 🔎 Yeh cute aur fluffy lagta hai par iske baalon ke neeche zehrile kaante hain! 🐛\n\n👇 Kya aap 1000 dollar ke liye ise touch karoge, yes or no?\n\n#animals #nature #bugs #insects #wildlife #pusscaterpillar",
+        "script": "Ped par dikhe is cute aur fluffy puss caterpillar ko chhoone ki galti mat karna. Dekhne mein yeh patti par rengta hua ek soft sa chhota khilona lagta hai. Lekin is cute baalon wale look ke neeche zehrile kaante chhipe hote hain. Jaise hi aap ise touch karte hain yeh kaante turant body mein zahar ghusa dete hain. Aur phir itna khatarnak dard hota hai jaise sach mein haddi toot gayi ho. Matlab samajho yeh kudrat ka sabse dhokha dene wala cute sa dangerous jeev hai. Kya aap 1000 dollar ke liye ise touch karoge haan ya naa? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIFEGsu7i1GvJwIQh1W7Mf21dmok19CAAIRCQACf5lwRSA08aX2RcaNPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/d9f965769177f292.jpg",
+      "message_id": 1296,
+      "created": "2026-12-25T22:29:05.270322",
+      "scheduled": true
     }
   },
   "history": [
@@ -14109,7 +14153,7 @@
     "Facebook": 1
   },
   "story_day": "2026-12-25",
-  "last_hi_only_slot": "2026-12-25 04:15",
+  "last_hi_only_slot": "2026-12-25 16:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-24 13:15",

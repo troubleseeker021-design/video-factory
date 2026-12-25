@@ -1992,5 +1992,14 @@
     "hook_style": "",
     "hook": "On Venus, a single day lasts longer than a year.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "the-fluffy-caterpillar-with-an-excruciating-sting",
+    "title": "The Fluffy Caterpillar With an Excruciating Sting",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never pet this fluffy puss caterpillar on a tree.",
+    "date": "2026-12-25"
   }
 ]
