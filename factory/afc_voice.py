@@ -8,7 +8,7 @@ import numpy as np
 S7_VIDEO = "E1S7f_raw.mp4"                               # original, never modified
 WINDOWS = [(0.70, 2.25), (2.60, 3.45), (3.80, 4.60)]    # measured speech in E1S7f
 MOUTH_BOX = (310, 490, 96, 50)                           # Shamsher's mouth in E1S7f (716x1284)
-PHRASES = ["A. F. C. zero zero one.", "Heavyweight title.", "Fight confirmed."]   # spoken form of the approved line
+PHRASES = ["A F C zero zero one.", "Heavyweight title.", "Fight confirmed."]   # spoken form: three separate letters, no full stops (run 1 lesson)
 MAX_STRETCH = 0.20
 EXTEND_INTO_PAUSE = 0.15                                 # free fallback: let a phrase run up to 0.15 s into the pause
 # (label, voice, pitch, processing) - starting points from AFC_VOICE_IDENTITY_REGISTER.md, NOT locked
@@ -22,7 +22,7 @@ CANDIDATES = [
 FX = {"royal": "highpass=f=60,equalizer=f=140:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,"
                "acompressor=threshold=-20dB:ratio=3:attack=8:release=140,aecho=1.0:1.0:38|74:0.10|0.06",
       "dry": "anull"}
-RATES = [f"{r:+d}%" for r in range(-35, 25, 5)]
+RATES = [f"{r:+d}%" for r in range(-35, 35, 5)]
 
 
 def _ff():
@@ -115,8 +115,9 @@ def audition(video_path, out_dir, push=None, send=None):
                 x, d, r = _phrase(text, voice, pitch, b - a, room, work, f"s{n}p{i}", mode)
                 end = b if (mode == "sync" or d <= (b - a) * 1.05) else min(b + room, a + d)   # free fallback: a little of the pause
                 ratio = d / (end - a)
-                if abs(ratio - 1) > MAX_STRETCH:
-                    raise RuntimeError(f"phrase {i + 1} natural length {d:.2f}s can't fit {a}-{b}s within limits")
+                if abs(ratio - 1) > MAX_STRETCH:            # keep going so MOE can still hear the voice
+                    rec.setdefault("does_not_fit", []).append(f"phrase {i + 1}: natural {d:.2f}s vs window {a}-{b}s")
+                    ratio = max(min(ratio, 1 + MAX_STRETCH), 1 - MAX_STRETCH)
                 src, dst = os.path.join(work, "in.wav"), os.path.join(work, "out.wav")
                 _write(src, x)
                 _run("-i", src, "-af", f"atempo={ratio:.5f}", "-ar", "48000", "-ac", "1", dst)
@@ -139,7 +140,8 @@ def audition(video_path, out_dir, push=None, send=None):
             _write(solo, np.concatenate([np.concatenate([d, np.zeros(int(0.35 * 48000))]) for d in dry_all]))
             rec["lipsync"] = _lipsync(video_path, dry_track)
             lag0, best, lag = rec["lipsync"]
-            rec["sync_check"] = ("PASS" if best >= base_score[1] * 0.85 and abs(lag) <= 0.1 else "REVIEW")
+            rec["sync_check"] = ("DOES NOT FIT" if rec.get("does_not_fit") else
+                                 "PASS" if best >= base_score[1] * 0.85 and abs(lag) <= 0.1 else "REVIEW")
             rec["files"] = [os.path.basename(mp4), os.path.basename(solo)]
         except Exception as e:
             rec["error"] = str(e)[:300]
