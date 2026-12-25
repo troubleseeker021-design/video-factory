@@ -1853,7 +1853,7 @@
     "1222-octopus-three-hearts-and-blue-blood-hi": {
       "topic": "Octopus three hearts and blue blood (Hindi)",
       "channel": "hi",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-22 19:16",
       "title": "Octopus Ke Paas 3 Dil Aur Neela Khoon Kyun Hota Hai?",
       "duration_s": 58,
@@ -1909,7 +1909,13 @@
         "KyaSachHai"
       ],
       "redone": "2026-12-23 00:41",
-      "checked": "2026-12-22 19:22"
+      "checked": "2026-12-22 19:22",
+      "posted": "2026-12-25 13:34",
+      "results": {
+        "YouTube": "https://youtube.com/shorts/XWT_FnMLC8Q",
+        "Facebook": "https://www.facebook.com/reel/1846912349686076",
+        "Instagram": "https://www.instagram.com/reel/DhX5T7tBnlX/"
+      }
     },
     "1224-shark-electric-sense-ampullae-of-lorenzi": {
       "topic": "Shark electric sense (ampullae of Lorenzini)",
