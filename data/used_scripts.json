@@ -1947,5 +1947,14 @@
     "hook_style": "contradiction",
     "hook": "Saw-scaled vipers don't hiss when threatened. They sizzle.",
     "date": "2026-12-24"
+  },
+  {
+    "id": "why-sea-lampreys-drill-into-living-flesh",
+    "title": "Why Sea Lampreys Drill Into Living Flesh",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Sea lampreys latch onto fish skin using rows of circular teeth.",
+    "date": "2026-12-25"
   }
 ]
