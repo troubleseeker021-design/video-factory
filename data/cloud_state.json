@@ -6892,6 +6892,36 @@
       },
       "instagram": "A Day on Venus Is Longer Than a Year\n\nYour birthday would come before tomorrow on Venus 🪐\n\n👇 Did you already know this?\n\n#space #venus #facts",
       "channel": "en"
+    },
+    {
+      "title": "Why an Octopus Has 3 Hearts and Blue Blood",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/gdCLKbAWoC4",
+        "Facebook": "https://www.facebook.com/reel/2256759488588180",
+        "Instagram": "https://www.instagram.com/reel/DhYzcmviZCa/"
+      },
+      "created": "2026-12-25T22:02:00",
+      "theme": "realistic",
+      "hook": "",
+      "series": "",
+      "hook_style": "",
+      "visual_mode": "real",
+      "file_id": null,
+      "youtube": {
+        "title": "Why an Octopus Has 3 Hearts and Blue Blood #shorts",
+        "description": "Octopuses have three hearts and copper-rich blue blood! What surprised you most about their body? Send this to someone who loves weird ocean creatures! #octopus #marinelife #wildlife #ocean #naturefacts #hiddenfactshq #shorts",
+        "tags": [
+          "octopus",
+          "marinelife",
+          "wildlife",
+          "ocean",
+          "naturefacts",
+          "hiddenfactshq"
+        ]
+      },
+      "instagram": "Octopuses have three hearts and copper-rich blue blood! What surprised you most about their body? Send this to someone who loves weird ocean creatures! #octopus #marinelife #wildlife #ocean #naturefacts #hiddenfactshq",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-25 11:15",
@@ -14092,7 +14122,8 @@
     "en 2026-12-21 16:00",
     "hi 2026-12-23 19:00",
     "en 2026-12-23 16:00",
-    "hi 2026-12-25 19:00"
+    "hi 2026-12-25 19:00",
+    "en 2026-12-25 16:00"
   ],
   "real_hist_backfill": true,
   "omni_skits": [
