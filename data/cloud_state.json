@@ -85,6 +85,49 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "759294317e": {
+      "vid": "20261225-033442-wow-signal-hi",
+      "post": {
+        "title": "1977 Ka Unexplained Wow Signal",
+        "created": "2026-12-25T03:38:44",
+        "source": "bank",
+        "theme": "space",
+        "hook": "1977 mein ek telescope ko itna ajeeb signal mila ki scientist ne paper par Wow likh diya.",
+        "series": "Antariksh Ke Raaz #12",
+        "question": "Kya aapko lagta hai space mein aliens hain?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "1977 Ka Unexplained Wow Signal | Antariksh Ke Raaz #12 #shorts",
+          "description": "1977 ka sabse bada antariksh ka raaz 👽📡\n\n👇 Kya aapko lagta hai space mein aliens hain?\n\n#space #aliens #mystery #astronomy #sciencefacts #shorts #shorts",
+          "tags": [
+            "space",
+            "aliens",
+            "mystery",
+            "astronomy",
+            "sciencefacts",
+            "shorts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "1977 ka sabse bada antariksh ka raaz 👽📡 #space #aliens #mystery #astronomy #sciencefacts #shorts #fyp #facts",
+        "instagram": "1977 Ka Unexplained Wow Signal\n\n1977 ka sabse bada antariksh ka raaz 👽📡\n\n👇 Kya aapko lagta hai space mein aliens hain?\n\n#space #aliens #facts",
+        "facebook": "Antariksh Ke Raaz #12 🔎 1977 ka sabse bada antariksh ka raaz 👽📡\n\n👇 Kya aapko lagta hai space mein aliens hain?\n\n#space #aliens #mystery #astronomy #sciencefacts #shorts",
+        "script": "1977 mein ek telescope ko itna ajeeb signal mila ki scientist ne paper par Wow likh diya. Ohio ka Big Ear telescope space mein aliens ke nishan scan kar raha tha. Achanak sirf 72 seconds ke liye ek bahut strong signal dikhai diya. Yeh usi frequency par tha jo scientists ke mutabiq aliens use kar sakte hain. Iske baad scientists ne aasmaan ke us hisse par baar baar telescope lagaya. Lekin wo signal aaj tak dobara kabhi sunai nahi diya. Aur aaj tak kisi ko nahi pata ki wo signal asal mein tha kya. Kya aapko lagta hai space mein aliens hain? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFBGst5aIvCLrAphiREvV8TQ7ddaFPAAKsCQACf5loRWFbzn8IXKgYPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/0e17e9ce3fc8b4d4.jpg",
+      "message_id": 1284,
+      "created": "2026-12-25T03:40:21.959382",
+      "scheduled": true
     }
   },
   "history": [
@@ -6765,6 +6808,38 @@
         }
       },
       "stats_at": "2026-12-24T11:00:52"
+    },
+    {
+      "title": "The Wow! Signal Was Never Explained",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/jjOw1_U62fg",
+        "Facebook": "https://www.facebook.com/reel/4748769438744273",
+        "Instagram": "https://www.instagram.com/reel/DhW1SaDq2LW/"
+      },
+      "created": "2026-12-25T03:36:27",
+      "theme": "space",
+      "hook": "In 1977, a telescope picked up a signal so strange, an astronomer wrote 'Wow!' next to it.",
+      "series": "Space Secrets #12",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFAWst5Uf3iIWx8tj1k1lHzxjjgR0wAAKrCQACf5loRTqLh3TKzUvuPQQ",
+      "youtube": {
+        "title": "The Wow! Signal Was Never Explained | Space Secrets #12 #shorts",
+        "description": "Still unexplained 👽📡\n\n👇 Would you want to see this in person?\n\n#space #aliens #mystery #astronomy #didyouknow #unexplained #shorts",
+        "tags": [
+          "space",
+          "aliens",
+          "mystery",
+          "astronomy",
+          "didyouknow",
+          "unexplained",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Wow! Signal Was Never Explained\n\nStill unexplained 👽📡\n\n👇 Would you want to see this in person?\n\n#space #aliens #facts",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-24 19:15",
@@ -18235,6 +18310,5 @@
       }
     ],
     "halts": {}
-  },
-  "make_after": "2026-12-25T03:20"
+  }
 }

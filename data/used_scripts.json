@@ -1965,5 +1965,14 @@
     "hook_style": "secret",
     "hook": "Centipedes hide a terrifying secret: their venomous fangs are legs.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "wow-signal",
+    "title": "The Wow! Signal Was Never Explained",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "In 1977, a telescope picked up a signal so strange, an astronomer wrote 'Wow!' next to it.",
+    "date": "2026-12-25"
   }
 ]
