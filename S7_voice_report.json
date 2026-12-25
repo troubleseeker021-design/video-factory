@@ -1,0 +1,111 @@
+[
+ {
+  "sample": 0,
+  "label": "original S7 native voice (reference)",
+  "lipsync": [
+   0.306,
+   0.335,
+   -0.042
+  ]
+ },
+ {
+  "sample": 1,
+  "label": "Prabhat - mature baritone, royal [sync]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-12Hz",
+  "fx": "royal",
+  "mode": "sync",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 2,
+  "label": "Prabhat - mature baritone, royal [natural]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-12Hz",
+  "fx": "royal",
+  "mode": "natural",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 3,
+  "label": "Prabhat - deeper, controlled menace [sync]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-22Hz",
+  "fx": "royal",
+  "mode": "sync",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.07s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 4,
+  "label": "Prabhat - deeper, controlled menace [natural]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-22Hz",
+  "fx": "royal",
+  "mode": "natural",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.07s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 5,
+  "label": "Madhur - Desi gravitas (English line) [sync]",
+  "voice": "hi-IN-MadhurNeural",
+  "pitch": "-14Hz",
+  "fx": "royal",
+  "mode": "sync",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.14s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 6,
+  "label": "Madhur - Desi gravitas (English line) [natural]",
+  "voice": "hi-IN-MadhurNeural",
+  "pitch": "-14Hz",
+  "fx": "royal",
+  "mode": "natural",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.14s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 7,
+  "label": "Madhur - deeper, cold authority [sync]",
+  "voice": "hi-IN-MadhurNeural",
+  "pitch": "-24Hz",
+  "fx": "royal",
+  "mode": "sync",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.15s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 8,
+  "label": "Madhur - deeper, cold authority [natural]",
+  "voice": "hi-IN-MadhurNeural",
+  "pitch": "-24Hz",
+  "fx": "royal",
+  "mode": "natural",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.15s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 9,
+  "label": "Prabhat - dry reference (no processing) [sync]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-12Hz",
+  "fx": "dry",
+  "mode": "sync",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+ },
+ {
+  "sample": 10,
+  "label": "Prabhat - dry reference (no processing) [natural]",
+  "voice": "en-IN-PrabhatNeural",
+  "pitch": "-12Hz",
+  "fx": "dry",
+  "mode": "natural",
+  "phrases": [],
+  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+ }
+]
