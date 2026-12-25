@@ -85,6 +85,49 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "fcf49d85ce": {
+      "vid": "20261225-102508-classic-bananas-berries-hi",
+      "post": {
+        "title": "Kela Berry Hai Strawberry Nahi",
+        "created": "2026-12-25T10:28:06",
+        "source": "bank",
+        "theme": "nature",
+        "hook": "Science ke hisaab se kela actually ek berry hai lekin strawberry bilkul nahi.",
+        "series": "Kudrat Ke Raaz #33",
+        "question": "Kela pasand hai ya strawberry?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Kela Berry Hai Strawberry Nahi | Kudrat Ke Raaz #33 #shorts",
+          "description": "Botany ka sabse bada jhol 🍌🍓\n\n👇 Kela pasand hai ya strawberry?\n\n#foodfacts #sciencefacts #kela #didyouknow #shorts #facts #shorts",
+          "tags": [
+            "foodfacts",
+            "sciencefacts",
+            "kela",
+            "didyouknow",
+            "shorts",
+            "facts",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Botany ka sabse bada jhol 🍌🍓 #foodfacts #sciencefacts #kela #didyouknow #shorts #facts #fyp #facts",
+        "instagram": "Kela Berry Hai Strawberry Nahi\n\nBotany ka sabse bada jhol 🍌🍓\n\n👇 Kela pasand hai ya strawberry?\n\n#foodfacts #sciencefacts #facts",
+        "facebook": "Kudrat Ke Raaz #33 🔎 Botany ka sabse bada jhol 🍌🍓\n\n👇 Kela pasand hai ya strawberry?\n\n#foodfacts #sciencefacts #kela #didyouknow #shorts #facts",
+        "script": "Science ke hisaab se kela actually ek berry hai lekin strawberry bilkul nahi. Dekho botany mein berry sirf wo fruit hai jo 1 flower aur 1 ovary se banta hai. Is rule se kela angoor tamatar aur avocado sab berries ban jaate hain. Strawberry nahi kyunki uske bahar dikhne waale chhote daane hi asli fruits hain. Matlab jiske naam mein berry hai wo berry nahi aur kela secret berry hai. Kaunsa fruit fact sunkar sabse zyada jhatka laga comment karo. Kela pasand hai ya strawberry? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFB2suRTnQyv0-gUpKZ33-AV-j2XFXAAK3CAACf5lwRake-f3CYBkFPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/c6e3f23c31a15fd5.jpg",
+      "message_id": 1287,
+      "created": "2026-12-25T10:28:12.469691",
+      "scheduled": true
     }
   },
   "history": [
@@ -13871,8 +13914,8 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-24",
-  "last_hi_only_slot": "2026-12-24 16:15",
+  "story_day": "2026-12-25",
+  "last_hi_only_slot": "2026-12-25 04:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-24 13:15",

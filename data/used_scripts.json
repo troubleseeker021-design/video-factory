@@ -1974,5 +1974,14 @@
     "hook_style": "",
     "hook": "In 1977, a telescope picked up a signal so strange, an astronomer wrote 'Wow!' next to it.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "classic-bananas-berries",
+    "title": "Bananas Are Berries. Strawberries Aren't.",
+    "theme": "nature",
+    "format": "story",
+    "hook_style": "",
+    "hook": "Botanically, a banana is a berry. A strawberry is not.",
+    "date": "2026-12-25"
   }
 ]
