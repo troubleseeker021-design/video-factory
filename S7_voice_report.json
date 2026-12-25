@@ -15,8 +15,48 @@
   "pitch": "-12Hz",
   "fx": "royal",
   "mode": "sync",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.25
+    ],
+    "rate": "+25%",
+    "natural_s": 1.56,
+    "stretch": 1.006,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     2.6,
+     3.45
+    ],
+    "rate": "+20%",
+    "natural_s": 0.84,
+    "stretch": 0.988,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     3.8,
+     4.6
+    ],
+    "rate": "+15%",
+    "natural_s": 0.81,
+    "stretch": 1.013,
+    "used_pause": 0.0
+   }
+  ],
+  "lipsync": [
+   0.309,
+   0.309,
+   0.0
+  ],
+  "sync_check": "PASS",
+  "files": [
+   "S7_voice_1.mp4",
+   "S7_voice_1_voice_only.wav"
+  ]
  },
  {
   "sample": 2,
@@ -25,8 +65,48 @@
   "pitch": "-12Hz",
   "fx": "royal",
   "mode": "natural",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.4
+    ],
+    "rate": "+5%",
+    "natural_s": 1.86,
+    "stretch": 1.094,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     2.6,
+     3.6
+    ],
+    "rate": "-10%",
+    "natural_s": 1.12,
+    "stretch": 1.12,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     3.8,
+     4.75
+    ],
+    "rate": "-10%",
+    "natural_s": 1.05,
+    "stretch": 1.105,
+    "used_pause": 0.15
+   }
+  ],
+  "lipsync": [
+   0.098,
+   0.26,
+   -0.083
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_2.mp4",
+   "S7_voice_2_voice_only.wav"
+  ]
  },
  {
   "sample": 3,
@@ -35,8 +115,48 @@
   "pitch": "-22Hz",
   "fx": "royal",
   "mode": "sync",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.07s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.25
+    ],
+    "rate": "+25%",
+    "natural_s": 1.56,
+    "stretch": 1.006,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     2.6,
+     3.45
+    ],
+    "rate": "+20%",
+    "natural_s": 0.84,
+    "stretch": 0.988,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     3.8,
+     4.6
+    ],
+    "rate": "+20%",
+    "natural_s": 0.78,
+    "stretch": 0.975,
+    "used_pause": 0.0
+   }
+  ],
+  "lipsync": [
+   0.309,
+   0.309,
+   0.0
+  ],
+  "sync_check": "PASS",
+  "files": [
+   "S7_voice_3.mp4",
+   "S7_voice_3_voice_only.wav"
+  ]
  },
  {
   "sample": 4,
@@ -45,8 +165,48 @@
   "pitch": "-22Hz",
   "fx": "royal",
   "mode": "natural",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.07s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.4
+    ],
+    "rate": "+5%",
+    "natural_s": 1.83,
+    "stretch": 1.076,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     2.6,
+     3.6
+    ],
+    "rate": "-10%",
+    "natural_s": 1.11,
+    "stretch": 1.11,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     3.8,
+     4.75
+    ],
+    "rate": "-10%",
+    "natural_s": 1.04,
+    "stretch": 1.095,
+    "used_pause": 0.15
+   }
+  ],
+  "lipsync": [
+   0.089,
+   0.248,
+   -0.083
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_4.mp4",
+   "S7_voice_4_voice_only.wav"
+  ]
  },
  {
   "sample": 5,
@@ -55,8 +215,48 @@
   "pitch": "-14Hz",
   "fx": "royal",
   "mode": "sync",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.14s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.25
+    ],
+    "rate": "+25%",
+    "natural_s": 1.54,
+    "stretch": 0.994,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     2.6,
+     3.45
+    ],
+    "rate": "+30%",
+    "natural_s": 0.85,
+    "stretch": 1.0,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     3.8,
+     4.6
+    ],
+    "rate": "+25%",
+    "natural_s": 0.78,
+    "stretch": 0.975,
+    "used_pause": 0.0
+   }
+  ],
+  "lipsync": [
+   0.267,
+   0.278,
+   -0.042
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_5.mp4",
+   "S7_voice_5_voice_only.wav"
+  ]
  },
  {
   "sample": 6,
@@ -65,8 +265,48 @@
   "pitch": "-14Hz",
   "fx": "royal",
   "mode": "natural",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.14s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.4
+    ],
+    "rate": "+5%",
+    "natural_s": 1.82,
+    "stretch": 1.071,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     2.6,
+     3.6
+    ],
+    "rate": "+0%",
+    "natural_s": 1.11,
+    "stretch": 1.11,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     3.8,
+     4.75
+    ],
+    "rate": "-5%",
+    "natural_s": 1.04,
+    "stretch": 1.095,
+    "used_pause": 0.15
+   }
+  ],
+  "lipsync": [
+   0.034,
+   0.245,
+   -0.083
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_6.mp4",
+   "S7_voice_6_voice_only.wav"
+  ]
  },
  {
   "sample": 7,
@@ -75,8 +315,48 @@
   "pitch": "-24Hz",
   "fx": "royal",
   "mode": "sync",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.15s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.25
+    ],
+    "rate": "+25%",
+    "natural_s": 1.54,
+    "stretch": 0.994,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     2.6,
+     3.45
+    ],
+    "rate": "+30%",
+    "natural_s": 0.86,
+    "stretch": 1.012,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     3.8,
+     4.6
+    ],
+    "rate": "+25%",
+    "natural_s": 0.78,
+    "stretch": 0.975,
+    "used_pause": 0.0
+   }
+  ],
+  "lipsync": [
+   0.273,
+   0.273,
+   0.0
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_7.mp4",
+   "S7_voice_7_voice_only.wav"
+  ]
  },
  {
   "sample": 8,
@@ -85,8 +365,48 @@
   "pitch": "-24Hz",
   "fx": "royal",
   "mode": "natural",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.15s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.4
+    ],
+    "rate": "+5%",
+    "natural_s": 1.83,
+    "stretch": 1.076,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     2.6,
+     3.6
+    ],
+    "rate": "+0%",
+    "natural_s": 1.11,
+    "stretch": 1.11,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     3.8,
+     4.75
+    ],
+    "rate": "-5%",
+    "natural_s": 1.03,
+    "stretch": 1.084,
+    "used_pause": 0.15
+   }
+  ],
+  "lipsync": [
+   0.042,
+   0.246,
+   -0.083
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_8.mp4",
+   "S7_voice_8_voice_only.wav"
+  ]
  },
  {
   "sample": 9,
@@ -95,8 +415,48 @@
   "pitch": "-12Hz",
   "fx": "dry",
   "mode": "sync",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.25
+    ],
+    "rate": "+25%",
+    "natural_s": 1.56,
+    "stretch": 1.006,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     2.6,
+     3.45
+    ],
+    "rate": "+20%",
+    "natural_s": 0.84,
+    "stretch": 0.988,
+    "used_pause": 0.0
+   },
+   {
+    "window": [
+     3.8,
+     4.6
+    ],
+    "rate": "+15%",
+    "natural_s": 0.81,
+    "stretch": 1.013,
+    "used_pause": 0.0
+   }
+  ],
+  "lipsync": [
+   0.309,
+   0.309,
+   0.0
+  ],
+  "sync_check": "PASS",
+  "files": [
+   "S7_voice_9.mp4",
+   "S7_voice_9_voice_only.wav"
+  ]
  },
  {
   "sample": 10,
@@ -105,7 +465,47 @@
   "pitch": "-12Hz",
   "fx": "dry",
   "mode": "natural",
-  "phrases": [],
-  "error": "phrase 1 natural length 2.08s can't fit 0.7-2.25s within limits"
+  "phrases": [
+   {
+    "window": [
+     0.7,
+     2.4
+    ],
+    "rate": "+5%",
+    "natural_s": 1.86,
+    "stretch": 1.094,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     2.6,
+     3.6
+    ],
+    "rate": "-10%",
+    "natural_s": 1.12,
+    "stretch": 1.12,
+    "used_pause": 0.15
+   },
+   {
+    "window": [
+     3.8,
+     4.75
+    ],
+    "rate": "-10%",
+    "natural_s": 1.05,
+    "stretch": 1.105,
+    "used_pause": 0.15
+   }
+  ],
+  "lipsync": [
+   0.102,
+   0.263,
+   -0.083
+  ],
+  "sync_check": "REVIEW",
+  "files": [
+   "S7_voice_10.mp4",
+   "S7_voice_10_voice_only.wav"
+  ]
  }
 ]
