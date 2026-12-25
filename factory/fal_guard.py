@@ -223,6 +223,12 @@ def _committed(d, flow, month):
     return round(tot, 4)
 
 
+def room(flow="AFC"):
+    """USD still free this month for a workflow (limit - settled - open reservations - other runs' envelopes)."""
+    d = _load()
+    return round(d["limits_usd"].get(flow, 0.0) - _committed(d, flow, _now()[:7]), 4)
+
+
 def halted():
     if _BROKEN:
         return {"since": "this run", "reason": "fal guard could not save: " + _BROKEN[0]}

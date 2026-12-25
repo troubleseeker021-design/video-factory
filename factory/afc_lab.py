@@ -552,6 +552,27 @@ def check():
     return found and not problems
 
 
+def _upgrade_funded(lab, tid, step):
+    """Owner rule (Dec 25): a Kling draft is sent only if its 1080p upgrade is ALREADY authorised and affordable,
+    so a good draft can never expire waiting for money. The upgrade itself still needs its own explicit run."""
+    up = f"{step['shot']}H"
+    ust = _steps().get(up) or {}
+    auth, left = _find_auth(lab, up, False, ust.get("upper_inr", 0))
+    if not auth:
+        _upgrade_funded.why = f"draft needs its upgrade {up} authorised first (up to Rs {ust.get('upper_inr')}; has Rs {left:.2f})"
+        return False
+    try:
+        free = fal_guard.room("AFC")
+    except Exception as e:                       # unreadable guard = not affordable
+        _upgrade_funded.why = f"fal guard unreadable ({str(e)[:80]})"
+        return False
+    need = round((step["upper_inr"] + ust["upper_inr"]) / USD_INR, 4)
+    if free + 1e-9 < need:
+        _upgrade_funded.why = f"AFC fal room ${free:.2f} < ${need:.2f} for draft + upgrade"
+        return False
+    return True
+
+
 # ------------------------------------------------------------------ main
 def run(task):
     if not LIVE and STATE_PATH == REAL_STATE:
@@ -575,6 +596,18 @@ def run(task):
             lab["authorizations"].append({"steps": names, "max_inr": amount, "spent_inr": 0.0, "retry": retry,
                                           "used_by": [], "date": _now()})
             _event(lab, f"authorised {names} up to Rs {amount}{' (retry)' if retry else ''}")
+        write_json(STATE_PATH, st)
+        return
+    if parts[0] == "afc_lab_voices":                    # afc_lab_voices:S7 - FREE voice auditions (edge-tts only)
+        from . import afc_voice
+        work = tempfile.mkdtemp(prefix="afc_voices_")
+        vid = os.path.join(work, afc_voice.S7_VIDEO)
+        with open(vid, "wb") as f:
+            f.write(_raw(afc_voice.S7_VIDEO))
+        send = (lambda path, cap: tg.send_video(chat, path, cap)) if chat else None
+        res = afc_voice.audition(vid, os.path.join(work, "out"), push=_push, send=send)
+        _event(lab, "S7 voice auditions: " + "; ".join(f"#{r['sample']} {r.get('sync_check', r.get('error', 'ref'))}"
+                                                        for r in res))
         write_json(STATE_PATH, st)
         return
     if parts[0] == "afc_lab_approve":
@@ -692,6 +725,8 @@ def run(task):
             reason = f"draft of {step['upgrade_of']} expired or expires within 2 minutes - not sent"
         elif step.get("upgrade_of") and (lab["tests"].get(step["upgrade_of"]) or {}).get("status") != "done":
             reason = f"{step['upgrade_of']} is not a finished draft"
+        elif step.get("shot", "").startswith("E1") and step["model"] == "e" and not _upgrade_funded(lab, tid, step):
+            reason = _upgrade_funded.why
         elif step.get("shot", "").startswith("E1") and not step.get("upgrade_of"):
             fname = lab["approved"].get(step["needs"][0])
             want = LOCKED_PIXELS.get(fname or "")
@@ -829,6 +864,12 @@ def run(task):
             rec["result_file"] = os.path.basename(clip)
         rec.update(status="done", finished=_now())
         _event(lab, f"{tid} done; files {[os.path.basename(f) for f in files]}")
+        exp_ms = ((rec.get("provider_answer") or {}).get("draft_expires_at") or 0)
+        if step["model"] == "e" and exp_ms:
+            left_min = (exp_ms / 1000 - _dt.datetime.now(_dt.timezone.utc).timestamp()) / 60
+            when = _dt.datetime.fromtimestamp(exp_ms / 1000, _dt.timezone.utc).strftime("%H:%M UTC")
+            rec["draft_valid_until"] = when
+            _event(lab, f"{tid} DRAFT valid until {when} ({left_min:.0f} min left) - review now; upgrade only on MOE's word")
     except Exception as e:
         outcome = _outcome(e, step["kind"])
         if outcome == "blocked":    # the shared guard stopped it before anything was sent: certain zero cost
