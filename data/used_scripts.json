@@ -1983,5 +1983,14 @@
     "hook_style": "",
     "hook": "Botanically, a banana is a berry. A strawberry is not.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "classic-venus-day",
+    "title": "A Day on Venus Is Longer Than a Year",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "On Venus, a single day lasts longer than a year.",
+    "date": "2026-12-25"
   }
 ]
