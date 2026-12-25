@@ -1956,5 +1956,14 @@
     "hook_style": "you_body",
     "hook": "Sea lampreys latch onto fish skin using rows of circular teeth.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "why-centipede-fangs-are-not-actually-teeth",
+    "title": "Why Centipede Fangs Are Not Actually Teeth",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Centipedes hide a terrifying secret: their venomous fangs are legs.",
+    "date": "2026-12-25"
   }
 ]
