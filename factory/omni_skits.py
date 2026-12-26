@@ -496,6 +496,8 @@ def write_script(cfg, st):
                      temperature=1.0, paid_backup=True)
     if not sk or len(sk.get("beats") or []) < BEATS or not sk.get("cast"):
         raise RuntimeError(f"no usable script ({str(sk)[:150]})")
+    if banned(sk):  # owner rule, enforced in code (the prompt ban alone let a guinea pig through on Dec 17)
+        raise RuntimeError("script used a banned animal (pig / guinea pig family) - not sent")
     fixes, review = [], {}
     for rnd in range(2):  # the story editor improves, scores and rewrites (twice at most, under Rs 1 in all)
         ed = gemini_json(cfg2, EDITOR.format(script=json.dumps({k: v for k, v in sk.items() if not k.startswith("_")},
@@ -656,9 +658,31 @@ def _dispatch(task):
     return r.status_code in (200, 204)
 
 
+BANNED_RE = re.compile(r"\b(guinea[\s-]*pigs?|pigs?|piglets?|hogs?|boars?|swine|suar)\b", re.I)
+
+
+def banned(sk):
+    """Owner rule: no pigs, piglets, hogs, boars or guinea pigs anywhere in a skit (cast, animals, lines, actions)."""
+    return bool(BANNED_RE.search(json.dumps(sk, ensure_ascii=False)))
+
+
+def reject_banned(st):
+    """Hard guard (owner, 26 Dec): any waiting script with a banned animal is rejected, never made."""
+    out = []
+    for sid, box in (st.get("omni_scripts") or {}).items():
+        if box.get("status") == "waiting" and banned(box.get("sk") or {}):
+            box["status"] = "rejected (banned animal)"
+            out.append(sid)
+    return out
+
+
 def on_button(st, action, sid, chat):
     """Called by the Telegram poll for the script buttons (sa = make video, sn = new script, sx = stop)."""
     box = st.setdefault("omni_scripts", {}).get(sid)
+    if box and box.get("status") == "waiting" and banned(box.get("sk") or {}):
+        box["status"] = "rejected (banned animal)"
+        tg.send_message(chat, "🚫 This script has a banned animal (pig / guinea pig family) - rejected, nothing made.")
+        return
     if not box or box.get("status") != "waiting":
         tg.send_message(chat, "That script was already handled.")
         return
@@ -681,6 +705,10 @@ def run(task="comedy_omni"):
     cfg = load_config()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     st = read_json(STATE_PATH, {})
+    gone = reject_banned(st)
+    if gone:
+        write_json(STATE_PATH, st)
+        log(f"Omni: rejected waiting script(s) with a banned animal: {', '.join(gone)}")
     if task == "comedy_omni":  # step 1: a checked script for MOE to approve - no video money
         try:
             sk = write_script(cfg, st)
@@ -713,6 +741,11 @@ def run(task="comedy_omni"):
     box = st.get("omni_scripts", {}).get(sid)
     if not box or box.get("status") != "approved":
         log(f"Omni make: script {sid!r} not found or not approved - nothing made")
+        return
+    if banned(box.get("sk") or {}):
+        box["status"] = "rejected (banned animal)"
+        write_json(STATE_PATH, st)
+        log(f"Omni make: script {sid!r} has a banned animal - rejected, nothing made")
         return
     sk = box["sk"]
     spent = sum(s.get("cost_inr", 0) for s in st.get("omni_skits", []))
