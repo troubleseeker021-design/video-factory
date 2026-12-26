@@ -2001,5 +2001,14 @@
     "hook_style": "danger_warning",
     "hook": "Never pet this fluffy puss caterpillar on a tree.",
     "date": "2026-12-25"
+  },
+  {
+    "id": "the-jewel-wasp-that-performs-brain-surgery",
+    "title": "The Jewel Wasp That Performs Brain Surgery",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your home cockroaches can be brain-hijacked by the emerald jewel wasp.",
+    "date": "2026-12-26"
   }
 ]
