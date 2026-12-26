@@ -60,3 +60,36 @@ def own_words(cfg, caption, source, title="", lang="en"):
     log("  caption still too close to the source - using a caption built from our own title")
     fb = (str(title).strip() or body.split(".")[0]).strip()
     return (fb + ("\n\n" + tags if tags else "")).strip()
+
+
+# ---- our own hashtags (owner, 26 Dec 2026) ---------------------------------------------------------------
+# Trend-bait tags that every channel copies onto every video say nothing about OUR video; they are dropped.
+GENERIC = {"fyp", "foryou", "foryoupage", "fy", "viral", "viralvideo", "viralshorts", "trending", "trend",
+           "explore", "explorepage", "reels", "reelsinstagram", "instagood", "tiktok", "xyzbca"}
+BRAND = {"en": "#HiddenFactsHQ", "hi": "#KyaSachHai"}
+
+
+def _tag(text):
+    """'purple frog' -> '#PurpleFrog' (letters and digits only)."""
+    words = re.findall(r"[A-Za-z0-9]+", str(text or ""))
+    return "#" + "".join(w[:1].upper() + w[1:] for w in words) if words else ""
+
+
+def own_tags(tags, subject="", lang="en", n=6):
+    """Our own hashtag set for THIS video: its subject tag, the writer's topic tags (most searched first), no copied
+    trend-bait tags, no duplicates, and our channel's brand tag. Returns at most n tags."""
+    out, seen = [], set()
+
+    def add(t):
+        t = "#" + re.sub(r"[^\w]", "", str(t).lstrip("#"))
+        k = t[1:].lower()
+        if len(k) >= 2 and k not in seen and k not in GENERIC:
+            seen.add(k); out.append(t)
+    for t in tags or []:
+        add(t)
+    subj = _tag(subject)
+    if subj and subj[1:].lower() not in seen:
+        out.insert(min(2, len(out)), subj); seen.add(subj[1:].lower())   # the video's own subject near the front
+    brand = BRAND.get(lang, BRAND["en"])
+    out = [t for t in out if t[1:].lower() != brand[1:].lower()][:max(n - 1, 1)]
+    return out + [brand]

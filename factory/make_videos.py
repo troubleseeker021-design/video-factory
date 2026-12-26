@@ -15,7 +15,9 @@ from .diary import note
 
 
 def _ig_tags(script, extra="#facts"):
-    """Only 3 hashtags on Instagram (limit is 5): the 2 most popular topic tags + #facts."""
+    """Only 3 hashtags on Instagram (limit is 5): the 2 most popular topic tags + our brand tag (owner, 26 Dec)."""
+    from .caption_guard import BRAND
+    extra = BRAND["hi" if script.get("lang") == "hi" else "en"]
     seen, out = set(), []
     for h in script.get("hashtags", []):
         h = "#" + str(h).lstrip("#").strip()
@@ -38,6 +40,12 @@ def _own_caption(script, cfg):
 
 def build_post_pack(script, cfg):
     script["caption"] = _own_caption(script, cfg)
+    try:  # owner, 26 Dec: our own hashtag set - the video's subject + topic tags + brand tag, no trend-bait copies
+        from .caption_guard import own_tags
+        script["hashtags"] = own_tags(script.get("hashtags", []), script.get("animal") or (script.get("keywords") or [""])[0],
+                                      "hi" if script.get("lang") == "hi" else "en")
+    except Exception as e:
+        log(f"  (own-hashtags step skipped: {str(e)[:80]})")
     tags = " ".join(script.get("hashtags", []))
     credits = ("\n\nImage credits:\n" + "\n".join(script["_credits"])) if script.get("_credits") else ""
     series = script.get("series_tag", "")
@@ -64,7 +72,7 @@ def build_post_pack(script, cfg):
             "description": f"{script['caption']}{ask}\n\n{tags} #shorts" + credits,
             "tags": [h.lstrip("#") for h in script.get("hashtags", [])] + ["shorts", "facts"],
         },
-        "tiktok": f"{script['caption']} {tags} #fyp #facts",
+        "tiktok": f"{script['caption']} {tags}",
         # Instagram allows max 5 hashtags (Dec 2025); we use 3. Searchable title first: IG search reads captions.
         "instagram": f"{script['title']}\n\n{script['caption']}{ask}\n\n{_ig_tags(script)}",
         "facebook": (f"{series} 🔎 " if series else "") + f"{script['caption']}{ask}\n\n{tags}",

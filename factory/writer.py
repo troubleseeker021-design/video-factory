@@ -124,8 +124,9 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
 - "title": catchy, under 60 characters, no hashtags.
 - "caption": 1-2 sentence social caption with 1 emoji, written in our own words (never copy or closely
   paraphrase a sentence from a source) and phrased differently every time - no stock openers or endings.
-- "hashtags": 6 relevant hashtags starting with #, ordered from the most popular and most searched
-  (big, widely used tags like #animals, #ocean, #space) to the most specific.
+- "hashtags": 6 relevant hashtags starting with #, chosen for THIS video (its subject, place, behaviour),
+  ordered from the most searched topic tag (like #animals, #ocean, #space) to the most specific.
+  Never generic trend-bait tags (#fyp, #viral, #trending, #foryou) and never the same set as a stock template.
 - "keywords": 3 simple stock-footage search terms (e.g. "ocean", "octopus underwater").
 - "theme": one of space, ocean, nature, history, body, science, animals, places, tech, mind, dark, money, love,
   whatif, survival, food
