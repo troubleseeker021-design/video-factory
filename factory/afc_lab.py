@@ -384,8 +384,12 @@ def _images_in(answer):
     return [f for f in found if f["step"] != "user_input"]
 
 
+BIG_TEXT = 20000   # owner, 26 Dec: no string this long is ever kept in the state file (GitHub's 100 MB file limit)
+
+
 def _strip_bytes(answer):
-    """The provider's full answer, kept for the record, with base64 image bytes replaced by their length."""
+    """The provider's full answer, kept for the record, with base64 image bytes replaced by their length and any
+    other huge blob (e.g. a 7 MB 'thought signature') replaced by its length + sha256 - the state file stays small."""
     a = copy.deepcopy(answer)
 
     def walk(node):
@@ -393,6 +397,8 @@ def _strip_bytes(answer):
             for k, v in list(node.items()):
                 if k == "data" and isinstance(v, str) and len(v) > 100:
                     node[k] = f"<{len(v)} base64 chars saved as a file>"
+                elif isinstance(v, str) and len(v) > BIG_TEXT:
+                    node[k] = f"<{len(v)} chars omitted, sha256 {hashlib.sha256(v.encode()).hexdigest()[:16]}>"
                 else:
                     walk(v)
         elif isinstance(node, list):
@@ -552,6 +558,24 @@ def check():
     return found and not problems
 
 
+def compact(path=None):
+    """Free, no network: strips huge blobs from every stored AFC provider answer (tests and their histories).
+    Keeps every record, cost, id and checksum; only the multi-megabyte strings go."""
+    path = path or STATE_PATH
+    before = os.path.getsize(path) if os.path.exists(path) else 0
+    st = read_json(path, {})
+    lab = st.get("afc_lab") or {}
+    n = 0
+    for tid, t in (lab.get("tests") or {}).items():
+        for rec in (t if isinstance(t, list) else [t]):
+            if isinstance(rec, dict) and isinstance(rec.get("provider_answer"), (dict, list)):
+                rec["provider_answer"] = _strip_bytes(rec["provider_answer"]); n += 1
+    write_json(path, st)
+    after = os.path.getsize(path)
+    log(f"AFC lab compact: {n} provider answers cleaned; state file {before / 1e6:.1f} MB -> {after / 1e6:.1f} MB")
+    return after < before or n == 0
+
+
 def _upgrade_funded(lab, tid, step):
     """Owner rule (Dec 25): a Kling draft is sent only if its 1080p upgrade is ALREADY authorised and affordable,
     so a good draft can never expire waiting for money. The upgrade itself still needs its own explicit run."""
@@ -579,6 +603,8 @@ def run(task):
         raise RuntimeError("afc lab: not a GitHub run - refusing to touch the real database")
     if task == "afc_lab_check":
         return check()
+    if task == "afc_lab_compact":  # free, one-time (owner, 26 Dec): shrink the state file below GitHub's 100 MB limit
+        return compact()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     parts = task.split(":")
     st = read_json(STATE_PATH, {})
