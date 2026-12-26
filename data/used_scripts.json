@@ -2064,5 +2064,14 @@
     "hook_style": "danger_warning",
     "hook": "Never touch a cute ball of striped eel catfish.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "the-ant-that-can-shrink-its-own-brain",
+    "title": "The Ant That Can Shrink Its Own Brain",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "bold_fact",
+    "hook": "Indian jumping ants can actually shrink their brains.",
+    "date": "2026-12-26"
   }
 ]

@@ -85,6 +85,49 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "dee2c265a6": {
+      "vid": "20261226-194559-the-ant-that-can-shrink-its-own-brain-hi",
+      "post": {
+        "title": "Apna Brain Shrink Karne Wali Cheenti",
+        "created": "2026-12-26T20:05:08",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Indian jumping cheenti actually apna brain khud chhota kar sakti hai",
+        "series": "Anokhe Jaanwar #85",
+        "question": "Super power ke liye brain shrink karoge ya nahi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "bold_fact",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Apna Brain Shrink Karne Wali Cheenti | Anokhe Jaanwar #85 #shorts",
+          "description": "Indian jumping ant egg production badhane ke liye apna brain 20 percent tak shrink kar sakti hai aur zaroorat padne par wapas bada bhi kar leti hai. 🐜\n\n👇 Super power ke liye brain shrink karoge ya nahi?\n\n#sciencefacts #KudratKaJugaad #JumpingAnt #antfacts #wildlifeindia #KyaSachHai #shorts",
+          "tags": [
+            "sciencefacts",
+            "KudratKaJugaad",
+            "JumpingAnt",
+            "antfacts",
+            "wildlifeindia",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Indian jumping ant egg production badhane ke liye apna brain 20 percent tak shrink kar sakti hai aur zaroorat padne par wapas bada bhi kar leti hai. 🐜 #sciencefacts #KudratKaJugaad #JumpingAnt #antfacts #wildlifeindia #KyaSachHai",
+        "instagram": "Apna Brain Shrink Karne Wali Cheenti\n\nIndian jumping ant egg production badhane ke liye apna brain 20 percent tak shrink kar sakti hai aur zaroorat padne par wapas bada bhi kar leti hai. 🐜\n\n👇 Super power ke liye brain shrink karoge ya nahi?\n\n#sciencefacts #KudratKaJugaad #KyaSachHai",
+        "facebook": "Anokhe Jaanwar #85 🔎 Indian jumping ant egg production badhane ke liye apna brain 20 percent tak shrink kar sakti hai aur zaroorat padne par wapas bada bhi kar leti hai. 🐜\n\n👇 Super power ke liye brain shrink karoge ya nahi?\n\n#sciencefacts #KudratKaJugaad #JumpingAnt #antfacts #wildlifeindia #KyaSachHai",
+        "script": "Indian jumping cheenti actually apna brain khud chhota kar sakti hai Hum insaano mein toh ek baar brain chhota hua toh permanent damage hai Lekin asli twist tab aata hai jab ise queen banne ka mauka milta hai Ande dene ki energy bachane ke liye ye apna 20 percent brain sikod leti hai Matlab ye cheenti apni intelligence ka switch jab chahe on off kar sakti hai Agar super taakat mile toh kya apna brain chhota karoge? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFIGswHjopbDVag2SGmaA07JaH0nYPAAKiCgACyVqBRdL6klnslR52PQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/780ac263693edebc.jpg",
+      "message_id": 1312,
+      "created": "2026-12-26T20:06:22.158584",
+      "scheduled": true
     }
   },
   "history": [
@@ -6961,6 +7004,38 @@
         }
       },
       "stats_at": "2026-12-26T11:00:52"
+    },
+    {
+      "title": "The Ant That Can Shrink Its Own Brain",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/pNcbQlNe2S4",
+        "Facebook": "https://www.facebook.com/reel/2698992470524835",
+        "Instagram": "https://www.instagram.com/reel/DhbK72EBniF/"
+      },
+      "created": "2026-12-26T19:54:38",
+      "theme": "animals",
+      "hook": "Indian jumping ants can actually shrink their brains.",
+      "series": "Animal Secrets #85",
+      "hook_style": "bold_fact",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFHWswHfdyiH1tbpPs49jifaiJex0yAAKhCgACyVqBRQcaZsJgqOWpPQQ",
+      "youtube": {
+        "title": "The Ant That Can Shrink Its Own Brain | Animal Secrets #85 #shorts",
+        "description": "This Indian ant species can downsize its own brain to boost egg production and expand it right back when needed. 🐜\n\n👇 Would you shrink your brain temporarily if it gave you super strength?\n\n#animals #insects #science #nature #india #HiddenFactsHQ #shorts",
+        "tags": [
+          "animals",
+          "insects",
+          "science",
+          "nature",
+          "india",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Ant That Can Shrink Its Own Brain\n\nThis Indian ant species can downsize its own brain to boost egg production and expand it right back when needed. 🐜\n\n👇 Would you shrink your brain temporarily if it gave you super strength?\n\n#animals #insects #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-26 11:15",
@@ -18711,6 +18786,5 @@
       }
     ],
     "halts": {}
-  },
-  "make_after": "2026-12-26T19:23"
+  }
 }
