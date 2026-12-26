@@ -707,6 +707,17 @@ def tick():
     poll(inline_make=True)
     cfg = load_config()
     st = _state()
+    try:  # state-size monitor (owner, 26 Dec): one Telegram warning a day at 50 MB or more
+        from .common import STATE_SAFE_MB, STATE_WARN_MB, state_mb
+        mb, today = state_mb(STATE_PATH), dt.date.today().isoformat()
+        if mb >= STATE_WARN_MB and st.get("_size_warned") != today and CHAT:
+            st["_size_warned"] = today
+            write_json(STATE_PATH, st)
+            tg.send_message(CHAT, f"⚠️ Factory state file is {mb:.0f} MB (GitHub limit 100 MB). "
+                                  + (f"Over {STATE_SAFE_MB} MB: paid AFC steps are paused. " if mb >= STATE_SAFE_MB else "")
+                                  + "Posting continues. Ask Claude to run the free clean-up (afc_lab_compact).")
+    except Exception:
+        log(f"State size check failed:\n{traceback.format_exc()}")
     try:
         _post_queued_hindi(cfg, st)
     except Exception:

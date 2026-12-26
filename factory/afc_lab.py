@@ -40,7 +40,7 @@ import requests
 
 from . import fal_guard
 from . import telegram as tg
-from .common import DATA, ffmpeg_exe, log, read_json, write_json
+from .common import DATA, STATE_SAFE_MB, ffmpeg_exe, log, read_json, state_mb, write_json
 
 REAL_STATE = os.path.join(DATA, "cloud_state.json")
 STATE_PATH = os.environ.get("AFC_LAB_STATE") or REAL_STATE   # simulations must use their own state file
@@ -384,7 +384,8 @@ def _images_in(answer):
     return [f for f in found if f["step"] != "user_input"]
 
 
-BIG_TEXT = 20000   # owner, 26 Dec: no string this long is ever kept in the state file (GitHub's 100 MB file limit)
+DROP_KEYS = ("signature", "thought_signature", "thoughtSignature")  # Google's encrypted reasoning codes: never reused
+BIG_TEXT = 200000  # any other field this huge is only logged and flagged, never removed
 
 
 def _strip_bytes(answer):
@@ -397,8 +398,11 @@ def _strip_bytes(answer):
             for k, v in list(node.items()):
                 if k == "data" and isinstance(v, str) and len(v) > 100:
                     node[k] = f"<{len(v)} base64 chars saved as a file>"
-                elif isinstance(v, str) and len(v) > BIG_TEXT:
-                    node[k] = f"<{len(v)} chars omitted, sha256 {hashlib.sha256(v.encode()).hexdigest()[:16]}>"
+                elif k in DROP_KEYS and isinstance(v, str) and len(v) > 100:
+                    node[k] = f"<{len(v)} chars omitted, sha256 {hashlib.sha256(v.encode()).hexdigest()}>"
+                elif isinstance(v, str) and len(v) > BIG_TEXT:  # unknown huge field: flagged, never cut
+                    log(f"AFC lab FLAG: unknown {len(v)}-char field '{k}' kept as is "
+                        f"(sha256 {hashlib.sha256(v.encode()).hexdigest()}) - owner to review")
                 else:
                     walk(v)
         elif isinstance(node, list):
@@ -558,6 +562,11 @@ def check():
     return found and not problems
 
 
+def parts_paid(task):
+    """Only a step run (afc_lab:<step>) can call a paid provider; admin / free tasks are never blocked."""
+    return task.split(":")[0] == "afc_lab"
+
+
 def compact(path=None):
     """Free, no network: strips huge blobs from every stored AFC provider answer (tests and their histories).
     Keeps every record, cost, id and checksum; only the multi-megabyte strings go."""
@@ -605,6 +614,11 @@ def run(task):
         return check()
     if task == "afc_lab_compact":  # free, one-time (owner, 26 Dec): shrink the state file below GitHub's 100 MB limit
         return compact()
+    if state_mb(STATE_PATH) >= STATE_SAFE_MB and parts_paid(task):  # owner, 26 Dec: safety stop at 80 MB
+        compact()  # free maintenance first
+        if state_mb(STATE_PATH) >= STATE_SAFE_MB:
+            log(f"AFC lab: state file over {STATE_SAFE_MB} MB - paid AFC steps refused until it is cleaned")
+            return
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     parts = task.split(":")
     st = read_json(STATE_PATH, {})

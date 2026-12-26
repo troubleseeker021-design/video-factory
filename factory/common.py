@@ -68,11 +68,25 @@ def read_json(path, default):
         return default
 
 
+STATE_WARN_MB, STATE_SAFE_MB = 50, 80  # owner, 26 Dec: GitHub refuses files over 100 MB
+
+
+def state_mb(path):
+    try:
+        return os.path.getsize(path) / 1e6
+    except OSError:
+        return 0.0
+
+
 def write_json(path, obj):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
     os.replace(tmp, path)
+    if path.endswith("cloud_state.json"):  # monitor only: a save is never blocked
+        mb = state_mb(path)
+        if mb >= STATE_WARN_MB:
+            log(f"WARNING: state file is {mb:.1f} MB (warn {STATE_WARN_MB}, safety {STATE_SAFE_MB}, GitHub limit 100)")
 
 
 def retry(fn, tries=3, wait=5, what="step"):
