@@ -129,6 +129,9 @@ def make_doc(cfg, recent=()):
                     temperature=0.9, paid_backup=True)
     if not s or not s.get("lines"):
         raise RuntimeError("no comedy script")
+    from .banned import banned
+    if banned(s):  # owner rule (26 Dec), before any voice or image work
+        raise RuntimeError("script used a banned animal (pig / guinea pig family)")
     animal, lines = str(s.get("animal", "")).strip(), s["lines"][:9]
     log(f"Comedy doc: {s.get('title')} ({animal}, {len(lines)} lines)")
     work, used, clips = tempfile.mkdtemp(prefix="cdoc_"), set(), []
@@ -188,6 +191,9 @@ def make_pets(cfg, n=3):
     skits = (s or {}).get("skits") or []
     if not skits:
         raise RuntimeError("no skit ideas")
+    from .banned import banned
+    if banned(s):  # owner rule (26 Dec), before any voice or image work
+        raise RuntimeError("script used a banned animal (pig / guinea pig family)")
     os.makedirs(OUT, exist_ok=True)
     done = []
     for k, sk in enumerate(skits[:min(n, 3)], 1):  # hard cap: 3 paid clips per run
@@ -272,6 +278,9 @@ def make_friends(cfg, recent=()):
                     paid_backup=True)
     if not s or len(s.get("lines") or []) < 3:
         raise RuntimeError("no friendship script")
+    from .banned import banned
+    if banned(s):  # owner rule (26 Dec), before any voice or image work
+        raise RuntimeError("script used a banned animal (pig / guinea pig family)")
     rows = s["lines"][:5]
     chk = {"hook": rows[0]["text"], "body": [r["text"] for r in rows[1:-1]], "cta": rows[-1]["text"],
            "title": s.get("title", ""), "wiki": s.get("wiki") or []}

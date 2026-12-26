@@ -542,6 +542,8 @@ def write_script(cfg, st):
         if old:
             c.update(look=old["look"], voice=old["voice"], personality=old.get("personality", ""),
                      signature=old.get("signature", c.get("signature", "")))
+    if banned(sk):  # the editor or the simulation rewrote it into a banned animal - never sent
+        raise RuntimeError("rewritten script used a banned animal (pig / guinea pig family) - not sent")
     sk["_editor_fixes"] = len(fixes)
     sk["_review"] = review
     sk["_sim"] = {k: sim.get(k) for k in ("checkpoints", "checks", "creative_weaknesses", "production_risks",
@@ -658,12 +660,7 @@ def _dispatch(task):
     return r.status_code in (200, 204)
 
 
-BANNED_RE = re.compile(r"\b(guinea[\s-]*pigs?|pigs?|piglets?|hogs?|boars?|swine|suar)\b", re.I)
-
-
-def banned(sk):
-    """Owner rule: no pigs, piglets, hogs, boars or guinea pigs anywhere in a skit (cast, animals, lines, actions)."""
-    return bool(BANNED_RE.search(json.dumps(sk, ensure_ascii=False)))
+from .banned import banned  # one shared rule for all makers (owner, 26 Dec)
 
 
 def reject_banned(st):

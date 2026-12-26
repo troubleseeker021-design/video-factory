@@ -172,6 +172,8 @@ Reply with JSON only:
 {{"title":"","hook":"","body":["",""],"cta":"","caption":"","hashtags":[],"keywords":[],"theme":"","wiki":[],"animal":"","visuals":[],"emojis":[],"art":[],"facts":[],"labels":[],"thumb":"","question":"","confidence":"high","doubts":[]}}"""
 
 
+from .banned import banned  # shared banned-animal rule (owner, 26 Dec)
+
 def _slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
 
@@ -534,7 +536,11 @@ def next_script(cfg):
             script["source"] = "bank:unreal-places"
     if script is None:
         script = _gemini(cfg, used, want_places, fmt, last_theme)
+    if script is not None and banned(script):  # owner rule (26 Dec): never a pig / guinea pig video
+        log(f"Script '{script.get('title')}' has a banned animal - dropped, using the bank instead")
+        script = None
     if script is None:
+        bank = [s for s in bank if not banned(s)]
         fresh = [s for s in bank if s["id"] not in used_ids and s.get("theme") != last_theme
                  and (s.get("theme") == "places") == want_places]
         fresh = ([s for s in fresh if s.get("theme") in ("animals", "ocean")]  # Dec 16: creepy animals win

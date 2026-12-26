@@ -198,6 +198,9 @@ def _next_topic(idx):
 
 def _script(cfg, t):
     from .writer import _fact_check, _wiki_text, gemini_json
+    from .banned import banned
+    if banned({"topic": t.get("topic"), "wiki": t.get("wiki")}):  # owner rule (26 Dec), before any Gemini call
+        raise RuntimeError(f"topic {t.get('topic')!r} has a banned animal - skipped")
     src = _wiki_text(t["wiki"], limit=9000)
     if len(src) < 800:
         raise RuntimeError(f"no Wikipedia text for {t['wiki']}")
@@ -206,6 +209,8 @@ def _script(cfg, t):
         if not isinstance(p, dict):
             log(f"  script attempt {attempt + 1}: no answer from Gemini - asking again")
             continue
+        if banned(p):  # owner rule (26 Dec): no retry with the same topic - it would cost more and fail again
+            raise RuntimeError("the script used a banned animal (pig / guinea pig family) - topic skipped")
         try:
             lines, labels, shots = p["lines"], p["labels"], p["shots"]
             assert 9 <= len(lines) <= 12 and len(labels) == len(lines) == len(shots)

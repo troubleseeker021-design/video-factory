@@ -950,6 +950,9 @@ def make(st, cfg, privacy="public", seed_item=None, upload=True, script=None):
             break
     if not script:
         raise RuntimeError("Documentary script could not be written (Gemini)")
+    from .banned import banned
+    if banned(script):  # owner rule (26 Dec), before any voice, footage or upload work
+        raise RuntimeError("Documentary script used a banned animal (pig / guinea pig family) - not made")
     parts = [p for p in script["parts"] if (p.get("text") or "").strip()]
     if cfg.get("doc_max_parts"):  # short preview (about 3 minutes): the cold open + the first chapters
         parts = parts[:int(cfg["doc_max_parts"])]

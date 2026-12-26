@@ -119,8 +119,13 @@ def translate(script, cfg):
     keys = ["title", "hook", "body", "cta", "outro", "caption", "hashtags", "question", "thumb", "labels", "facts"]
     src = json.dumps({k: script.get(k) for k in keys}, ensure_ascii=False)
     out = None
+    from .banned import banned
+    if banned(src):  # owner rule (26 Dec), before the translation call
+        raise RuntimeError("script used a banned animal (pig / guinea pig family) - no Hindi version")
     for attempt in range(3):  # Dec 2: 4 of 14 Hindi Shorts kept an English title after 2 tries
         out = writer.gemini_json(cfg, PROMPT.format(src=src), temperature=0.7)
+        if out and banned(out):
+            raise RuntimeError("Hindi translation used a banned animal - no Hindi version")
         n = len(script["body"])
         if (out and out.get("hook") and out.get("hook_roman") and len(out.get("body") or []) == n
                 and len(out.get("body_roman") or []) == n and out.get("cta_roman")):
