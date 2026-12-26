@@ -65,7 +65,8 @@ def own_words(cfg, caption, source, title="", lang="en"):
 # ---- our own hashtags (owner, 26 Dec 2026) ---------------------------------------------------------------
 # Trend-bait tags that every channel copies onto every video say nothing about OUR video; they are dropped.
 GENERIC = {"fyp", "foryou", "foryoupage", "fy", "viral", "viralvideo", "viralshorts", "trending", "trend",
-           "explore", "explorepage", "reels", "reelsinstagram", "instagood", "tiktok", "xyzbca"}
+           "explore", "explorepage", "reels", "reelsinstagram", "instagood", "tiktok", "xyzbca",
+           "shorts", "short", "ytshorts", "youtubeshorts"}  # #shorts is added once, by the YouTube post itself
 BRAND = {"en": "#HiddenFactsHQ", "hi": "#KyaSachHai"}
 
 

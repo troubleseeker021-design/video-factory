@@ -66,11 +66,14 @@ Return JSON only.
   because these lines are the on-screen captions and viewers must see real numbers, not words.
   Same number of lines as the Devanagari ones.
 - "facts": the small on-screen fact boxes in short Roman Hinglish, keep the numbers ("" stays "").
-- "title", "caption", "question", "thumb", "labels": in Hindi written in Roman letters (labels and
+- "question": in Roman Hindi, a varied poll-style question about THIS topic; never end it with "yes or no" /
+  "haan ya na".
+- "title", "caption", "thumb", "labels": in Hindi written in Roman letters (labels and
   thumb in CAPS; place names stay as they are, e.g. "LAKE HILLIER, AUSTRALIA").
 - "banner": the big opening headline shown on screen in the first 3 seconds, in DEVANAGARI, 3 to 6 words,
   stating the jaw-dropping fact itself with any number in digits (e.g. "सूरज से भी गरम जीव", "30 लाख डिग्री का कोर").
-- "hashtags": 6 hashtags mixing Hindi in Roman letters and popular ones (#shorts, #travel).
+- "hashtags": 6 hashtags about THIS video, mixing Hindi in Roman letters and English (e.g. #travel, #KudratKeRaaz);
+  never #shorts (it is added automatically).
 - "series": the series name in short Hindi in Roman letters, e.g. "Anokhi Jagahein" for Unreal Places.
 
 Script:
