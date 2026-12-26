@@ -86,7 +86,7 @@ Return JSON:
   "ambience": "2-4 words for the quiet nature background under the whole video, e.g. \"forest birds ambience\",
                \"underwater ambience\", \"savanna ambience\"",
   "wiki": ["the exact Wikipedia article titles you used"],
-  "caption": "the key fact in 1 sentence, a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
+  "caption": "the key fact in 1 sentence IN YOUR OWN WORDS (never copy a sentence from the articles), a question for the comments, 'Send this to someone who ...', then 6 hashtags"}}
 Every line needs a picture that PROVES what the voice says at that moment (the fight when it talks about fighting,
 eating from tall trees when it talks about eating, a sharp head turn when it talks about sharp turns, mating /
 courtship when it talks about mating or the ladies, the ancestor's fossil when it names the ancestor). The searches for
@@ -236,6 +236,8 @@ def _script(cfg, t):
         hook_text = (s["extra"][0] + (" " + emo[0] if emo else "")).strip()
         if fact1 and s["extra"][1] != fact1:
             cap = cap.replace(fact1, s["extra"][1], 1)
+        from .caption_guard import own_words
+        cap = own_words(cfg, cap, src, s["title"])   # owner, 26 Dec: our own caption, never copied from Wikipedia
         lines = [s["hook"], *s["body"], s["cta"]]
         _named_to_wiki(lines, s["visuals"], t.get("animal", ""))
         if s["visuals"][0]["type"] != "real" or s["visuals"][-1]["type"] != "real":

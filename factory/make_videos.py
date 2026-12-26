@@ -24,7 +24,20 @@ def _ig_tags(script, extra="#facts"):
     return " ".join(out[:2] + [extra])
 
 
+def _own_caption(script, cfg):
+    """Owner, 26 Dec: the caption in our own words, never copied from the Wikipedia articles behind the facts."""
+    cap = script.get("caption", "")
+    try:
+        from .caption_guard import own_words
+        src = writer._wiki_text(script.get("wiki") or [], limit=12000) if script.get("wiki") else ""
+        return own_words(cfg, cap, src, script.get("title", ""), "hi" if script.get("lang") == "hi" else "en")
+    except Exception as e:
+        log(f"  (own-caption check skipped: {str(e)[:80]})")
+        return cap
+
+
 def build_post_pack(script, cfg):
+    script["caption"] = _own_caption(script, cfg)
     tags = " ".join(script.get("hashtags", []))
     credits = ("\n\nImage credits:\n" + "\n".join(script["_credits"])) if script.get("_credits") else ""
     series = script.get("series_tag", "")

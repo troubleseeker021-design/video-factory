@@ -122,7 +122,8 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
 - Total spoken length 55 to 75 words (about 20 to 28 seconds). Shorts of 11-30 seconds get the most views;
   every extra second loses viewers.
 - "title": catchy, under 60 characters, no hashtags.
-- "caption": 1-2 sentence social caption with 1 emoji.
+- "caption": 1-2 sentence social caption with 1 emoji, written in our own words (never copy or closely
+  paraphrase a sentence from a source) and phrased differently every time - no stock openers or endings.
 - "hashtags": 6 relevant hashtags starting with #, ordered from the most popular and most searched
   (big, widely used tags like #animals, #ocean, #space) to the most specific.
 - "keywords": 3 simple stock-footage search terms (e.g. "ocean", "octopus underwater").
@@ -160,8 +161,9 @@ FUN to watch (owner's wish, Dec 8): a playful, witty storyteller full of wonder,
   e.g. "IT BREATHES OXYGEN?!" or "NOBODY SURVIVED THIS". Never just repeat the title.
 - "question": one interesting question shown at the end of the video so viewers comment. Make it a
   BINARY choice about THIS topic that people can answer with one word, like a poll (this gets the most
-  comments): e.g. "Would you swim in this lake, yes or no?", "Fingers or water - how did you clean it today?",
-  "Genius or crazy?", "Would you fly in it, yes or no?". Max 12 words, no hashtags, no emojis.
+  comments): e.g. "Would you swim in this lake?", "Fingers or water - how did you clean it today?",
+  "Genius or crazy?", "Which would scare you more?". Vary the form every time (do not end every question
+  with "yes or no"). Max 12 words, no hashtags, no emojis.
 - "confidence": "high" only if EVERY fact is well documented; otherwise "medium" or "low".
 - "doubts": the facts you are not fully sure about (empty list if none).
 {viewer}{insights}
