@@ -6923,6 +6923,38 @@
       },
       "instagram": "Octopuses have three hearts and copper-rich blue blood! What surprised you most about their body? Send this to someone who loves weird ocean creatures! #octopus #marinelife #wildlife #ocean #naturefacts #hiddenfactshq",
       "channel": "en"
+    },
+    {
+      "title": "Why The Tiger Beetle Runs So Fast It Goes Blind",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/YHwgGwxJdBw",
+        "Facebook": "https://www.facebook.com/reel/1169367715805525",
+        "Instagram": "https://www.instagram.com/reel/DhZseeYv7kY/"
+      },
+      "created": "2026-12-26T06:08:16",
+      "theme": "animals",
+      "hook": "Tiger beetles hide a secret: running makes them blind.",
+      "series": "Animal Secrets #82",
+      "hook_style": "secret",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFFWsvXIOFvSkBjgWqLsoXrOrqeOQ-AAKrCAACf5l4RUdY77R5wm-jPQQ",
+      "youtube": {
+        "title": "Why The Tiger Beetle Runs So Fast It Goes Blind | Animal Secrets #82 #shorts",
+        "description": "The tiger beetle is nature's ultimate drag racer, sprinting so fast its own eyes can't keep up ⚡️\n\n👇 Fast or blind - which would ruin your sprint more?\n\n#animals #insects #TigerBeetle #nature #bugs #HiddenFactsHQ #shorts",
+        "tags": [
+          "animals",
+          "insects",
+          "TigerBeetle",
+          "nature",
+          "bugs",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Why The Tiger Beetle Runs So Fast It Goes Blind\n\nThe tiger beetle is nature's ultimate drag racer, sprinting so fast its own eyes can't keep up ⚡️\n\n👇 Fast or blind - which would ruin your sprint more?\n\n#animals #insects #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-25 19:15",
@@ -14141,7 +14173,7 @@
     "Instagram": 1,
     "Facebook": 1
   },
-  "story_day": "2026-12-25",
+  "story_day": "2026-12-26",
   "last_hi_only_slot": "2026-12-25 16:15",
   "hi_doc_due": "2026-W51",
   "hi_doc_done": "2026-W51",
@@ -18571,6 +18603,5 @@
       }
     ],
     "halts": {}
-  },
-  "make_after": "2026-12-26T05:50"
+  }
 }

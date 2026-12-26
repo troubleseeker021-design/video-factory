@@ -2019,5 +2019,23 @@
     "hook_style": "",
     "hook": "Some bamboo can grow almost a meter in a single day.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "why-the-tiger-beetle-runs-so-fast-it-goes-blind",
+    "title": "Why The Tiger Beetle Runs So Fast It Goes Blind",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Tiger beetles hide a secret: running makes them blind.",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "why-the-honey-badger-robs-wild-beehives",
+    "title": "Why the Honey Badger Robs Wild Beehives",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "never_seen",
+    "hook": "You've never seen an animal that boldly raids beehives.",
+    "date": "2026-12-26"
   }
 ]
