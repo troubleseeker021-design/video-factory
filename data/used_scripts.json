@@ -2073,5 +2073,23 @@
     "hook_style": "bold_fact",
     "hook": "Indian jumping ants can actually shrink their brains.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "classic-neutron-star",
+    "title": "A Spoon of Neutron Star Weighs a Billion Tons",
+    "theme": "space",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "A single teaspoon of this star would weigh about a billion tons.",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "classic-trees-stars",
+    "title": "More Trees on Earth Than Stars in Our Galaxy",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "There are more trees on Earth than stars in the Milky Way.",
+    "date": "2026-12-26"
   }
 ]
