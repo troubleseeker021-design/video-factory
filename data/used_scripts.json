@@ -2010,5 +2010,14 @@
     "hook_style": "you_body",
     "hook": "Your home cockroaches can be brain-hijacked by the emerald jewel wasp.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "classic-bamboo-growth",
+    "title": "Bamboo Can Grow a Meter in a Day",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Some bamboo can grow almost a meter in a single day.",
+    "date": "2026-12-26"
   }
 ]
