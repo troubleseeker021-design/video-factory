@@ -2037,5 +2037,23 @@
     "hook_style": "never_seen",
     "hook": "You've never seen an animal that boldly raids beehives.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "why-the-flower-urchin-is-a-highly-dangerous-ocean-",
+    "title": "Why the Flower Urchin Is a Highly Dangerous Ocean Bouquet",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never touch this harmless-looking flower urchin on the reef.",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "why-horned-lizards-shoot-blood-from-their-eyes",
+    "title": "Why Horned Lizards Shoot Blood From Their Eyes",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Horned lizards don't cry tears; they shoot pressurized blood.",
+    "date": "2026-12-26"
   }
 ]
