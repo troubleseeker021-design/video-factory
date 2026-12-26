@@ -2091,6 +2091,15 @@
    "cost_usd": 0.0224655,
    "basis": "reported by fal/OpenRouter",
    "done": "2026-12-26T01:35:45Z"
+  },
+  "51906264018-2716847bb3": {
+   "id": "51906264018-2716847bb3",
+   "t": "2026-12-26T06:13:48Z",
+   "run": "51906264018",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "open"
   }
  },
  "envelopes": {
@@ -2353,6 +2362,15 @@
    "t": "2026-12-26T01:33:05Z",
    "updated": "2026-12-26T01:33:05Z",
    "done": "2026-12-26T01:35:48Z"
+  },
+  "51906264018:stock-clip selection": {
+   "id": "51906264018:stock-clip selection",
+   "run": "51906264018",
+   "workflow": "stock-clip selection",
+   "usd": 0.75,
+   "status": "open",
+   "t": "2026-12-26T06:13:48Z",
+   "updated": "2026-12-26T06:13:48Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
