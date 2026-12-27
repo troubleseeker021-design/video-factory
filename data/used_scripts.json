@@ -2127,5 +2127,14 @@
     "hook_style": "you_body",
     "hook": "Your mouth has a tongue, but fish can get theirs stolen.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "when-a-leopard-hunts-a-baboon-troop",
+    "title": "When a Leopard Hunts a Baboon Troop",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "contradiction",
+    "hook": "Leopards are opportunistic predators that hunt primates, including baboons living in troops of up to 150.",
+    "date": "2026-12-27"
   }
 ]
