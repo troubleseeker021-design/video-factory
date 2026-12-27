@@ -2109,5 +2109,14 @@
     "hook_style": "",
     "hook": "If you screamed in space, no one would hear you.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "the-indian-python-s-bone-crushing-skull",
+    "title": "The Indian Python's Bone-Crushing Skull",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Indian pythons swallow entire adult deer whole.",
+    "date": "2026-12-27"
   }
 ]
