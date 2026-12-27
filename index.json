@@ -2210,6 +2210,249 @@
         "kyasachhai",
         "sciencefacts"
       ]
+    },
+    "1227-crocodile-stomach-stones-and-bite": {
+      "topic": "Crocodile stomach stones and bite",
+      "status": "review",
+      "made": "2026-12-27 19:15",
+      "spent_usd": 0.3569,
+      "title": "The Wild Way Crocodiles Crush Their Meals",
+      "duration_s": 41.8,
+      "plan": {
+        "title": "The Wild Way Crocodiles Crush Their Meals",
+        "hook_text": "CROCODILES SWALLOW ROCKS 🪨",
+        "lines": [
+          "This absolute unit of a reptile packs a bite that can snap bone like a twig,",
+          "and it carries heavy stones straight inside its stomach to help crush up its lunch,",
+          "acting like a living rock crusher built for pure power,",
+          "while its long and narrow snout gives it away as a true crocodile,",
+          "showing off teeth in the lower jaw that stay completely visible when the mouth is closed,",
+          "unlike an alligator hiding its teeth in small pockets,",
+          "and it can easily handle salty water thanks to special filters,",
+          "marching around rivers with crazy high levels of aggression,",
+          "and this fierce predator is actually named after an ancient Greek word for",
+          "stones worm, derived from the Greek word krokódilos, and"
+        ],
+        "labels": [
+          "BITING POWER",
+          "STOMACH STONES",
+          "ROCK CRUSHER",
+          "NARROW SNOUT",
+          "VISIBLE TEETH",
+          "ALLIGATOR DIFFERENCE",
+          "SALTWATER TOLERANCE",
+          "HIGH AGGRESSION",
+          "ANCIENT NAME",
+          ""
+        ],
+        "shots": [
+          {
+            "type": "real",
+            "search": [
+              "crocodile biting prey",
+              "crocodile bite",
+              "crocodile snapping jaws"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile underwater swimming",
+              "crocodile in water",
+              "crocodile resting in water"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile eating meat",
+              "crocodile swallowing",
+              "crocodile feeding"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile head closeup",
+              "crocodile snout",
+              "crocodile face"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile closing mouth",
+              "crocodile teeth",
+              "crocodile head profile"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "alligator head closeup",
+              "alligator mouth closed",
+              "alligator teeth"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile swimming in saltwater",
+              "crocodile in river",
+              "crocodile swamp"
+            ]
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile moving aggressive",
+              "crocodile walking",
+              "crocodile on riverbank"
+            ]
+          },
+          {
+            "type": "wiki",
+            "title": "Etymology"
+          },
+          {
+            "type": "real",
+            "search": [
+              "crocodile walking in water",
+              "crocodile crawling",
+              "crocodile moving"
+            ]
+          }
+        ],
+        "caption": "Crocodiles swallow stones to help grind up their food inside their stomachs. What is the weirdest thing you think an animal has ever swallowed? Send this to someone who loves wild reptile facts! #crocodile #wildlife #nature #reptiles #animals #facts",
+        "wiki": [
+          "Crocodile",
+          "Etymology",
+          "Taxonomy and phylogeny"
+        ],
+        "fact_checked": true,
+        "sounds": [
+          "crocodile snap jaw",
+          "water splash",
+          "heavy chewing crunch",
+          "water ripple",
+          "crocodile low growl",
+          "",
+          "water splashing",
+          "heavy footstep splash",
+          "",
+          "crocodile hiss"
+        ],
+        "emojis": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "ambience": "river swamp ambience"
+      },
+      "shots": [
+        {
+          "kind": "real",
+          "fx": 0.45,
+          "start": 0.0,
+          "id": "pb173059",
+          "why": "Massive crocodile gaping its powerful jaws on the bank"
+        },
+        {
+          "kind": "real",
+          "fx": 0.35,
+          "start": 0.0,
+          "id": "pb13989",
+          "why": "Clear shot of a real crocodile underwater surrounded by stones.",
+          "alt": {
+            "kind": "real",
+            "fx": 0.45,
+            "start": 2.3,
+            "id": "pb34564",
+            "why": "Clear shot of a real crocodile; internal stomach stones cannot be shown external"
+          }
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "real",
+          "fx": 0.5,
+          "start": 0.0,
+          "id": "pb330919",
+          "why": "Close-up of a crocodile with its mouth closed clearly showing the exposed teeth.",
+          "alt": {
+            "kind": "real",
+            "fx": 0.38,
+            "start": 0.0,
+            "id": "pb111289",
+            "why": "Crocodile's mouth is closed with prominent lower teeth visible (person crops out"
+          }
+        },
+        {
+          "kind": "ai_still"
+        },
+        {
+          "kind": "real",
+          "fx": 0.48,
+          "start": 0.0,
+          "id": "pb10796",
+          "why": "A crocodile on a sandbar surrounded by clear salty ocean water with no people.",
+          "alt": {
+            "kind": "real",
+            "fx": 0.4,
+            "start": 4.5,
+            "id": "pb83832",
+            "why": "crocodile swimming in water, no people"
+          }
+        },
+        {
+          "kind": "real",
+          "fx": 0.55,
+          "start": 0.0,
+          "id": "pb166060",
+          "why": "Crocodile marching on the riverbank"
+        },
+        {
+          "kind": "real",
+          "fx": 0.52,
+          "start": 0.0,
+          "id": "pb8673",
+          "why": "Clear shot of a full adult crocodile without any people",
+          "alt": {
+            "kind": "real",
+            "fx": 0.4,
+            "start": 0.0,
+            "id": "pb13024",
+            "why": "Intense close-up of a real crocodile with no people or distracting elements"
+          }
+        },
+        {
+          "kind": "real",
+          "fx": 0.45,
+          "start": 0.0,
+          "id": "pb173059",
+          "why": "Massive crocodile gaping its powerful jaws on the bank",
+          "loop": true
+        }
+      ],
+      "tags": [
+        "crocodile",
+        "wildlife",
+        "nature",
+        "reptiles",
+        "animals",
+        "facts"
+      ]
     }
   }
 }
