@@ -2136,5 +2136,14 @@
     "hook_style": "contradiction",
     "hook": "Leopards are opportunistic predators that hunt primates, including baboons living in troops of up to 150.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "lake-natron",
+    "title": "The Lake That Turns Animals Into Statues",
+    "theme": "nature",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "This lake can turn dead animals into stone-like statues.",
+    "date": "2026-12-27"
   }
 ]
