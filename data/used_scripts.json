@@ -2163,5 +2163,14 @@
     "hook_style": "",
     "hook": "Right now, a message to this spacecraft takes an entire day.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "mirror-life",
+    "title": "Scientists Warned Against Creating Mirror Life",
+    "theme": "science",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "In 2024, top scientists warned the world not to build one type of life.",
+    "date": "2026-12-27"
   }
 ]
