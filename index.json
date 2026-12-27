@@ -2453,6 +2453,65 @@
         "animals",
         "facts"
       ]
+    },
+    "1227-crocodile-stomach-stones-and-bite-hi": {
+      "topic": "Crocodile stomach stones and bite (Hindi)",
+      "channel": "hi",
+      "status": "review",
+      "made": "2026-12-27 19:15",
+      "title": "Magarmacch Apne Khaane Ko Kaise Peeste Hain?",
+      "duration_s": 50.6,
+      "folder": "1227-crocodile-stomach-stones-and-bite",
+      "file": "video_hi.mp4",
+      "spent_usd": 0.0,
+      "plan": {
+        "caption": "Kya aapko pata hai crocodiles apne pet mein patthar bharkar ghoomte hain taaki khana pees sakein? Kya aapne kabhi aisa khatarnaak predator dekha hai? #Crocodile #WildLife #NatureFacts #KyaSachHai #AnimalFacts #HindiFacts",
+        "lines": [
+          "रेप्टाइल इतना विशाल और ताकतवर है कि इसकी बाइट हड्डी को तिनके की तरह तोड़ सकती है,",
+          "और ये अपने पेट में भारी पत्थर भरकर घूमता है ताकि अपने खाने को आसानी से पीस सके,",
+          "मानो ताकत से भरा कोई जीता-जागता पत्थर पीसने वाला क्रशर हो,",
+          "वहीं इसका लंबा और पतला मुंह साफ बताता है कि ये एक असली मगरमच्छ है,",
+          "जिसके नीचे के जबड़े के दांत मुंह बंद होने पर भी बाहर मजे से चमकते रहते हैं,",
+          "एलिगेटर की तरह नहीं जो अपने दांत छोटी पॉकेट्स में छुपा लेता है,",
+          "और अपने खास फिल्टरों की वजह से ये खारे पानी को भी आसानी से झेल लेता है,",
+          "नदियों में एकदम धाकड़ और भयंकर गुस्से के साथ राज करता है,",
+          "और इस खतरनाक शिकारी का असली नाम प्राचीन ग्रीक शब्द से पड़ा है यानी",
+          "krokódilos, जिसका मतलब है पत्थर का छिपकली, और,"
+        ],
+        "roman": [
+          "Reptile itna vishal aur taakatvar hai ki iski bite haddi ko tinke ki tarah tod sakti hai,",
+          "aur ye apne pet mein bhaari patthar bharkar ghoomta hai taaki apne khaane ko aasani se pees sake,",
+          "maano taakat se bhara koi jeeta-jaagta patthar peesne waala crusher ho,",
+          "wahin iska lamba aur patla munh saaf bataata hai ki ye ek asli crocodile hai,",
+          "jiske neeche ke jabde ke daant munh band hone par bhi baahar maje se chamakte rehte hain,",
+          "alligator ki tarah nahin jo apne daant chhoti pockets mein chhupa leta hai,",
+          "aur apne khaas filteron ki wajah se ye khaare paani ko bhi aasani se jhel leta hai,",
+          "nadiyon mein ekdam dhaakad aur bhayankar gusse ke saath raaj karta hai,",
+          "aur is khatarnaak shikaari ka asli naam praachin Greek shabd se pada hai yaani",
+          "krokódilos, jiska matlab hai patthar ki chipkali, aur,"
+        ],
+        "labels": [
+          "JABARDAST BITE",
+          "PET MEIN PATTHAR",
+          "PATTHAR CRUSHER",
+          "LAMBA MUNH",
+          "BAAHAR DIKHTE DAANT",
+          "ALLIGATOR SE ALAG",
+          "KHARA PAANI FILTER",
+          "KHATARNAAK GUSSA",
+          "PURANA NAAM",
+          ""
+        ],
+        "hook_text": "MAGARMACCH PATTHAR KYUN KHATE HAIN? 🪨"
+      },
+      "tags": [
+        "Crocodile",
+        "WildLife",
+        "NatureFacts",
+        "KyaSachHai",
+        "AnimalFacts",
+        "HindiFacts"
+      ]
     }
   }
 }
