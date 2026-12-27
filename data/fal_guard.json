@@ -109,7 +109,7 @@
  "settled": {
   "2026-12": {
    "AFC": 6.8797,
-   "normal Shorts": 2.2973,
+   "normal Shorts": 2.6157,
    "stock-clip selection": 2.6446
   }
  },
@@ -3047,7 +3047,106 @@
    "endpoint": "fal-ai/nano-banana",
    "workflow": "normal Shorts",
    "max_usd": 0.0398,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:23:19Z"
+  },
+  "52073765652-f0a5992d2b": {
+   "id": "52073765652-f0a5992d2b",
+   "t": "2026-12-27T07:23:20Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:23:33Z"
+  },
+  "52073765652-77e89de460": {
+   "id": "52073765652-77e89de460",
+   "t": "2026-12-27T07:23:33Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:23:46Z"
+  },
+  "52073765652-9a68dd44ea": {
+   "id": "52073765652-9a68dd44ea",
+   "t": "2026-12-27T07:23:47Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:23:59Z"
+  },
+  "52073765652-a294a04728": {
+   "id": "52073765652-a294a04728",
+   "t": "2026-12-27T07:24:00Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:24:13Z"
+  },
+  "52073765652-232ae32239": {
+   "id": "52073765652-232ae32239",
+   "t": "2026-12-27T07:24:14Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:24:20Z"
+  },
+  "52073765652-b66e79ab4f": {
+   "id": "52073765652-b66e79ab4f",
+   "t": "2026-12-27T07:24:21Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:24:34Z"
+  },
+  "52073765652-f5e15d5d5c": {
+   "id": "52073765652-f5e15d5d5c",
+   "t": "2026-12-27T07:24:35Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "unverified",
+   "cost_usd": null,
+   "basis": "failed: check fal's billing, then fal_settle:52073765652-f5e15d5d5c:<usd>",
+   "done": "2026-12-27T07:24:42Z"
+  },
+  "52073765652-a9d3819459": {
+   "id": "52073765652-a9d3819459",
+   "t": "2026-12-27T07:24:44Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:24:56Z"
   }
  },
  "envelopes": {
@@ -3386,9 +3485,10 @@
    "run": "52073765652",
    "workflow": "normal Shorts",
    "usd": 3.0,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-27T07:23:11Z",
-   "updated": "2026-12-27T07:23:11Z"
+   "updated": "2026-12-27T07:23:11Z",
+   "done": "2026-12-27T07:33:27Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
