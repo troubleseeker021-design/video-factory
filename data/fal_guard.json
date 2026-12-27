@@ -109,7 +109,7 @@
  "settled": {
   "2026-12": {
    "AFC": 6.8797,
-   "normal Shorts": 2.2575,
+   "normal Shorts": 2.2973,
    "stock-clip selection": 2.6446
   }
  },
@@ -3035,7 +3035,10 @@
    "endpoint": "fal-ai/nano-banana",
    "workflow": "normal Shorts",
    "max_usd": 0.0398,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.0398,
+   "basis": "listed price",
+   "done": "2026-12-27T07:04:29Z"
   }
  },
  "envelopes": {
@@ -3364,9 +3367,10 @@
    "run": "52072160007",
    "workflow": "normal Shorts",
    "usd": 3.0,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-27T07:04:21Z",
-   "updated": "2026-12-27T07:04:21Z"
+   "updated": "2026-12-27T07:04:21Z",
+   "done": "2026-12-27T07:16:06Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."

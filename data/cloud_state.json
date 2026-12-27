@@ -85,6 +85,80 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "dc7bc1fc99": {
+      "vid": "dc7bc1fc99",
+      "post": {
+        "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun",
+        "created": "2026-12-27T07:15:42",
+        "theme": "doc_clip",
+        "hook": "Shrimp snap hotter than sun",
+        "series": "Documentary clip",
+        "question": "",
+        "needs_check": false,
+        "doubts": [],
+        "format": "doc_clip",
+        "hook_style": "doc_clip",
+        "youtube": {
+          "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun #shorts",
+          "description": "This two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
+          "tags": [
+            "shorts",
+            "documentary",
+            "facts",
+            "nature",
+            "science"
+          ]
+        },
+        "instagram": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+        "facebook": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI",
+        "tiktok": "This two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️ #facts #documentary",
+        "script": "A tiny two inch shrimp can snap its claw so fast that it creates a bubble almost as hot as the surface of the sun. Picture a quiet coral reef minding its own business when suddenly a microscopic flash of light blinds the local fish. You might expect this kind of cosmic violence from a supernova, not from something you could easily fit inside a cocktail glass. Now here is where it gets weird. The water shoots out of its claw at sixty miles an hour, which is faster than most cars on a highway. And",
+        "status": "review",
+        "doc_url": "https://youtube.com/watch?v=GVlNrI-VHnI"
+      },
+      "file_id": "BAACAgEAAxkDAAIFKGswuyGzerSTGwFasEm7YvSa7xZgAALxCQACyVqJRW9R9OfS6gLiPQQ",
+      "channel": "en",
+      "created": "2026-12-27T07:15:42",
+      "doc_clip": true,
+      "post_after": "2026-12-28T19:15:00"
+    },
+    "dc5159713b": {
+      "vid": "dc5159713b",
+      "post": {
+        "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon",
+        "created": "2026-12-27T07:16:04",
+        "theme": "doc_clip",
+        "hook": "Claw snaps 50 times faster",
+        "series": "Documentary clip",
+        "question": "",
+        "needs_check": false,
+        "doubts": [],
+        "format": "doc_clip",
+        "hook_style": "doc_clip",
+        "youtube": {
+          "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon #shorts",
+          "description": "Evolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
+          "tags": [
+            "shorts",
+            "documentary",
+            "facts",
+            "nature",
+            "science"
+          ]
+        },
+        "instagram": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+        "facebook": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI",
+        "tiktok": "Evolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐 #facts #documentary",
+        "script": "How does a creature the size of your thumb build a weapon that rivals a military grade explosive. Evolution gave it a specialized spring loaded claw. When cocked back, a small peg on one side locks into a socket on the other like a tiny medieval catapult. Special muscles build up immense pressure over several seconds. Then, a latch slips. The claw snaps shut in less than one millisecond. That is nearly fifty times faster than the human eye can blink.",
+        "status": "review",
+        "doc_url": "https://youtube.com/watch?v=GVlNrI-VHnI"
+      },
+      "file_id": "BAACAgEAAxkDAAIFKWswuzYdyPsIyZNfyUZ8rkdwT4vmAALzCQACyVqJRZZb-Onn1xNxPQQ",
+      "channel": "en",
+      "created": "2026-12-27T07:16:04",
+      "doc_clip": true,
+      "post_after": "2026-12-30T19:15:00"
     }
   },
   "history": [
@@ -6993,6 +7067,16 @@
       },
       "instagram": "The Ant That Can Shrink Its Own Brain\n\nThis Indian ant species can downsize its own brain to boost egg production and expand it right back when needed. 🐜\n\n👇 Would you shrink your brain temporarily if it gave you super strength?\n\n#animals #insects #HiddenFactsHQ",
       "channel": "en"
+    },
+    {
+      "title": "This Tiny Shrimp Makes A Blast Hotter Than The Sun",
+      "status": "weekly",
+      "links": {
+        "YouTube": "https://youtube.com/watch?v=GVlNrI-VHnI"
+      },
+      "theme": "documentary",
+      "seed": "This Shrimp's Snap Is Hotter Than the Sun's Surface",
+      "created": "2026-12-27T07:15:16"
     }
   ],
   "last_slot": "2026-12-26 19:15",
@@ -7005,7 +7089,7 @@
   },
   "repost_block": "2026-11-09-1",
   "comments_day": "2026-12-26",
-  "compile_week": "2026-W51",
+  "compile_week": "2026-W52",
   "report_week": "2026-W51",
   "last_hi_slot": "2026-12-27 08:00",
   "history_hi": [
@@ -14347,7 +14431,7 @@
   },
   "story_day": "2026-12-26",
   "last_hi_only_slot": "2026-12-26 16:15",
-  "hi_doc_due": "2026-W51",
+  "hi_doc_due": "2026-W52",
   "hi_doc_done": "2026-W51",
   "last_real_make": "2026-12-24 13:15",
   "real_posted_slots": [
