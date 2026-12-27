@@ -2100,5 +2100,14 @@
     "hook_style": "daily_habit",
     "hook": "You touch trees daily, but Lonomia caterpillars dissolve your blood.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "classic-sound-space",
+    "title": "Space Is Completely Silent",
+    "theme": "space",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "If you screamed in space, no one would hear you.",
+    "date": "2026-12-27"
   }
 ]
