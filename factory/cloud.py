@@ -70,10 +70,15 @@ def make():
         if not vid and make_videos.media.PICTURE_WAIT:  # Dec 16 (owner): wait rather than use off-topic pictures
             s2 = _state()
             s2["make_after"] = (dt.datetime.utcnow() + dt.timedelta(hours=2)).isoformat(timespec="minutes")
+            today = dt.date.today().isoformat()
+            tell = s2.get("_picture_wait_told") != today  # owner, 27 Dec: this message once a day only
+            s2["_picture_wait_told"] = today
             write_json(STATE_PATH, s2)
             log("No on-topic pictures right now - this video will be made again in 2 hours.")
-            tg.send_message(CHAT, "⏳ The free AI pictures are used up for now and no checked real footage fits, so "
-                                  "this video waits (tries again in 2 hours) instead of using off-topic pictures.")
+            if tell:
+                tg.send_message(CHAT, "⏳ The free AI pictures are used up for now and no checked real footage fits, "
+                                      "so videos wait (retrying every 2 hours) instead of using off-topic pictures. "
+                                      "This message comes once a day.")
             continue
         if not vid:
             tg.send_message(CHAT, "⚠️ A video failed to render. Check the GitHub Actions log.")
