@@ -2154,5 +2154,14 @@
     "hook_style": "danger_warning",
     "hook": "Never touch a wild bullet ant in the rainforest.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "voyager-light-day",
+    "title": "Voyager 1 Is Now One Full Light-Day Away",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Right now, a message to this spacecraft takes an entire day.",
+    "date": "2026-12-27"
   }
 ]
