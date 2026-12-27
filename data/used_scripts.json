@@ -2091,5 +2091,14 @@
     "hook_style": "",
     "hook": "There are more trees on Earth than stars in the Milky Way.",
     "date": "2026-12-26"
+  },
+  {
+    "id": "the-caterpillar-that-dissolves-human-blood",
+    "title": "The Caterpillar That Dissolves Human Blood",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You touch trees daily, but Lonomia caterpillars dissolve your blood.",
+    "date": "2026-12-27"
   }
 ]

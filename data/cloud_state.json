@@ -7038,7 +7038,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-26 11:15",
+  "last_slot": "2026-12-26 19:15",
   "stats_day": "2026-12-26",
   "stats_problems": {},
   "followers": {
@@ -18786,5 +18786,6 @@
       }
     ],
     "halts": {}
-  }
+  },
+  "make_after": "2026-12-27T03:25"
 }
