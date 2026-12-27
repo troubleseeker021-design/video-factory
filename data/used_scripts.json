@@ -2181,5 +2181,14 @@
     "hook_style": "",
     "hook": "The footprints on the Moon could last for millions of years.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "the-toad-that-hatches-babies-from-its-back",
+    "title": "The Toad That Hatches Babies From Its Back",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "You can watch fully formed froglets emerge from the Surinam toad's back.",
+    "date": "2026-12-27"
   }
 ]
