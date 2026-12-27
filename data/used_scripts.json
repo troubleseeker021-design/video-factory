@@ -2118,5 +2118,14 @@
     "hook_style": "contradiction",
     "hook": "Indian pythons swallow entire adult deer whole.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "why-the-tongue-biting-sea-louse-replaces-fish-tong",
+    "title": "Why the Tongue-Biting Sea Louse Replaces Fish Tongues",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your mouth has a tongue, but fish can get theirs stolen.",
+    "date": "2026-12-27"
   }
 ]
