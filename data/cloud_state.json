@@ -159,49 +159,6 @@
       "created": "2026-12-27T07:16:04",
       "doc_clip": true,
       "post_after": "2026-12-30T19:15:00"
-    },
-    "97dfdda313": {
-      "vid": "20261227-102913-when-a-leopard-hunts-a-baboon-troop-hi",
-      "post": {
-        "title": "When a Leopard Hunts a Baboon Troop",
-        "created": "2026-12-27T10:40:29",
-        "source": "gemini:gemini-flash-lite-latest",
-        "theme": "animals",
-        "hook": "Leopards aise khatarnak predator hain jo dedh sau baboon ke jhund par bhi attack kar dete hain.",
-        "series": "Anokhe Jaanwar #88",
-        "question": "Could this leopard escape the troop?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "story",
-        "hook_style": "contradiction",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "When a Leopard Hunts a Baboon Troop | Anokhe Jaanwar #88 #shorts",
-          "description": "When a leopard dares to challenge an entire troop of baboons 🐒\n\n👇 Could this leopard escape the troop?\n\n#animals #leopard #wildlife #nature #predator #KyaSachHai #shorts",
-          "tags": [
-            "animals",
-            "leopard",
-            "wildlife",
-            "nature",
-            "predator",
-            "KyaSachHai",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "When a leopard dares to challenge an entire troop of baboons 🐒 #animals #leopard #wildlife #nature #predator #KyaSachHai",
-        "instagram": "When a Leopard Hunts a Baboon Troop\n\nWhen a leopard dares to challenge an entire troop of baboons 🐒\n\n👇 Could this leopard escape the troop?\n\n#animals #leopard #KyaSachHai",
-        "facebook": "Anokhe Jaanwar #88 🔎 When a leopard dares to challenge an entire troop of baboons 🐒\n\n👇 Could this leopard escape the troop?\n\n#animals #leopard #wildlife #nature #predator #KyaSachHai",
-        "script": "Leopards aise khatarnak predator hain jo dedh sau baboon ke jhund par bhi attack kar dete hain. Ab inmein se kuch male baboon 50 kg tak bhaari hote hain. To socho jab ek spotted predator dinadhaade seedhe inke jhund mein ghus jaye to kya hoga. Aur yahin twist hai ki male baboon ka vajan 50 kg tak ho sakta hai. Lekin woh rukti nahi hai aur in khatarnak defenders ko cheerkar seedha bachche par jhapat padti hai. Yeh nature ka aisa khatarnak game hai jahan ek galat move ka matlab hai gusse wale baboon ka badla. Mother nature ka yeh sabse khatarnak mukabla kabhi chupchaap khatam nahi hota. Sach-sach batana, kya leopard bach payega? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIFLGsw6x-GxxhQVHZR0l_l00vDrTg3AAL-CQACyVqJRQFf0KjOLs0cPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/76bfac15f3a2cc46.jpg",
-      "message_id": 1324,
-      "created": "2026-12-27T10:40:35.869045",
-      "scheduled": true
     }
   },
   "history": [
@@ -7154,7 +7111,7 @@
   "comments_day": "2026-12-26",
   "compile_week": "2026-W52",
   "report_week": "2026-W51",
-  "last_hi_slot": "2026-12-27 08:00",
+  "last_hi_slot": "2026-12-27 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -14513,6 +14470,38 @@
       "theme": "documentary",
       "channel": "hi",
       "created": "2026-12-27T07:33:27"
+    },
+    {
+      "title": "When a Leopard Hunts a Baboon Troop",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/P0jpO07nM2c",
+        "Facebook": "https://www.facebook.com/reel/2409589693196141",
+        "Instagram": "https://www.instagram.com/reel/Dhc7ybdAFlL/"
+      },
+      "created": "2026-12-27T10:40:29",
+      "theme": "animals",
+      "hook": "Leopards aise khatarnak predator hain jo dedh sau baboon ke jhund par bhi attack kar dete hain.",
+      "series": "Anokhe Jaanwar #88",
+      "hook_style": "contradiction",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFLGsw6x-GxxhQVHZR0l_l00vDrTg3AAL-CQACyVqJRQFf0KjOLs0cPQQ",
+      "youtube": {
+        "title": "When a Leopard Hunts a Baboon Troop | Anokhe Jaanwar #88 #shorts",
+        "description": "When a leopard dares to challenge an entire troop of baboons 🐒\n\n👇 Could this leopard escape the troop?\n\n#animals #leopard #wildlife #nature #predator #KyaSachHai #shorts",
+        "tags": [
+          "animals",
+          "leopard",
+          "wildlife",
+          "nature",
+          "predator",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "When a Leopard Hunts a Baboon Troop\n\nWhen a leopard dares to challenge an entire troop of baboons 🐒\n\n👇 Could this leopard escape the troop?\n\n#animals #leopard #KyaSachHai",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-27",
