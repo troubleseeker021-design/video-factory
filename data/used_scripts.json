@@ -2190,5 +2190,23 @@
     "hook_style": "you_body",
     "hook": "You can watch fully formed froglets emerge from the Surinam toad's back.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "classic-saturn-float",
+    "title": "Saturn Would Float in Water",
+    "theme": "space",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Saturn would float in a big enough bathtub.",
+    "date": "2026-12-27"
+  },
+  {
+    "id": "the-marine-worm-that-hunts-with-gliding-jaws",
+    "title": "The Marine Worm That Hunts With Gliding Jaws",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "The Bobbit worm snaps prey in half with lightning-fast strikes.",
+    "date": "2026-12-27"
   }
 ]
