@@ -2172,5 +2172,14 @@
     "hook_style": "",
     "hook": "In 2024, top scientists warned the world not to build one type of life.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "classic-moon-footprints",
+    "title": "Moon Footprints Could Last Millions of Years",
+    "theme": "space",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "The footprints on the Moon could last for millions of years.",
+    "date": "2026-12-27"
   }
 ]
