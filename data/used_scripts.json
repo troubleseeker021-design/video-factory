@@ -2145,5 +2145,14 @@
     "hook_style": "",
     "hook": "This lake can turn dead animals into stone-like statues.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "why-the-bullet-ant-sting-feels-like-a-gunshot",
+    "title": "Why the Bullet Ant Sting Feels Like a Gunshot",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never touch a wild bullet ant in the rainforest.",
+    "date": "2026-12-27"
   }
 ]
