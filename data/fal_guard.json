@@ -3039,6 +3039,15 @@
    "cost_usd": 0.0398,
    "basis": "listed price",
    "done": "2026-12-27T07:04:29Z"
+  },
+  "52073765652-19ecc3d7bc": {
+   "id": "52073765652-19ecc3d7bc",
+   "t": "2026-12-27T07:23:11Z",
+   "run": "52073765652",
+   "endpoint": "fal-ai/nano-banana",
+   "workflow": "normal Shorts",
+   "max_usd": 0.0398,
+   "status": "open"
   }
  },
  "envelopes": {
@@ -3371,6 +3380,15 @@
    "t": "2026-12-27T07:04:21Z",
    "updated": "2026-12-27T07:04:21Z",
    "done": "2026-12-27T07:16:06Z"
+  },
+  "52073765652:normal Shorts": {
+   "id": "52073765652:normal Shorts",
+   "run": "52073765652",
+   "workflow": "normal Shorts",
+   "usd": 3.0,
+   "status": "open",
+   "t": "2026-12-27T07:23:11Z",
+   "updated": "2026-12-27T07:23:11Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
