@@ -86,43 +86,6 @@
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
     },
-    "dc7bc1fc99": {
-      "vid": "dc7bc1fc99",
-      "post": {
-        "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun",
-        "created": "2026-12-27T07:15:42",
-        "theme": "doc_clip",
-        "hook": "Shrimp snap hotter than sun",
-        "series": "Documentary clip",
-        "question": "",
-        "needs_check": false,
-        "doubts": [],
-        "format": "doc_clip",
-        "hook_style": "doc_clip",
-        "youtube": {
-          "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun #shorts",
-          "description": "This two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
-          "tags": [
-            "shorts",
-            "documentary",
-            "facts",
-            "nature",
-            "science"
-          ]
-        },
-        "instagram": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
-        "facebook": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI",
-        "tiktok": "This two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️ #facts #documentary",
-        "script": "A tiny two inch shrimp can snap its claw so fast that it creates a bubble almost as hot as the surface of the sun. Picture a quiet coral reef minding its own business when suddenly a microscopic flash of light blinds the local fish. You might expect this kind of cosmic violence from a supernova, not from something you could easily fit inside a cocktail glass. Now here is where it gets weird. The water shoots out of its claw at sixty miles an hour, which is faster than most cars on a highway. And",
-        "status": "review",
-        "doc_url": "https://youtube.com/watch?v=GVlNrI-VHnI"
-      },
-      "file_id": "BAACAgEAAxkDAAIFKGswuyGzerSTGwFasEm7YvSa7xZgAALxCQACyVqJRW9R9OfS6gLiPQQ",
-      "channel": "en",
-      "created": "2026-12-27T07:15:42",
-      "doc_clip": true,
-      "post_after": "2026-12-28T19:15:00"
-    },
     "dc5159713b": {
       "vid": "dc5159713b",
       "post": {
@@ -7151,6 +7114,35 @@
         }
       },
       "stats_at": "2026-12-28T11:00:46"
+    },
+    {
+      "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/bWUJ_lWAe7Q",
+        "Facebook": "https://www.facebook.com/reel/1020747960699789",
+        "Instagram": "https://www.instagram.com/reel/DhgO4ZDhVSv/"
+      },
+      "created": "2026-12-27T07:15:42",
+      "theme": "doc_clip",
+      "hook": "Shrimp snap hotter than sun",
+      "series": "Documentary clip",
+      "hook_style": "doc_clip",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAIFKGswuyGzerSTGwFasEm7YvSa7xZgAALxCQACyVqJRW9R9OfS6gLiPQQ",
+      "youtube": {
+        "title": "Tiny Shrimp Makes A Blast Hotter Than The Sun #shorts",
+        "description": "This two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
+        "tags": [
+          "shorts",
+          "documentary",
+          "facts",
+          "nature",
+          "science"
+        ]
+      },
+      "instagram": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-27 18:15",
