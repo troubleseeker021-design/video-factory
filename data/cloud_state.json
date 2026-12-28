@@ -159,50 +159,6 @@
       "created": "2026-12-27T07:16:04",
       "doc_clip": true,
       "post_after": "2026-12-30T19:15:00"
-    },
-    "2a6e44e7f5": {
-      "vid": "20261228-101935-classic-water-older-sun-hi",
-      "post": {
-        "title": "Paani Suraj Se Bhi Purana Hai",
-        "created": "2026-12-28T10:24:39",
-        "source": "bank",
-        "theme": "science",
-        "hook": "Jo paani aap peete hain na woh hamare Sun se bhi purana ho sakta hai",
-        "series": "Gajab Science #3",
-        "question": "Kya aapko pata tha ki aap space ice pee rahe ho?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Paani Suraj Se Bhi Purana Hai | Gajab Science #3 #shorts",
-          "description": "Pee rahe ho space ki ice! 💧🌌\n\n👇 Kya aapko pata tha ki aap space ice pee rahe ho?\n\n#space #science #WaterDrops #Paani #KudratKeRaaz #KyaSachHai #shorts",
-          "tags": [
-            "space",
-            "science",
-            "WaterDrops",
-            "Paani",
-            "KudratKeRaaz",
-            "KyaSachHai",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Pee rahe ho space ki ice! 💧🌌 #space #science #WaterDrops #Paani #KudratKeRaaz #KyaSachHai",
-        "instagram": "Paani Suraj Se Bhi Purana Hai\n\nPee rahe ho space ki ice! 💧🌌\n\n👇 Kya aapko pata tha ki aap space ice pee rahe ho?\n\n#space #science #KyaSachHai",
-        "facebook": "Gajab Science #3 🔎 Pee rahe ho space ki ice! 💧🌌\n\n👇 Kya aapko pata tha ki aap space ice pee rahe ho?\n\n#space #science #WaterDrops #Paani #KudratKeRaaz #KyaSachHai",
-        "script": "Jo paani aap peete hain na woh hamare Sun se bhi purana ho sakta hai Scientists ne hamare solar system mein paani ki chemistry study ki Aur pata chala ki iska bada hissa deep space mein bana tha Matlab Sun ke banne se bhi pehle kareeb 4.6 billion saal pehle To aapke glass ka paani asal mein space ki ice hai Aise hi amazing facts jaane ke liye follow karo Kya aapko ye fact pehle se pata tha? Comments mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAIFOGsyOOnjm3wSVIOB15iXC9OH0ayhAALUCAACzH2QRRuAX5nQ7Y52PQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/bab3f998584e4431.jpg",
-      "message_id": 1336,
-      "created": "2026-12-28T10:24:45.150738",
-      "scheduled": true
     }
   },
   "history": [
@@ -7209,7 +7165,7 @@
   "comments_day": "2026-12-27",
   "compile_week": "2026-W52",
   "report_week": "2026-W52",
-  "last_hi_slot": "2026-12-28 18:00",
+  "last_hi_slot": "2026-12-28 19:30",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -14685,6 +14641,38 @@
         ]
       },
       "instagram": "Kya aapko pata hai ki giraffes ki gardan itni lambi kyun hoti hai? Aapke hisaab se yeh evolution ka sabse bada jugaad hai kya? #giraffe #facts #nature #wildlife #history #shorts",
+      "channel": "hi"
+    },
+    {
+      "title": "Paani Suraj Se Bhi Purana Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/EBI9Obb5lHg",
+        "Facebook": "https://www.facebook.com/reel/2613058652441042",
+        "Instagram": "https://www.instagram.com/reel/Dhfq2Dhha0f/"
+      },
+      "created": "2026-12-28T10:24:39",
+      "theme": "science",
+      "hook": "Jo paani aap peete hain na woh hamare Sun se bhi purana ho sakta hai",
+      "series": "Gajab Science #3",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFOGsyOOnjm3wSVIOB15iXC9OH0ayhAALUCAACzH2QRRuAX5nQ7Y52PQQ",
+      "youtube": {
+        "title": "Paani Suraj Se Bhi Purana Hai | Gajab Science #3 #shorts",
+        "description": "Pee rahe ho space ki ice! 💧🌌\n\n👇 Kya aapko pata tha ki aap space ice pee rahe ho?\n\n#space #science #WaterDrops #Paani #KudratKeRaaz #KyaSachHai #shorts",
+        "tags": [
+          "space",
+          "science",
+          "WaterDrops",
+          "Paani",
+          "KudratKeRaaz",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Paani Suraj Se Bhi Purana Hai\n\nPee rahe ho space ki ice! 💧🌌\n\n👇 Kya aapko pata tha ki aap space ice pee rahe ho?\n\n#space #science #KyaSachHai",
       "channel": "hi"
     }
   ],
