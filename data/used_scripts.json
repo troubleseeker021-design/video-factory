@@ -2244,5 +2244,14 @@
     "hook_style": "",
     "hook": "A lightning bolt is about five times hotter than the Sun's surface.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "the-non-venomous-arachnids-with-whip-like-tails",
+    "title": "The Non-Venomous Arachnids With Whip-Like Tails",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "The whip-scorpion bears a whip-like tail at the end of its abdomen.",
+    "date": "2026-12-28"
   }
 ]
