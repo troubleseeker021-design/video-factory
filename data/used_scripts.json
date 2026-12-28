@@ -2226,5 +2226,14 @@
     "hook_style": "bold_fact",
     "hook": "India's hill streams hide a leech that can grow up to 30 centimeters.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "classic-dna-length",
+    "title": "Your DNA Could Reach Pluto and Back",
+    "theme": "body",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "The DNA in your body could stretch to Pluto and back.",
+    "date": "2026-12-28"
   }
 ]
