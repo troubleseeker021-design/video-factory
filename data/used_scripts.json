@@ -2271,5 +2271,14 @@
     "hook_style": "",
     "hook": "You were born with almost 100 more bones than you have now.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "classic-water-older-sun",
+    "title": "Your Water May Be Older Than the Sun",
+    "theme": "science",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "The water you drink may be older than the Sun.",
+    "date": "2026-12-28"
   }
 ]
