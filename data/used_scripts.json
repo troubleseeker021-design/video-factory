@@ -2217,5 +2217,14 @@
     "hook_style": "contradiction",
     "hook": "This Indian beetle is known as the red palm weevil.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "india-s-nightmarish-flesh-eating-leech",
+    "title": "India's Nightmarish Flesh Eating Leech",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "India's hill streams hide a leech that can grow up to 30 centimeters.",
+    "date": "2026-12-28"
   }
 ]
