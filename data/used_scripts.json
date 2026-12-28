@@ -2280,5 +2280,14 @@
     "hook_style": "",
     "hook": "The water you drink may be older than the Sun.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "dancing-plague",
+    "title": "The Dancing Plague of 1518",
+    "theme": "history",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "In 1518, hundreds of people couldn't stop dancing.",
+    "date": "2026-12-28"
   }
 ]
