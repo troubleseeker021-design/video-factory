@@ -2235,5 +2235,14 @@
     "hook_style": "",
     "hook": "The DNA in your body could stretch to Pluto and back.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "classic-lightning-sun",
+    "title": "Lightning Is Hotter Than the Sun",
+    "theme": "science",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "A lightning bolt is about five times hotter than the Sun's surface.",
+    "date": "2026-12-28"
   }
 ]
