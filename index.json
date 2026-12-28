@@ -496,7 +496,7 @@
     "1215-giraffe-heart-and-blood-pressure-in-its--hi": {
       "topic": "Giraffe heart and blood pressure in its long neck (Hindi)",
       "channel": "hi",
-      "status": "approved",
+      "status": "posted",
       "made": "2026-12-23 03:46",
       "title": "Giraffe Ki Itni Lambi Gardan Ka Raaz",
       "duration_s": 58,
@@ -556,11 +556,11 @@
       ],
       "redone": "2026-12-23 03:46",
       "checked": "2026-12-22 21:55",
-      "posted": "2026-12-16 13:34",
+      "posted": "2026-12-28 13:33",
       "results": {
-        "YouTube": "https://youtube.com/shorts/UcBwIeB8SwE",
-        "Facebook": "https://www.facebook.com/reel/1523503006353417",
-        "Instagram": "FAILED: Meta API error: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+        "YouTube": "https://youtube.com/shorts/RwRGkGxIi-g",
+        "Facebook": "https://www.facebook.com/reel/1699903688308785",
+        "Instagram": "https://www.instagram.com/reel/Dhfnma0NAmW/"
       },
       "made_first": "2026-12-15 21:40"
     },
