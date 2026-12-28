@@ -2208,5 +2208,14 @@
     "hook_style": "secret",
     "hook": "The Bobbit worm snaps prey in half with lightning-fast strikes.",
     "date": "2026-12-27"
+  },
+  {
+    "id": "the-red-palm-weevil",
+    "title": "The Red Palm Weevil",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "This Indian beetle is known as the red palm weevil.",
+    "date": "2026-12-27"
   }
 ]
