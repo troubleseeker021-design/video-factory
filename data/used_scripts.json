@@ -2289,5 +2289,14 @@
     "hook_style": "",
     "hook": "In 1518, hundreds of people couldn't stop dancing.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "classic-brain-energy",
+    "title": "Your Brain Is an Energy Monster",
+    "theme": "body",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "Your brain is two percent of your weight but eats twenty percent of your energy.",
+    "date": "2026-12-28"
   }
 ]

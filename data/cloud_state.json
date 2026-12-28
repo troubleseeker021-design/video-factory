@@ -122,6 +122,50 @@
       "created": "2026-12-27T07:16:04",
       "doc_clip": true,
       "post_after": "2026-12-30T19:15:00"
+    },
+    "9c006d8159": {
+      "vid": "20261228-221826-classic-brain-energy-hi",
+      "post": {
+        "title": "Brain Hai Asli Energy Monster",
+        "created": "2026-12-28T22:24:21",
+        "source": "bank",
+        "theme": "body",
+        "hook": "Aapka brain body weight ka sirf 2 percent hai lekin 20 percent energy akele chat kar jaata hai",
+        "series": "Shareer Ke Raaz #4",
+        "question": "Kya aapko lagta tha sote time dimaag bilkul rest karta hai?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Brain Hai Asli Energy Monster | Shareer Ke Raaz #4 #shorts",
+          "description": "Dimaag chalana sach mein sabse mehenga kaam hai 🧠\n\n👇 Kya aapko lagta tha sote time dimaag bilkul rest karta hai?\n\n#BrainFacts #HumanBody #Brain #SharirKeRaaz #ScienceGyan #KyaSachHai #shorts",
+          "tags": [
+            "BrainFacts",
+            "HumanBody",
+            "Brain",
+            "SharirKeRaaz",
+            "ScienceGyan",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Dimaag chalana sach mein sabse mehenga kaam hai 🧠 #BrainFacts #HumanBody #Brain #SharirKeRaaz #ScienceGyan #KyaSachHai",
+        "instagram": "Brain Hai Asli Energy Monster\n\nDimaag chalana sach mein sabse mehenga kaam hai 🧠\n\n👇 Kya aapko lagta tha sote time dimaag bilkul rest karta hai?\n\n#BrainFacts #HumanBody #KyaSachHai",
+        "facebook": "Shareer Ke Raaz #4 🔎 Dimaag chalana sach mein sabse mehenga kaam hai 🧠\n\n👇 Kya aapko lagta tha sote time dimaag bilkul rest karta hai?\n\n#BrainFacts #HumanBody #Brain #SharirKeRaaz #ScienceGyan #KyaSachHai",
+        "script": "Aapka brain body weight ka sirf 2 percent hai lekin 20 percent energy akele chat kar jaata hai Ek normal insaan ka brain bas kareeb 1.4 kilo ka hota hai Phir bhi jab aap aaraam se lete hote ho tab bhi yeh body ki 20 percent energy phoonk deta hai Asal mein iske andar 86 billion neurons din raat non stop signals bhejte rehte hain Matlab jab aap gehri neend mein sote ho tab bhi yeh power house kabhi switch off nahi hota Apni amazing body ke aise hi facts ke liye abhi follow karo Kya aapko pata tha dimaag itna bada bijli chor hai? Comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIFQ2sy4Zf1lh2b8LydIYVMibTSUqwMAAL2BwACzH2YRUloGgcVN6hSPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/8ace2a12aeaa4865.jpg",
+      "message_id": 1347,
+      "created": "2026-12-28T22:24:28.001465",
+      "scheduled": true
     }
   },
   "history": [
@@ -14678,7 +14722,7 @@
     "Facebook": 2
   },
   "story_day": "2026-12-28",
-  "last_hi_only_slot": "2026-12-28 04:15",
+  "last_hi_only_slot": "2026-12-28 16:15",
   "hi_doc_due": "2026-W52",
   "hi_doc_done": "2026-W52",
   "last_real_make": "2026-12-27 13:15",
