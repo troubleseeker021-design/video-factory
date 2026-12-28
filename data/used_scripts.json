@@ -2253,5 +2253,23 @@
     "hook_style": "secret",
     "hook": "The whip-scorpion bears a whip-like tail at the end of its abdomen.",
     "date": "2026-12-28"
+  },
+  {
+    "id": "classic-scotland-unicorn",
+    "title": "Scotland's National Animal Is a Unicorn",
+    "theme": "history",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "Scotland's official national animal is a unicorn.",
+    "date": "2026-12-28"
+  },
+  {
+    "id": "classic-baby-bones",
+    "title": "Babies Have More Bones Than You",
+    "theme": "body",
+    "format": "story",
+    "hook_style": "",
+    "hook": "You were born with almost 100 more bones than you have now.",
+    "date": "2026-12-28"
   }
 ]
