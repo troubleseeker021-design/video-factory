@@ -2307,5 +2307,14 @@
     "hook_style": "daily_habit",
     "hook": "You walk under trees daily, but flying snakes glide above.",
     "date": "2026-12-29"
+  },
+  {
+    "id": "classic-eiffel-grows",
+    "title": "The Eiffel Tower Grows in Summer",
+    "theme": "science",
+    "format": "story",
+    "hook_style": "",
+    "hook": "The Eiffel Tower gets taller every summer.",
+    "date": "2026-12-29"
   }
 ]
