@@ -122,49 +122,6 @@
       "created": "2026-12-27T07:16:04",
       "doc_clip": true,
       "post_after": "2026-12-30T19:15:00"
-    },
-    "bc617180dc": {
-      "vid": "20261229-103429-classic-eiffel-grows-hi",
-      "post": {
-        "title": "Eiffel Tower Garmi Mein Badhta Hai",
-        "created": "2026-12-29T10:39:05",
-        "source": "bank",
-        "theme": "science",
-        "hook": "Har garmi mein Eiffel Tower ki height actually badh jaati hai",
-        "series": "Gajab Science #4",
-        "question": "Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "story",
-        "hook_style": "",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Eiffel Tower Garmi Mein Badhta Hai | Gajab Science #4 #shorts",
-          "description": "Garmi aate hi Eiffel Tower ki height badh jaati hai 🗼\n\n👇 Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?\n\n#eiffeltower #sciencefacts #ajabgajab #paris #physicsfacts #KyaSachHai #shorts",
-          "tags": [
-            "eiffeltower",
-            "sciencefacts",
-            "ajabgajab",
-            "paris",
-            "physicsfacts",
-            "KyaSachHai",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Garmi aate hi Eiffel Tower ki height badh jaati hai 🗼 #eiffeltower #sciencefacts #ajabgajab #paris #physicsfacts #KyaSachHai",
-        "instagram": "Eiffel Tower Garmi Mein Badhta Hai\n\nGarmi aate hi Eiffel Tower ki height badh jaati hai 🗼\n\n👇 Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?\n\n#eiffeltower #sciencefacts #KyaSachHai",
-        "facebook": "Gajab Science #4 🔎 Garmi aate hi Eiffel Tower ki height badh jaati hai 🗼\n\n👇 Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?\n\n#eiffeltower #sciencefacts #ajabgajab #paris #physicsfacts #KyaSachHai",
-        "script": "Har garmi mein Eiffel Tower ki height actually badh jaati hai Dekho yeh poora tower lohe ka bana hai aur loha garam hote hi expand karta hai Kadak dhoop mein yeh poore 15 cm tak khinch jaata hai matlab apne school ki ruler scale jitna Aur phir sardiyan aate hi temperature girte hi yeh wapas sikud jaata hai Dhoop wali side zyada garam hone se iska top Suraj ke opposite jhuk bhi jaata hai Duniya ki aisi hi gazab jagahon ke liye follow zaroor karein Kya aapko Eiffel Tower live dekhna pasand hai comment mein batao aur follow karo",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIFTmszjcsuLmZRqfSVp96HoQnf0-IqAALUCAACzH2gRcLk9cDHGjIzPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/2b3bb6f05e131018.jpg",
-      "message_id": 1358,
-      "created": "2026-12-29T10:39:11.784997",
-      "scheduled": true
     }
   },
   "history": [
@@ -7755,7 +7712,7 @@
   "comments_day": "2026-12-28",
   "compile_week": "2026-W52",
   "report_week": "2026-W52",
-  "last_hi_slot": "2026-12-29 13:00",
+  "last_hi_slot": "2026-12-29 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -16108,6 +16065,37 @@
       },
       "stats_at": "2026-12-29T11:01:41",
       "snaps": {}
+    },
+    {
+      "title": "Eiffel Tower Garmi Mein Badhta Hai",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/gmghFPgVJdY",
+        "Facebook": "https://www.facebook.com/reel/2707259213028961"
+      },
+      "created": "2026-12-29T10:39:05",
+      "theme": "science",
+      "hook": "Har garmi mein Eiffel Tower ki height actually badh jaati hai",
+      "series": "Gajab Science #4",
+      "hook_style": "",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFTmszjcsuLmZRqfSVp96HoQnf0-IqAALUCAACzH2gRcLk9cDHGjIzPQQ",
+      "youtube": {
+        "title": "Eiffel Tower Garmi Mein Badhta Hai | Gajab Science #4 #shorts",
+        "description": "Garmi aate hi Eiffel Tower ki height badh jaati hai 🗼\n\n👇 Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?\n\n#eiffeltower #sciencefacts #ajabgajab #paris #physicsfacts #KyaSachHai #shorts",
+        "tags": [
+          "eiffeltower",
+          "sciencefacts",
+          "ajabgajab",
+          "paris",
+          "physicsfacts",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Eiffel Tower Garmi Mein Badhta Hai\n\nGarmi aate hi Eiffel Tower ki height badh jaati hai 🗼\n\n👇 Aap Eiffel Tower garmi mein dekhna chahenge ya sardi mein?\n\n#eiffeltower #sciencefacts #KyaSachHai",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2026-12-29",
