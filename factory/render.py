@@ -264,7 +264,8 @@ def _inset_card(inset):
     d.rounded_rectangle([0, 0, cw + 15, ch + 95], radius=14, fill=(12, 14, 20, 225), outline=(255, 255, 255, 235), width=3)
     card.paste(img, (8, 8))
     d.text((14, ch + 18), inset["caption"], font=F_INSET, fill=(255, 255, 255, 255))
-    d.text((14, ch + 58), "Photo: " + inset["credit"], font=F_CREDIT, fill=(200, 200, 210, 230))
+    who = "Photo: " if inset.get("kind", "photograph") in ("photograph", "document_scan") else "Image: "
+    d.text((14, ch + 58), who + inset["credit"], font=F_CREDIT, fill=(200, 200, 210, 230))
     return card
 
 
@@ -780,8 +781,14 @@ def render(script, scenes, words, duration, voice_wav, music_path, out_path, cfg
                 key = inset["path"]
                 if key not in inset_cache:
                     try:
-                        if script.get("lang") == "hi":
-                            inset = dict(inset, caption=inset["caption"].replace("The real ", "Asli "))
+                        if inset.get("kind") and inset.get("verified"):  # P3: verified reference - label by kind/language
+                            from .media import reference_label
+                            lab = reference_label(inset["kind"], inset.get("subject", ""), script.get("lang", "en"))
+                            inset = dict(inset, caption=lab) if lab else None
+                        else:  # an old unverified inset (made before P3) is never shown as "real"
+                            inset = None
+                        if inset is None:
+                            raise ValueError("unverified reference picture")
                         inset_cache[key] = _inset_card(inset)
                     except Exception:
                         inset_cache[key] = None

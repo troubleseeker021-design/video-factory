@@ -156,6 +156,8 @@ def make_one(cfg, no_voice=False):
                       thumb=thumb if cfg.get("cover_frame", False) else None)  # no frozen cover frame: the Short starts moving at once (cover.jpg is still the YouTube thumbnail)
         note("editor", f"Finished! {duration:.0f}-second video rendered", kind="done")
         credits = sorted({sc["media"]["credit"] for sc in scenes if sc.get("media") and sc["media"].get("credit")})
+        credits += sorted({sc["media"]["inset"]["attribution"] for sc in scenes  # P3: full attribution (CC BY etc.)
+                           if sc.get("media") and (sc["media"].get("inset") or {}).get("attribution")})
         script["_credits"] = credits
         write_json(os.path.join(work, "post.json"), build_post_pack(script, cfg))
         # remember the script + visuals so the Hindi channel can remake this video

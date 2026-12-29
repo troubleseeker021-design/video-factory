@@ -248,20 +248,26 @@ def _shot_photo(part, j):
 
 
 def _real_photos(titles, limit=6):
+    """Owner, Dec 29 (P3): only VERIFIED real photographs of the subject (lead image of its own Wikipedia article,
+    free licence, vision-confirmed identity). Shown full-frame as the real subject, so diagrams, visualisations and
+    illustrations are not used here. Nothing verified -> no Wikipedia photo (the film uses its other pictures)."""
     from PIL import Image
     from . import media
+    from .common import load_config
+    cfg = load_config()
     out = []
     for t in titles[:4]:
-        for pic in media.wiki_images(t, limit=2):
-            try:
-                p = media._download(pic["url"], ".jpg")
-                img = Image.open(p)
-                if img.width >= 900 and img.width >= img.height:  # landscape photos only
-                    out.append({"path": p, "credit": pic["credit"], "title": t})
-            except Exception:
-                pass
-            if len(out) >= limit:
-                return out
+        ref = media.reference_image(t, cfg, kinds=("photograph",))
+        if not ref:
+            continue
+        try:
+            img = Image.open(ref["path"])
+            if img.width >= 900 and img.width >= img.height:  # landscape photos only
+                out.append({"path": ref["path"], "credit": "Photo: " + ref["credit"], "title": t})
+        except Exception:
+            pass
+        if len(out) >= limit:
+            return out
     return out
 
 

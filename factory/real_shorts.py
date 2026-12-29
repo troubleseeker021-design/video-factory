@@ -479,12 +479,15 @@ def _xray(wallet, subject, motion, folder, i, animal=""):
 
 
 def _wiki_photo(title, folder, i):
-    """A free Wikimedia Commons picture of a named thing (fossil, ancestor, scientist...), saved as PNG. None if none."""
+    """A free Wikimedia Commons picture of a named thing (fossil, ancestor, scientist...), saved as PNG. None if none.
+    Owner, Dec 29 (P3): only a VERIFIED real photograph (or record scan) of that thing - the lead image of its own
+    Wikipedia article, free licence, vision-confirmed identity. Not verified -> None (the shot uses real footage)."""
     from PIL import Image
     from . import media
     try:
-        for im in media.wiki_images(str(title).replace("_", " "), limit=3):
-            raw = media._download(im["url"], ".jpg")
+        ref = media.reference_image(str(title).replace("_", " "), load_config(), kinds=("photograph", "document_scan"))
+        for im in ([{"url": None, "path": ref["path"], "credit": ref["credit"]}] if ref else []):
+            raw = im["path"]
             out = os.path.join(folder, f"w{i}.png")
             from PIL import ImageFilter
             pic = Image.open(raw).convert("RGBA")
@@ -1041,7 +1044,7 @@ def make(notify=None):
             if shot.get("type") == "wiki" and shot.get("title"):
                 p = _wiki_photo(shot["title"], folder, i)
                 if p:
-                    src.append({"kind": "photo", "path": p, "title": shot["title"]})
+                    src.append({"kind": "photo", "path": p, "title": shot["title"], "ref_verified": True})
                     continue
             who = str(shot.get("animal") or t["animal"])  # a comparison line shows the other animal / people
             qs = list(dict.fromkeys([*_action_queries(line, who), *shot.get("search", []), who]))
@@ -1178,9 +1181,15 @@ def recut(slug, hi_hook=None, wiki=None):
         if i in wiki:  # the owner asked for the real picture of a named thing here (e.g. the ancestor's fossil)
             p = _wiki_photo(wiki[i], folder, i)
             if p:
-                src.append({"kind": "photo", "path": p, "title": wiki[i]})
+                src.append({"kind": "photo", "path": p, "title": wiki[i], "ref_verified": True})
                 continue
-        if sh["kind"] not in ("real", "ai_still"):  # X-rays and Wikipedia pictures stay
+        if sh["kind"] == "photo":  # P3: a cached Wikipedia picture is re-verified, never reused as it is
+            p = _wiki_photo(sh["title"], folder, i) if sh.get("title") else None
+            if p:
+                src.append({**sh, "path": p, "ref_verified": True})
+                continue
+            sh = {**sh, "kind": "real"}  # not verified: this shot gets real footage instead (below)
+        if sh["kind"] not in ("real", "ai_still"):  # X-rays stay
             name = {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "photo": f"w{i}.png"}[sh["kind"]]
             src.append({**sh, "path": os.path.join(folder, name)})
             continue
@@ -1325,6 +1334,9 @@ def fix(slug, more=True):
             src.append(x)
         elif sh["kind"] == "photo" and sh.get("title") and _wiki_photo(sh["title"], folder, i):  # newest background
             src.append({**sh, "path": os.path.join(folder, f"w{i}.png")})
+        elif sh["kind"] == "photo":  # P3: an unverified cached Wikipedia picture is never reused - hold the recut
+            raise RuntimeError(f"shot {i}: the Wikipedia picture of '{sh.get('title')}' could not be verified - "
+                               "recut stopped (no unverified reference picture is reused)")
         else:
             name = sh.get("file") or {"xray_mp4": f"x{i}.mp4", "xray_png": f"x{i}.png", "ai_still": f"s{i}.png",
                                       "photo": f"w{i}.png"}[sh["kind"]]
@@ -1340,7 +1352,7 @@ def fix(slug, more=True):
                     continue
                 p = _wiki_photo(m, folder, j)
                 if p:
-                    src[j] = {"kind": "photo", "path": p, "title": m}
+                    src[j] = {"kind": "photo", "path": p, "title": m, "ref_verified": True}
                     break
     if man.get("omni"):  # owner, Dec 22: animate the catch with ONE Google Omni clip (AI Studio)
         src = _omni_shots(idx, en, slug, folder, man["omni"], keep, src)

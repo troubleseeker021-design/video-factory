@@ -96,6 +96,195 @@ def wiki_images(title, limit=4):
     return out[:limit]
 
 
+# ---------------- verified reference pictures (owner, Dec 29: P3) ----------------
+# A picture may be shown as a reference ("The real X" / "Asli X") only after three checks:
+#   1. source + rights: it is the lead image of the subject's own Wikipedia article and its licence is free
+#      (public domain, CC0, or CC BY without share-alike; NonFree excluded) - the same rule as wiki_images;
+#   2. identity: a vision check confirms the picture really shows the subject (Wikipedia's lead image is NOT trusted
+#      blindly - e.g. Venus's lead is a processed true-colour composite, the Wow! signal's is a printout scan);
+#   3. kind: photograph / document scan / diagram / scientific visualisation / illustration are told apart, and the
+#      label says which. AI renders, unclear pictures and failed checks get NO inset at all (never a wrong one).
+REF_KINDS = ("photograph", "document_scan", "diagram", "scientific_visualization", "illustration")
+REF_LABELS = {
+    "en": {"photograph": "The real {x}", "document_scan": "Original record: {x}", "diagram": "Diagram: {x}",
+           "scientific_visualization": "Visualisation: {x}", "illustration": "Illustration: {x}"},
+    "hi": {"photograph": "Asli {x}", "document_scan": "Asli record: {x}", "diagram": "Diagram: {x}",
+           "scientific_visualization": "Visualisation: {x}", "illustration": "Chitra: {x}"},
+}
+REF_PROMPT = """You check a reference picture for an educational video. Subject: "{subject}".
+Wikipedia file name: "{name}". File description: "{desc}".
+Look at the picture and answer ONLY with JSON:
+{{"shows_subject": "yes" | "no" | "unsure",
+  "kind": "photograph" | "document_scan" | "diagram" | "scientific_visualization" | "illustration" | "ai_or_render" | "other",
+  "confidence": 0.0-1.0,
+  "reason": "one short sentence"}}
+Rules: "photograph" = an unedited or lightly processed camera photo of the real subject itself. A composite, false-colour
+or spectra-based image is "scientific_visualization". A scan of a paper/printout is "document_scan". Drawings and
+artist's impressions are "illustration". Anything that looks computer-generated or AI-made is "ai_or_render".
+If the picture shows something else (another planet, species, place or object) say "no". If in doubt say "unsure"."""
+
+
+def reference_label(kind, subject, lang="en"):
+    """The on-screen label for a verified reference picture, or None (then nothing is shown)."""
+    tpl = REF_LABELS.get(lang, REF_LABELS["en"]).get(kind)
+    return tpl.format(x=subject)[:40] if tpl else None
+
+
+def _free_license(meta):
+    lic = _clean(meta.get("LicenseShortName", {}).get("value", ""))
+    if meta.get("NonFree", {}).get("value") == "true":
+        return None
+    lic_l = lic.lower()
+    ok = ("public domain" in lic_l or lic_l.startswith("pd") or "cc0" in lic_l or
+          (lic_l.startswith("cc by") and "sa" not in lic_l.replace("cc by", "")))
+    return lic if ok else None
+
+
+def _lead_image(title):
+    """The lead image of a Wikipedia article, with its licence data, or None."""
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "redirects": "1",
+                                "prop": "pageimages", "piprop": "name", "titles": title})
+    try:
+        pages = _get_json(f"https://en.wikipedia.org/w/api.php?{q}").get("query", {}).get("pages", [])
+    except Exception as e:
+        log(f"  reference: wikipedia lookup failed for '{title}': {e}")
+        return None
+    page = next((p for p in pages if p.get("pageimage") and not p.get("missing")), None)
+    if not page:
+        return None
+    q2 = urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2",
+                                 "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlheight": "1080",
+                                 "titles": "File:" + page["pageimage"]})
+    try:
+        fp = (_get_json(f"https://en.wikipedia.org/w/api.php?{q2}").get("query", {}).get("pages") or [{}])[0]
+    except Exception as e:
+        log(f"  reference: file lookup failed for '{title}': {e}")
+        return None
+    info = (fp.get("imageinfo") or [{}])[0]
+    meta = info.get("extmetadata", {})
+    lic = _free_license(meta)
+    if not lic:
+        log(f"  reference: '{title}' lead image skipped - licence not free enough ({_clean(meta.get('LicenseShortName', {}).get('value', ''))})")
+        return None
+    if info.get("mime") not in ("image/jpeg", "image/png") or info.get("width", 0) < 400 or info.get("height", 0) < 300:
+        return None
+    artist = _clean(meta.get("Artist", {}).get("value", ""))[:80] or "Wikimedia Commons"
+    lic_url = _clean(meta.get("LicenseUrl", {}).get("value", ""))
+    source = info.get("descriptionurl", "") or f"https://commons.wikimedia.org/wiki/File:{page['pageimage']}"
+    needs_attr = not ("public domain" in lic.lower() or lic.lower().startswith("pd") or "cc0" in lic.lower())
+    return {"article": page.get("title", title), "name": page["pageimage"], "url": info.get("thumburl") or info.get("url"),
+            "original_url": info.get("url", ""), "desc": _clean(meta.get("ImageDescription", {}).get("value", ""))[:300],
+            "license": lic, "license_url": lic_url, "author": artist, "source": source,
+            "attribution_required": needs_attr,
+            "attribution": (f"{artist}, {lic}" + (f" ({lic_url})" if lic_url else "") + f", via Wikimedia Commons: {source}"),
+            "credit": f"{artist[:40]} · {lic} · Wikimedia Commons"}
+
+
+# Not-a-plain-photo words in the file's own name/description: these override any AI "photograph" verdict.
+NOT_PHOTO_WORDS = ("artist", "illustration", "impression", "render", "cgi", "computer-generated", "simulat",
+                   "reconstruction", "composite", "mosaic", "false colo", "true colo", "enhanced colo", "processed",
+                   "spectra", "drawing", "painting", "diagram", "map", "model", "concept", "infographic")
+REF_MAX_CALLS_PER_RUN = 6  # owner, Dec 29: keep the free Gemini quota for script writing (~10-20 checks a day max)
+_REF_CALLS = [0, False]    # [calls this run, quota/limit error seen -> no more checks this run]
+
+
+def _see(cfg, prompt, jpeg_bytes):
+    """Free Gemini vision (the factory's own FREE key, GEMINI_API_KEY). Returns a dict or None. Never a paid call:
+    never the paid VEO key, no fal fallback; at most REF_MAX_CALLS_PER_RUN calls a run; a quota error stops it."""
+    import base64
+    key = (cfg or {}).get("gemini_api_key", "").strip()
+    if not key or key == os.environ.get("VEO_API_KEY", "").strip() or _REF_CALLS[1]:
+        return None
+    if _REF_CALLS[0] >= int((cfg or {}).get("reference_max_calls_per_run", REF_MAX_CALLS_PER_RUN)):
+        log("  reference vision: per-run limit reached - no more checks this run (free quota kept for writing)")
+        return None
+    _REF_CALLS[0] += 1
+    try:
+        from .writer import _models
+        models = _models(key)[:2]
+    except Exception:
+        return None
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}, {"inline_data": {
+        "mime_type": "image/jpeg", "data": base64.b64encode(jpeg_bytes).decode()}}]}],
+        "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"}}).encode()
+    for model in models:
+        try:
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                txt = json.loads(r.read())["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(txt.strip().removeprefix("```json").removesuffix("```").strip())
+        except Exception as e:
+            log(f"  reference vision ({model}) failed: {str(e)[:100]}")
+            if "429" in str(e) or "quota" in str(e).lower() or "resource_exhausted" in str(e).lower():
+                _REF_CALLS[1] = True  # free quota used up: stop checking for this run, never switch to paid
+                return None
+    return None
+
+
+def reference_image(title, cfg, subject=None, kinds=REF_KINDS, probe=False):
+    """Verified reference picture for a Wikipedia subject: {"path", "kind", "subject", "credit", "license", "source"}
+    or None. Fails closed: no licence, no vision answer, 'no'/'unsure', low confidence or an AI-looking image -> None.
+    reference_mode (config): "dryrun" = DEFAULT (check and log only - nothing is used unless probe=True, which only the
+    dry-run logger passes), "verify" (use verified pictures - only after the owner approves), "off" (none anywhere)."""
+    mode = (cfg or {}).get("reference_mode", "dryrun")
+    if mode == "off":
+        return None
+    subject = (subject or title).split(" (")[0]
+    lead = _lead_image(title)
+    if not lead:
+        return None
+    try:
+        path = _download(lead["url"], ".img")
+        from PIL import Image
+        import io
+        img = Image.open(path).convert("RGB")
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=88)
+        jpg = path.rsplit(".", 1)[0] + ".jpg"
+        img.save(jpg, quality=92)
+    except Exception as e:
+        log(f"  reference: could not read the picture for '{title}': {e}")
+        return None
+    verdict = _see(cfg, REF_PROMPT.format(subject=subject, name=lead["name"], desc=lead["desc"][:200]), buf.getvalue())
+    if not isinstance(verdict, dict):
+        log(f"  reference: '{subject}' not verified (vision unavailable) - no inset")
+        return None
+    kind = str(verdict.get("kind", "")).strip()
+    try:
+        conf = float(verdict.get("confidence", 0))
+    except (TypeError, ValueError):
+        conf = 0.0
+    meta_txt = f"{lead['name']} {lead['desc']}".lower().replace("_", " ")
+    hit = next((w for w in NOT_PHOTO_WORDS if w in meta_txt), None)
+    if kind == "photograph" and hit:  # the AI verdict alone is never proof of a plain photograph
+        kind = "scientific_visualization" if hit in ("composite", "mosaic", "false colo", "true colo", "enhanced colo",
+                                                     "processed", "spectra", "simulat") else "illustration"
+        log(f"  reference: '{subject}' file metadata says '{hit}' - treated as {kind}, not a photograph")
+    record = {"subject": subject, "article": lead["article"], "file": lead["name"], "source": lead["source"],
+              "original_url": lead["original_url"], "author": lead["author"], "license": lead["license"],
+              "license_url": lead["license_url"], "attribution_required": lead["attribution_required"],
+              "verdict": {"shows_subject": verdict.get("shows_subject"), "kind_ai": verdict.get("kind"),
+                          "kind_final": kind, "confidence": conf, "reason": str(verdict.get("reason", ""))[:160]},
+              "mode": mode}
+    accepted = str(verdict.get("shows_subject", "")).lower() == "yes" and conf >= 0.8 and kind in kinds
+    record["decision"] = "accepted" if accepted else "rejected"
+    log("  REFLOG " + json.dumps(record, ensure_ascii=False))  # structured line for the owner's dry-run review
+    if not accepted:
+        log(f"  reference: '{subject}' rejected ({verdict.get('shows_subject')}, {kind}, {conf:.2f}: "
+            f"{str(verdict.get('reason', ''))[:80]}) - no inset")
+        return None
+    log(f"  reference: '{subject}' verified as {kind} ({conf:.2f}), {lead['license']}")
+    if mode == "dryrun" and not probe:
+        log(f"  reference dry run: '{subject}' would be used as {kind} - not used")
+        return None
+    return {"path": jpg, "kind": kind, "subject": subject, "credit": lead["credit"], "license": lead["license"],
+            "license_url": lead["license_url"], "author": lead["author"], "source": lead["source"], "file": lead["name"],
+            "attribution": lead["attribution"], "attribution_required": lead["attribution_required"],
+            "verified": True, "verdict": record["verdict"]}
+
+
 # ---------------- Pexels ----------------
 def pexels_video(query, key):
     q = urllib.parse.urlencode({"query": query, "orientation": "portrait", "per_page": 8, "size": "medium"})
@@ -221,36 +410,28 @@ def unsplash_photos(query, limit=4):
 
 
 def _proof_insets(script, scenes, cfg):
-    """detailfuse-style 'proof': a small framed REAL photo in the corner over the 3D art on some shots
-    (e.g. 'The real Lake Hillier'). Uses Wikipedia first (exact subject), then Unsplash."""
-    if not cfg.get("proof_insets", True):
+    """A small framed reference picture in the corner over the 3D art on some shots (e.g. 'The real Lake Hillier').
+    Owner, Dec 29 (P3): only VERIFIED pictures (lead image of the subject's own Wikipedia article, free licence,
+    vision-confirmed identity) and labelled by kind (photo / record / diagram / visualisation / illustration).
+    No keyword stock photos and no AI images are ever shown as references. Nothing verified -> no inset."""
+    if not cfg.get("proof_insets", True) or cfg.get("reference_mode", "dryrun") == "off":
         return
-    found = []
-    for title in (script.get("wiki") or [])[:3]:
-        for pic in wiki_images(title, limit=1):
-            found.append((pic, title))
-    if len(found) < 2:
-        for q in (script.get("keywords") or [])[:2]:
-            for pic in unsplash_photos(q, limit=1):
-                found.append((pic, q.title()))
     insets = []
-    for pic, title in found[:3]:
-        try:
-            path = _download(pic["url"], ".jpg")
-            if pic.get("track"):
-                try:
-                    _get_json(pic["track"], pic["hdr"])
-                except Exception:
-                    pass
-            credit = pic["credit"].replace("Photo: ", "")
-            insets.append({"path": path, "caption": f"The real {title.split(' (')[0]}"[:40], "credit": credit[:60]})
-        except Exception as e:
-            log(f"  proof photo failed: {e}")
+    for title in (script.get("wiki") or [])[:3]:
+        ref = reference_image(title, cfg, probe=True)
+        if ref:
+            insets.append({"path": ref["path"], "kind": ref["kind"], "subject": ref["subject"],
+                           "caption": reference_label(ref["kind"], ref["subject"], "en"),
+                           "credit": ref["credit"][:60], "license": ref["license"], "source": ref["source"],
+                           "attribution": ref["attribution"], "verified": True})
+    if cfg.get("reference_mode", "dryrun") == "dryrun":
+        log(f"  reference dry run: {len(insets)} verified (not shown): " + "; ".join(f"{i['subject']}={i['kind']}" for i in insets))
+        return
     slots = [k for k, sc in enumerate(scenes) if k > 0 and sc.get("media") and sc["media"].get("ai")]
     for j, k in enumerate(slots[1::3][:len(insets)]):  # about every third AI shot, never the hook
         scenes[k]["media"] = dict(scenes[k]["media"], inset=insets[j])
     if insets:
-        log(f"  proof photos: {len(insets)} real photo inset(s) added")
+        log(f"  reference pictures: {len(insets)} verified inset(s) added")
 
 
 PICTURE_WAIT = False  # set when a video had to wait for on-topic pictures (cloud.make reschedules it)
