@@ -1,4 +1,6 @@
 {
+  "ig_paused": ["hi"],
+  "ig_paused_help": "Channels whose Instagram uploads AND Instagram retries are paused (owner, Dec 29: @kya_sach_hai.facts under review). Remove \"hi\" to resume. Videos made while paused are never auto-posted to Instagram later.",
   "_help": "Settings for your Faceless Video Factory. Edit with Notepad. Keep the quotes and commas.",
 
   "channel_name": "@HiddenFactsHQ",
