@@ -45,6 +45,11 @@ def _platforms():
     return p
 
 
+def _ig_paused(channel):
+    """Owner switch (config "ig_paused"): no Instagram uploads or retries for these channels."""
+    return channel in (load_config().get("ig_paused") or [])
+
+
 # ------------------------------------------------------------------ make
 def make():
     if not CHAT:
@@ -466,7 +471,7 @@ def _publish(item, local_path=None):
             path, post["instagram"], os.environ["IG_USER_ID"], os.environ["META_PAGE_TOKEN"],
             fallback_url=(lambda: meta_upload.facebook_video_source(results["Facebook"], os.environ["META_PAGE_TOKEN"]))
             if str(results.get("Facebook", "")).startswith("http") else None)
-         if "Instagram" in _platforms() else None),
+         if "Instagram" in _platforms() and not _ig_paused(item.get("channel", "en")) else None),
     ]
     note("publisher", f"Uploading \"{post.get('title', '')}\" to {', '.join(_platforms()) or 'no platforms'}...")
     for name, fn in jobs:
@@ -838,6 +843,8 @@ def retry_instagram(st, keys=("history", "history_hi")):
     for key, ch in (("history", "en"), ("history_hi", "hi")):
         if key not in keys:
             continue
+        if _ig_paused(ch):
+            continue
         for h in st.get(key, [])[-12:]:
             links = h.get("links") or {}
             if not str(links.get("Instagram", "")).startswith("FAILED") or not str(links.get("Facebook", "")).startswith("http"):
@@ -1194,7 +1201,7 @@ def _growth_jobs(cfg):
         jobs.append(("ig_retry_block", block, lambda: retry_instagram(st, keys=("history",))))
     from zoneinfo import ZoneInfo
     ist = dt.datetime.now(ZoneInfo("Asia/Kolkata"))  # Dec 16 (owner): Hindi Instagram retries at India's evening watch time
-    if 19 <= ist.hour < 22 and st.get("ig_retry_block_hi") != ist.strftime("%Y-%m-%d") and any(
+    if not _ig_paused("hi") and 19 <= ist.hour < 22 and st.get("ig_retry_block_hi") != ist.strftime("%Y-%m-%d") and any(
             str((h.get("links") or {}).get("Instagram", "")).startswith("FAILED") and h.get("ig_tries", 0) < 3
             for h in st.get("history_hi", [])[-12:]):
         jobs.append(("ig_retry_block_hi", ist.strftime("%Y-%m-%d"), lambda: retry_instagram(st, keys=("history_hi",))))
