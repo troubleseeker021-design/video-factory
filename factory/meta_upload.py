@@ -181,6 +181,9 @@ def _instagram_once(video_path, caption, ig_user_id, token, plain=False):
     return _publish_checked(cid, ig_user_id, token, caption)
 
 
+AI_LABEL_MISSING = []  # Facebook reels published without the AI label (field refused) - also logged in the run log
+
+
 def facebook_reel(video_path, description, page_id, token, cover=None):
     size = os.path.getsize(video_path)
     start = _check(requests.post(f"{G}/{page_id}/video_reels", data={"upload_phase": "start", "access_token": token}, timeout=60))
@@ -188,9 +191,22 @@ def facebook_reel(video_path, description, page_id, token, cover=None):
     with open(video_path, "rb") as f:
         _check(requests.post(f"https://rupload.facebook.com/video-upload/{VER}/{vid}", data=f, timeout=600, headers={
             "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}))
-    _check(requests.post(f"{G}/{page_id}/video_reels", data={
-        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": description[:2200], "access_token": token}, timeout=60))
+    finish = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+              "description": description[:2200], "access_token": token,
+              # owner, Dec 29: AI self-disclosure (documented field of POST /{page-id}/video_reels: "Set to true to
+              # disclose that the reel was created or edited using AI"). Every factory reel uses AI visuals and/or
+              # an AI (text-to-speech) narrator, so it is always true here.
+              "is_ai_generated": "true"}
+    try:
+        _check(requests.post(f"{G}/{page_id}/video_reels", data=finish, timeout=60))
+    except Exception as e:
+        if "is_ai_generated" not in str(e):
+            raise
+        # this Graph API version refuses the field: publish without it, say so loudly (never silently drop it)
+        log(f"  Facebook refused is_ai_generated on {VER} ({str(e)[:160]}) - published WITHOUT the AI label")
+        AI_LABEL_MISSING.append(vid)
+        finish.pop("is_ai_generated")
+        _check(requests.post(f"{G}/{page_id}/video_reels", data=finish, timeout=60))
     if cover and os.path.exists(cover):
         try:  # custom cover image for the reel
             with open(cover, "rb") as f:
