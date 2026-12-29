@@ -36,6 +36,8 @@ Turn dry science into vivid desi images (dead cells -> "yeh asal mein ek kabrist
 Keep it FUN (owner's wish, Dec 8): keep the English script's joke or cheeky comparison and make it land in desi style
 ("yeh toh nature ka jugaad hai", "bhai, yeh toh asli superhero hai"), playful and witty, never silly or mean.
 If the topic touches daily life, open the hook from a habit everyone has ("Subah uthte hi jab aap...").
+Where it fits naturally, add ONE Indian comparison or example the viewer knows (a cricket pitch, a Mumbai local train,
+a one-rupee coin, Kerala's monsoon) to make a size, speed or idea easy to picture - never change a fact or a number.
 Mix very short punchy sentences with medium ones.
 Simple everyday comparisons. No dramatic pauses, no "...", no questions to the viewer, no "follow" or "comment"
 (except in "outro").
@@ -170,24 +172,19 @@ def translate(script, cfg):
     return hi
 
 
-def _own_look(m, work):
-    """Give the Hindi channel its own version of each picture (mirrored, slightly zoomed and warmer)
-    so YouTube doesn't see two channels posting the same video frames."""
-    if m.get("type") != "photo":
-        return m
-    try:
-        from PIL import Image, ImageEnhance, ImageOps
-        img = ImageOps.mirror(Image.open(m["path"]).convert("RGB"))
-        w, h = img.size
-        img = img.crop((int(w * 0.04), int(h * 0.04), int(w * 0.96), int(h * 0.96))).resize((w, h), Image.LANCZOS)
-        img = ImageEnhance.Color(img).enhance(1.08)
-        r, g, b = img.split()
-        img = Image.merge("RGB", (r.point(lambda v: min(255, int(v * 1.04))), g, b.point(lambda v: int(v * 0.96))))
-        out = os.path.join(work, "hi_" + os.path.basename(m["path"]).rsplit(".", 1)[0] + ".jpg")
-        img.save(out, quality=92)
-        return dict(m, path=out)
-    except Exception:
-        return m
+def _hindi_media(plan_media, n_scenes):
+    """Owner, Dec 29 (P1B): the Hindi version shows the SAME verified pictures as the English video, in the SAME
+    order (scene k = the picture planned for line k). No mirroring, cropping or colour shifts (those only disguised
+    identical frames and could flip maps, text and anatomy), and no shifting by one line (that showed each Hindi
+    line the picture meant for the next line). A missing picture reuses the nearest earlier one."""
+    valid = [m if m and os.path.exists(m.get("path", "")) else None for m in (plan_media or [])]
+    out = []
+    for k in range(n_scenes):
+        m = valid[k] if k < len(valid) else None
+        if m is None:
+            m = next((x for x in reversed(valid[:k]) if x), None) or next((x for x in valid if x), None)
+        out.append(dict(m) if m else None)
+    return out
 
 
 def _smooth(line):
@@ -259,9 +256,8 @@ def make(vid, cfg, seed=None):
                                                   *([script["outro"]] if script.get("outro") else [])], duration)
         mus = music.pick_music(duration, seed, work)
         scenes = render.plan_scenes(script, words, duration, rng)
-        pool = [_own_look(m, work) for m in plan.get("media", []) if m and os.path.exists(m.get("path", ""))]
-        for k, sc in enumerate(scenes):  # the English video's pictures, mirrored and in a new order
-            sc["media"] = dict(pool[(k + 1) % len(pool)]) if pool else None
+        for sc, m in zip(scenes, _hindi_media(plan.get("media", []), len(scenes))):  # same pictures, same order
+            sc["media"] = m
         thumb = thumbnail.make(script, scenes, hcfg, seed, os.path.join(work, "cover.jpg"))
         render.render(script, scenes, words, duration, wav, mus, os.path.join(work, "video.mp4"), hcfg, seed,
                       workdir=work, thumb=thumb)
