@@ -2325,5 +2325,23 @@
     "hook_style": "bold_fact",
     "hook": "Sacculina barnacles turn male crabs into caring zombie mothers.",
     "date": "2026-12-29"
+  },
+  {
+    "id": "the-ocean-snake-that-breaks-down-human-muscle",
+    "title": "The Ocean Snake That Breaks Down Human Muscle",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never touch a beaked sea snake; its venom breaks down your muscles.",
+    "date": "2026-12-29"
+  },
+  {
+    "id": "the-scorpion-that-drowns-your-lungs",
+    "title": "The Scorpion That Drowns Your Lungs",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a scorpion that drowns your lungs.",
+    "date": "2026-12-29"
   }
 ]
