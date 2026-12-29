@@ -24,6 +24,61 @@ def _check(r):
     return data
 
 
+# Owner, Dec 29 (account protection): classify Meta errors. Only technical problems are retried, and only with a
+# technical fix (re-encode, safe audio). Policy/duplicate/auth/permission errors stop at once; rate limits stop this run.
+AUTH_CODES = {102, 190, 458, 459, 460, 463, 464, 467, 492}
+RATE_CODES = {4, 17, 32, 341, 613, 80001, 80002, 80003, 80004, 80005, 80006, 80008, 80014}
+POLICY_WORDS = ("spam", "restrict", "community standard", "violat", "blocked", "suspend", "disabled", "duplicate",
+                "not allowed", "integrity", "checkpoint", "confirm you", "unusual activity")
+
+
+def classify_error(err):
+    """'auth' | 'permission' | 'rate_limit' | 'policy' | 'processing' | 'processing_final' | 'transient' | 'unknown'.
+    Retryable: 'processing' (technical fix only), 'transient', 'unknown'. Never retried: auth, permission, policy,
+    rate_limit (stop calling for this run, as Meta's rate-limit guide asks) and processing_final (Meta: retriable false)."""
+    import re as _re
+    t = str(err).lower()
+    for kind in ("policy", "auth", "permission", "rate_limit", "processing_final"):  # already classified (StopInstagram message)
+        if t.startswith(kind + ":") or t.startswith("failed: " + kind + ":"):
+            return kind
+    if "'retriable': false" in t or '"retriable": false' in t or "'is_transient': false" in t:
+        # Meta's explicit "not retriable" wins over every other reading (policy/auth/permission are final anyway)
+        if any(w in t for w in POLICY_WORDS):
+            return "policy"
+        return "processing_final"
+    codes = {int(c) for c in _re.findall(r"['\"]?(?:code|error_subcode)['\"]?\s*[:=]\s*(\d+)", t)}
+    if any(w in t for w in POLICY_WORDS) or 368 in codes or 506 in codes:
+        return "policy"
+    if codes & AUTH_CODES or "oauthexception" in t and ("token" in t or "session" in t):
+        return "auth"
+    if 10 in codes or any(200 <= c <= 299 for c in codes) or "permission" in t:
+        return "permission"
+    if codes & RATE_CODES or "too many calls" in t or "rate limit" in t or "request limit" in t:
+        return "rate_limit"
+    if "2207076" in t or "processingfailederror" in t or "processing failed" in t:
+        # Meta's own "retriable": false means the same request must not be sent again
+        return "processing_final" if ("'retriable': false" in t or '"retriable": false' in t) else "processing"
+    if codes & {1, 2} or any(w in t for w in ("timed out", "timeout", "connection", "internal server error",
+                                              "service unavailable", "bad gateway", "temporarily unavailable")):
+        return "transient"
+    return "unknown"
+
+
+FINAL = ("policy", "auth", "permission", "rate_limit", "processing_final")
+
+
+class StopInstagram(RuntimeError):
+    """Raised when an Instagram error must not be retried (policy, duplicate, auth, permission, rate limit)."""
+
+
+def _stop_if_final(e):
+    kind = classify_error(e)
+    if kind in FINAL:
+        log(f"  Instagram: '{kind}' error - no further attempts for this reel: {str(e)[:160]}")
+        raise StopInstagram(f"{kind}: {str(e)[:300]}") from e
+    return kind
+
+
 TRIAL = True  # Instagram "trial reels" (owner, Dec 10): tried again; on error code 10 it falls back to a normal reel
 WANT_TRIAL = False  # set per video by the publisher: only videos marked "ig_trial" go out as trial reels
 COVER_URL = None  # owner, Dec 22: public link of our click-pull cover - Instagram shows it as the Reel's cover
@@ -42,6 +97,55 @@ def _create(ig_user_id, data):
             log(f"  trial reel not accepted ({str(e)[:120]}) - posting as a normal reel")
             TRIAL = False
     return _check(requests.post(f"{G}/{ig_user_id}/media", data=data, timeout=60))
+
+
+def find_existing(ig_user_id, token, caption, limit=15):
+    """Owner, Dec 29: the permalink of a recent post on this account with the same caption start, or None.
+    Read-only check used before any retry, so an upload that really went through is never posted twice."""
+    key = " ".join(str(caption or "").split())[:60].lower()
+    if not key:
+        return None
+    try:
+        d = _check(requests.get(f"{G}/{ig_user_id}/media", params={
+            "fields": "id,permalink,caption,timestamp", "limit": str(limit), "access_token": token}, timeout=30))
+    except Exception as e:
+        log(f"  (could not check existing Instagram posts: {str(e)[:120]})")
+        raise StopInstagram(f"unknown: could not verify whether the reel already exists - not retrying ({str(e)[:120]})")
+    for m in d.get("data", []):
+        if " ".join(str(m.get("caption") or "").split())[:60].lower() == key:
+            return m.get("permalink") or f"instagram media {m.get('id')}"
+    return None
+
+
+def _publish_checked(cid, ig_user_id, token, caption=""):
+    """media_publish, but an unclear failure (timeout, connection, unknown) is checked first: if the container
+    was in fact PUBLISHED, return that post instead of letting a retry post it a second time."""
+    try:
+        pub = _check(requests.post(f"{G}/{ig_user_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60))
+    except Exception as e:
+        if classify_error(e) in FINAL:
+            raise
+        log(f"  Instagram publish unclear ({str(e)[:120]}) - checking whether it went through")
+        st = {}
+        for wait in (0, 10):  # look twice: a slow publish may still be finishing
+            time.sleep(wait)
+            try:
+                st = _check(requests.get(f"{G}/{cid}", params={"fields": "status_code", "access_token": token}, timeout=30))
+            except Exception:
+                st = {}
+            if st.get("status_code") == "PUBLISHED":
+                break
+        if st.get("status_code") == "PUBLISHED" or (not st and find_existing(ig_user_id, token, caption)):
+            url = find_existing(ig_user_id, token, caption) or f"instagram container {cid} (published)"
+            log(f"  it had been published after all: {url}")
+            return url
+        if not st:  # cannot tell: stop instead of risking a duplicate
+            raise StopInstagram(f"unknown: publish result could not be verified - not retrying ({str(e)[:120]})")
+        raise
+    link = _check(requests.get(f"{G}/{pub['id']}", params={"fields": "permalink", "access_token": token}, timeout=30))
+    url = link.get("permalink", f"instagram media {pub['id']}")
+    log(f"  posted to Instagram: {url}")
+    return url
 
 
 def _plain(caption):
@@ -74,11 +178,7 @@ def _instagram_once(video_path, caption, ig_user_id, token, plain=False):
         if st.get("status_code") == "ERROR":
             raise RuntimeError(f"Instagram processing failed: {st.get('status')}")
         time.sleep(5)
-    pub = _check(requests.post(f"{G}/{ig_user_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60))
-    link = _check(requests.get(f"{G}/{pub['id']}", params={"fields": "permalink", "access_token": token}, timeout=30))
-    url = link.get("permalink", f"instagram media {pub['id']}")
-    log(f"  posted to Instagram: {url}")
-    return url
+    return _publish_checked(cid, ig_user_id, token, caption)
 
 
 def facebook_reel(video_path, description, page_id, token, cover=None):
@@ -103,7 +203,7 @@ def facebook_reel(video_path, description, page_id, token, cover=None):
     return url
 
 
-def _wait_and_publish(cid, ig_user_id, token):
+def _wait_and_publish(cid, ig_user_id, token, caption=""):
     for _ in range(60):
         st = _check(requests.get(f"{G}/{cid}", params={"fields": "status_code,status", "access_token": token}, timeout=30))
         if st.get("status_code") == "FINISHED":
@@ -111,11 +211,7 @@ def _wait_and_publish(cid, ig_user_id, token):
         if st.get("status_code") == "ERROR":
             raise RuntimeError(f"Instagram processing failed: {st.get('status')}")
         time.sleep(5)
-    pub = _check(requests.post(f"{G}/{ig_user_id}/media_publish", data={"creation_id": cid, "access_token": token}, timeout=60))
-    link = _check(requests.get(f"{G}/{pub['id']}", params={"fields": "permalink", "access_token": token}, timeout=30))
-    url = link.get("permalink", f"instagram media {pub['id']}")
-    log(f"  posted to Instagram: {url}")
-    return url
+    return _publish_checked(cid, ig_user_id, token, caption)
 
 
 def instagram_reencoded(video_url, caption, ig_user_id, token):
@@ -161,7 +257,7 @@ def _instagram_from_url(video_url, caption, ig_user_id, token):
         "media_type": "REELS", "video_url": video_url, "caption": caption[:2200], "thumb_offset": "0",
         "share_to_feed": "true", "is_ai_generated": "true", "access_token": token,
         **({"cover_url": COVER_URL} if COVER_URL else {})})
-    return _wait_and_publish(c["id"], ig_user_id, token)
+    return _wait_and_publish(c["id"], ig_user_id, token, caption)
 
 
 IG_MAX_S = 45.0  # Instagram keeps rejecting many of our reels (ProcessingFailedError / 2207076)
@@ -257,6 +353,7 @@ def _instagram_with_cover(video_path, caption, ig_user_id, token, fallback_url=N
         except Exception as e:
             last = e
             log(f"  Instagram with cover via {how} failed: {str(e)[:160]}")
+            _stop_if_final(e)
             time.sleep(15)
     if fallback_url:
         try:
@@ -268,9 +365,9 @@ def _instagram_with_cover(video_path, caption, ig_user_id, token, fallback_url=N
         except Exception as e:
             last = e
             log(f"  Instagram via Facebook copy (with cover) failed: {str(e)[:160]}")
+            _stop_if_final(e)
     COVER_URL = None  # the cover is now the first frame itself
-    for how, make in (("cover burned in as first frame", lambda: _burn_cover(video_path, COVER_PATH)),
-                      ("cover burned in, changed copy", lambda: _ig_variant(_burn_cover(video_path, COVER_PATH)))):
+    for how, make in (("cover burned in as first frame", lambda: _burn_cover(video_path, COVER_PATH)),):
         try:
             url = _instagram_once(make(), caption, ig_user_id, token)
             log(f"  Instagram posted with our cover ({how})")
@@ -278,6 +375,7 @@ def _instagram_with_cover(video_path, caption, ig_user_id, token, fallback_url=N
         except Exception as e:
             last = e
             log(f"  Instagram {how} failed: {str(e)[:160]}")
+            _stop_if_final(e)
     COVER_URL = first
     raise last
 
@@ -301,6 +399,7 @@ def instagram_reel(video_path, caption, ig_user_id, token, tries=2, fallback_url
         except Exception as e:
             last = e
             log(f"  Instagram direct upload {i + 1}/{tries}{' (plain caption)' if plain else ''} failed: {str(e)[:160]}")
+            _stop_if_final(e)
             time.sleep(15)
     if fallback_url:
         try:
@@ -310,13 +409,8 @@ def instagram_reel(video_path, caption, ig_user_id, token, tries=2, fallback_url
         except Exception as e:
             log(f"  Instagram via Facebook copy failed: {str(e)[:160]}")
             last = e
-    try:  # Dec 10 experiment: Instagram may refuse copies that look too much like our other reels
-        url = _instagram_once(_ig_variant(video_path), caption, ig_user_id, token)
-        log("  Instagram worked with the CHANGED copy (5% zoom, colour + audio tweak) - similarity was the cause")
-        return url
-    except Exception as e:
-        log(f"  Instagram changed copy failed too: {str(e)[:160]}")
-        last = e
+            _stop_if_final(e)
+    # owner, Dec 29: no "changed copy" (zoom/colour/speed) re-upload - that would dodge Instagram's duplicate checks
     raise last
 
 
@@ -386,17 +480,4 @@ def probe(video_path, ig_user_id, token):
     return res
 
 
-def _ig_variant(path):
-    """Instagram-only copy that looks slightly different: 5% zoom, small colour shift, 2% faster audio+video."""
-    import subprocess
-    from .common import ffmpeg_exe
-    out = os.path.splitext(path)[0] + "_v2.mp4"
-    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", path,
-                    "-vf", "setpts=PTS/1.02,scale=1134:2016,crop=1080:1920,eq=saturation=1.08:brightness=0.02:gamma=1.03,"
-                           "hue=h=4,fps=30",
-                    "-af", "atempo=1.02", "-c:v", "libx264", "-preset", "medium", "-profile:v", "main", "-level", "4.0",
-                    "-pix_fmt", "yuv420p", "-crf", "23", "-maxrate", "1800k", "-bufsize", "3600k", "-g", "60", "-r", "30",
-                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", out],
-                   check=True, timeout=600)
-    log(f"  Instagram: made a changed copy ({os.path.getsize(out) / 1e6:.1f} MB)")
-    return out
+# _ig_variant (5% zoom / colour / 2% speed "changed copy") removed by owner decision, Dec 29 (account protection).

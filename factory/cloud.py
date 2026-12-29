@@ -530,6 +530,10 @@ def _ig_manual(item, results):
     manual post. Returns True when the message was sent."""
     if not str(results.get("Instagram", "")).startswith("FAILED") or not CHAT:
         return False
+    from . import meta_upload
+    if meta_upload.classify_error(results["Instagram"]) in meta_upload.FINAL:
+        log("  Instagram refused for a policy/account/limit reason - no manual re-post request (owner, Dec 29)")
+        return False
     acct = "@kya_sach_hai.facts" if item.get("channel") == "hi" else "@hiddenfacts.hq"
     msg = (f"📲 POST THIS ON INSTAGRAM ({acct})\nInstagram refused the automatic upload. "
             "Save this video, open Instagram > + > Reel, and paste the caption from the next message.")
@@ -849,6 +853,8 @@ def retry_instagram(st, keys=("history", "history_hi")):
             links = h.get("links") or {}
             if not str(links.get("Instagram", "")).startswith("FAILED") or not str(links.get("Facebook", "")).startswith("http"):
                 continue
+            if meta_upload.classify_error(links.get("Instagram", "")) in meta_upload.FINAL:
+                continue  # owner, Dec 29: policy / duplicate / auth / permission / rate-limit errors are never retried
             if h.get("ig_manual") or h.get("title") in _posted_by_hand():  # owner posted it himself - never again
                 h["ig_manual"] = True
                 continue
@@ -867,13 +873,25 @@ def retry_instagram(st, keys=("history", "history_hi")):
                     log(f"Instagram retry for '{h.get('title')}': no Facebook copy ({str(e)[:120]})")
                     continue
                 url = None
-                for how, fn in (("re-encoded upload", meta_upload.instagram_reencoded),
-                                ("Facebook copy", meta_upload._instagram_from_url)):
+                try:  # owner, Dec 29: never post twice - maybe the first upload (or a hand post) went through
+                    url = meta_upload.find_existing(ig, tok, cap)
+                except Exception as e:
+                    log(f"Instagram retry for '{h.get('title')}' skipped: {str(e)[:150]}")
+                    continue
+                if url:
+                    log(f"Instagram retry for '{h.get('title')}': already on Instagram - recorded, nothing uploaded")
+                tries = () if url else (("re-encoded upload", meta_upload.instagram_reencoded),
+                                         ("Facebook copy", meta_upload._instagram_from_url))
+                for how, fn in tries:
                     try:
                         url = fn(src, cap, ig, tok)
                         break
                     except Exception as e:
                         log(f"Instagram retry ({how}) for '{h.get('title')}' failed: {str(e)[:150]}")
+                        kind = meta_upload.classify_error(e)
+                        if kind in meta_upload.FINAL:  # never again for this reel
+                            links["Instagram"] = f"FAILED: {kind}: {str(e)[:180]}"
+                            break
                 if not url:
                     continue
             links["Instagram"] = url
