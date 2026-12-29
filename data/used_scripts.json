@@ -2316,5 +2316,14 @@
     "hook_style": "",
     "hook": "The Eiffel Tower gets taller every summer.",
     "date": "2026-12-29"
+  },
+  {
+    "id": "how-sacculina-barnacles-turn-crabs-into-zombie-mot",
+    "title": "How Sacculina Barnacles Turn Crabs Into Zombie Mothers",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "Sacculina barnacles turn male crabs into caring zombie mothers.",
+    "date": "2026-12-29"
   }
 ]
