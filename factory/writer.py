@@ -306,6 +306,41 @@ def _plan(used):
     return want_places, fmt, last_theme
 
 
+# ---- Track A, Week 1 (owner, Dec 29): experiment X3-9 "show every line" ----
+# BOTH arms always get the accuracy rules (accuracy is mandatory, never the variable). Only the TEST arm gets the
+# show-every-line rules. Arms alternate per video so each day and each posting slot get both arms equally:
+# arm = test when (day number + this video's number today) is even. English fact Shorts from the writer only
+# (not the script bank, not Hindi-only, not animal stories, not places). Stops by itself after X39_MAX per arm.
+ACCURACY_RULES = """
+- ACCURACY OF PICTURES (always): planets, anatomy and maps must be described exactly as they really are (e.g. Venus is a
+  smooth pale cloud-covered ball with no continents; an octopus has no bones). Never show an Earth-like planet for
+  another planet, a different species for the named animal, or a different place for the named place."""
+SHOW_RULES = """
+- SHOW EVERY LINE (experiment): each "art" and "visuals" entry must show exactly what its own line SAYS happens, with
+  the subject visible and doing it. The second shot must continue the hook's action, so the viewer sees the promise
+  being kept. If a line explains something nobody can film (heat, a process inside a body, a number), describe a
+  simple labelled diagram shot instead (e.g. "clean labelled cutaway diagram of the claw, arrow to the bubble, label
+  4,700 degrees"). Never a generic landscape, never a calm establishing shot, never a different animal or object."""
+X39_ID, X39_START, X39_MAX = "X3-9", "2026-12-30", 12
+
+
+def _x39_arm(cfg, used, want_places, fmt):
+    """'test' / 'control' for experiment X3-9, or None when this video is not part of it."""
+    if (cfg.get("x39") is False or cfg.get("_hindi_only") or cfg.get("_story") or want_places or fmt == "story"
+            or dt.date.today().isoformat() < X39_START):
+        return None
+    done = [u for u in used if (u.get("exp") or {}).get("id") == X39_ID]
+    if sum(1 for u in done if u["exp"]["arm"] == "test") >= X39_MAX and \
+            sum(1 for u in done if u["exp"]["arm"] == "control") >= X39_MAX:
+        return None  # experiment complete: both arms full
+    today = dt.date.today().isoformat()
+    n_today = sum(1 for u in used if u.get("date") == today and (u.get("exp") or {}).get("id") == X39_ID)
+    arm = "test" if (dt.date.today().toordinal() + n_today) % 2 == 0 else "control"
+    if sum(1 for u in done if u["exp"]["arm"] == arm) >= X39_MAX:
+        arm = "control" if arm == "test" else "test"
+    return arm
+
+
 def _gemini(cfg, used, want_places, fmt, last_theme):
     recent_titles = [u["title"] for u in used][-120:]
     cutoff = (dt.date.today() - dt.timedelta(days=30)).isoformat()
@@ -367,6 +402,10 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
     prompt = PROMPT.format(niche=cfg.get("niche", "facts"), recent="; ".join(recent_titles) or "none",
                            format=PLACES_FORMAT if want_places else FORMATS[fmt], theme_rule=theme_rule,
                            hooks="; ".join(hooks) or "none", viewer=viewer, insights=cfg.get("_insights", ""))
+    prompt += ACCURACY_RULES
+    _gemini.arm = _x39_arm(cfg, used, want_places, fmt)
+    if _gemini.arm == "test":
+        prompt += SHOW_RULES
     if fmt == "story":
         prompt = prompt.replace("- Total spoken length 55 to 75 words", "- (ANIMAL STORY: total spoken length 110 to 135 words, 45-55 seconds - ignore 55 to 75 words")
     recent_hooks = {_norm_hook(h) for h in hooks}
@@ -391,6 +430,9 @@ def _gemini(cfg, used, want_places, fmt, last_theme):
         if _gemini.requested:  # remembered in used_scripts.json, so each requested topic is made once
             s["requested"] = _gemini.requested
         s["hook_style"] = "places" if want_places else style
+        if _gemini.arm:
+            s["exp"] = {"id": X39_ID, "arm": _gemini.arm}
+            log(f"  experiment {X39_ID}: {_gemini.arm} arm")
         return s
     return None
 
@@ -599,7 +641,8 @@ def next_script(cfg):
     used.append({"id": script["id"], "title": script["title"], "theme": theme, "format": script["format"],
                  **({"requested": script["requested"]} if script.get("requested") else {}),
                  "hook_style": script.get("hook_style", ""),
-                 "hook": script.get("hook", ""), "date": dt.date.today().isoformat()})
+                 "hook": script.get("hook", ""), "date": dt.date.today().isoformat(),
+                 **({"exp": script["exp"]} if script.get("exp") else {})})
     write_json(USED, used)
     return script
 

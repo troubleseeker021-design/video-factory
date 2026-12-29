@@ -162,10 +162,28 @@ def collect_stats(st, key="history"):
     for h in items:
         if h.get("stats"):
             h["stats_at"] = now
+            _snapshot(h)
     st["stats_problems" if key == "history" else f"stats_problems_{key}"] = problems
     log(f"Stats updated for {sum(1 for h in items if h.get('stats'))} videos. Problems: {problems or 'none'}")
     note("manager", "Checked how our videos are doing - taking notes for the writer")
     return problems
+
+
+SNAP_AT = (("24h", 24), ("72h", 72), ("7d", 168), ("28d", 672))
+
+
+def _snapshot(h):
+    """Owner, Dec 29 (Track A): keep the stats a video had when it first passed 24 h / 72 h / 7 days / 28 days, so
+    experiments compare videos at the same age. Stats are read about once a day, so the real age is stored too."""
+    try:
+        made = dt.datetime.fromisoformat(str(h.get("created", ""))[:19])
+    except ValueError:
+        return
+    age = (dt.datetime.utcnow() - made).total_seconds() / 3600
+    snaps = h.setdefault("snaps", {})
+    for name, hours in SNAP_AT:
+        if hours <= age <= hours * 2 and name not in snaps:  # only near the real age (no back-filled old videos)
+            snaps[name] = {"age_h": round(age), **{p: dict(v) for p, v in (h.get("stats") or {}).items()}}
 
 
 def followers():
