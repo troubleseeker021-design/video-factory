@@ -166,6 +166,49 @@
       "message_id": 1347,
       "created": "2026-12-28T22:24:28.001465",
       "scheduled": true
+    },
+    "6fea6f8d26": {
+      "vid": "20261229-001813-the-snake-that-flattens-its-body-to-fly-hi",
+      "post": {
+        "title": "The Snake That Flattens Its Body to Fly",
+        "created": "2026-12-29T00:22:24",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Roz pedon ke niche se nikalte ho lekin upar udne wale saap ghoom rahe hain",
+        "series": "Anokhe Jaanwar #94",
+        "question": "Saap ko hawa mein udte dekhoge toh kya reaction hoga?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "The Snake That Flattens Its Body to Fly | Anokhe Jaanwar #94 #shorts",
+          "description": "Yeh Indian rainforest snakes apni puri body ko flatten karke hawa mein glide kar sakte hain! 🐍\n\n👇 Saap ko hawa mein udte dekhoge toh kya reaction hoga?\n\n#animals #reptiles #FlyingSnake #snakes #wildlife #KyaSachHai #shorts",
+          "tags": [
+            "animals",
+            "reptiles",
+            "FlyingSnake",
+            "snakes",
+            "wildlife",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh Indian rainforest snakes apni puri body ko flatten karke hawa mein glide kar sakte hain! 🐍 #animals #reptiles #FlyingSnake #snakes #wildlife #KyaSachHai",
+        "instagram": "The Snake That Flattens Its Body to Fly\n\nYeh Indian rainforest snakes apni puri body ko flatten karke hawa mein glide kar sakte hain! 🐍\n\n👇 Saap ko hawa mein udte dekhoge toh kya reaction hoga?\n\n#animals #reptiles #KyaSachHai",
+        "facebook": "Anokhe Jaanwar #94 🔎 Yeh Indian rainforest snakes apni puri body ko flatten karke hawa mein glide kar sakte hain! 🐍\n\n👇 Saap ko hawa mein udte dekhoge toh kya reaction hoga?\n\n#animals #reptiles #FlyingSnake #snakes #wildlife #KyaSachHai",
+        "script": "Roz pedon ke niche se nikalte ho lekin upar udne wale saap ghoom rahe hain Bhartiya jangalon mein golden tree snake pedon ke beech se seedhe chhalang laga deta hai aur hawa mein iska ye stunt simple girne se kahin zyada khatarnak hai udne ke liye ye saap apni pasliyon ko phailakar ek khokhla wing bana leta hai phir hawa mein aise tairta hai jaise 100 meters tak glide kar raha ho Matlab nature ne ek 4-foot ka ribbon bana diya jo hawa mein udta hai Sach-सच batana, saap upar se gire toh kya karoge? Comment mein likho aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFSWsy_ZXV4F_lPW6aaau2X-MPXIsiAAIKCAACzH2YRac4_XV6F581PQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/ee5f3bdc04b29797.jpg",
+      "message_id": 1353,
+      "created": "2026-12-29T00:23:54.548969",
+      "scheduled": true
     }
   },
   "history": [
@@ -7187,9 +7230,41 @@
       },
       "instagram": "Tiny Shrimp Makes A Blast Hotter Than The Sun\n\nThis two-inch shrimp snaps its claw so fast it creates a bubble almost as hot as the sun! ☀️\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "The Snake That Flattens Its Body to Fly",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/A3cXqEc4ykQ",
+        "Facebook": "https://www.facebook.com/reel/1056902890810237",
+        "Instagram": "https://www.instagram.com/reel/Dhgx_R3NJ7h/"
+      },
+      "created": "2026-12-29T00:20:53",
+      "theme": "animals",
+      "hook": "You walk under trees daily, but flying snakes glide above.",
+      "series": "Animal Secrets #94",
+      "hook_style": "daily_habit",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFRmsy_UNFfPnRdzL4LGw_43E8SsBcAAIJCAACzH2YRQHPA9lxH_N9PQQ",
+      "youtube": {
+        "title": "The Snake That Flattens Its Body to Fly | Animal Secrets #94 #shorts",
+        "description": "These Indian rainforest snakes can flatten their entire body to glide hundreds of feet through the air! 🐍\n\n👇 Would you panic if a snake flew past you?\n\n#animals #reptiles #snakes #wildlife #india #HiddenFactsHQ #shorts",
+        "tags": [
+          "animals",
+          "reptiles",
+          "snakes",
+          "wildlife",
+          "india",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Snake That Flattens Its Body to Fly\n\nThese Indian rainforest snakes can flatten their entire body to glide hundreds of feet through the air! 🐍\n\n👇 Would you panic if a snake flew past you?\n\n#animals #reptiles #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-28 15:45",
+  "last_slot": "2026-12-28 18:15",
   "stats_day": "2026-12-28",
   "stats_problems": {},
   "followers": {
