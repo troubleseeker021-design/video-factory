@@ -85,43 +85,6 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
-    },
-    "dc5159713b": {
-      "vid": "dc5159713b",
-      "post": {
-        "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon",
-        "created": "2026-12-27T07:16:04",
-        "theme": "doc_clip",
-        "hook": "Claw snaps 50 times faster",
-        "series": "Documentary clip",
-        "question": "",
-        "needs_check": false,
-        "doubts": [],
-        "format": "doc_clip",
-        "hook_style": "doc_clip",
-        "youtube": {
-          "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon #shorts",
-          "description": "Evolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
-          "tags": [
-            "shorts",
-            "documentary",
-            "facts",
-            "nature",
-            "science"
-          ]
-        },
-        "instagram": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
-        "facebook": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI",
-        "tiktok": "Evolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐 #facts #documentary",
-        "script": "How does a creature the size of your thumb build a weapon that rivals a military grade explosive. Evolution gave it a specialized spring loaded claw. When cocked back, a small peg on one side locks into a socket on the other like a tiny medieval catapult. Special muscles build up immense pressure over several seconds. Then, a latch slips. The claw snaps shut in less than one millisecond. That is nearly fifty times faster than the human eye can blink.",
-        "status": "review",
-        "doc_url": "https://youtube.com/watch?v=GVlNrI-VHnI"
-      },
-      "file_id": "BAACAgEAAxkDAAIFKWswuzYdyPsIyZNfyUZ8rkdwT4vmAALzCQACyVqJRZZb-Onn1xNxPQQ",
-      "channel": "en",
-      "created": "2026-12-27T07:16:04",
-      "doc_clip": true,
-      "post_after": "2026-12-30T19:15:00"
     }
   },
   "history": [
@@ -7906,6 +7869,35 @@
       },
       "stats_at": "2026-12-30T11:00:37",
       "snaps": {}
+    },
+    {
+      "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ry5r7B4sNlI",
+        "Facebook": "https://www.facebook.com/reel/2745303522596041",
+        "Instagram": "https://www.instagram.com/reel/DhlYdIghdGk/"
+      },
+      "created": "2026-12-27T07:16:04",
+      "theme": "doc_clip",
+      "hook": "Claw snaps 50 times faster",
+      "series": "Documentary clip",
+      "hook_style": "doc_clip",
+      "visual_mode": "",
+      "file_id": "BAACAgEAAxkDAAIFKWswuzYdyPsIyZNfyUZ8rkdwT4vmAALzCQACyVqJRZZb-Onn1xNxPQQ",
+      "youtube": {
+        "title": "Thumb-Sized Shrimp Has A Military-Grade Weapon #shorts",
+        "description": "Evolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nWatch the full documentary: https://youtube.com/watch?v=GVlNrI-VHnI\n\n#shorts #documentary #facts",
+        "tags": [
+          "shorts",
+          "documentary",
+          "facts",
+          "nature",
+          "science"
+        ]
+      },
+      "instagram": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
+      "channel": "en"
     }
   ],
   "last_slot": "2026-12-29 18:15",
