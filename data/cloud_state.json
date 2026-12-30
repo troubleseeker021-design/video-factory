@@ -165,6 +165,49 @@
       "message_id": 1364,
       "created": "2026-12-29T21:56:56.846772",
       "scheduled": true
+    },
+    "2bb40c6bd7": {
+      "vid": "20261230-001657-the-deep-sea-worm-that-drops-glowing-bombs-hi",
+      "post": {
+        "title": "Hare Chamakte Bomb Phodne Wala Keeda",
+        "created": "2026-12-30T00:28:59",
+        "source": "gemini:gemini-flash-lite-latest",
+        "theme": "ocean",
+        "hook": "Samundar ki gahrayion mein rehne wala yeh keeda apni body se hare chamakte bomb phodta hai.",
+        "series": "Samundar Ke Rahasya #57",
+        "question": "Kya aap itne gahre samundar mein diving karna chahoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "myth",
+        "hook_style": "you_body",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Hare Chamakte Bomb Phodne Wala Keeda | Samundar Ke Rahasya #57 #shorts",
+          "description": "Yeh deep sea worm predators se bachne ke liye hare chamakte bombs phodta hai! 🦑✨\n\n👇 Kya aap itne gahre samundar mein diving karna chahoge?\n\n#ocean #animals #SwimaWorm #deepsea #marinebiology #KyaSachHai #shorts",
+          "tags": [
+            "ocean",
+            "animals",
+            "SwimaWorm",
+            "deepsea",
+            "marinebiology",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Yeh deep sea worm predators se bachne ke liye hare chamakte bombs phodta hai! 🦑✨ #ocean #animals #SwimaWorm #deepsea #marinebiology #KyaSachHai",
+        "instagram": "Hare Chamakte Bomb Phodne Wala Keeda\n\nYeh deep sea worm predators se bachne ke liye hare chamakte bombs phodta hai! 🦑✨\n\n👇 Kya aap itne gahre samundar mein diving karna chahoge?\n\n#ocean #animals #KyaSachHai",
+        "facebook": "Samundar Ke Rahasya #57 🔎 Yeh deep sea worm predators se bachne ke liye hare chamakte bombs phodta hai! 🦑✨\n\n👇 Kya aap itne gahre samundar mein diving karna chahoge?\n\n#ocean #animals #SwimaWorm #deepsea #marinebiology #KyaSachHai",
+        "script": "Samundar ki gahrayion mein rehne wala yeh keeda apni body se hare chamakte bomb phodta hai. Jab bhi koi predator paas aata hai toh yeh swima bomb worm apne chhote chamakte bags alag kar deta hai. Paani mein tairte hue yeh bags kayi seconds tak bahut tez light dete rehte hain. Aur asli twist yeh hai ki predator jab tak light mein ulajhta hai yeh andhere mein gaayab ho jata hai. Bhai yeh toh nature ka asli smoke bomb hai. Kya aap itne gahre samundar mein jana chahoge? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFWWs0UJo5mz7fas8Z2L0JRm9EyK5jAAJECwAC3RWhRcKOGVI4ZpMtPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/44ada0f141f21b9c.jpg",
+      "message_id": 1369,
+      "created": "2026-12-30T00:30:22.292568",
+      "scheduled": true
     }
   },
   "history": [
@@ -7773,9 +7816,41 @@
       },
       "instagram": "How Sacculina Barnacles Turn Crabs Into Zombie Mothers\n\nSacculina barnacles take over a crab's hormones so completely that even male crabs nurse the parasite's eggs as their own. 🦀\n\n👇 Would you rather fight a parasite or a venomous predator?\n\n#ocean #marinebiology #HiddenFactsHQ",
       "channel": "en"
+    },
+    {
+      "title": "The Deep Sea Worm That Drops Glowing Bombs",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/yifrPnew_AA",
+        "Facebook": "https://www.facebook.com/reel/2731396143979334",
+        "Instagram": "https://www.instagram.com/reel/DhjXhp8P5K7/"
+      },
+      "created": "2026-12-30T00:23:12",
+      "theme": "ocean",
+      "hook": "This deep-sea worm drops glowing green bombs right off its body.",
+      "series": "Ocean Secrets #57",
+      "hook_style": "you_body",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFVms0UE2eZvLL4t3H_3iOlESJLufzAAJDCwAC3RWhRYd3RYoc3yFtPQQ",
+      "youtube": {
+        "title": "The Deep Sea Worm That Drops Glowing Bombs | Ocean Secrets #57 #shorts",
+        "description": "This deep-sea worm creates a glowing distraction to escape predators. 🦑✨\n\n👇 Would you explore the deep ocean?\n\n#ocean #animals #SwimaWorm #deepsea #marinebiology #HiddenFactsHQ #shorts",
+        "tags": [
+          "ocean",
+          "animals",
+          "SwimaWorm",
+          "deepsea",
+          "marinebiology",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Deep Sea Worm That Drops Glowing Bombs\n\nThis deep-sea worm creates a glowing distraction to escape predators. 🦑✨\n\n👇 Would you explore the deep ocean?\n\n#ocean #animals #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-29 15:45",
+  "last_slot": "2026-12-29 18:15",
   "stats_day": "2026-12-29",
   "stats_problems": {},
   "followers": {

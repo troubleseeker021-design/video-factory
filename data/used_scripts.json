@@ -2343,5 +2343,18 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a scorpion that drowns your lungs.",
     "date": "2026-12-29"
+  },
+  {
+    "id": "the-deep-sea-worm-that-drops-glowing-bombs",
+    "title": "The Deep Sea Worm That Drops Glowing Bombs",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "you_body",
+    "hook": "This deep-sea worm drops glowing green bombs right off its body.",
+    "date": "2026-12-30",
+    "exp": {
+      "id": "X3-9",
+      "arm": "test"
+    }
   }
 ]
