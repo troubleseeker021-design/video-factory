@@ -2356,5 +2356,14 @@
       "id": "X3-9",
       "arm": "test"
     }
+  },
+  {
+    "id": "emu-war",
+    "title": "The War Australia Lost to Birds",
+    "theme": "history",
+    "format": "story",
+    "hook_style": "",
+    "hook": "Australia once declared war on birds... and lost.",
+    "date": "2026-12-30"
   }
 ]

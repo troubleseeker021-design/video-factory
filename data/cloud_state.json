@@ -122,6 +122,49 @@
       "created": "2026-12-27T07:16:04",
       "doc_clip": true,
       "post_after": "2026-12-30T19:15:00"
+    },
+    "5b322f1c68": {
+      "vid": "20261230-102610-emu-war-hi",
+      "post": {
+        "title": "Australia Ki Atrangi Jung",
+        "created": "2026-12-30T10:37:43",
+        "source": "bank",
+        "theme": "history",
+        "hook": "Australia ne ek baar parindon ke khilaaf jung chhedi aur buri tarah haar gaya",
+        "series": "Itihaas Ke Sach #7",
+        "question": "Aapke hisaab se is jung mein sabse badi galti kiski thi?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "story",
+        "hook_style": "",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Australia Ki Atrangi Jung | Itihaas Ke Sach #7 #shorts",
+          "description": "History ki sabse ajeeb jung jab birds jeet gaye 🐦⚔️\n\n👇 Aapke hisaab se is jung mein sabse badi galti kiski thi?\n\n#historyfacts #AustraliaWar #EmuBird #EmuWar #desiReels #KyaSachHai #shorts",
+          "tags": [
+            "historyfacts",
+            "AustraliaWar",
+            "EmuBird",
+            "EmuWar",
+            "desiReels",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "History ki sabse ajeeb jung jab birds jeet gaye 🐦⚔️ #historyfacts #AustraliaWar #EmuBird #EmuWar #desiReels #KyaSachHai",
+        "instagram": "Australia Ki Atrangi Jung\n\nHistory ki sabse ajeeb jung jab birds jeet gaye 🐦⚔️\n\n👇 Aapke hisaab se is jung mein sabse badi galti kiski thi?\n\n#historyfacts #AustraliaWar #KyaSachHai",
+        "facebook": "Itihaas Ke Sach #7 🔎 History ki sabse ajeeb jung jab birds jeet gaye 🐦⚔️\n\n👇 Aapke hisaab se is jung mein sabse badi galti kiski thi?\n\n#historyfacts #AustraliaWar #EmuBird #EmuWar #desiReels #KyaSachHai",
+        "script": "Australia ne ek baar parindon ke khilaaf jung chhedi aur buri tarah haar gaya 1932 mein kareeb 20,000 emu parindon ne kisanon ki faslein barbaad karna shuru kar diya Toh government ne machine gun lekar trained soldiers ki poori fauj bhej di Lekin emu parindon ne dimaag lagaya aur chhoti tukadiyon mein idhar udhar bhaag gaye Goliyan khaane ke baad bhi yeh 50 km per hour ki speed se daudte rahe Kayi hafton ki koshish ke baad aakhirkaar army ne haath khade kar diye Commander ne bhi maana ki agar hamari fauj in parindon jaisi bulletproof hoti toh duniya jeet lete Matlab is asli jung mein emu jeet gaye Kya aap yeh atrangi jung live dekhna chahte comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFXms03vlJK_D1vql2G5RTcwpD8Ws5AAIRCQAC3RWpRTRUsS0nOvzmPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/03e276a2d906d2c0.jpg",
+      "message_id": 1374,
+      "created": "2026-12-30T10:37:50.367120",
+      "scheduled": true
     }
   },
   "history": [
@@ -16233,8 +16276,8 @@
     "Instagram": 4,
     "Facebook": 2
   },
-  "story_day": "2026-12-29",
-  "last_hi_only_slot": "2026-12-29 16:15",
+  "story_day": "2026-12-30",
+  "last_hi_only_slot": "2026-12-30 04:15",
   "hi_doc_due": "2026-W52",
   "hi_doc_done": "2026-W52",
   "last_real_make": "2026-12-29 13:15",
