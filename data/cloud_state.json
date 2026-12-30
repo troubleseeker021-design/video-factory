@@ -85,6 +85,49 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "7e9995fb10": {
+      "vid": "20261230-215444-the-parasite-hiding-inside-your-bug-bite-hi",
+      "post": {
+        "title": "Machhar Ke Kaatne Mein Chhupa Khatarnak Keeda",
+        "created": "2026-12-30T22:01:37",
+        "source": "gemini:gemini-3.6-flash",
+        "theme": "animals",
+        "hook": "Jis machhar ke kaatne par aap khujli karte ho uske andar ek zinda botfly ho sakti hai",
+        "series": "Anokhe Jaanwar #97",
+        "question": "Aisa keeda dikhne par khud nikaloge ya seedhe doctor ke paas jaoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "daily_habit",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Machhar Ke Kaatne Mein Chhupa Khatarnak Keeda | Anokhe Jaanwar #97 #shorts",
+          "description": "Machhar ka kaatna sirf khujli nahi balki skin ke andar ek bin-bulaye mehmaan ka ghar ho sakta hai 🦟\n\n👇 Aisa keeda dikhne par khud nikaloge ya seedhe doctor ke paas jaoge?\n\n#Botfly #InsectsHindi #BotflyLarva #ScienceFacts #KudratKeRaaz #KyaSachHai #shorts",
+          "tags": [
+            "Botfly",
+            "InsectsHindi",
+            "BotflyLarva",
+            "ScienceFacts",
+            "KudratKeRaaz",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Machhar ka kaatna sirf khujli nahi balki skin ke andar ek bin-bulaye mehmaan ka ghar ho sakta hai 🦟 #Botfly #InsectsHindi #BotflyLarva #ScienceFacts #KudratKeRaaz #KyaSachHai",
+        "instagram": "Machhar Ke Kaatne Mein Chhupa Khatarnak Keeda\n\nMachhar ka kaatna sirf khujli nahi balki skin ke andar ek bin-bulaye mehmaan ka ghar ho sakta hai 🦟\n\n👇 Aisa keeda dikhne par khud nikaloge ya seedhe doctor ke paas jaoge?\n\n#Botfly #InsectsHindi #KyaSachHai",
+        "facebook": "Anokhe Jaanwar #97 🔎 Machhar ka kaatna sirf khujli nahi balki skin ke andar ek bin-bulaye mehmaan ka ghar ho sakta hai 🦟\n\n👇 Aisa keeda dikhne par khud nikaloge ya seedhe doctor ke paas jaoge?\n\n#Botfly #InsectsHindi #BotflyLarva #ScienceFacts #KudratKeRaaz #KyaSachHai",
+        "script": "Jis machhar ke kaatne par aap khujli karte ho uske andar ek zinda botfly ho sakti hai Female botfly udte machhar ko kidnap karke uske pet par apne eggs chipka deti hai Aur jab wahi machhar aapka khoon choosta hai toh body heat se eggs turant phoot jaate hain Aur sabse darawani baat yeh hai ki larva usi chhed se skin ke andar tunnel bana leta hai Yeh aapki skin ke neeche aaram se palta hai jaise bina kiraye ka bin-bulaya mehmaan ho Yeh kareeb 8 hafte tak skin ke chhed se saans lekar wahin grow karta rehta hai Aisa keeda dikhe toh khud daba kar nikaloge ya doctor ke paas bhagoge? Comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFZms1f4-Ad3zKptvLBs-0FR7HiCykAAJVCQAC3RWpRaLhiH3HrwmgPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/04f9bc4227b27b4d.jpg",
+      "message_id": 1382,
+      "created": "2026-12-30T22:02:59.701802",
+      "scheduled": true
     }
   },
   "history": [
@@ -7898,9 +7941,41 @@
       },
       "instagram": "Thumb-Sized Shrimp Has A Military-Grade Weapon\n\nEvolution gave this tiny shrimp a spring-loaded claw that snaps shut in under one millisecond. 🦐\n\nThe full documentary is on our YouTube channel.\n\n#facts #documentary #nature",
       "channel": "en"
+    },
+    {
+      "title": "The Parasite Hiding Inside Your Bug Bite",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/ujB8D_Zf_-0",
+        "Facebook": "https://www.facebook.com/reel/1868051244133605",
+        "Instagram": "https://www.instagram.com/reel/DhlrdY1OK5Y/"
+      },
+      "created": "2026-12-30T21:57:12",
+      "theme": "animals",
+      "hook": "That itchy mosquito bite might hide a living human botfly.",
+      "series": "Animal Secrets #97",
+      "hook_style": "daily_habit",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFY2s1f0Mb_szl5IxkywiO_IIrHhnNAAJUCQAC3RWpReaFlFmup_qjPQQ",
+      "youtube": {
+        "title": "The Parasite Hiding Inside Your Bug Bite | Animal Secrets #97 #shorts",
+        "description": "A simple mosquito bite can sometimes carry a terrifying stowaway 🦟\n\n👇 Would you squeeze out a parasite or visit a doctor?\n\n#animals #parasites #BotflyLarva #insects #nature #HiddenFactsHQ #shorts",
+        "tags": [
+          "animals",
+          "parasites",
+          "BotflyLarva",
+          "insects",
+          "nature",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Parasite Hiding Inside Your Bug Bite\n\nA simple mosquito bite can sometimes carry a terrifying stowaway 🦟\n\n👇 Would you squeeze out a parasite or visit a doctor?\n\n#animals #parasites #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
-  "last_slot": "2026-12-29 18:15",
+  "last_slot": "2026-12-30 15:45",
   "stats_day": "2026-12-30",
   "stats_problems": {},
   "followers": {

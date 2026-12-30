@@ -110,7 +110,7 @@
   "2026-12": {
    "AFC": 6.8797,
    "normal Shorts": 4.8743,
-   "stock-clip selection": 4.4709
+   "stock-clip selection": 4.5078
   }
  },
  "reservations": {
@@ -5051,7 +5051,34 @@
    "endpoint": "openrouter/router/vision",
    "workflow": "stock-clip selection",
    "max_usd": 0.05,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.015549,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-30T21:55:32Z"
+  },
+  "52846285568-446b4b5d8e": {
+   "id": "52846285568-446b4b5d8e",
+   "t": "2026-12-30T21:55:32Z",
+   "run": "52846285568",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0060672,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-30T21:55:38Z"
+  },
+  "52846285568-adb9dbe9fd": {
+   "id": "52846285568-adb9dbe9fd",
+   "t": "2026-12-30T21:55:38Z",
+   "run": "52846285568",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.015321,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-30T21:55:51Z"
   }
  },
  "envelopes": {
@@ -5530,9 +5557,10 @@
    "run": "52846285568",
    "workflow": "stock-clip selection",
    "usd": 0.75,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-30T21:55:18Z",
-   "updated": "2026-12-30T21:55:18Z"
+   "updated": "2026-12-30T21:55:18Z",
+   "done": "2026-12-30T22:03:01Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."

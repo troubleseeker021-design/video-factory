@@ -2365,5 +2365,18 @@
     "hook_style": "",
     "hook": "Australia once declared war on birds... and lost.",
     "date": "2026-12-30"
+  },
+  {
+    "id": "the-parasite-hiding-inside-your-bug-bite",
+    "title": "The Parasite Hiding Inside Your Bug Bite",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "That itchy mosquito bite might hide a living human botfly.",
+    "date": "2026-12-30",
+    "exp": {
+      "id": "X3-9",
+      "arm": "control"
+    }
   }
 ]
