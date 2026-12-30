@@ -2378,5 +2378,14 @@
       "id": "X3-9",
       "arm": "control"
     }
+  },
+  {
+    "id": "the-deep-sea-bug-that-steals-corpses",
+    "title": "The Deep-Sea Bug That Steals Corpses",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "never_seen",
+    "hook": "You've never seen a pram bug sail inside corpses.",
+    "date": "2026-12-30"
   }
 ]
