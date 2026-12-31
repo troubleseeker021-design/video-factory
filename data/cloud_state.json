@@ -86,50 +86,6 @@
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
     },
-    "2ba18195f5": {
-      "vid": "20261230-222431-the-deep-sea-bug-that-steals-corpses-hi",
-      "post": {
-        "title": "Lash Ke Andar Tairne Wala Creature",
-        "created": "2026-12-30T22:37:40",
-        "source": "gemini:gemini-3.8-flash",
-        "theme": "ocean",
-        "hook": "Aapne kabhi corpses ke andar tairne wala creature dekha hai",
-        "series": "Samundar Ke Rahasya #58",
-        "question": "Kya yeh creature ek smart mother hai ya khatarnak monster?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "standard",
-        "hook_style": "never_seen",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Lash Ke Andar Tairne Wala Creature | Samundar Ke Rahasya #58 #shorts",
-          "description": "Meet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸\n\n👇 Kya yeh creature ek smart mother hai ya khatarnak monster?\n\n#ocean #marinebiology #PramBug #deepsea #weirdcreatures #KyaSachHai #shorts",
-          "tags": [
-            "ocean",
-            "marinebiology",
-            "PramBug",
-            "deepsea",
-            "weirdcreatures",
-            "KyaSachHai",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Meet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸 #ocean #marinebiology #PramBug #deepsea #weirdcreatures #KyaSachHai",
-        "instagram": "Lash Ke Andar Tairne Wala Creature\n\nMeet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸\n\n👇 Kya yeh creature ek smart mother hai ya khatarnak monster?\n\n#ocean #marinebiology #KyaSachHai",
-        "facebook": "Samundar Ke Rahasya #58 🔎 Meet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸\n\n👇 Kya yeh creature ek smart mother hai ya khatarnak monster?\n\n#ocean #marinebiology #PramBug #deepsea #weirdcreatures #KyaSachHai",
-        "script": "Aapne kabhi corpses ke andar tairne wala creature dekha hai Samundar ki gahrai mein yeh creature tairte hue salps par attack karta hai Aur sabse daravna twist toh ab aata hai Yeh apne claws se shikar ka har organ nikalkar kha jaati hai Phir yeh us khali body ko baby stroller banakar andar shift hoti hai Matlab apni zinda submarine chalate hue yeh andar eggs deti hai Kehte hain Alien movie ke xenomorph ka idea isi monster se mila tha Ise ek smart mother maanoge ya khatarnak monster? Comment mein likho aur follow karo.",
-        "status": "review",
-        "channel": "hi",
-        "ig_trial": true
-      },
-      "file_id": "BAACAgEAAxkDAAIFZ2s1h7eZMXpq_w-V-4s_Q7iRCkpoAAJfCQAC3RWpRRyuePIpc4zVPQQ",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/1e06071e1769a3ef.jpg",
-      "message_id": 1383,
-      "created": "2026-12-30T22:37:48.371331",
-      "scheduled": true
-    },
     "ee3b501b08": {
       "vid": "20261231-023319-why-this-20-foot-monster-is-built-for-catching-fis-hi",
       "post": {
@@ -8063,7 +8019,7 @@
   "comments_day": "2026-12-30",
   "compile_week": "2026-W52",
   "report_week": "2026-W52",
-  "last_hi_slot": "2026-12-31 08:00",
+  "last_hi_slot": "2026-12-31 13:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -16766,6 +16722,37 @@
         ]
       },
       "instagram": "Machhar Ke Kaatne Mein Chhupa Khatarnak Keeda\n\nMachhar ka kaatna sirf khujli nahi balki skin ke andar ek bin-bulaye mehmaan ka ghar ho sakta hai 🦟\n\n👇 Aisa keeda dikhne par khud nikaloge ya seedhe doctor ke paas jaoge?\n\n#Botfly #InsectsHindi #KyaSachHai",
+      "channel": "hi"
+    },
+    {
+      "title": "Lash Ke Andar Tairne Wala Creature",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/f1b6mjhIcXw",
+        "Facebook": "https://www.facebook.com/reel/1206778425621758"
+      },
+      "created": "2026-12-30T22:37:40",
+      "theme": "ocean",
+      "hook": "Aapne kabhi corpses ke andar tairne wala creature dekha hai",
+      "series": "Samundar Ke Rahasya #58",
+      "hook_style": "never_seen",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFZ2s1h7eZMXpq_w-V-4s_Q7iRCkpoAAJfCQAC3RWpRRyuePIpc4zVPQQ",
+      "youtube": {
+        "title": "Lash Ke Andar Tairne Wala Creature | Samundar Ke Rahasya #58 #shorts",
+        "description": "Meet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸\n\n👇 Kya yeh creature ek smart mother hai ya khatarnak monster?\n\n#ocean #marinebiology #PramBug #deepsea #weirdcreatures #KyaSachHai #shorts",
+        "tags": [
+          "ocean",
+          "marinebiology",
+          "PramBug",
+          "deepsea",
+          "weirdcreatures",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Lash Ke Andar Tairne Wala Creature\n\nMeet Phronima, deep sea ka woh creature jo doosron ki body khali karke bachon ki stroller banata hai 🛸\n\n👇 Kya yeh creature ek smart mother hai ya khatarnak monster?\n\n#ocean #marinebiology #KyaSachHai",
       "channel": "hi"
     }
   ],
