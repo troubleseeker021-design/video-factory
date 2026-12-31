@@ -2400,5 +2400,18 @@
       "id": "X3-9",
       "arm": "control"
     }
+  },
+  {
+    "id": "why-this-20-foot-monster-is-built-for-catching-fis",
+    "title": "Why This 20-Foot Monster Is Built For Catching Fish",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "bold_fact",
+    "hook": "The Indian gharial has 110 teeth built for catching fish.",
+    "date": "2026-12-31",
+    "exp": {
+      "id": "X3-9",
+      "arm": "test"
+    }
   }
 ]
