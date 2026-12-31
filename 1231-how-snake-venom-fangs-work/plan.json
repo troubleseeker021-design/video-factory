@@ -1,0 +1,206 @@
+{
+  "topic": "How snake venom fangs work",
+  "status": "review",
+  "made": "2026-12-31 19:16",
+  "spent_usd": 1.8281,
+  "title": "How Snake Venom Fangs Actually Work",
+  "duration_s": 49.0,
+  "plan": {
+    "title": "How Snake Venom Fangs Actually Work",
+    "hook_text": "NATURE'S LIVING HYPODERMIC NEEDLES 🐍",
+    "lines": [
+      "A viper injects deadly venom through hollow teeth just like living needles.",
+      "But how does its head blast that toxic juice before the target can even react?",
+      "Snake venom is really just supercharged saliva packed with proteins that stop prey in its tracks.",
+      "These toxic chemicals sit inside special pouches located right behind and below each eye.",
+      "When it comes to hunting gear, you have to admit these reptiles are built different.",
+      "Thick blankets of muscle wrap completely around the venom pouches like hands squeezing a juice box.",
+      "The moment jaws strike, those muscles clamp shut and shove the fluid through narrow delivery pipes.",
+      "The poison rushes straight into hollow tubes running all the way through the sharp fangs.",
+      "Inside the target, it quickly freezes muscles and starts digesting the meal from within.",
+      "That is why, the exact split second dinner wanders by,"
+    ],
+    "labels": [
+      "LIVING NEEDLES",
+      "THE SECRET",
+      "TOXIC SALIVA",
+      "VENOM POUCH",
+      "BUILT DIFFERENT",
+      "MUSCLE PUMP",
+      "DELIVERY PIPES",
+      "HOLLOW FANGS",
+      "INSTANT PARALYSIS",
+      "LIGHTNING STRIKE"
+    ],
+    "shots": [
+      {
+        "type": "real",
+        "search": [
+          "viper striking fangs open",
+          "snake bite slow motion",
+          "viper striking"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "snake mouth opening wide",
+          "viper mouth open fangs",
+          "snake head close up"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "venom dripping from snake fangs",
+          "snake milking venom fangs",
+          "snake venom drop"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "side view of a snake skull showing the venom gland pouch behind and below the eye socket",
+        "motion": "gentle glow highlighting the venom gland pouch behind the eye"
+      },
+      {
+        "type": "real",
+        "search": [
+          "rattlesnake coiled ready to strike",
+          "viper coiled warning",
+          "snake coiled striking pose"
+        ]
+      },
+      {
+        "type": "xray",
+        "subject": "close up of the muscle sheath contracting firmly around the venom gland sac",
+        "motion": "muscles contracting inward to compress the gland"
+      },
+      {
+        "type": "real",
+        "search": [
+          "snake striking open mouth fangs",
+          "viper mouth close up fangs extended",
+          "snake fangs erect strike"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "snake fangs extreme close up macro",
+          "viper hollow fangs macro",
+          "snake fangs tip"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "viper catching prey in wild",
+          "snake striking rodent",
+          "snake catching mouse"
+        ]
+      },
+      {
+        "type": "real",
+        "search": [
+          "viper striking in grass",
+          "snake lunging at prey",
+          "viper strike slow motion"
+        ]
+      }
+    ],
+    "caption": "Snakes squeeze powerful muscles around their head glands to blast toxic saliva through hollow fangs like natural syringes. Did you know venom glands are just modified spit glands? Send this to someone who is terrified of snakes! #snakes #wildlife #naturefacts #reptiles #viper #animalfacts",
+    "wiki": [
+      "Snake venom",
+      "Snake"
+    ],
+    "fact_checked": true,
+    "sounds": [
+      "viper hiss strike",
+      "",
+      "liquid venom dripping",
+      "",
+      "rattlesnake tail rattling",
+      "",
+      "snake jaw snapping",
+      "",
+      "mouse rustling grass",
+      "viper striking dry leaves"
+    ],
+    "emojis": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ambience": "desert wind ambience"
+  },
+  "shots": [
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "real",
+      "fx": 0.58,
+      "start": 1.4,
+      "id": "pb143409",
+      "why": "Detailed close-up of a venomous viper's head",
+      "alt": {
+        "kind": "real",
+        "fx": 0.52,
+        "start": 2.4,
+        "id": "pb386",
+        "why": "Detailed close-up of a venomous horned viper perfectly fits the explanation of s"
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "real",
+      "fx": 0.45,
+      "start": 0.0,
+      "id": "pb212433",
+      "why": "clear close-up of a snake highlighting its specialized heat-sensing pits",
+      "alt": {
+        "kind": "real",
+        "fx": 0.45,
+        "start": 5.1,
+        "id": "pb173143",
+        "why": "clear striking shot of an albino snake"
+      }
+    },
+    {
+      "kind": "xray_mp4"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still"
+    },
+    {
+      "kind": "ai_still",
+      "loop": true
+    }
+  ],
+  "tags": [
+    "snakes",
+    "wildlife",
+    "naturefacts",
+    "reptiles",
+    "viper",
+    "animalfacts"
+  ]
+}
