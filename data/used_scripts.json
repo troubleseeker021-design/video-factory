@@ -2413,5 +2413,32 @@
       "id": "X3-9",
       "arm": "test"
     }
+  },
+  {
+    "id": "classic-stomach-lining",
+    "title": "Your Stomach Rebuilds Itself Every Few Days",
+    "theme": "body",
+    "format": "story",
+    "hook_style": "",
+    "hook": "Your stomach would digest itself if it didn't do this.",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "classic-great-wall-space",
+    "title": "You Can't See the Great Wall From Space",
+    "theme": "history",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "One of the most famous facts in the world is false.",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "the-face-mites-that-never-wash-away",
+    "title": "The Face Mites That Never Wash Away",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "You think washing your face clears out Demodex mites.",
+    "date": "2026-12-31"
   }
 ]
