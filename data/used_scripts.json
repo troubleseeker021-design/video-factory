@@ -2387,5 +2387,18 @@
     "hook_style": "never_seen",
     "hook": "You've never seen a pram bug sail inside corpses.",
     "date": "2026-12-30"
+  },
+  {
+    "id": "why-sea-spiders-keep-their-organs-in-their-legs",
+    "title": "Why Sea Spiders Keep Their Organs in Their Legs",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "secret",
+    "hook": "Sea spiders pack much of their stomach inside their legs.",
+    "date": "2026-12-31",
+    "exp": {
+      "id": "X3-9",
+      "arm": "control"
+    }
   }
 ]

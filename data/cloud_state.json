@@ -8019,7 +8019,7 @@
       "channel": "en"
     }
   ],
-  "last_slot": "2026-12-30 15:45",
+  "last_slot": "2026-12-30 18:15",
   "stats_day": "2026-12-30",
   "stats_problems": {},
   "followers": {
@@ -21150,5 +21150,6 @@
     ],
     "halts": {}
   },
-  "_picture_wait_told": "2026-12-28"
+  "_picture_wait_told": "2026-12-31",
+  "make_after": "2026-12-31T02:23"
 }

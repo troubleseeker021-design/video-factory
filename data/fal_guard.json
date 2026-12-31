@@ -110,7 +110,7 @@
   "2026-12": {
    "AFC": 6.8797,
    "normal Shorts": 4.8743,
-   "stock-clip selection": 4.5078
+   "stock-clip selection": 4.6197
   }
  },
  "reservations": {
@@ -5087,7 +5087,118 @@
    "endpoint": "openrouter/router/vision",
    "workflow": "stock-clip selection",
    "max_usd": 0.05,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.0169155,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:21:34Z"
+  },
+  "52868761190-11c4277d5f": {
+   "id": "52868761190-11c4277d5f",
+   "t": "2026-12-31T00:21:34Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0169533,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:21:47Z"
+  },
+  "52868761190-c184801dc9": {
+   "id": "52868761190-c184801dc9",
+   "t": "2026-12-31T00:21:47Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0072064125,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:00Z"
+  },
+  "52868761190-f30e67328c": {
+   "id": "52868761190-f30e67328c",
+   "t": "2026-12-31T00:22:00Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0159768,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:13Z"
+  },
+  "52868761190-5c34e252b5": {
+   "id": "52868761190-5c34e252b5",
+   "t": "2026-12-31T00:22:13Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.00533295,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:20Z"
+  },
+  "52868761190-dcbf76876b": {
+   "id": "52868761190-dcbf76876b",
+   "t": "2026-12-31T00:22:20Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0052542,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:27Z"
+  },
+  "52868761190-2005b8d8bc": {
+   "id": "52868761190-2005b8d8bc",
+   "t": "2026-12-31T00:22:27Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.017479349999999998,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:41Z"
+  },
+  "52868761190-7d26b26fef": {
+   "id": "52868761190-7d26b26fef",
+   "t": "2026-12-31T00:22:41Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.005063625,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:48Z"
+  },
+  "52868761190-2099fefb06": {
+   "id": "52868761190-2099fefb06",
+   "t": "2026-12-31T00:22:48Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.005087250000000001,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:22:54Z"
+  },
+  "52868761190-e295ba4438": {
+   "id": "52868761190-e295ba4438",
+   "t": "2026-12-31T00:22:54Z",
+   "run": "52868761190",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0164871,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2026-12-31T00:23:07Z"
   }
  },
  "envelopes": {
@@ -5576,9 +5687,10 @@
    "run": "52868761190",
    "workflow": "stock-clip selection",
    "usd": 0.75,
-   "status": "open",
+   "status": "closed",
    "t": "2026-12-31T00:21:19Z",
-   "updated": "2026-12-31T00:21:19Z"
+   "updated": "2026-12-31T00:21:19Z",
+   "done": "2026-12-31T00:23:10Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."
