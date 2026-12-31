@@ -2725,6 +2725,65 @@
         "viper",
         "animalfacts"
       ]
+    },
+    "1231-how-snake-venom-fangs-work-hi": {
+      "topic": "How snake venom fangs work (Hindi)",
+      "channel": "hi",
+      "status": "review",
+      "made": "2026-12-31 19:16",
+      "title": "Snake Venom Fangs Kaise Kaam Karte Hain?",
+      "duration_s": 54.9,
+      "folder": "1231-how-snake-venom-fangs-work",
+      "file": "video_hi.mp4",
+      "spent_usd": 0.0,
+      "plan": {
+        "caption": "Vipers inject deadly venom using hollow teeth that work just like living needles. Kya aapko pata tha ki inka zehar asal mein supercharged thook hota hai? #SnakeVenom #ViperSnake #KyaSachHai #NatureFacts #WildLife #AnimalFacts",
+        "lines": [
+          "एक वाइपर ज़िंदा सुइयों जैसे खोखले दांतों से ख़तरनाक ज़हर डाल देता है।",
+          "पर शिकार के संभलने से पहले ही इसका सिर वो ज़हरीला जूस कैसे फेंक देता है?",
+          "सांप का ज़हर असल में सुपरचार्ज्ड थूक ही है, जिसमें शिकार को वहीं रोकने वाले प्रोटीन भरे होते हैं।",
+          "ये ज़हरीले केमिकल्स हर आंख के ठीक पीछे और नीचे बनी खास थैलियों में रहते हैं।",
+          "शिकार के हथियारों के मामले में मानना पड़ेगा, ये रेंगने वाले जीव बिल्कुल अलग ही लेवल के बने हैं।",
+          "मांसपेशियों की मोटी परतें ज़हर की थैली को ऐसे लपेटती हैं जैसे कोई हाथ फ्रूट जूस का पैकेट दबा रहा हो।",
+          "जैसे ही जबड़े हमला करते हैं, वो मांसपेशियां कस जाती हैं और लिक्विड को पतली पाइपों में धकेल देती हैं।",
+          "ज़हर सीधे नुकीले दांतों के अंदर बनी खोखली नलियों में तेज़ी से दौड़ता है।",
+          "शिकार के शरीर के अंदर पहुंचते ही ये मांसपेशियों को तुरंत जाम कर देता है और अंदर से ही खाना पचाना शुरू कर देता है।",
+          "इसीलिए, जिस पल खाना पास से गुज़रता है,"
+        ],
+        "roman": [
+          "Ek viper zinda suiyo jaise khokhle danto se khatarnak zehar daal deta hai.",
+          "Par shikar ke sambhalne se pehle hi iska sir wo zehrila juice kaise phek deta hai?",
+          "Saanp ka zehar asal mein supercharged thook hi hai, jisme shikar ko wahi rokne wale proteins bhare hote hain.",
+          "Ye zehrile chemicals har aankh ke theek peeche aur neeche bani khaas thailiyo mein rehte hain.",
+          "Shikar ke hathiyaro ke maamle mein maanna padega, ye rengne wale jeev bilkul alag hi level ke bane hain.",
+          "Maanspeshiyon ki moti partein zehar ki thaili ko aise lapet-ti hain jaise koi haath fruit juice ka packet daba raha ho.",
+          "Jaise hi jabde hamla karte hain, wo maanspeshiya kas jaati hain aur liquid ko patli paipon mein dhakel deti hain.",
+          "Zehar seedhe nukeelay danto ke andar bani khokhli naliyon mein tezi se daudta hai.",
+          "Shikar ke sharir ke andar pahunchte hi ye maanspeshiyon ko turant jaam kar deta hai aur andar se hi khana pachana shuru kar deta hai.",
+          "Isiliye, jis pal khana paas se guzarta hai,"
+        ],
+        "labels": [
+          "ZINDA SUIYAN",
+          "ASLI RAAZ",
+          "ZEHRILA THOOK",
+          "ZEHAR KI THAILI",
+          "BILKUL ALAG BANA",
+          "MASAL PUMP",
+          "SUPPLY PIPE",
+          "KHOKHLE DANT",
+          "TURANT JAAM",
+          "BIJLI JAISA HAMLA"
+        ],
+        "hook_text": "KUDARAT KI ZINDA SUIYAN 🐍"
+      },
+      "tags": [
+        "SnakeVenom",
+        "ViperSnake",
+        "KyaSachHai",
+        "NatureFacts",
+        "WildLife",
+        "AnimalFacts"
+      ]
     }
   }
 }
