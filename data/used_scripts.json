@@ -2440,5 +2440,18 @@
     "hook_style": "daily_habit",
     "hook": "You think washing your face clears out Demodex mites.",
     "date": "2026-12-31"
+  },
+  {
+    "id": "why-you-think-hagfish-are-harmless-eels",
+    "title": "Why You Think Hagfish Are Harmless Eels",
+    "theme": "ocean",
+    "format": "myth",
+    "hook_style": "never_seen",
+    "hook": "You think hagfish are just slimy deep-sea eels.",
+    "date": "2026-12-31",
+    "exp": {
+      "id": "X3-9",
+      "arm": "control"
+    }
   }
 ]
