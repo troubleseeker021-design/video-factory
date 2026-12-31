@@ -2453,5 +2453,14 @@
       "id": "X3-9",
       "arm": "control"
     }
+  },
+  {
+    "id": "krakatoa-sound",
+    "title": "The Loudest Sound in Recorded History",
+    "theme": "history",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "This sound was so loud it went around the world several times.",
+    "date": "2026-12-31"
   }
 ]
