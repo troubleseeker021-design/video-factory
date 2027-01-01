@@ -2484,5 +2484,14 @@
     "hook_style": "",
     "hook": "The shortest war in history lasted less than an hour.",
     "date": "2027-01-01"
+  },
+  {
+    "id": "the-beetle-that-defends-itself-by-exploding",
+    "title": "The Beetle That Defends Itself by Exploding",
+    "theme": "animals",
+    "format": "story",
+    "hook_style": "bold_fact",
+    "hook": "Bombardier beetles can blast predators with boiling chemical spray.",
+    "date": "2027-01-01"
   }
 ]
