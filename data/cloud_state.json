@@ -129,6 +129,49 @@
       "message_id": 1397,
       "created": "2026-12-31T22:24:44.396062",
       "scheduled": true
+    },
+    "a6f84f3634": {
+      "vid": "20270101-001350-why-the-king-cobra-can-look-you-in-the-eyes-hi",
+      "post": {
+        "title": "King Cobra Seedha Aankhon Mein Dekh Sakta Hai",
+        "created": "2027-01-01T00:24:45",
+        "source": "gemini:gemini-3.7-flash",
+        "theme": "animals",
+        "hook": "Ek King Cobra seedhe khade hokar aapki aankhon mein aankhein daal sakta hai",
+        "series": "Anokhe Jaanwar #100",
+        "question": "Achanak King Cobra saamne aa jaye toh freeze ho jaoge ya daud lagaoge?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "you_body",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "King Cobra Seedha Aankhon Mein Dekh Sakta Hai | Anokhe Jaanwar #100 #shorts",
+          "description": "Duniya ka sabse lamba zehrila saanp kutte ki tarah growl karta hai aur doosre deadly snakes ko lunch bana leta hai. 🐍\n\n👇 Achanak King Cobra saamne aa jaye toh freeze ho jaoge ya daud lagaoge?\n\n#KingCobra #WildlifeIndia #DesiScience #SnakeFacts #JungleKeRaaz #KyaSachHai #shorts",
+          "tags": [
+            "KingCobra",
+            "WildlifeIndia",
+            "DesiScience",
+            "SnakeFacts",
+            "JungleKeRaaz",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Duniya ka sabse lamba zehrila saanp kutte ki tarah growl karta hai aur doosre deadly snakes ko lunch bana leta hai. 🐍 #KingCobra #WildlifeIndia #DesiScience #SnakeFacts #JungleKeRaaz #KyaSachHai",
+        "instagram": "King Cobra Seedha Aankhon Mein Dekh Sakta Hai\n\nDuniya ka sabse lamba zehrila saanp kutte ki tarah growl karta hai aur doosre deadly snakes ko lunch bana leta hai. 🐍\n\n👇 Achanak King Cobra saamne aa jaye toh freeze ho jaoge ya daud lagaoge?\n\n#KingCobra #WildlifeIndia #KyaSachHai",
+        "facebook": "Anokhe Jaanwar #100 🔎 Duniya ka sabse lamba zehrila saanp kutte ki tarah growl karta hai aur doosre deadly snakes ko lunch bana leta hai. 🐍\n\n👇 Achanak King Cobra saamne aa jaye toh freeze ho jaoge ya daud lagaoge?\n\n#KingCobra #WildlifeIndia #DesiScience #SnakeFacts #JungleKeRaaz #KyaSachHai",
+        "script": "Ek King Cobra seedhe khade hokar aapki aankhon mein aankhein daal sakta hai Khatra dikhte hi yeh apni body ka 1/3 hissa zameen se seedha upar utha leta hai Aur yakeen mano yeh is vishaal saanp ki sabse darawni baat bilkul nahi hai Yeh normal saanpon ki tarah hiss karne ki jagah gusse wale kutte ki tarah growl karta hai Upar se yeh baaki zehrile saanpon ko chowmein ki tarah nigal jaata hai Iske sirf 1 bite ka neurotoxic venom kuch hi minutes mein poora nervous system thap kar deta hai Saamne aa jaaye toh wahin freeze ho jaoge ya bhaagoge? Comment mein batao aur follow karo.",
+        "status": "review",
+        "channel": "hi"
+      },
+      "file_id": "BAACAgEAAxkDAAIFd2s28m9TiXj2AqYI9KuRSGKaIFJmAAJiDAACf4S5RaVFSZDIrBuiPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/8e5b26560b370f6f.jpg",
+      "message_id": 1399,
+      "created": "2027-01-01T00:25:24.851081",
+      "scheduled": true
     }
   },
   "history": [
@@ -21602,6 +21645,5 @@
     ],
     "halts": {}
   },
-  "_picture_wait_told": "2026-12-31",
-  "make_after": "2026-12-31T23:48"
+  "_picture_wait_told": "2026-12-31"
 }

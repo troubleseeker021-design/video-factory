@@ -2462,5 +2462,18 @@
     "hook_style": "",
     "hook": "This sound was so loud it went around the world several times.",
     "date": "2026-12-31"
+  },
+  {
+    "id": "why-the-king-cobra-can-look-you-in-the-eyes",
+    "title": "Why The King Cobra Can Look You In The Eyes",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "A King Cobra can look directly into your eyes.",
+    "date": "2027-01-01",
+    "exp": {
+      "id": "X3-9",
+      "arm": "test"
+    }
   }
 ]
