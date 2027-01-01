@@ -85,49 +85,6 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
-    },
-    "986b73c160": {
-      "vid": "20270101-102319-the-beetle-that-defends-itself-by-exploding-hi",
-      "post": {
-        "title": "Ubalta Tezaab Blast Karne Wala Keeda",
-        "created": "2027-01-01T10:38:42",
-        "source": "gemini:gemini-3.8-flash",
-        "theme": "animals",
-        "hook": "Bombardier beetle predators par khaulta hua chemical spray blast kar deti hai.",
-        "series": "Anokhe Jaanwar #101",
-        "question": "Beetle ya toad kiski haalat zyada kharab hui?",
-        "needs_check": false,
-        "doubts": [],
-        "format": "story",
-        "hook_style": "bold_fact",
-        "visual_mode": "ai",
-        "youtube": {
-          "title": "Ubalta Tezaab Blast Karne Wala Keeda | Anokhe Jaanwar #101 #shorts",
-          "description": "Yeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #bombardierbeetle #KudratKeKhel #ScienceFacts #KyaSachHai #shorts",
-          "tags": [
-            "nature",
-            "wildlife",
-            "bombardierbeetle",
-            "KudratKeKhel",
-            "ScienceFacts",
-            "KyaSachHai",
-            "shorts",
-            "facts"
-          ]
-        },
-        "tiktok": "Yeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥 #nature #wildlife #bombardierbeetle #KudratKeKhel #ScienceFacts #KyaSachHai",
-        "instagram": "Ubalta Tezaab Blast Karne Wala Keeda\n\nYeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #KyaSachHai",
-        "facebook": "Anokhe Jaanwar #101 🔎 Yeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #bombardierbeetle #KudratKeKhel #ScienceFacts #KyaSachHai",
-        "script": "Bombardier beetle predators par khaulta hua chemical spray blast kar deti hai. Koi bhookha predator zameen par rengte is chhote se keede ko dekhta hai. Aur palak jhapakte hi predator ise nigalne ki koshish karta hai. Lekin ye beetle bhi bina lade haar maanne walon mein se nahi hai. Khatra dikhte hi ye apne pet mein jama 2 chemicals ko mix karta hai. Aur ye mixture turant 100 degree Celsius jitna khoulne lagta hai. Matlab ise kudrat ka sabse khatarnak pressure cooker samajh lo. Ye ubalta hua spray kisi bhi predator ki haalat kharab kar deta hai. Chhote-chhote lagataar micro blasts se ye garam liquid baahar phenkta hai. Tez pop ki aawaaz ke saath badboodaar tezaab jaisa favvaara chhoot-ta hai. Andar bane safety valves ki wajah se khud beetle ko ek kharonch tak nahi aati. Kholte chemicals phenkne ki is taakat ki wajah se koi predator ise chhoone ki himmat nahi karta. Sach batana zyada dard beetle ko hua ya toad ko? Comment mein batao aur follow karo.",
-        "status": "review",
-        "channel": "hi"
-      },
-      "file_id": "BAACAgEAAxkDAAIFgGs3gjXr5ZCt-wMAAROaHWmti0QciwACMQgAAn-EwUVwF-8Hdm4_OD0E",
-      "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/6f7c4c700df87d8c.jpg",
-      "message_id": 1408,
-      "created": "2027-01-01T10:38:50.248771",
-      "scheduled": true
     }
   },
   "history": [
@@ -8304,7 +8261,7 @@
   "comments_day": "2026-12-31",
   "compile_week": "2026-W52",
   "report_week": "2026-W52",
-  "last_hi_slot": "2027-01-01 13:00",
+  "last_hi_slot": "2027-01-01 18:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -17524,6 +17481,37 @@
       },
       "stats_at": "2027-01-01T11:01:16",
       "snaps": {}
+    },
+    {
+      "title": "Ubalta Tezaab Blast Karne Wala Keeda",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/SzPZC33oQpM",
+        "Facebook": "https://www.facebook.com/reel/4507752862819446"
+      },
+      "created": "2027-01-01T10:38:42",
+      "theme": "animals",
+      "hook": "Bombardier beetle predators par khaulta hua chemical spray blast kar deti hai.",
+      "series": "Anokhe Jaanwar #101",
+      "hook_style": "bold_fact",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFgGs3gjXr5ZCt-wMAAROaHWmti0QciwACMQgAAn-EwUVwF-8Hdm4_OD0E",
+      "youtube": {
+        "title": "Ubalta Tezaab Blast Karne Wala Keeda | Anokhe Jaanwar #101 #shorts",
+        "description": "Yeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #bombardierbeetle #KudratKeKhel #ScienceFacts #KyaSachHai #shorts",
+        "tags": [
+          "nature",
+          "wildlife",
+          "bombardierbeetle",
+          "KudratKeKhel",
+          "ScienceFacts",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Ubalta Tezaab Blast Karne Wala Keeda\n\nYeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #KyaSachHai",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2027-01-01",
