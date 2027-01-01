@@ -2475,5 +2475,14 @@
       "id": "X3-9",
       "arm": "test"
     }
+  },
+  {
+    "id": "classic-shortest-war",
+    "title": "The Shortest War Lasted Under an Hour",
+    "theme": "history",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "The shortest war in history lasted less than an hour.",
+    "date": "2027-01-01"
   }
 ]
