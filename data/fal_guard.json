@@ -113,7 +113,7 @@
    "stock-clip selection": 5.1213
   },
   "2027-01": {
-   "stock-clip selection": 0.0465
+   "stock-clip selection": 0.4003
   }
  },
  "reservations": {
@@ -5822,7 +5822,286 @@
    "endpoint": "openrouter/router/vision",
    "workflow": "stock-clip selection",
    "max_usd": 0.05,
-   "status": "open"
+   "status": "settled",
+   "cost_usd": 0.0172545,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:22:05Z"
+  },
+  "53207841451-7be7bed3f6": {
+   "id": "53207841451-7be7bed3f6",
+   "t": "2027-01-01T22:22:05Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.020841,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:22:24Z"
+  },
+  "53207841451-5d98bcf939": {
+   "id": "53207841451-5d98bcf939",
+   "t": "2027-01-01T22:22:24Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0156645,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:22:37Z"
+  },
+  "53207841451-87b29a2315": {
+   "id": "53207841451-87b29a2315",
+   "t": "2027-01-01T22:22:37Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.00621675,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:22:44Z"
+  },
+  "53207841451-4fcf508ecb": {
+   "id": "53207841451-4fcf508ecb",
+   "t": "2027-01-01T22:22:44Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0154545,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:22:50Z"
+  },
+  "53207841451-6c36df3aea": {
+   "id": "53207841451-6c36df3aea",
+   "t": "2027-01-01T22:22:51Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0153735,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:03Z"
+  },
+  "53207841451-4a3ef38be3": {
+   "id": "53207841451-4a3ef38be3",
+   "t": "2027-01-01T22:23:03Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.00734865,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:10Z"
+  },
+  "53207841451-a15cac572d": {
+   "id": "53207841451-a15cac572d",
+   "t": "2027-01-01T22:23:10Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0152835,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:16Z"
+  },
+  "53207841451-b094e90b37": {
+   "id": "53207841451-b094e90b37",
+   "t": "2027-01-01T22:23:16Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0180225,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:29Z"
+  },
+  "53207841451-069fc69b6b": {
+   "id": "53207841451-069fc69b6b",
+   "t": "2027-01-01T22:23:29Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0152505,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:42Z"
+  },
+  "53207841451-e261f18d3f": {
+   "id": "53207841451-e261f18d3f",
+   "t": "2027-01-01T22:23:42Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.015093,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:23:55Z"
+  },
+  "53207841451-fd8273fd10": {
+   "id": "53207841451-fd8273fd10",
+   "t": "2027-01-01T22:23:55Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0058491,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:24:07Z"
+  },
+  "53207841451-ea43650dc1": {
+   "id": "53207841451-ea43650dc1",
+   "t": "2027-01-01T22:24:07Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0156165,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:24:20Z"
+  },
+  "53207841451-2d3386e47e": {
+   "id": "53207841451-2d3386e47e",
+   "t": "2027-01-01T22:28:11Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0225225,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:28:30Z"
+  },
+  "53207841451-9bda74e2eb": {
+   "id": "53207841451-9bda74e2eb",
+   "t": "2027-01-01T22:28:30Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.010119,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:28:43Z"
+  },
+  "53207841451-8d477a3ae3": {
+   "id": "53207841451-8d477a3ae3",
+   "t": "2027-01-01T22:28:43Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0091365,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:28:56Z"
+  },
+  "53207841451-9a9d8d6eb5": {
+   "id": "53207841451-9a9d8d6eb5",
+   "t": "2027-01-01T22:28:56Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0205995,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:29:15Z"
+  },
+  "53207841451-719873745c": {
+   "id": "53207841451-719873745c",
+   "t": "2027-01-01T22:29:15Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.01491,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:29:28Z"
+  },
+  "53207841451-6103954cee": {
+   "id": "53207841451-6103954cee",
+   "t": "2027-01-01T22:29:28Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.015495,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:29:41Z"
+  },
+  "53207841451-d573016be7": {
+   "id": "53207841451-d573016be7",
+   "t": "2027-01-01T22:29:41Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0182025,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:29:54Z"
+  },
+  "53207841451-0c9fdaa1bc": {
+   "id": "53207841451-0c9fdaa1bc",
+   "t": "2027-01-01T22:29:54Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.01166205,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:30:07Z"
+  },
+  "53207841451-fe9431b73e": {
+   "id": "53207841451-fe9431b73e",
+   "t": "2027-01-01T22:30:07Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.01881,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:30:32Z"
+  },
+  "53207841451-d0d4595b83": {
+   "id": "53207841451-d0d4595b83",
+   "t": "2027-01-01T22:30:32Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.0104445,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:30:45Z"
+  },
+  "53207841451-42b34c17e0": {
+   "id": "53207841451-42b34c17e0",
+   "t": "2027-01-01T22:30:45Z",
+   "run": "53207841451",
+   "endpoint": "openrouter/router/vision",
+   "workflow": "stock-clip selection",
+   "max_usd": 0.05,
+   "status": "settled",
+   "cost_usd": 0.018717,
+   "basis": "reported by fal/OpenRouter",
+   "done": "2027-01-01T22:30:58Z"
   }
  },
  "envelopes": {
@@ -6371,9 +6650,10 @@
    "run": "53207841451",
    "workflow": "stock-clip selection",
    "usd": 0.75,
-   "status": "open",
+   "status": "closed",
    "t": "2027-01-01T22:21:50Z",
-   "updated": "2027-01-01T22:21:50Z"
+   "updated": "2027-01-01T22:21:50Z",
+   "done": "2027-01-01T22:36:51Z"
   }
  },
  "note": "Shared fal.ai guard (factory/fal_guard.py). December's $35.04 of fal spend happened before this file existed; see fal's Usage page."

@@ -2502,5 +2502,23 @@
     "hook_style": "",
     "hook": "Two billion years before humans, Earth built its own nuclear reactor.",
     "date": "2027-01-01"
+  },
+  {
+    "id": "the-snake-venom-that-can-disrupt-your-hormones",
+    "title": "The Snake Venom That Can Disrupt Your Hormones",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "daily_habit",
+    "hook": "You step outside daily, but Russell's vipers can cause severe blood clotting.",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "the-ocean-predator-with-a-second-hidden-jaw",
+    "title": "The Ocean Predator With a Second Hidden Jaw",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "you_body",
+    "hook": "Your mouth has one jaw, but moray eels hide two.",
+    "date": "2027-01-01"
   }
 ]

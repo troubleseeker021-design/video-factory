@@ -85,6 +85,50 @@
       "channel": "hi",
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
+    },
+    "3ccf4c30b5": {
+      "vid": "20270101-222809-the-ocean-predator-with-a-second-hidden-jaw-hi",
+      "post": {
+        "title": "Do Munh Wali Khatarnak Moray Eel",
+        "created": "2027-01-01T22:36:41",
+        "source": "gemini:gemini-flash-latest",
+        "theme": "ocean",
+        "hook": "Humare mouth mein ek jabda hota hai lekin moray eel ke andar 2 jaws chupe hain",
+        "series": "Samundar Ke Rahasya #61",
+        "question": "Yeh creature alien lagta hai ya nature ka genius design?",
+        "needs_check": false,
+        "doubts": [],
+        "format": "standard",
+        "hook_style": "you_body",
+        "visual_mode": "ai",
+        "youtube": {
+          "title": "Do Munh Wali Khatarnak Moray Eel | Samundar Ke Rahasya #61 #shorts",
+          "description": "Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai #shorts",
+          "tags": [
+            "MorayEel",
+            "SamundarKeRaaz",
+            "MarineBiology",
+            "OceanLife",
+            "ScienceFacts",
+            "KyaSachHai",
+            "shorts",
+            "facts"
+          ]
+        },
+        "tiktok": "Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍 #MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai",
+        "instagram": "Do Munh Wali Khatarnak Moray Eel\n\nMoray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #KyaSachHai",
+        "facebook": "Samundar Ke Rahasya #61 🔎 Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai",
+        "script": "Humare mouth mein ek jabda hota hai lekin moray eel ke andar 2 jaws chupe hain Pehle jab moray eel shikaar pakadti hai toh bahar ke daant use tight lock kar lete hain Aur yahin twist hai asli khatarnak khel iske gale ke andar se shuru hota hai Dekho hota kya hai gale se doosra jabda bilkul alien ki tarah baahar aakar shikaar ko jakadta hai Phir yeh andar wale daant tadapte shikaar ko kheenchkar seedha pet mein utaar dete hain Poori duniya mein yeh akela aisa jeev hai jiske paas double bite ka yeh super jugaad hai Sach batana yeh alien ka khauf hai ya nature ka kamaal, comment mein batao aur follow karo",
+        "status": "review",
+        "channel": "hi",
+        "ig_trial": true
+      },
+      "file_id": "BAACAgEAAxkDAAIFhGs4KnzdfPz4t8qeDwIyLRsPRWa3AAKvBwACHsPIRRHqkdPd_3FOPQQ",
+      "channel": "hi",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/e2c8618042824b2c.jpg",
+      "message_id": 1412,
+      "created": "2027-01-01T22:36:49.705803",
+      "scheduled": true
     }
   },
   "history": [
@@ -17524,7 +17568,7 @@
     "Facebook": 2
   },
   "story_day": "2027-01-01",
-  "last_hi_only_slot": "2027-01-01 04:15",
+  "last_hi_only_slot": "2027-01-01 16:15",
   "hi_doc_due": "2026-W52",
   "hi_doc_done": "2026-W52",
   "last_real_make": "2026-12-31 13:15",
