@@ -2493,5 +2493,14 @@
     "hook_style": "bold_fact",
     "hook": "Bombardier beetles can blast predators with boiling chemical spray.",
     "date": "2027-01-01"
+  },
+  {
+    "id": "oklo-reactor",
+    "title": "Nature Built a Nuclear Reactor 2 Billion Years Ago",
+    "theme": "science",
+    "format": "standard",
+    "hook_style": "",
+    "hook": "Two billion years before humans, Earth built its own nuclear reactor.",
+    "date": "2027-01-01"
   }
 ]

@@ -8249,7 +8249,7 @@
       "snaps": {}
     }
   ],
-  "last_slot": "2026-12-31 18:15",
+  "last_slot": "2027-01-01 15:45",
   "stats_day": "2027-01-01",
   "stats_problems": {},
   "followers": {
@@ -21958,5 +21958,6 @@
     ],
     "halts": {}
   },
-  "_picture_wait_told": "2026-12-31"
+  "_picture_wait_told": "2027-01-01",
+  "make_after": "2027-01-01T23:47"
 }
