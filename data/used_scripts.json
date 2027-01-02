@@ -2542,5 +2542,18 @@
       "id": "X3-9",
       "arm": "control"
     }
+  },
+  {
+    "id": "the-myth-about-how-tapeworms-invade-your-brain",
+    "title": "The Myth About How Tapeworms Invade Your Brain",
+    "theme": "animals",
+    "format": "myth",
+    "hook_style": "daily_habit",
+    "hook": "You eat vegetables daily, thinking tapeworms only live in meat.",
+    "date": "2027-01-02",
+    "exp": {
+      "id": "X3-9",
+      "arm": "test"
+    }
   }
 ]

@@ -86,48 +86,47 @@
       "message_id": 1147,
       "created": "2026-12-21T00:09:41.957306"
     },
-    "3ccf4c30b5": {
-      "vid": "20270101-222809-the-ocean-predator-with-a-second-hidden-jaw-hi",
+    "026ce0cebe": {
+      "vid": "20270102-023705-the-myth-about-how-tapeworms-invade-your-brain-hi",
       "post": {
-        "title": "Do Munh Wali Khatarnak Moray Eel",
-        "created": "2027-01-01T22:36:41",
-        "source": "gemini:gemini-flash-latest",
-        "theme": "ocean",
-        "hook": "Humare mouth mein ek jabda hota hai lekin moray eel ke andar 2 jaws chupe hain",
-        "series": "Samundar Ke Rahasya #61",
-        "question": "Yeh creature alien lagta hai ya nature ka genius design?",
+        "title": "Dimag Mein Tapeworm Ka Sach",
+        "created": "2027-01-02T02:46:06",
+        "source": "gemini:gemini-3.8-flash",
+        "theme": "animals",
+        "hook": "Aap roz hari sabzi khate ho yeh soch kar ki tapeworm sirf non veg mein hote hain.",
+        "series": "Anokhe Jaanwar #103",
+        "question": "Paka kar sabzi khate ho ya kachha salad?",
         "needs_check": false,
         "doubts": [],
-        "format": "standard",
-        "hook_style": "you_body",
+        "format": "myth",
+        "hook_style": "daily_habit",
         "visual_mode": "ai",
         "youtube": {
-          "title": "Do Munh Wali Khatarnak Moray Eel | Samundar Ke Rahasya #61 #shorts",
-          "description": "Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai #shorts",
+          "title": "Dimag Mein Tapeworm Ka Sach | Anokhe Jaanwar #103 #shorts",
+          "description": "Most people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠\n\n👇 Paka kar sabzi khate ho ya kachha salad?\n\n#science #facts #health #tapeworm #biology #KyaSachHai #shorts",
           "tags": [
-            "MorayEel",
-            "SamundarKeRaaz",
-            "MarineBiology",
-            "OceanLife",
-            "ScienceFacts",
+            "science",
+            "facts",
+            "health",
+            "tapeworm",
+            "biology",
             "KyaSachHai",
             "shorts",
             "facts"
           ]
         },
-        "tiktok": "Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍 #MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai",
-        "instagram": "Do Munh Wali Khatarnak Moray Eel\n\nMoray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #KyaSachHai",
-        "facebook": "Samundar Ke Rahasya #61 🔎 Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai",
-        "script": "Humare mouth mein ek jabda hota hai lekin moray eel ke andar 2 jaws chupe hain Pehle jab moray eel shikaar pakadti hai toh bahar ke daant use tight lock kar lete hain Aur yahin twist hai asli khatarnak khel iske gale ke andar se shuru hota hai Dekho hota kya hai gale se doosra jabda bilkul alien ki tarah baahar aakar shikaar ko jakadta hai Phir yeh andar wale daant tadapte shikaar ko kheenchkar seedha pet mein utaar dete hain Poori duniya mein yeh akela aisa jeev hai jiske paas double bite ka yeh super jugaad hai Sach batana yeh alien ka khauf hai ya nature ka kamaal, comment mein batao aur follow karo",
+        "tiktok": "Most people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠 #science #facts #health #tapeworm #biology #KyaSachHai",
+        "instagram": "Dimag Mein Tapeworm Ka Sach\n\nMost people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠\n\n👇 Paka kar sabzi khate ho ya kachha salad?\n\n#science #facts #KyaSachHai",
+        "facebook": "Anokhe Jaanwar #103 🔎 Most people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠\n\n👇 Paka kar sabzi khate ho ya kachha salad?\n\n#science #facts #health #tapeworm #biology #KyaSachHai",
+        "script": "Aap roz hari sabzi khate ho yeh soch kar ki tapeworm sirf non veg mein hote hain. Lekin yeh bilkul galat hai bina dhuli sabziyon par inke chote eggs aasani se chipke rehte hain. Aur sabse daravni baat kya hai jab aap galti se in invisible hitchhikers ko nigal lete ho. Dekho hota kya hai yeh pet mein hatch hokar gut ko drill karke blood vessels mein tairne lagte hain. Phir yeh cysts aapke brain mein ghar bana lete hain bilkul paani se bhare chote gubbare ki tarah. India jaise deshon mein kareeb 30 percent seizures ki wajah yeh khatarnak cysts hi hote hain. Sach sach batana paka kar sabzi khate ho ya kachha salad, comment mein likho aur follow karo.",
         "status": "review",
-        "channel": "hi",
-        "ig_trial": true
+        "channel": "hi"
       },
-      "file_id": "BAACAgEAAxkDAAIFhGs4KnzdfPz4t8qeDwIyLRsPRWa3AAKvBwACHsPIRRHqkdPd_3FOPQQ",
+      "file_id": "BAACAgEAAxkDAAIFi2s4ZUDPzSyMZSJbErr5tFkdNNQXAALiBwACHsPIRSq1nVfsXbGiPQQ",
       "channel": "hi",
-      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/e2c8618042824b2c.jpg",
-      "message_id": 1412,
-      "created": "2027-01-01T22:36:49.705803",
+      "cover_link": "https://raw.githubusercontent.com/troubleseeker021-design/video-factory/ig-covers/badefe09b720251f.jpg",
+      "message_id": 1419,
+      "created": "2027-01-02T02:47:33.642133",
       "scheduled": true
     }
   },
@@ -8291,6 +8290,38 @@
       },
       "stats_at": "2027-01-01T11:00:34",
       "snaps": {}
+    },
+    {
+      "title": "The Myth About How Tapeworms Invade Your Brain",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/mhCgvJDLusE",
+        "Facebook": "https://www.facebook.com/reel/1726886655632831",
+        "Instagram": "https://www.instagram.com/reel/DhrVnTrsrh_/"
+      },
+      "created": "2027-01-02T02:43:13",
+      "theme": "animals",
+      "hook": "You eat vegetables daily, thinking tapeworms only live in meat.",
+      "series": "Animal Secrets #103",
+      "hook_style": "daily_habit",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFiGs4ZPHFDzb_5zXlebdbG6nbl4aRAALhBwACHsPIRTi1T1W3A4eJPQQ",
+      "youtube": {
+        "title": "The Myth About How Tapeworms Invade Your Brain | Animal Secrets #103 #shorts",
+        "description": "Most people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠\n\n👇 Cooked veggies or raw salads - which do you prefer?\n\n#animals #science #parasite #tapeworm #biology #HiddenFactsHQ #shorts",
+        "tags": [
+          "animals",
+          "science",
+          "parasite",
+          "tapeworm",
+          "biology",
+          "HiddenFactsHQ",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "The Myth About How Tapeworms Invade Your Brain\n\nMost people blame undercooked pork, but unwashed street greens can sneak tapeworm larvae straight into your brain tissue 🧠\n\n👇 Cooked veggies or raw salads - which do you prefer?\n\n#animals #science #HiddenFactsHQ",
+      "channel": "en"
     }
   ],
   "last_slot": "2027-01-01 18:15",
@@ -8305,7 +8336,7 @@
   "comments_day": "2027-01-01",
   "compile_week": "2026-W52",
   "report_week": "2026-W52",
-  "last_hi_slot": "2027-01-01 18:00",
+  "last_hi_slot": "2027-01-02 08:00",
   "history_hi": [
     {
       "title": "Samundar Ki Maut Ki Ungli",
@@ -17556,6 +17587,37 @@
       },
       "instagram": "Ubalta Tezaab Blast Karne Wala Keeda\n\nYeh chhota sa bombardier beetle predator ke pet ko khaulta hua warzone bana deta hai 💥\n\n👇 Beetle ya toad kiski haalat zyada kharab hui?\n\n#nature #wildlife #KyaSachHai",
       "channel": "hi"
+    },
+    {
+      "title": "Do Munh Wali Khatarnak Moray Eel",
+      "status": "auto-posted",
+      "links": {
+        "YouTube": "https://youtube.com/shorts/22tegz_FkY0",
+        "Facebook": "https://www.facebook.com/reel/1711929223938168"
+      },
+      "created": "2027-01-01T22:36:41",
+      "theme": "ocean",
+      "hook": "Humare mouth mein ek jabda hota hai lekin moray eel ke andar 2 jaws chupe hain",
+      "series": "Samundar Ke Rahasya #61",
+      "hook_style": "you_body",
+      "visual_mode": "ai",
+      "file_id": "BAACAgEAAxkDAAIFhGs4KnzdfPz4t8qeDwIyLRsPRWa3AAKvBwACHsPIRRHqkdPd_3FOPQQ",
+      "youtube": {
+        "title": "Do Munh Wali Khatarnak Moray Eel | Samundar Ke Rahasya #61 #shorts",
+        "description": "Moray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #MarineBiology #OceanLife #ScienceFacts #KyaSachHai #shorts",
+        "tags": [
+          "MorayEel",
+          "SamundarKeRaaz",
+          "MarineBiology",
+          "OceanLife",
+          "ScienceFacts",
+          "KyaSachHai",
+          "shorts",
+          "facts"
+        ]
+      },
+      "instagram": "Do Munh Wali Khatarnak Moray Eel\n\nMoray eel shikaar ko nigalne ke liye gale ke andar se doosra jabda nikal leti hai 🐍\n\n👇 Yeh creature alien lagta hai ya nature ka genius design?\n\n#MorayEel #SamundarKeRaaz #KyaSachHai",
+      "channel": "hi"
     }
   ],
   "stats_day_hi": "2027-01-01",
@@ -22002,6 +22064,5 @@
     ],
     "halts": {}
   },
-  "_picture_wait_told": "2027-01-02",
-  "make_after": "2027-01-02T02:19"
+  "_picture_wait_told": "2027-01-02"
 }
