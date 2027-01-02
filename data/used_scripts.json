@@ -2520,5 +2520,14 @@
     "hook_style": "you_body",
     "hook": "Your mouth has one jaw, but moray eels hide two.",
     "date": "2027-01-01"
+  },
+  {
+    "id": "human-glow",
+    "title": "Your Body Glows in the Dark",
+    "theme": "body",
+    "format": "myth",
+    "hook_style": "",
+    "hook": "Your body is glowing right now. You just can't see it.",
+    "date": "2027-01-02"
   }
 ]
