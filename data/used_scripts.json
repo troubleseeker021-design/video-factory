@@ -2529,5 +2529,18 @@
     "hook_style": "",
     "hook": "Your body is glowing right now. You just can't see it.",
     "date": "2027-01-02"
+  },
+  {
+    "id": "never-touch-this-spiky-ocean-terror",
+    "title": "Never Touch This Spiky Ocean Terror",
+    "theme": "ocean",
+    "format": "standard",
+    "hook_style": "danger_warning",
+    "hook": "Never touch this venomous fire urchin in the ocean.",
+    "date": "2027-01-02",
+    "exp": {
+      "id": "X3-9",
+      "arm": "control"
+    }
   }
 ]
