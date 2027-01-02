@@ -2555,5 +2555,32 @@
       "id": "X3-9",
       "arm": "test"
     }
+  },
+  {
+    "id": "unreal-places-ep8",
+    "title": "Zero Filters, These Colours Are Real",
+    "theme": "places",
+    "format": "places",
+    "hook_style": "",
+    "hook": "No filters on any of these.",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "why-this-snail-s-eyestalks-pulse-like-neon-signs",
+    "title": "Why This Snail's Eyestalks Pulse Like Neon Signs",
+    "theme": "animals",
+    "format": "standard",
+    "hook_style": "contradiction",
+    "hook": "Snails don't grow pulsing tentacles. Leucochloridium flatworms hijack them.",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "unreal-places-ep10",
+    "title": "The Bluest Water on Earth",
+    "theme": "places",
+    "format": "places",
+    "hook_style": "",
+    "hook": "This is the bluest water on the planet.",
+    "date": "2027-01-02"
   }
 ]
